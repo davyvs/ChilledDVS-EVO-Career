@@ -4993,7 +4993,7 @@ def compute(entries, c, names=None, now=None, trace=None):
         if po is None:
             return
         froms = _po("closing", po, p2c["last"], t) or ()
-        p2c["last"] = t
+        p2c["last"] = t if p2c["last"] is None else max(p2c["last"], t)   # review police #1: never backwards
         for f in froms:
             fts = now_ts(f)
             for sid in sorted(people):

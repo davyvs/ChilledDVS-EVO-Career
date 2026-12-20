@@ -2762,9 +2762,28 @@ class Book:
             except Exception as exc:
                 self._fault(exc, iid, T)
 
+    def _cb_cancelled(self, row, T):
+        """2026-12-20 (review crews #1): the CrewBook cancelled this crew event on its own (the organiser left, the
+        crew closed): every hold goes back and the row ends cancelled; never a start, prize or stake split."""
+        cb = self._cb()
+        if cb is None or row.get("owner") != "crew":
+            return False
+        try:
+            out = cb.outcome(row["id"])
+        except Exception:                       # noqa: BLE001 - a guard never breaks the compute
+            return False
+        if out != "cancelled":
+            return False
+        self._refund_all(row, T, "crew event cancelled: money back")
+        row["result"] = {"by": [], "at": T, "value": 0, "why": "cancelled"}
+        self._finish(row, "cancelled", T)
+        return True
+
     def _row_start(self, row, T):
         """A crew row's start: the snapshot (members for goals, rosters and prize_share for versus), the lapse and
         the walkover of a versus (crews2 C10, K12)."""
+        if self._cb_cancelled(row, T):
+            return
         cb = self._cb()
         if row["fmt"] == "goal" and row.get("members") is None:
             mem = []
@@ -2961,6 +2980,8 @@ class Book:
         cb = self._cb()
         if cb is None:                          # K48 b: without the CrewBook the decision waits (holds stay held); the
             row["waiting"] = True               # next full compute decides it at the same time from the same entries
+            return
+        if self._cb_cancelled(row, T):          # review crews #1: cancelled by the CrewBook after the start
             return
         fmt = row["fmt"]
         winners, why = [], ""

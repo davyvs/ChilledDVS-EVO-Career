@@ -1295,6 +1295,8 @@ class LimitsTest(unittest.TestCase):
         w.do(X[0], "crew_setup", {"prize_share": "top"}, "2027-01-10 20:05:00")
         w.leave(X[2], "2027-01-10 20:06:00", "kicked")
         self.assertEqual(w.book.share_of(ch), "split")
+        self.assertEqual(w.book.prize_share(x, T("2027-01-10 20:05:00")), "top")        # review #2: the accessor
+        self.assertEqual((w.book.prize_share(y, None), w.book.prize_share("nope", None)), ("split", "split"))
         self.assertEqual(w.book.guest_status(x, X[2], T("2027-01-10 20:00:00")), "member")
         self.assertEqual(w.book.guest_status(x, Y[0], T("2027-01-10 20:00:00")), "guest")
 

@@ -45,6 +45,13 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
 12. ~~**Drag pay fails open.**~~ Fixed 20/12: a 404 now pays nothing. `drag_pay()` in `evo-relay.py` pays drag wins by driver name when the website answers 404
     on `/api/drag-verified`. It should pay nothing on a 404.
 
+14. **Review 20/12 of police 2.0 and crews 2.0 money paths.** Fixed: a crew event cancelled by the crew itself
+    (organiser left, crew closed) no longer pays out; the crew "top" prize share now works; a plates-off refund can
+    no longer be paid twice. Still open (low): attend-pay limits are used up when no money is paid (money paused or
+    weekly cap); a versus decline in the fold does not re-check the "versus" right; fake-plate fits keep charging if
+    the police2 rows are ever removed; `plate_pairs` / `plate_seen` are never pruned. Question for the owner: in a
+    "split" versus win, a winning staker shares their own stake with teammates (one team pot) - intended?
+
 13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
     Drift pays no money, but the board can be spammed. Per-player tokens or rate limits would fix it.
     Step 1 done 20/12 (app 6.2.5): every drift run carries `proof = {pk, ts, mac}`. pk is the first half of the

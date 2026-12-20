@@ -1968,6 +1968,15 @@ class CrewBook:
         ev["snap"] = snap
         self._touch()
 
+    def prize_share(self, crew_id, t=None):
+        """2026-12-20 (review): a crew's own prize_share ("split" or "top") as set now; evo_challenges asks it at a
+        versus start (_row_start), so the setting is fixed from then on. Unknown or closed crew: "split"."""
+        cr = self.crews.get(crew_id)
+        if not isinstance(cr, dict) or cr.get("closed"):
+            return "split"
+        ps = (self._c(cr).get("setup") or {}).get("prize_share")
+        return ps if ps in ("split", "top") else "split"
+
     def share_of(self, ch):
         """prize_share of the host crew from the start snapshot ("split" or "top"), for the versus stake split."""
         ev = self.evs.get(ch)
