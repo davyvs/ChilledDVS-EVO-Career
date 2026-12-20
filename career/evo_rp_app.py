@@ -70,7 +70,7 @@ import zlib
 import evo_rp as R
 import evo_world as W
 
-RP_VERSION = "6.2.4"
+RP_VERSION = "6.2.5"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)

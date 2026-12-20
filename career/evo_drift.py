@@ -31,12 +31,13 @@ from car heading vs. world velocity direction (both early/stable struct fields).
 """
 import sys, os, re, json, time, math, struct, threading, queue, collections, random, weakref, urllib.request, urllib.error, urllib.parse, ctypes, ctypes.wintypes as _wt
 import hashlib
+import hmac
 
 HERE   = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) \
          else os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 STATE  = os.path.join(HERE, "state.json")
-APP_VERSION = "6.2.4"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
+APP_VERSION = "6.2.5"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
                         # one toast queue and the 3-pill HUD bar, F7 > Settings > Share my drive (INTEGRATION_62)
                         # 6.1 (2026-12-20): the HUD bar (design B, top or bottom centre), the drag timer arms on a deliberate launch only (revs)
                         # 6.0 (2026-12-20): EVO Roleplay for everyone + zero config (no config.json); 3.0 (2026-12-14): drag timing + 1v1 drag duels; 4.0 (2026-12-16): EVO Career strip + drag token
@@ -279,6 +280,18 @@ def cfg():
     load_menu_settings(c)
     return c
 
+def drift_proof(c, player, score, now=None):
+    """20/12 (issue 13 step 1): who sent this drift run, without the token: {"pk", "ts", "mac"} where pk is the
+    token's first half (the player key) and mac an HMAC-SHA256 over the run made with its second half. The website
+    rebuilds that half for pk and checks the mac (step 2, not yet switched on). None when not signed in."""
+    t = str(c.get("drag_token") or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", t):
+        return None
+    ts = int(time.time() if now is None else now)
+    msg = f"drift|{player}|{int(score)}|{ts}".encode("utf-8")
+    return {"pk": t[:32], "ts": ts, "mac": hmac.new(t[32:].encode("ascii"), msg, hashlib.sha256).hexdigest()[:32]}
+
+
 def submit_to_relay(c, run_snap):
     """Send a finished run to the website relay, which keeps the COMBINED leaderboard
     across all players and posts the single Discord message. No webhook in the client."""
@@ -289,6 +302,7 @@ def submit_to_relay(c, run_snap):
         "max_angle": round(run_snap["max_angle"], 1),
         "max_speed": round(run_snap["max_speed"], 1),
         "max_mult":  round(run_snap["max_mult"], 2),
+        "proof":     drift_proof(c, c["driver_name"], int(run_snap["score"])),     # 20/12 (issue 13 step 1)
     }).encode()
     req = urllib.request.Request(c["relay_url"], data=payload, method="POST",
                                  headers={"Content-Type": "application/json", "User-Agent": UA})

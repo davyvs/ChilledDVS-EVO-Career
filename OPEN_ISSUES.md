@@ -47,3 +47,9 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
 
 13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
     Drift pays no money, but the board can be spammed. Per-player tokens or rate limits would fix it.
+    Step 1 done 20/12 (app 6.2.5): every drift run carries `proof = {pk, ts, mac}`. pk is the first half of the
+    player's token; mac = HMAC-SHA256(key = the token's second half, msg = "drift|player|score|ts")[:32]. The token
+    itself never travels on the drift path (it can spend money). Step 2, still open: in `_post_drift_webhook`
+    (website `server.py`) rebuild the second half with `_evo_drag_mac(pk, _evo_token_gen(pk))`, check the mac and a
+    fresh ts (10 min), check that pk's driver name is `player`, then accept. Log the verdict first; refuse runs
+    without a valid proof once most players run 6.2.5. `test_drift_proof.py` has the reference check.
