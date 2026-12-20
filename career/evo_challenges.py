@@ -3558,9 +3558,10 @@ class Book:
             return True
         if row["fmt"] == "vs":
             cb = self._cb()
-            if cb is not None:
-                sc = cb.scope_of(sid, t)
-                if not isinstance(sc, dict) or sc.get("crew") != row.get("vs"):
+            if cb is not None:                  # review crews #5: the same right check as accept (a demoted member's
+                sc = cb.scope_of(sid, t)        # queued decline no longer counts)
+                crd = (getattr(cb, "crews", None) or {}).get(row.get("vs"))
+                if not isinstance(sc, dict) or sc.get("crew") != row.get("vs") or not (crd is None or cb.can(crd, sid, "versus")):
                     return False
             self._refund_all(row, t, "versus declined: stake back")
             row["result"] = {"by": [], "at": t, "value": 0, "why": "declined"}
