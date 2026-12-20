@@ -1153,7 +1153,7 @@ class ClEnterLeaveTest(unittest.TestCase):
         self.k.act(cl_A, "club_leave", {"entry": eid}, now=cl_T0 + 20)
         eid = self.k.enter(cl_A, "pro", now=cl_T0 + 30)
         self.k.enter(cl_B, "pro", now=cl_T0 + 40)
-        with self.assertRaisesRegex(ValueError, r"1 other driver is entered at Pro: your entry stays until a race decides it or it runs out at 22:00"):
+        with self.assertRaisesRegex(ValueError, r"others are entered: you cannot leave now. Your entry ends at 22:00"):
             self.k.act(cl_A, "club_leave", {"entry": eid}, now=cl_T0 + 50)
         with self.assertRaisesRegex(ValueError, "not your entry"):
             self.k.act(cl_B, "club_leave", {"entry": eid}, now=cl_T0 + 50)

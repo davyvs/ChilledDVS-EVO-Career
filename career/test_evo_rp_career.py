@@ -449,9 +449,9 @@ class JobTest(unittest.TestCase):
         w = Career()
         job = w.jobs(A, "delivery")[0]
         p = w.drive(job)
-        self.assertIn("the website saw 0.0 km of this drive", w.refused(A, "rp_job", dict(
+        self.assertIn("the app sent 0.0 of", w.refused(A, "rp_job", dict(
             p, site={"at": int(w.t + 60), "km": 0.0, "secs": 0})))
-        self.assertIn("job not paid: the website saw", w.refused(A, "rp_job", dict(
+        self.assertIn("job not paid: the app sent", w.refused(A, "rp_job", dict(
             p, site={"at": int(w.t + 60), "km": round(job["route_km"] * 0.3, 2), "secs": p["secs"]})))
         self.assertIn("took longer than the time that was sent", w.refused(A, "rp_job", dict(
             p, site={"at": int(w.t + 60), "km": job["route_km"], "secs": p["secs"] * 3})))

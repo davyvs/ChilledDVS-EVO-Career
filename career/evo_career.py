@@ -6412,8 +6412,8 @@ def check_action(result, c, sid, action, params, now=None):
             raise ValueError("that is not your entry")
         others = sum(1 for o in result["club"].values() if o["state"] == "open" and o["level"] == x["level"] and o["id"] != x["id"])
         if others:
-            raise ValueError(f'{others} other driver{" is" if others == 1 else "s are"} entered at {x["name"]}: your entry '
-                             f'stays until a race decides it or it runs out at {now_ts(x["entered_t"] + x["window_s"])[11:16]}')
+            raise ValueError(f'others are entered: you cannot leave now. Your entry ends at '
+                             f'{now_ts(x["entered_t"] + x["window_s"])[11:16]}')
         return dict(base, type="club_leave", entry=x["id"]), f'left the {x["name"]} club race: {_money(c, x["fee"])} back'
     if action.startswith("crew_"):
         return crew_action(result, c, sid, p, action, params, base)
@@ -6440,8 +6440,7 @@ def check_action(result, c, sid, action, params, now=None):
             raise ValueError(f'you can back {n} time{"" if n == 1 else "s"} a day: try again tomorrow')
         back = hashlib.sha256(base["sig"].encode()).hexdigest()[:10]
         return dict(base, type="back", back=back, to=to, stake=stake), \
-            (f'{_money(c, stake)} on {tname}: their next race that starts from now on decides '
-             f'(within {bk["window_s"] // 60} minutes, or you get it back)')
+            (f'{_money(c, stake)} on {tname}. Their next race within {bk["window_s"] // 60} min decides')
     if action in RP_KINDS:              # 2026-12-20 roleplay 6.0 (from the drift app / the website's position feed)
         fp = _rp_mod("evo_fuelprice")
         if fp is not None:              # somebody plays roleplay: real fuel prices may be fetched for the next hour
@@ -7279,8 +7278,8 @@ def rp_action(result, c, sid, p, action, params, base):
             ratio = _rp_num(r["jobs"].get("min_feed_ratio"), 0.5)
             seen_km, seen_s = _rp_num(site.get("km"), 0.0), _rp_num(site.get("secs"), 0.0)
             if seen_km < job["route_km"] * ratio:
-                raise ValueError(f"job not paid: the website saw {seen_km:.1f} km of this drive and it needs "
-                                 f"{job['route_km'] * ratio:.1f} km: keep the app connected while you drive")
+                raise ValueError(f"job not paid: the app sent {seen_km:.1f} of {job['route_km'] * ratio:.1f} km. "
+                                 f"Keep the app running while you drive")
             if secs < seen_s * RP_FEED_SECS_PCT / 100.0 - 30:
                 raise ValueError("job not paid: the drive took longer than the time that was sent")
         chain = R.chain_count([(j["t_start"], j["t_end"]) for j in s["jobs"].values()], t_start, r)
