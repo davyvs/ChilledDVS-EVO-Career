@@ -5095,6 +5095,14 @@ def export_doc(result, c, server=""):
                     if sc:
                         d["scenes"] = sc
     # -- progression 2.0 --
+    # -- police2 public switches -- 2026-12-20: the guide shows its police parts from career.police2 {warning, plates}
+    pb2 = c.get("police2") if isinstance(c.get("police2"), dict) else {}
+    if pb2.get("changes") and now is not None:
+        pom2 = _mod62("evo_police2")
+        ps2 = pom2.settings(c) if pom2 is not None else None
+        if ps2 is not None:
+            r2 = pom2.at(ps2, now)
+            doc["police2"] = {"warning": r2.get("warning") is True, "plates": r2.get("plates") is True}
     return doc
 
 

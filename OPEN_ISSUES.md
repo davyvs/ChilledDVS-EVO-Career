@@ -15,7 +15,7 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
    `jobs`, `villages`, `squares_week`). The engine drops some of these deals and ignores those fields, so a deal would be
    open to everyone at the wrong pay. Teach the engine these fields, with tests, before the deals can go on.
 
-4. **The guide hides its police parts.** The guide shows a part once `career.police2` is in `/api/evo-leaderboard`, but
+4. ~~**The guide hides its police parts.**~~ Fixed 20/12: the export now has `police2 {warning, plates}`; the website passes it on. The guide shows a part once `career.police2` is in `/api/evo-leaderboard`, but
    police2 only goes into the private shop doc (`shop_doc_ext` in `evo_career.py`). Put `{warning, plates}` in the
    public export.
 
