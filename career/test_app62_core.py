@@ -371,6 +371,15 @@ class FeaturesTest(unittest.TestCase):
         self.assertEqual(called, [])                                              # signed out: nothing private
 
 
+def drop_needs(new, old):
+    """new without the "needs" keys that old does not have (6.2.1: medal rows say how many drivers a route needs)."""
+    if isinstance(new, dict) and isinstance(old, dict):
+        return {k: drop_needs(v, old.get(k)) for k, v in new.items() if not (k == "needs" and k not in old)}
+    if isinstance(new, list) and isinstance(old, list) and len(new) == len(old):
+        return [drop_needs(a, b) for a, b in zip(new, old)]
+    return new
+
+
 class CapsTest(unittest.TestCase):
     def test_at_most_20_day_passes_and_only_car_ids(self):
         me = me62()
@@ -473,7 +482,7 @@ class CapsTest(unittest.TestCase):
                 self.assertEqual(len(d62[k]), len(v), k)
                 self.assertEqual([{kk: r[kk] for kk in r0} for r, r0 in zip(d62[k], v)], v, k)
             else:
-                self.assertEqual(d62[k], v, k)
+                self.assertEqual(drop_needs(d62[k], v), v, k)        # 6.2.1 adds "needs" to medal rows only
 
 
 # ------------------------------------------------------------------------------------------------ the confirm boxes

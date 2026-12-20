@@ -20,6 +20,7 @@ import sys
 import tempfile
 import types
 import unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 20/12 (Roleplay FIX): the stage's own career_*.json(l) are the live snapshot since 19/12; the release tests below
@@ -1494,7 +1495,9 @@ class ClApplyOnceTest(unittest.TestCase):
         self.assertEqual(self.ea.apply_once(ec, cl_A, op, payload, ref="box|1|", now=cl_T0 + 5), msg)    # a lost verdict: not twice
         self.ea.apply_once(ec, cl_B, *_shape(self.ea, "club_enter", {"level": "pro"}), ref="box|2|", now=cl_T0 + 10)
         self.assertEqual(sum(1 for e in ec.read_jsonl(ec.LEDGER) if e["type"] == "club_enter"), 2)
-        ec.update([cl_race(cl_at(600), [(cl_B, "finished"), (cl_A, "finished")], opened=cl_at(60))], log=lambda m: None)
+        # update() reads the real clock: pin it to just after the race, or the entries have run out by then
+        with unittest.mock.patch.object(ec.time, "time", lambda: cl_T0 + 700):
+            ec.update([cl_race(cl_at(600), [(cl_B, "finished"), (cl_A, "finished")], opened=cl_at(60))], log=lambda m: None)
         with open(ec.EXPORT, encoding="utf-8") as f:
             pub = json.load(f)
         with open(ec.PRIVATE, encoding="utf-8") as f:
