@@ -157,6 +157,9 @@ class TestConfig(unittest.TestCase):
         want = strip(R.DEFAULTS)
         if "active" not in blk["cameras"]:      # 2026-12-20 (6.1) new in the code; goes into the proposal with 6.1
             want["cameras"].pop("active")
+        for k in ("sick_below", "dirty_max_stars"):     # 2026-12-20 taxi 2.0: new in the code, not in the old proposal
+            if k not in blk["jobs"].get("comfort", {}):
+                want["jobs"]["comfort"].pop(k)
         self.assertEqual(strip(blk), want)                       # the proposal IS the code default (numbers)
         r = R.rules(blk)
         self.assertTrue(all(v is True for p, v in walk(r) if p.endswith(".enabled")))

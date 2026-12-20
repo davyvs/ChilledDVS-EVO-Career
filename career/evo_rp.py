@@ -163,7 +163,8 @@ DEFAULTS = {
         "night": {"from_h": 20, "to_h": 6},                    # Europe/Brussels
         "speeding_tolerance_kmh": 10, "speeding_secs": 2.0,
         "comfort": {"accel": 3.5, "brake": 5.5, "lateral": 4.5, "min_kmh": 15, "debounce_s": 2.0,
-                    "harsh_penalty": 5, "speeding_penalty": 10, "stars_at": [90, 75, 55, 35]},
+                    "harsh_penalty": 5, "speeding_penalty": 10, "stars_at": [90, 75, 55, 35],
+                    "sick_below": 30, "dirty_max_stars": 2},          # 20/12 taxi 2.0: sick passenger, dirty car
         "cargo_weights": {"food": 3, "pastries": 2, "medicine": 1, "flowers": 1, "groceries": 3, "parts": 2},
     },
     "cameras": {
@@ -1285,6 +1286,8 @@ class JobRun:
         self.km_total = 0.0                 # from the accept
         self.km_job = 0.0                   # from the pickup
         self.comfort = 100.0
+        self.sick = False                   # 20/12 taxi 2.0: comfort fell below sick_below once: 1 star
+        self.star_cap = 5                   # the app lowers it for a dirty car (dirty_max_stars)
         self.harsh = 0
         self.speeding_events = 0
         self._last = None
@@ -1318,11 +1321,19 @@ class JobRun:
         return f"drop {self.next} of {len(self.stops) - 1}"
 
     def stars(self):
+        if self.sick:
+            return 1
         at = self.j["comfort"].get("stars_at") or [90, 75, 55, 35]
         for i, v in enumerate(at):
             if self.comfort >= _num(v):
-                return 5 - i
+                return max(1, min(self.star_cap, 5 - i))
         return 1
+
+    def _sick_check(self, out):
+        if self.taxi and not self.sick and self.t_pick is not None \
+                and self.comfort < _num(self.j["comfort"].get("sick_below"), 30):
+            self.sick = True
+            out.append({"ev": "sick"})
 
     def time_left(self, t):
         if self.t_pick is None:
@@ -1432,6 +1443,7 @@ class JobRun:
                     if self.taxi:
                         self.comfort = max(0.0, self.comfort - _num(c.get("speeding_penalty"), 10))
                     out.append({"ev": "speeding", "limit": int(self._limit), "speed": int(speed)})
+                    self._sick_check(out)
             else:
                 self._speed_since = None
                 if self._speeding:
@@ -1473,6 +1485,7 @@ class JobRun:
                 self.harsh += 1
                 self.comfort = max(0.0, self.comfort - _num(c.get("harsh_penalty"), 5))
                 out.append({"ev": "harsh", "kind": kind})
+        self._sick_check(out)
         return out
 
     def result(self):
@@ -1483,7 +1496,7 @@ class JobRun:
                 "reason": self.reason, "secs": round(secs, 1), "km_driven": round(self.km_job, 3),
                 "km": round(self.km_job, 3), "km_total": round(self.km_total, 3),
                 "stars": self.stars() if self.taxi else None, "comfort": int(round(self.comfort)),
-                "speeding_events": self.speeding_events, "harsh": self.harsh}
+                "speeding_events": self.speeding_events, "harsh": self.harsh, "sick": self.sick}
 
 
 # ------------------------------------------------------------------------------------------------ fines + wanted

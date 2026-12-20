@@ -70,7 +70,7 @@ import zlib
 import evo_rp as R
 import evo_world as W
 
-RP_VERSION = "6.2.1"
+RP_VERSION = "6.2.2"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -216,6 +216,13 @@ JOB_STAGE_RE = re.compile(r"[^A-Za-z0-9_ \-]")
 JOB_ID_RE = re.compile(r"^[A-Za-z0-9_:.\-]{1,64}$")         # server.py _EVO_RP_JOB_ID (= evo_actions _RP_JOB)
 ORDINAL ={1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth"}
 KIND_WORD = {"delivery": "Delivery", "taxi": "Taxi", "convoy": "Convoy", "course": "Licence course"}
+# 20/12 taxi 2.0: what the passenger says on rough driving (one line per kind, in turn)
+TAXI_LINES_HARSH = {
+    "brake": ("Whoa! My coffee is on the floor", "Easy on the brakes!", "I almost hit the seat in front"),
+    "accel": ("We are not in a race!", "My head hit the headrest", "Slow down, I want to arrive alive"),
+    "corner": ("I slid across the whole seat", "Not so fast in the corners!", "I feel a bit sick..."),
+}
+WASH_SECS = 20
 FAIL_TEXT = {"time": "out of time", "passenger left": "the passenger got tired of waiting", "abandoned": "abandoned",
              "out of fuel": "out of fuel", "teleport": "the car jumped (teleport / reset)", "speeding": "too fast"}
 
@@ -1298,6 +1305,7 @@ class RPCore:
         self._refuel_retry_t = 0.0                      # unsent refills (website away) go again every 30 s for a day
         self.duty = R.PoliceDuty(self.rules)
         self.group = st.get("group") if R.valid_group_code(st.get("group")) else ""
+        self.car_dirty = st.get("car_dirty") is True       # 20/12 taxi 2.0
         self.done = {d: set(v) for d, v in _dct(st.get("done")).items() if isinstance(v, list) and d >= self._yesterday()}
         self.fines = [f for f in (st.get("fines") or []) if isinstance(f, dict) and now - _num(f.get("t")) < 86400][-50:]
         self.driver_key = None                 # unknown until the website answered ("" = one shared board)
@@ -1343,6 +1351,9 @@ class RPCore:
         self._live_since, self._nudged = None, False
         self._duty_t = 0.0
         self._harsh_t = -1e9
+        self._wash_since = None
+        if not hasattr(self, "car_dirty"):
+            self.car_dirty = False
 
     # -- small things
     def _yesterday(self):
@@ -1924,6 +1935,7 @@ class RPCore:
             # the game's tank: running dry just stops the car, the job fails by its time limit (DESIGN.md 3.2)
             self._job_events(self.run.feed(now, x, z, kmh, h, fuel=None), now)
         self._course(now, x, z, kmh, h)
+        self._wash(now, x, z, kmh)
         self._session_nudge(now, x, z)
         if now - self._duty_t >= 1.0:
             self._duty_t = now
@@ -2156,6 +2168,10 @@ class RPCore:
             if k == "waiting":
                 self.toast("info", "Stopped at the stop: hold still a moment")
             elif k == "picked_up":
+                if job.get("kind") == "taxi" and self.car_dirty:      # 20/12 taxi 2.0
+                    self.run.star_cap = max(1, _int(self.rules["jobs"]["comfort"].get("dirty_max_stars"), 2))
+                    self.toast("warn", f"The car is dirty: max {self.run.star_cap} stars. Wash it at a fuel station",
+                               voice="Ew. This car is dirty.")
                 nxt = self.run.target()
                 what = "Passenger on board" if job.get("kind") == "taxi" else "Loaded"
                 self.toast("ok", f"{what}. Next: {nxt['label'] if nxt else 'done'}",
@@ -2185,9 +2201,16 @@ class RPCore:
             elif k == "speeding" and job.get("kind") == "taxi":
                 self.toast("warn", "Your passenger asks you to slow down", voice="Your passenger asks you to slow down.",
                            key="taxi-speed", every=20)
+            elif k == "sick" and job.get("kind") == "taxi":           # 20/12 taxi 2.0
+                self.car_dirty, self.dirty = True, True
+                self._harsh_t = now
+                self.toast("err", "Your passenger got sick in the car! 1 star. Wash the car at a fuel station",
+                           voice="Oh no. Your passenger got sick. You need a car wash.")
             elif k == "harsh" and job.get("kind") == "taxi" and now - self._harsh_t > 15:
                 self._harsh_t = now
-                self.toast("warn", "Easy! Your passenger holds on tight", voice="Easy! Your passenger holds on tight.")
+                lines = TAXI_LINES_HARSH.get(ev.get("kind")) or TAXI_LINES_HARSH["brake"]
+                line = lines[self.run.harsh % len(lines)]
+                self.toast("warn", f"Passenger: \u201c{line}\u201d", voice=line + ".")
 
     def pay_estimate(self, job, res=None):
         res = dict(res or {}, status="done")
@@ -2333,6 +2356,25 @@ class RPCore:
             r["sent"] = True
             self.dirty = True
         return cid
+
+    # -- car wash (20/12 taxi 2.0): stand still at a fuel station for WASH_SECS, free
+    def _wash(self, now, x, z, kmh):
+        if not self.car_dirty or self.world is None:
+            self._wash_since = None
+            return
+        try:
+            st = R.station_near(self.world, x, z, kmh, self.rules)
+        except Exception:                      # noqa: BLE001 - a wash is never worth a crash
+            st = None
+        if st is None:
+            self._wash_since = None
+            return
+        if self._wash_since is None:
+            self._wash_since = now
+            self.toast("info", f"Car wash: stand still {WASH_SECS} s", key="wash", every=60)
+        elif now - self._wash_since >= WASH_SECS:
+            self.car_dirty, self.dirty, self._wash_since = False, True, None
+            self.toast("ok", "Car washed: clean again", voice="Car washed. Clean again.")
 
     # -- licence course
     def course_info(self):
@@ -2767,7 +2809,7 @@ class RPCore:
               "done": {d: sorted(v) for d, v in self.done.items()}, "fines": self.fines[-50:],
               # 6.1: squares waiting for the career's count, its last count, the claims waiting for an answer
               "hold": sorted(([c, round(t, 1)] for c, t in self.cells.hold.items()), key=lambda r: r[1])[:20000],
-              "kc": self._kc,
+              "kc": self._kc, "car_dirty": bool(getattr(self, "car_dirty", False)),
               "wait": {cid: {k: v for k, v in m.items() if k in WAIT_KEYS} for cid, m in list(self.pending.items())[-50:]}}
         try:
             _save_home(self.state_path, st)    # 6.1 r3 (ZC-06): the app's own folder, made when missing
@@ -2809,6 +2851,8 @@ class RPCore:
             return "info", "Waiting for the game"
         if not self.rules_on:                  # 2026-12-20 (6.2)
             return "info", "Realism rules off (F7 > Settings)"
+        if getattr(self, "car_dirty", False):  # 20/12 taxi 2.0
+            return "warn", "Car dirty: stop 20 s at a fuel station to wash it"
         return None, ""
 
 
