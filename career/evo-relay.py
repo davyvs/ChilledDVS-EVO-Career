@@ -329,8 +329,8 @@ def work(source, names, server):
 
 def drag_pay(source, names, server):
     """Pay drag duel wins. The box says which duels pay ("verified_pay" on /api/drag-verified, its server.py switch):
-    on -> only the duels it verified (pay_verified); off, or a box without that endpoint yet (404) -> the public drag
-    board by driver name (pay_board), as live since 15/12. Any other failure (network, key) pays nothing this run:
+    on -> only the duels it verified (pay_verified); off -> the public drag board by driver name (pay_board).
+    Any failure, a 404 included (20/12: fail closed), pays nothing this run:
     the duels stay on the box and the next run (a minute later) pays them; a duel's sig is never paid twice.
     No source (no relay key): nothing, since without the key the switch cannot be read. -> number of wins paid."""
     if source is None:
@@ -340,10 +340,8 @@ def drag_pay(source, names, server):
     try:
         reply = source.drag_verified()
     except Exception as e:                           # noqa: BLE001 - http.client errors are not OSError
-        if getattr(e, "code", None) != 404:
-            log(f"drag pay switch unreadable, no drag pay this run: {e!r}")
-            return 0
-        reply = {}                                   # the box has no /api/drag-verified yet: its switch is off
+        log(f"drag pay switch unreadable, no drag pay this run: {e!r}")      # 20/12: a 404 pays nothing too
+        return 0
     if not isinstance(reply, dict):
         reply = {}
     if reply.get("verified_pay") is True:

@@ -40,7 +40,7 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
 
 11. **Timing board.** Add a car column. The free-roam board sometimes posts a result twice.
 
-12. **Drag pay fails open.** `drag_pay()` in `evo-relay.py` pays drag wins by driver name when the website answers 404
+12. ~~**Drag pay fails open.**~~ Fixed 20/12: a 404 now pays nothing. `drag_pay()` in `evo-relay.py` pays drag wins by driver name when the website answers 404
     on `/api/drag-verified`. It should pay nothing on a 404.
 
 13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
