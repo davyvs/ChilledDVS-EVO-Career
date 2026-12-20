@@ -19,10 +19,10 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
    police2 only goes into the private shop doc (`shop_doc_ext` in `evo_career.py`). Put `{warning, plates}` in the
    public export.
 
-5. **Driving course.** It only counts while your licence is under 6 points or suspended. Players don't know that, so
+5. ~~**Driving course.**~~ Fixed in app 6.2.1: the app refuses to start the course when it cannot help. It only counts while your licence is under 6 points or suspended. Players don't know that, so
    they drive it for nothing. The app should say so when you start it.
 
-6. **Wanted stars.** Players think stars never go away. Each star fades 10 minutes after its fine, and a police bust
+6. **Wanted stars.** App 6.2.1 shows "a star fades every 10 min". Still open: paying off stars at a police station. Players think stars never go away. Each star fades 10 minutes after its fine, and a police bust
    clears them. Show that in the app. Idea: pay off your stars at a police station.
 
 7. **Cruise control.** Players want it (SDC Underground on Assetto Corsa 1 has it). EVO has no mod API; needs research,

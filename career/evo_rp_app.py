@@ -70,7 +70,7 @@ import zlib
 import evo_rp as R
 import evo_world as W
 
-RP_VERSION = "6.2"
+RP_VERSION = "6.2.1"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -2356,6 +2356,10 @@ class RPCore:
             return self._no("finish your job first")
         if self.course_run is not None or self.course_armed:
             return self._no("the course is already on")
+        lic = self.licence()                   # issue 5 (20/12): say it before the drive, not after it
+        restore = max(1, _int(self.rules["licence"].get("course_restore"), 6))
+        if lic["src"] == "career" and not lic["suspended"] and lic["points"] >= restore:
+            return self._no(f"your licence is fine ({lic['points']} points). The course only helps below {restore} points")
         self.course_armed = True
         self.toast("ok", f"Licence course in {co['village']}: drive to the start", voice=f"Licence course. Drive to the start in {co['village']}.")
         return True, ""
@@ -4247,7 +4251,7 @@ class RPMenu:
                 n = len(core.wanted_list or [])
                 return f"On duty \u00b7 {n} wanted driver{'' if n == 1 else 's'} near you" if n else "On duty"
             lic = core.licence()
-            return "Wanted: pull over when police are near you" if core.wanted() else \
+            return f"Wanted: a star fades every {_int(core.rules['wanted'].get('decay_min'), 10)} min" if core.wanted() else \
                 "Go on duty and pull over wanted drivers" if not lic["suspended"] else "Licence suspended"
         if core.on("fuel") and core.tank.pct is not None:
             bits.append(f"fuel {core.tank.pct:.0f} %")
