@@ -133,7 +133,7 @@ DEFAULTS = {
 _BOUNDS = {
     "grace_s": (0, 3600), "minted_week_money": (0, 100000),
     "rotd.board_max": (1, 50), "rotd.laurel_min": (1, 20),
-    "picks.per_day": (0, 2), "picks.money": (0, 1000), "picks.xp": (0, 100), "picks.mix_days": (1, 60),
+    "picks.per_day": (0, 2), "picks.money": (0, 0), "picks.xp": (0, 100), "picks.mix_days": (1, 60),
     "picks.pb_step_pct": (0, 10), "picks.route_days": (1, 365), "picks.starter_days": (1, 365),
     "community.money": (0, 2000), "community.xp": (0, 100), "community.min_contributors": (1, 50),
     "community.growth_pct": (50, 300), "community.max_mult": (1, 10), "community.active_days": (1, 90),
@@ -1469,6 +1469,11 @@ class Book:
                 row = self.rows[rid]
                 if row.get("held"):
                     self._refund_all(row, T, "challenge money paused: money back")
+                    if row.get("fmt") == "duel" and row.get("state") == "offered" and row.get("stake"):
+                        # review challenges #1: a staked offer whose stake went back ends here (never accepted
+                        # later against nothing; the maker is free for bets and duels again)
+                        row["result"] = {"by": [], "at": T, "value": 0, "why": "challenge money paused"}
+                        self._finish(row, "lapsed", T)
         elif k == "void":
             row = self.rows.get(d["id"])
             if row is not None:
@@ -3496,6 +3501,8 @@ class Book:
             if st:
                 if not self.on("money", t) or _int(e.get("stake")) != st or self.busy(sid):
                     return False
+                if f'stake|{row["maker"]}' not in (row.get("held") or {}):     # review challenges #1
+                    return False
                 self._hold(row, sid, st, t, f'duel stake held: {row["title"]}', "stake")
             row["state"] = "live"
             row["accepted_t"] = t
@@ -4219,6 +4226,8 @@ def check(book, c, sid, p, action, params, base, now, result, on_nords=None):
             if st:
                 if not book.on("money", t):
                     raise ValueError("challenge prizes are paused")
+                if f'stake|{row["maker"]}' not in (row.get("held") or {}):     # review challenges #1
+                    raise ValueError("that duel offer ran out")
                 if not book._est(sid, t, "journal"):
                     raise ValueError(f"a staked duel needs both drivers at the 3rd day: {WHY_LEVEL}")
                 if (p or {}).get("money", 0) < st:

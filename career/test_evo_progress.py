@@ -522,7 +522,7 @@ class Rules(unittest.TestCase):
         for frag in ("start must be", "real.car must be a number", "real.max_pm 9999 is outside", "real.clean_km",
                      "open.zz", "unknown metric bogus", "texts.a cut", "dated row 1 ignored", "dated row 2 ignored"):
             self.assertIn(frag, w)
-        self.assertEqual(r["real"]["max_pm"], 300)
+        self.assertEqual(r["real"]["max_pm"], 200)                  # review 20/12: spec 5.2 cap
         self.assertEqual(r["real"]["clean_km"], 1)
         doc = PG.rules_doc(dict(bad[-1]["progress"], enabled=True) and {"progress": dict(bad[-1]["progress"], enabled=True)},
                            T("2027-01-05 10:00:00"))

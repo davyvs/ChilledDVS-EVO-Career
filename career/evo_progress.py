@@ -69,7 +69,7 @@ XP_RATES = ("job", "convoy", "bust", "event", "event_guest", "event_host", "emer
 
 # dotted path -> (low, high, float?) for every number of the block (8.1 bounds)
 _BOUNDS = {
-    "real.car": (0, 100, 0), "real.licence": (0, 100, 0), "real.clean": (0, 100, 0), "real.max_pm": (0, 300, 0),
+    "real.car": (0, 100, 0), "real.licence": (0, 100, 0), "real.clean": (0, 100, 0), "real.max_pm": (0, 200, 0),
     "real.max_money_day": (0, 10000, 0), "real.max_xp_day": (0, 200, 0), "real.clean_km": (1, 200, 1),
     "real.grace_s": (10, 600, 0), "real.wait_h": (1, 168, 0), "real.gap_s": (30, 900, 0),
     "real.cam_tol_kmh": (5, 60, 0), "real.licence_days": (1, 30, 0), "real.licence_day_km": (1, 100, 1),

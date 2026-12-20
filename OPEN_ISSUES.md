@@ -51,6 +51,11 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
     weekly cap: the CrewBook counts the visit when it makes the order, before Challenges cuts it); fake-plate fits keep charging if
     the police2 rows are ever removed; `plate_pairs` / `plate_seen` are never pruned. Question for the owner: in a
     "split" versus win, a winning staker shares their own stake with teammates (one team pot) - intended?
+    Second round (challenges 2.0 player rows + progression): fixed a staked duel that could be accepted after money
+    was paused and back on (the maker's stake had gone back, so the maker could win the other stake risking nothing);
+    picks can no longer be set to pay money; the realism cap can no longer be set above 20 %. Still open (low): a
+    realism bonus decided after the last journal entry of a compute is paid only on a later compute, while /evo/me
+    "today" already counts it (`evo_progress` `finish()` should flush or hand back `self.out`).
 
 13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
     Drift pays no money, but the board can be spammed. Per-player tokens or rate limits would fix it.
