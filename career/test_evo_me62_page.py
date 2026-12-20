@@ -428,13 +428,13 @@ class EvoMe62Test(unittest.TestCase):
 
     def test_garage_rent_buttons_passes_and_finishes(self):
         t = text(self.o["live"])
-        self.assertIn("Your car is linked while the app runs with roleplay on.", t)
+        self.assertIn("Own or rent a car: +bonus pay.", t)
         self.assertIn("Day passes today: Toyota Supra MKIV until midnight (€150)", t)
         self.assertIn("12 paid drives in it", t)
         self.assertIn("€40,000 · or rent today €400", t)
         self.assertIn("Rented until midnight", t)
-        self.assertIn("A day pass costs 1 % of the price and lasts until midnight", t)
-        self.assertIn("Sell back for 60 % of what you paid. One free starter car per driver (Street class).", t)
+        self.assertIn("Rent: 1 % of the price, until midnight", t)
+        self.assertIn("Sell back: 60 %. One free starter car (Street class).", t)
         cars = {c for c, _p, _t in self.o["rentBtns"]}
         self.assertNotIn("ks_bmw_m4_gt3", cars)                            # owned
         self.assertNotIn("ks_toyota_supra_mkiv", cars)                     # rented today
@@ -444,8 +444,7 @@ class EvoMe62Test(unittest.TestCase):
     def test_rent_confirm(self):
         a = self.o["rentAskNoCar"][0]
         self.assertTrue(a.startswith("Rent the Lamborghini Huracán STO until midnight for €400?"))
-        self.assertIn("Earns the realism bonus (+5 %) on driving pay in the Lamborghini Huracán STO until midnight. "
-                      "Not refunded. The app (roleplay on) has to see your car.", a)
+        self.assertIn("+5 % pay in the Lamborghini Huracán STO until midnight. No refund.", a)
         self.assertNotIn("We have not seen your car", a)                   # car_stats.last says the app saw it
         self.assertIn("We have not seen your car from the app yet: the bonus only counts while the app (roleplay on) shows "
                       "your car.", self.o["rentAskUnseen"][0])
@@ -457,7 +456,7 @@ class EvoMe62Test(unittest.TestCase):
         self.assertIn("Yours for good: every drive in it earns the realism bonus. Sells back for 60 %", b)
         self.assertIn("Today's day pass (€150) is taken off the price.", b)
         self.assertIn("After selling, the", self.o["sellAsk"][0])
-        self.assertIn("is borrowed (standard pay) unless you rent it.", self.o["sellAsk"][0])
+        self.assertIn("pays normal again. Buying back costs full price.", self.o["sellAsk"][0])
         s = self.o["starterStrip"][0]
         self.assertIn("Take the Mercedes-Benz 190E 2.5-16 Evo II as your free starter car? It is yours for good, earns the "
                       "realism bonus whenever you drive it, and cannot be sold. You can only pick one.", s)

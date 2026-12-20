@@ -1176,8 +1176,8 @@ function tokenHtml(){
   var reset=resetUrl();
   return '<section id="dragapp"><h2>Drift &amp; drag app<small>token '+esc(D.drag_token_masked||maskTok(D.drag_token))+'</small></h2>'+
     '<p class="note">A drag duel pays into your career only when both drivers&rsquo; apps send their own drag token. The app (6.0 and later) signs in by itself: in the game press <b>F7 &rarr; Settings &rarr; Sign in with Steam</b> and type the check code it shows on the page that opens. Older apps: paste this token into config.json as <b>&quot;drag_token&quot;</b>.</p>'+
-    '<p class="note"><b class="warnt">Keep it secret, like a password.</b> With it, anyone can race drag duels under your name, and with the app&rsquo;s in-game career menu (app 5.0 and later) '+
-    'they can also spend your career money: buy and sell cars, bet and enter races. Do not show it on stream or in a screenshot, and never share your config.json. '+
+    '<p class="note"><b class="warnt">Keep it secret, like a password.</b> With it, anyone can spend your career money. '+
+    'Never show it on stream or in a screenshot. '+
     (reset?'If it ever got out, make a new one here (up to 3 a day): the old one stops working at once, in every app that has it.':'There is no button to make a new one yet: if it ever got out, tell us on Discord.')+'</p>'+
     '<details class="more" id="tokbox"><summary>Show my drag token</summary><div class="form">'+
     '<input class="tok" id="dragtok" type="'+(tokShown?'text':'password')+'" readonly value="'+esc(D.drag_token)+'" aria-label="Your drag token" spellcheck="false" autocomplete="off">'+
@@ -1326,8 +1326,8 @@ function medalsHtml(m){
   var c=k.counts||{},pay=k.pay||{},rows=k.routes.filter(function(r){return r&&typeof r==='object';});
   function pp(t){return cash((pay[t]||{}).money);}
   var h='<section id="medals"><h2>Medal times<small>'+num(c.gold)+' gold &middot; '+num(c.silver)+' silver &middot; '+num(c.bronze)+' bronze &middot; '+cash(k.earned)+' earned</small></h2>'+
-    '<p class="note">Beat a route&rsquo;s medal time on the Eifel server and the medal is yours for good. Each medal pays once per route: bronze '+pp('bronze')+', silver '+pp('silver')+', gold '+pp('gold')+
-    ', and a straight gold pays all three. The times are fixed for the whole day. A route without set times gets automatic times from its record once enough different drivers have finished it.</p>';
+    '<p class="note">Beat a route&rsquo;s medal time: the medal is yours for good and pays once. Bronze '+pp('bronze')+', silver '+pp('silver')+', gold '+pp('gold')+
+    '. A straight gold pays all three.</p>';
   if(!rows.length)return h+'<p class="empty">No medal routes for you yet: finish a Time Attack, sprint or race route first.</p></section>';
   return h+'<table><thead><tr><th>Route</th><th class="n hide-s">Your best</th><th>Medal</th><th>Next</th></tr></thead><tbody>'+rows.map(function(r){
     var nx,times=r.gold_ms?'<br><span class="mt">bronze '+esc(mt(r.bronze_ms))+' &middot; silver '+esc(mt(r.silver_ms))+' &middot; gold '+esc(mt(r.gold_ms))+(r.src==='auto'?' &middot; automatic':'')+'</span>':'';
@@ -1355,9 +1355,9 @@ function clubHtml(m,s){
   var lv=Array.isArray(k.levels)?k.levels.filter(function(x){return x&&x.id;}):[],fb=k.finish_bonus||{},t=me.today||{},open=clubLive(me.open)?me.open:null;
   var h='<section id="club"><h2>Club races<small>'+(k.enabled?'pay in &middot; race &middot; split the pot':'closed for now')+
     (me.races?' &middot; '+plural(me.races,'club race')+', '+num(me.wins)+' won':'')+'</small></h2>'+
-    '<p class="note">Pick a level and pay its entry fee. The next race on the Eifel server that you and at least one other driver who entered at the same level <b>start</b> together decides it. '+
-    'Only a race that starts after your entry counts, so enter <b>before</b> anyone opens the race lobby. All fees of that level go into the pot and are paid out by finishing place '+
-    'among the entered drivers (drivers who did not enter do not count). Not finishing loses your fee. No such race within '+num(k.window_minutes)+' minutes, or none of you finished: fee back.'+
+    '<p class="note">Pay the entry fee for a level. Your next race with another driver of that level decides. '+
+    'Enter <b>before</b> the lobby opens. The fees make the pot, paid out by finishing place. '+
+    'No finish: fee lost. No race within '+num(k.window_minutes)+' min: fee back.'+
     (fb.money?' When '+num(fb.min_finishers)+' or more entered drivers finish, each of them also gets a '+cash(fb.money)+(fb.xp?' + '+num(fb.xp)+' XP':'')+' finish bonus (up to '+num(fb.paid_per_day)+' a day).':'')+'</p>';
   if(open){
     var L=lv.filter(function(x){return x.id===open.level;})[0]||{entered:[]};
@@ -1383,7 +1383,7 @@ function clubHtml(m,s){
   if(sp.length){
     h+='<details class="more" id="clubsplit"><summary>How the pot is split</summary><table><thead><tr><th>Entered drivers who start</th><th>Pot paid to place 1, 2, 3, &hellip;</th></tr></thead><tbody>'+
       sp.map(function(r,i){return '<tr><td>'+num(r.field)+(i===sp.length-1?' or more':'')+'</td><td>'+(r.shares||[]).map(function(x){return num(x)+'%';}).join(' &middot; ')+'</td></tr>';}).join('')+
-      '</tbody></table><p class="note">When fewer drivers finish than places are paid, the shares of the places nobody reached are shared out over the finishers in the same proportions.'+
+      '</tbody></table><p class="note">Fewer finishers than paid places? Their shares go to the finishers.'+
       (k.house_pct?' With '+num(k.house_min_finishers)+' or more entered finishers the house adds '+num(k.house_pct)+'% to the pot (at most '+cash(k.house_max)+').':'')+'</p></details>';
   }
   var rows=(me.entries||[]).filter(function(x){return x&&x.state!=='open';});
@@ -1440,8 +1440,8 @@ function sponsorHtml(m,s){
   var list=cat.filter(function(x){return !d||x.id!==d.id;});
   if(list.length){
     h+=(d?'<details class="more" id="spmore"><summary>Other sponsors</summary>':
-      '<p class="note">Sign one sponsor. Meet its weekly terms and it pays a bonus every Sunday night, plus a little extra on some of your pay. '+
-      'Miss the terms '+plural(r.miss_weeks_to_drop||2,'week')+' in a row and it ends the deal; nothing is ever taken from your wallet, and your first week never counts as a miss. '+
+      '<p class="note">Sign one sponsor. Meet its terms each week: a bonus every Sunday night. '+
+      'Miss '+plural(r.miss_weeks_to_drop||2,'week')+' in a row and the deal ends. It never costs you money. '+
       'The server log does not show which car you drive, so a car term checks your garage.</p>')+'<div class="grid">';
     h+=list.map(function(x){
       var o=offers[x.id]||{},why=o.why||(sp.signs_left>0?'':'no signings left this week: try again on Monday'),can=!!o.ok&&sp.signs_left>0&&!busy;
@@ -1504,8 +1504,8 @@ function crewHtml(m,s){
   var r=s.crews&&typeof s.crews==='object'?s.crews:{},x=c.mine&&typeof c.mine==='object'?c.mine:null,mx=r.max_members||8;
   var mem=x?(x.members||[]).filter(function(y){return y&&y.driver;}):[],size=x?(x.size||mem.length):0;
   var h='<section id="crew"><h2>Crew<small>'+(x?esc(x.name)+(x.tag?' ['+esc(x.tag)+']':'')+' &middot; '+num(size)+' of '+num(x.max||mx)+' drivers':'drive together &middot; up to '+num(mx)+' drivers per crew')+'</small></h2>'+
-    '<p class="note">A crew is a group of up to '+num(mx)+' drivers with its own name and tag; the tag shows next to your name on the career board. One crew per driver. '+
-    'The leader picks who can join: anyone, invited drivers only, or drivers who pass a test. Everything here also works in the game: F7 in the drift &amp; drag app (5.2 and later). '+
+    '<p class="note">Up to '+num(mx)+' drivers with a name and tag. One crew per driver. '+
+    'Also in the game: F7. '+
     '<a class="guide" href="/evo/guide#crews">How crews work &rarr;</a></p>';
   if(x)h+=crewMineHtml(m,x,r,mem,size)+(x.lead?crewLeadHtml(m,x,r,mem):'');
   h+=crewInvitesHtml(c,x);
@@ -1757,9 +1757,9 @@ function betsHtml(m,s){
   var b=s.bet||{},rows=m.bets||[];
   // only an accepted bet or an own offer still waiting blocks a new offer; an offer made TO this driver does not
   var mine=rows.some(function(x){var st=betState(x);return st==='active'||(st==='offered'&&x.role==='from');});
-  var h='<section id="bets"><h2>Race bets</h2><p class="note">Offer a stake to another driver. When they accept, the next race between the two of you on the Eifel server '+
-    'whose lobby opens <b>after</b> the accept decides: the winner gets both stakes. A race lobby that was already open when the bet was accepted does not count, so accept first, then open a new lobby together. A driver who does not finish loses; if neither finishes, both get their stake back. An offer runs out after '+num(b.offer_minutes)+
-    ' minutes and an accepted bet needs a race within '+num(b.race_window_minutes)+' minutes, or both stakes go back. One offer out or one accepted bet at a time'+
+  var h='<section id="bets"><h2>Race bets</h2><p class="note">Offer a stake to another driver. '+
+    'After they accept, your next race together in a <b>new</b> lobby decides: the winner takes both. No finish: you lose. An offer runs out after '+num(b.offer_minutes)+
+    ' min. No race within '+num(b.race_window_minutes)+' min: money back. One bet at a time'+
     (b.offers_per_day?'; at most '+plural(b.offers_per_day,'offer')+' a day'+(b.offers_per_pair_per_day?', '+num(b.offers_per_pair_per_day)+' of them to the same driver':''):'')+'.</p>';
   if(!mine){
     h+='<div class="form"><input id="betto" list="drv" maxlength="40" autocomplete="off" placeholder="Driver name" aria-label="Driver to bet against">'+
@@ -1793,10 +1793,10 @@ function backsHtml(m,s){
   if(!on&&!rows.length)return '';
   var full=(mine.open||0)>=(r.open_max||3),done=(mine.today||0)>=(r.per_day||10),poor=m.money<(r.min||0);
   var h='<section id="backs"><h2>Back a driver<small>'+(on?'pick who wins &middot; share the pot':'closed for now')+'</small></h2>'+
-    '<p class="note">Put money on <b>another</b> driver. Their next race on the Eifel server that starts <b>after</b> your back decides it (within '+
-    plural(r.window_minutes||60,'minute')+', or you get it back). Everything backed on one race is one pot: the drivers who backed the winner share all of it, '+
-    'by how much they put in. Nobody on the winner, everybody on the winner, or a race that does not count: every stake goes back. '+
-    'If you race in it yourself, your stake goes back. A back cannot be taken back. '+cash(r.min)+' to '+cash(r.max)+', '+num(r.open_max||3)+' open at once, '+
+    '<p class="note">Put money on <b>another</b> driver. Their next race within '+
+    plural(r.window_minutes||60,'minute')+' decides. '+
+    'The winner&rsquo;s backers share the pot. No race? Money back. '+
+    'No cancel. '+cash(r.min)+' to '+cash(r.max)+', '+num(r.open_max||3)+' open at once, '+
     plural(r.per_day||10,'back')+' a day. <a class="guide" href="/evo/guide#backs">How backing works &rarr;</a></p>';
   if(on){
     var why=busy?'':full?'You have '+num(r.open_max||3)+' backs open: wait until a race decides one':done?'That is '+plural(r.per_day||10,'back')+' today: back again tomorrow':poor?'Not enough money yet':'';

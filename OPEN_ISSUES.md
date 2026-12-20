@@ -2,7 +2,7 @@
 
 Pick one, say in a GitHub issue that you're on it, and open a pull request.
 
-1. **Player texts are too long and unclear.** Partly done 20/12 (app 6.2.3/6.2.4): 26 long menu, help and car texts cut to one line. Still to check: engine reply texts and `evo-me.html`. The main complaint from players. Make every line pass the 3-second rule in
+1. **Player texts are too long and unclear.** Partly done 20/12 (app 6.2.3/6.2.4): 26 long menu, help and car texts cut to one line. Also done 20/12: the longest engine replies and 15 explanations on `evo-me.html`. Left: the guide page and shorter tooltips. The main complaint from players. Make every line pass the 3-second rule in
    [CONTRIBUTING.md](CONTRIBUTING.md). Where: `evo_menu2.py` (F7 menu), `evo_drift.py` (HUD, pop-ups), `evo_rp_app.py`
    (roleplay prompts), the reply and notice texts in the engine modules, `evo-me.html`.
    Example: "+5 % for the car" should be "+5 % more pay in your own car".

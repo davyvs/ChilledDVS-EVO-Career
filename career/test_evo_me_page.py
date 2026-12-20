@@ -154,7 +154,7 @@ class EvoMePageTest(unittest.TestCase):
 
     def test_lobby_catch_and_the_race_that_did_not_count(self):
         h = self.o["missed"]["html"]
-        self.assertIn("whose lobby opens <b>after</b> the accept decides", h)
+        self.assertIn("your next race together in a <b>new</b> lobby decides", h)
         self.assertIn("did not count: its lobby was already open at the accept", h)
         asked = self.o["confirms"]["asked"]
         self.assertEqual(len(asked), 2)
@@ -170,7 +170,7 @@ class EvoMePageTest(unittest.TestCase):
 
     def test_token_box_is_honest_and_hidden(self):
         h = self.o["tokNoReset"]
-        self.assertIn("they can also spend your career money", h)
+        self.assertIn("anyone can spend your career money", h)
         self.assertIn("There is no button to make a new one yet", h)
         self.assertNotIn("token_reset", h)
         self.assertIn('type="password"', h)
