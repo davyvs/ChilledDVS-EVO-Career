@@ -37,22 +37,16 @@ RENT_TEXTS = {
     # toasts (the borrowed toast as P2 5.7 amends it)
     "toast_borrowed": "Borrowed car: standard pay. Rent the {name} until midnight for €{rent} (F7 > Garage) for the "
                       "realism bonus, or buy it for €{price}.",
-    "toast_borrowed_starter": "Borrowed car: standard pay. Take it as your free starter car (F7 > Garage) and drive "
-                              "with the realism bonus.",
+    "toast_borrowed_starter": 'Borrowed car: normal pay. Make it your free starter car in F7 > Garage.',
     "toast_rented": "Rented: {name} until midnight · +{pct} %",
     # CARS 4.2: garage, dealer, confirms (F7 and /evo/me)
-    "garage_note": "Your car is linked while the app runs with roleplay on. Cars you own (your free starter too) or "
-                   "rent for the day earn the realism bonus; any other car is borrowed: free to drive, standard pay.",
+    "garage_note": 'Own or rent a car: +bonus pay. Any other car is free to drive, normal pay.',
     "dealer_line": "€{price} · or rent today €{rent}",
-    "dealer_foot": "A day pass costs 1 % of the price and lasts until midnight (a drive you start before midnight "
-                   "counts to its finish). Sell back for {sell_back} % of what you paid. One free starter car per "
-                   "driver ({starter_class} class).",
-    "rent_note": "Earns the realism bonus (+{pct} %) on driving pay in the {name} until midnight. Not refunded. The "
-                 "app (roleplay on) has to see your car.",
+    "dealer_foot": 'Rent: 1 % of the price, until midnight. Sell back: {sell_back} %. One free starter car ({starter_class} class).',
+    "rent_note": '+{pct} % pay in the {name} until midnight. No refund.',
     "buy_note": "Yours for good: every drive in it earns the realism bonus. Sells back for {sell_back} % ({back}).",
     "buy_note_credit": "Today's day pass (€{rent}) is taken off the price.",
-    "sell_note": "After selling, the {name} is borrowed (standard pay) unless you rent it. Buying it back costs the "
-                 "full price.",
+    "sell_note": 'After selling, the {name} pays normal again. Buying back costs full price.',
     "starter_note": "Your one free starter car: yours for good, earns the realism bonus, cannot be sold.",
     "settings_rp_off": "With roleplay off the server cannot see your car: every car pays standard (no realism bonus).",
     "update_note": "Cars are linked from {date}: own or rent a car for +{pct} % pay. Update the app: "

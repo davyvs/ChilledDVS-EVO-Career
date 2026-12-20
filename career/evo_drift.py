@@ -36,7 +36,7 @@ HERE   = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) \
          else os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 STATE  = os.path.join(HERE, "state.json")
-APP_VERSION = "6.2.3"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
+APP_VERSION = "6.2.4"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
                         # one toast queue and the 3-pill HUD bar, F7 > Settings > Share my drive (INTEGRATION_62)
                         # 6.1 (2026-12-20): the HUD bar (design B, top or bottom centre), the drag timer arms on a deliberate launch only (revs)
                         # 6.0 (2026-12-20): EVO Roleplay for everyone + zero config (no config.json); 3.0 (2026-12-14): drag timing + 1v1 drag duels; 4.0 (2026-12-16): EVO Career strip + drag token
@@ -3324,21 +3324,15 @@ RENT62_TEXTS = {
     "pill_rented_plain": "RENTED · {name} · +{pct} % until midnight",
     "toast_borrowed": "Borrowed car: standard pay. Rent the {name} until midnight for €{rent} (F7 > Garage) for the "
                       "realism bonus, or buy it for €{price}.",
-    "toast_borrowed_starter": "Borrowed car: standard pay. Take it as your free starter car (F7 > Garage) and drive "
-                              "with the realism bonus.",
+    "toast_borrowed_starter": 'Borrowed car: normal pay. Make it your free starter car in F7 > Garage.',
     "toast_rented": "Rented: {name} until midnight · +{pct} %",
-    "garage_note": "Your car is linked while the app runs with roleplay on. Cars you own (your free starter too) or "
-                   "rent for the day earn the realism bonus; any other car is borrowed: free to drive, standard pay.",
+    "garage_note": 'Own or rent a car: +bonus pay. Any other car is free to drive, normal pay.',
     "dealer_line": "€{price} · or rent today €{rent}",
-    "dealer_foot": "A day pass costs 1 % of the price and lasts until midnight (a drive you start before midnight "
-                   "counts to its finish). Sell back for {sell_back} % of what you paid. One free starter car per "
-                   "driver ({starter_class} class).",
-    "rent_note": "Earns the realism bonus (+{pct} %) on driving pay in the {name} until midnight. Not refunded. The "
-                 "app (roleplay on) has to see your car.",
+    "dealer_foot": 'Rent: 1 % of the price, until midnight. Sell back: {sell_back} %. One free starter car ({starter_class} class).',
+    "rent_note": '+{pct} % pay in the {name} until midnight. No refund.',
     "buy_note": "Yours for good: every drive in it earns the realism bonus. Sells back for {sell_back} % ({back}).",
     "buy_note_credit": "Today's day pass (€{rent}) is taken off the price.",
-    "sell_note": "After selling, the {name} is borrowed (standard pay) unless you rent it. Buying it back costs the "
-                 "full price.",
+    "sell_note": 'After selling, the {name} pays normal again. Buying back costs full price.',
     "starter_note": "Your one free starter car: yours for good, earns the realism bonus, cannot be sold.",
     "settings_rp_off": "With roleplay off the server cannot see your car: every car pays standard (no realism bonus).",
     "update_note": "Cars are linked from {date}: own or rent a car for +{pct} % pay. Update the app: "
@@ -6434,6 +6428,8 @@ class MenuUI:
             secs = menu_sections(self.mode)
             sec = menu_sec_of(sec, secs)
             name = next((s[1] for s in secs if s[0] == sec), "")
+        if sec and not nav.screen.startswith("sec-") and name.strip().lower() != str(title).strip().lower():
+            # 20/12 (issue 10): never "YOU / YOU" (section and page with the same name)
             t = p.text(x, 31, name.upper(), self.HEAD, 12, P["accent"], anchor="w")
             x = self.cv.bbox(t)[2] / self.S + 8
             t = p.text(x, 31, "/", self.HEAD, 14, P["dim"], anchor="w")

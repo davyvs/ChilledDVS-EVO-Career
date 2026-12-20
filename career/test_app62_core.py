@@ -244,8 +244,8 @@ def texts_of(name):
 # ------------------------------------------------------------------------------------------------ version, labels, texts
 class VersionTest(unittest.TestCase):
     def test_the_app_is_6_2_and_the_user_agent_says_so(self):
-        self.assertEqual(ed.APP_VERSION, "6.2.3")
-        self.assertIn("/6.2.3 ", ed.UA)
+        self.assertEqual(ed.APP_VERSION, "6.2.4")
+        self.assertIn("/6.2.4 ", ed.UA)
 
     def test_the_action_labels_are_the_engines_and_6_1_keeps_its_own(self):
         self.assertEqual(ed.ACTION_LABELS, evo_actions.ACTIONS)

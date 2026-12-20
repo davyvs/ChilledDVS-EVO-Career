@@ -2,7 +2,7 @@
 
 Pick one, say in a GitHub issue that you're on it, and open a pull request.
 
-1. **Player texts are too long and unclear.** The main complaint from players. Make every line pass the 3-second rule in
+1. **Player texts are too long and unclear.** Partly done 20/12 (app 6.2.3/6.2.4): 26 long menu, help and car texts cut to one line. Still to check: engine reply texts and `evo-me.html`. The main complaint from players. Make every line pass the 3-second rule in
    [CONTRIBUTING.md](CONTRIBUTING.md). Where: `evo_menu2.py` (F7 menu), `evo_drift.py` (HUD, pop-ups), `evo_rp_app.py`
    (roleplay prompts), the reply and notice texts in the engine modules, `evo-me.html`.
    Example: "+5 % for the car" should be "+5 % more pay in your own car".
@@ -35,8 +35,7 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
    engine does not have. Build them or remove the page.
 
 10. **6.2 went live without its last review round.** Review crews 2.0 (closed-crew page, prize share, heartbeat),
-    challenges 2.0, police 2.0 and progression. Known: the F7 header can show "YOU / YOU", and the dealer footer is too
-    long (219 characters, the limit is 200).
+    challenges 2.0, police 2.0 and progression. Fixed 20/12 (app 6.2.4): the "YOU / YOU" header and the long dealer footer.
 
 11. **Timing board.** Add a car column. The free-roam board sometimes posts a result twice.
     Checked 20/12: the last 200 MB of the server log has no lap logged twice, and `freeroam_board.py` drops repeats

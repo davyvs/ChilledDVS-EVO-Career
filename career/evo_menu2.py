@@ -17,7 +17,7 @@ import math
 import re
 import time
 
-VERSION = "6.2.3"
+VERSION = "6.2.4"
 # for evo_drift to merge (MENU_SCREENS, MENU_ICON / MENU_ICON_TEXT, MENU_NEEDS_SIGNIN). Segoe MDL2 Assets (Windows 10)
 # has no trophy glyph (rendered and checked 2026-12-20): the You icon is its star U+E735 (as evo_drift's MENU_ICON),
 # "Y" without the font.
