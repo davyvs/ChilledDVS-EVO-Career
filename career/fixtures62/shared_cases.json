@@ -1,0 +1,394 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): EstDays and PairLog scenarios for the 6.2 shared block (release62/shared/shared_block.py; INTEGRATION_62 2.6, F11, K49). Each entry is fed as est.see(e, t, due, day); day_of for pieces is the local day in CET (UTC+1). A level holds when the driver has >= days distinct local days d < day whose first qualifying due <= t. rules default to SHARED_DEFAULTS (days 3, km_day 5); 'rules' overrides the shared block for a case. Ledger clicks never count; journal = own run or race finish; drive adds verified drag winner and vs_sid losers, rp_job, rp_bust as officer, rp_plate catch as officer, and pieces with km >= km_day on one local day of each piece's to.",
+ "cases": [
+  {
+   "name": "journal: three run days before the day",
+   "entries": [
+    {
+     "e": {
+      "type": "run",
+      "sid": "<SID>",
+      "kind": "TIMEATTACK",
+      "aid": "adenau_bergab",
+      "ms": 251300,
+      "ts": "2027-01-01 20:00:00"
+     },
+     "t": 1798830000,
+     "due": 1798830000,
+     "day": "2027-01-01"
+    },
+    {
+     "e": {
+      "type": "run",
+      "sid": "<SID>",
+      "kind": "TIMEATTACK",
+      "aid": "adenau_bergab",
+      "ms": 251300,
+      "ts": "2027-01-02 20:00:00"
+     },
+     "t": 1798916400,
+     "due": 1798916400,
+     "day": "2027-01-02"
+    },
+    {
+     "e": {
+      "type": "run",
+      "sid": "<SID>",
+      "kind": "TIMEATTACK",
+      "aid": "adenau_bergab",
+      "ms": 251300,
+      "ts": "2027-01-03 20:00:00"
+     },
+     "t": 1799002800,
+     "due": 1799002800,
+     "day": "2027-01-03"
+    }
+   ],
+   "checks": [
+    {
+     "sid": "<SID>",
+     "day": "2027-01-04",
+     "level": "journal",
+     "t": 1799060400,
+     "expect": true
+    },
+    {
+     "sid": "<SID>",
+     "day": "2027-01-03",
+     "level": "journal",
+     "t": 1799060400,
+     "expect": false
+    },
+    {
+     "sid": "<SID>",
+     "day": "2027-01-04",
+     "level": "drive",
+     "t": 1799060400,
+     "expect": true
+    }
+   ]
+  },
+  {
+   "name": "late arrival: a run counts only from its due",
+   "entries": [
+    {
+     "e": {
+      "type": "run",
+      "sid": "<SID>",
+      "kind": "TIMEATTACK",
+      "aid": "adenau_bergab",
+      "ms": 251300,
+      "ts": "2027-01-01 20:00:00"
+     },
+     "t": 1798830000,
+     "due": 1798830000,
+     "day": "2027-01-01"
+    },
+    {
+     "e": {
+      "type": "run",
+      "sid": "<SID>",
+      "kind": "TIMEATTACK",
+      "aid": "adenau_bergab",
+      "ms": 251300,
+      "ts": "2027-01-02 20:00:00"
+     },
+     "t": 1798916400,
+     "due": 1798916400,
+     "day": "2027-01-02"
+    },
+    {
+     "e": {
+      "type": "run",
+      "sid": "<SID>",
+      "kind": "TIMEATTACK",
+      "aid": "adenau_bergab",
+      "ms": 251300,
+      "ts": "2027-01-03 20:00:00"
+     },
+     "t": 1799002800,
+     "due": 1799136000,
+     "day": "2027-01-03"
+    }
+   ],
+   "checks": [
+    {
+     "sid": "<SID>",
+     "day": "2027-01-04",
+     "level": "journal",
+     "t": 1799060400,
+     "expect": false
+    },
+    {
+     "sid": "<SID>",
+     "day": "2027-01-04",
+     "level": "journal",
+     "t": 1799136000,
+     "expect": true
+    }
+   ]
+  },
+  {
+   "name": "drive: drag winner and vs_sid loser, a job, a bust and a plate catch as officer",
+   "entries": [
+    {
+     "e": {
+      "type": "drag",
+      "sid": "<SID>",
+      "vs": [
+       "Driver B"
+      ],
+      "vs_sid": [
+       "<SID_B>"
+      ],
+      "ts": "2027-01-01 21:00:00"
+     },
+     "t": 1798833600,
+     "due": 1798833600,
+     "day": "2027-01-01"
+    },
+    {
+     "e": {
+      "type": "rp_job",
+      "sid": "<SID_B>",
+      "ts": "2027-01-02 21:00:00"
+     },
+     "t": 1798920000,
+     "due": 1798920000,
+     "day": "2027-01-02"
+    },
+    {
+     "e": {
+      "type": "rp_bust",
+      "sid": "<SID_B>",
+      "target": "<SID_C>",
+      "ts": "2027-01-03 21:00:00"
+     },
+     "t": 1799006400,
+     "due": 1799006400,
+     "day": "2027-01-03"
+    },
+    {
+     "e": {
+      "type": "rp_plate",
+      "sid": "<SID_C>",
+      "target": "<SID_B>",
+      "caught": false,
+      "ts": "2027-01-03 22:00:00"
+     },
+     "t": 1799010000,
+     "due": 1799010000,
+     "day": "2027-01-03"
+    }
+   ],
+   "checks": [
+    {
+     "sid": "<SID_B>",
+     "day": "2027-01-04",
+     "level": "drive",
+     "t": 1799060400,
+     "expect": true
+    },
+    {
+     "sid": "<SID_B>",
+     "day": "2027-01-04",
+     "level": "journal",
+     "t": 1799060400,
+     "expect": false
+    },
+    {
+     "sid": "<SID_C>",
+     "day": "2027-01-04",
+     "level": "drive",
+     "t": 1799060400,
+     "expect": false
+    }
+   ]
+  },
+  {
+   "name": "pieces: km by each piece's to, across midnight",
+   "rules": {
+    "established": {
+     "days": 1,
+     "km_day": 5
+    }
+   },
+   "entries": [
+    {
+     "e": {
+      "type": "car_use",
+      "sid": "<SID>",
+      "ts": "2027-01-02 00:06:00",
+      "pieces": [
+       {
+        "car": "Toyota Supra MKIV",
+        "from": 1798843800,
+        "to": 1798844340,
+        "mv": 500,
+        "id": "",
+        "km": 3.0
+       },
+       {
+        "car": "Toyota Supra MKIV",
+        "from": 1798844340,
+        "to": 1798844700,
+        "mv": 330,
+        "id": "",
+        "km": 4.0
+       }
+      ]
+     },
+     "t": 1798844760,
+     "due": 1798844760,
+     "day": "2027-01-02"
+    }
+   ],
+   "checks": [
+    {
+     "sid": "<SID>",
+     "day": "2027-01-03",
+     "level": "drive",
+     "t": 1798974000,
+     "expect": false
+    },
+    {
+     "sid": "<SID>",
+     "day": "2027-01-03",
+     "level": "journal",
+     "t": 1798974000,
+     "expect": false
+    }
+   ]
+  },
+  {
+   "name": "pieces: 5 km on one day make it a drive day",
+   "rules": {
+    "established": {
+     "days": 1,
+     "km_day": 5
+    }
+   },
+   "entries": [
+    {
+     "e": {
+      "type": "car_use",
+      "sid": "<SID>",
+      "ts": "2027-01-01 21:00:00",
+      "pieces": [
+       {
+        "car": "Toyota Supra MKIV",
+        "from": 1798832400,
+        "to": 1798833000,
+        "mv": 590,
+        "id": "",
+        "km": 2.5
+       },
+       {
+        "car": "Toyota Supra MKIV",
+        "from": 1798833000,
+        "to": 1798833540,
+        "mv": 530,
+        "id": "",
+        "km": 2.5
+       }
+      ]
+     },
+     "t": 1798833600,
+     "due": 1798833600,
+     "day": "2027-01-01"
+    }
+   ],
+   "checks": [
+    {
+     "sid": "<SID>",
+     "day": "2027-01-02",
+     "level": "drive",
+     "t": 1798887600,
+     "expect": true
+    },
+    {
+     "sid": "<SID>",
+     "day": "2027-01-02",
+     "level": "drive",
+     "t": 1798833599,
+     "expect": false
+    }
+   ]
+  }
+ ],
+ "pairs": {
+  "name": "PairLog: 1, 1/2, 1/4, then 0 inside pair_days; the window slides",
+  "events": [
+   [
+    "<SID>",
+    "<SID_B>",
+    1798830000,
+    "fund"
+   ],
+   [
+    "<SID_B>",
+    "<SID>",
+    1798916400,
+    "fund"
+   ],
+   [
+    "<SID>",
+    "<SID_B>",
+    1799002800,
+    "fund"
+   ]
+  ],
+  "weights": [
+   {
+    "a": "<SID>",
+    "b": "<SID_B>",
+    "t": 1798826400,
+    "kind": "fund",
+    "expect": "1"
+   },
+   {
+    "a": "<SID>",
+    "b": "<SID_B>",
+    "t": 1798830000,
+    "kind": "fund",
+    "expect": "1/2"
+   },
+   {
+    "a": "<SID>",
+    "b": "<SID_B>",
+    "t": 1798916400,
+    "kind": "fund",
+    "expect": "1/4"
+   },
+   {
+    "a": "<SID>",
+    "b": "<SID_B>",
+    "t": 1799002800,
+    "kind": "fund",
+    "expect": "0"
+   },
+   {
+    "a": "<SID>",
+    "b": "<SID_B>",
+    "t": 1799002800,
+    "kind": "mint",
+    "expect": "1"
+   },
+   {
+    "a": "<SID>",
+    "b": "<SID_B>",
+    "t": 1801508401,
+    "kind": "fund",
+    "expect": "1/2"
+   },
+   {
+    "a": "<SID>",
+    "b": "<SID>",
+    "t": 1799002800,
+    "kind": "fund",
+    "expect": "0"
+   }
+  ],
+  "_note": "weight(a, b, t, kind) counts events of the unordered pair and kind in (t - pair_days, t]; an event at exactly t counts (the event is recorded before the next weight)"
+ }
+}

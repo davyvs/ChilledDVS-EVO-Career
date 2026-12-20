@@ -1,0 +1,11 @@
+{
+ "_note": "me.ch_live in the position answer while the driver is inside a live event (C2 7.4, C-5); built by the site from ch_events.",
+ "ch_live": {
+  "id": "5d02aa91c3",
+  "tag": "2F4U",
+  "fmt": "meet",
+  "have": 7,
+  "need": 10,
+  "in": true
+ }
+}

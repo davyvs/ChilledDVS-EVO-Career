@@ -1,0 +1,56 @@
+{
+  "_note": "2026-12-20 (6.2) B3 crews2 fixture: career_board.json \"crews\" block with crews 2.0 on (crews2 Appendix C, Wednesday 2027-02-17, all four parts on). The 1.0 keys keep their 6.1 shape; everything new sits under rules.v2, list[].v2, cotm and pages. pages is read only by /api/evo-crew (the leaderboard sanitizer drops it). Names are placeholders; no Steam ID ever appears in a public export.",
+  "crews": {
+    "rules": {
+      "max_members": 8, "create_fee": 0, "max_requirements": 3, "apply_days": 7, "invite_hours": 48,
+      "stats": [{"id": "finishes", "unit": "finishes"}, {"id": "routes", "unit": "routes"}],
+      "routes": [{"key": "TIMEATTACK:7", "name": "Nordschleife TT", "kind": "TIMEATTACK"}],
+      "v2": {"on": true, "profile": true, "roles": true, "activities": true, "rep": true,
+             "ranks": ["trial", "member", "recruiter", "officer", "leader", "founder"],
+             "rights": {"invite": 2, "review": 2, "kick": 3, "promote": 3, "events": 1, "goals": 3, "versus": 4,
+                        "notice": 3, "profile": 4, "access": 4},
+             "specs": [["street", "Street racing"], ["drift", "Drift"], ["touge", "Touge"], ["motorsport", "Motorsport"],
+                       ["meets", "Car culture & meets"], ["tuning", "Tuning & builds"], ["cruise", "Exploration & cruising"]],
+             "tones": ["casual", "competitive", "newcomers"],
+             "langs": ["en", "de", "nl", "fr", "it", "es", "pt", "pl", "cs", "sk", "hu", "ro", "sv", "da", "no", "fi",
+                       "tr", "ru", "uk", "el", "ja", "zh", "ko"],
+             "tiers": [["Known", 100], ["Respected", 200], ["Renowned", 300], ["Elite", 400], ["Legendary", 500]],
+             "window_days": 30, "emblems": 1, "zones": [[0, 0, 150]], "rank_from": "2027-01-26"}
+    },
+    "list": [
+      {"id": "a1b2c3d4e5", "name": "Night Shift", "tag": "NS", "leader": "driver_a", "founded": "2026-12-17 22:10:00",
+       "mode": "test", "gate": "all", "members": ["driver_a", "driver_b", "driver_c"], "size": 3, "max": 8, "xp": 410,
+       "reqs": [],
+       "v2": {"emblem": {"shape": "shield", "glyph": "piston", "c1": 1, "c2": 12}, "desc": "Late-night touge runs.",
+              "specs": ["meets", "touge"], "focus": "90s JDM", "langs": ["en", "it"], "tone": "casual", "review": false,
+              "state": "active", "rep": 169, "tier": 1, "pos": 3,
+              "parts": {"ev": 29, "pr": 40, "pt": 75, "ch": 25, "cp": 0, "co": 0},
+              "ranks": [["driver_a", 5], ["driver_b", 3], ["driver_c", 0]], "titles": {"founder": "Boss"},
+              "next": [{"id": "0f1e2d3c4b", "fmt": "meet", "title": "Friday meet", "start": "2027-02-19 21:00:00",
+                        "t": 1803067200, "mins": 60}],
+              "life": {"held": 9, "guests": 14, "crews": 3, "joint": 1, "vs": [1, 0, 1], "best_rep": 201,
+                       "best_at": "2027-02-09", "peak": 2, "cotm": 0},
+              "formerly": "", "dormant_since": "", "listed": true}},
+      {"id": "b2c3d4e5f6", "name": "Ring Rats", "tag": "RR", "leader": "driver_d", "founded": "2027-01-02 19:00:00",
+       "mode": "open", "gate": "all", "members": ["driver_d", "driver_e"], "size": 2, "max": 8, "xp": 120,
+       "reqs": [],
+       "v2": {"emblem": {"shape": "round", "glyph": "arrow", "c1": 1, "c2": 15}, "desc": "",
+              "specs": [], "focus": "", "langs": [], "tone": "", "review": false,
+              "state": "forming", "rep": 0, "tier": 0, "pos": 0,
+              "parts": {"ev": 0, "pr": 0, "pt": 0, "ch": 0, "cp": 0, "co": 0},
+              "ranks": [["driver_d", 5], ["driver_e", 0]], "titles": {},
+              "next": [],
+              "life": {"held": 0, "guests": 0, "crews": 0, "joint": 0, "vs": [0, 0, 0], "best_rep": 0,
+                       "best_at": "", "peak": 0, "cotm": 0},
+              "formerly": "", "dormant_since": "", "listed": false}}
+    ],
+    "cotm": {"month": "2027-01", "id": "a1b2c3d4e5", "name": "Night Shift", "tag": "NS", "rep": 201},
+    "pages": {
+      "a1b2c3d4e5": {"rules": "Clean driving. No ramming at meets.", "rep_days": [160, 165, 169],
+                     "acts": [{"id": "9a8b7c6d5e", "fmt": "meet", "title": "Sunday cruise-in",
+                               "start": "2027-02-14 20:00:00", "t": 1802631600, "mins": 45, "state": "held",
+                               "att": 6, "guests": 3, "crews": 1, "names": ["driver_b"], "more": 5}]}
+    }
+  },
+  "_off": "With no crews.v2 changes row ever enabled (or enabled off at now) the block is the 6.1 block byte for byte: no v2 keys, no cotm, no pages."
+}

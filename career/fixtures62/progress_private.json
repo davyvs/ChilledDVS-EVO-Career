@@ -1,0 +1,497 @@
+{
+ "_note": "2026-12-20 (6.2) B4 fixture: me.progress of driver_a (PROGRESSION2_SPEC 8.4), exactly what evo_progress.private() returns for the scenario.",
+ "progress": {
+  "v": 1,
+  "realism": {
+   "start": "2027-01-02 18:00:00",
+   "now_pct": 15,
+   "max_pct": 20,
+   "rules": true,
+   "parts": [
+    {
+     "id": "car",
+     "label": "Your car",
+     "pct": 5,
+     "on": null,
+     "text": "BMW M4 GT3 Evo · yours",
+     "how": "a car you own, your free starter, or one rented today"
+    },
+    {
+     "id": "licence",
+     "label": "Valid licence",
+     "pct": 5,
+     "on": true,
+     "text": "12/12 points",
+     "how": "1 point or more; at 0, 5 clean driving days or the course"
+    },
+    {
+     "id": "clean",
+     "label": "No fines",
+     "pct": 5,
+     "on": true,
+     "text": "113.7 km since the last restart",
+     "km": 113.7,
+     "need": 20,
+     "why": "",
+     "how": "20 km without a fine since the last restart"
+    }
+   ],
+   "today": {
+    "money": 0,
+    "xp": 0,
+    "complete": false
+   },
+   "avg_day": 1587,
+   "payback": {
+    "street": 334,
+    "sports": 1000,
+    "super": 2667,
+    "race": 4000,
+    "formula": 6667
+   }
+  },
+  "scenes": {
+   "ta": {
+    "level": 1,
+    "name": "Apex Hunter",
+    "dim": "skill",
+    "since": "2027-01-11",
+    "id": "sc_ta_1",
+    "next": {
+     "name": "Pace Setter",
+     "sets": [
+      [
+       {
+        "m": "medal_routes",
+        "have": 0,
+        "need": 5,
+        "text": "routes with a medal"
+       },
+       {
+        "m": "silver_routes",
+        "have": 0,
+        "need": 2,
+        "text": "routes with silver or gold"
+       }
+      ],
+      [
+       {
+        "m": "consistent_routes",
+        "have": 0,
+        "need": 3,
+        "text": "routes 3 times in a day within 1 %"
+       },
+       {
+        "m": "silver_routes",
+        "have": 0,
+        "need": 1,
+        "text": "routes with silver or gold"
+       }
+      ]
+     ]
+    }
+   },
+   "clean": {
+    "level": 1,
+    "name": "Steady Hands",
+    "dim": "skill",
+    "since": "2027-01-10",
+    "id": "sc_clean_1",
+    "next": {
+     "name": "Smooth Operator",
+     "sets": [
+      [
+       {
+        "m": "clean_km",
+        "have": 113,
+        "need": 250,
+        "text": "clean km"
+       },
+       {
+        "m": "clean_jobs",
+        "have": 0,
+        "need": 10,
+        "text": "clean jobs"
+       }
+      ],
+      [
+       {
+        "m": "clean_km",
+        "have": 113,
+        "need": 250,
+        "text": "clean km"
+       },
+       {
+        "m": "clean_days",
+        "have": 5,
+        "need": 10,
+        "text": "days with 5 clean km"
+       }
+      ]
+     ]
+    }
+   },
+   "jobs": {
+    "level": 1,
+    "name": "Courier",
+    "dim": "skill",
+    "since": "2027-01-10",
+    "id": "sc_jobs_1",
+    "next": {
+     "name": "Route Pro",
+     "sets": [
+      [
+       {
+        "m": "jobs",
+        "have": 13,
+        "need": 50,
+        "text": "paid jobs"
+       },
+       {
+        "m": "job_kinds",
+        "have": 2,
+        "need": 2,
+        "text": "job kinds"
+       },
+       {
+        "m": "villages",
+        "have": 4,
+        "need": 15,
+        "text": "different villages"
+       }
+      ]
+     ]
+    },
+    "opens": [
+     "Botengang Logistics"
+    ]
+   }
+  },
+  "try": [
+   {
+    "scene": "cars",
+    "text": "1 more car owned at once → Enthusiast"
+   },
+   {
+    "scene": "drag",
+    "text": "3 verified drag duels → Green Light"
+   },
+   {
+    "scene": "explore",
+    "text": "10 % of the map → Wanderer"
+   }
+  ],
+  "next": {
+   "scene": "jobs",
+   "text": "37 more paid jobs and 11 more different villages → Route Pro"
+  },
+  "dims": {
+   "identity": {
+    "showcase": [
+     "ta",
+     "jobs",
+     "clean"
+    ]
+   },
+   "economic": {
+    "wallet": 9621,
+    "cars": 1,
+    "classes": [
+     "race"
+    ],
+    "value": 60000,
+    "income_30": [
+     {
+      "src": "driving",
+      "money": 5620
+     },
+     {
+      "src": "jobs",
+      "money": 3900
+     },
+     {
+      "src": "realism",
+      "money": 101
+     }
+    ]
+   },
+   "legacy": {
+    "legend": [
+     "Adenau Bergab",
+     "Hohe Acht Climb"
+    ]
+   },
+   "skill": {
+    "ta": "Apex Hunter",
+    "clean": "Steady Hands",
+    "jobs": "Courier"
+   }
+  },
+  "show": {
+   "scenes": [
+    "ta",
+    "jobs",
+    "clean"
+   ],
+   "clean_public": true
+  }
+ },
+ "progress_b": {
+  "v": 1,
+  "realism": {
+   "start": "2027-01-02 18:00:00",
+   "now_pct": 10,
+   "max_pct": 20,
+   "rules": true,
+   "parts": [
+    {
+     "id": "car",
+     "label": "Your car",
+     "pct": 5,
+     "on": null,
+     "text": "",
+     "how": "a car you own, your free starter, or one rented today"
+    },
+    {
+     "id": "licence",
+     "label": "Valid licence",
+     "pct": 5,
+     "on": true,
+     "text": "11/12 points",
+     "how": "1 point or more; at 0, 5 clean driving days or the course"
+    },
+    {
+     "id": "clean",
+     "label": "No fines",
+     "pct": 5,
+     "on": false,
+     "text": "again in 20 km · restarted 18:59: camera fine",
+     "km": 0.0,
+     "need": 20,
+     "why": "camera fine",
+     "how": "20 km without a fine since the last restart"
+    }
+   ],
+   "today": {
+    "money": 0,
+    "xp": 0,
+    "complete": false
+   },
+   "avg_day": 657,
+   "payback": {
+    "street": 500,
+    "sports": 1500,
+    "super": 4000,
+    "race": 6000,
+    "formula": 10000
+   }
+  },
+  "scenes": {
+   "drag": {
+    "level": 1,
+    "name": "Green Light",
+    "dim": "skill",
+    "since": "2027-01-12",
+    "id": "sc_drag_1",
+    "next": {
+     "name": "Bracket Racer",
+     "sets": [
+      [
+       {
+        "m": "drag_wins",
+        "have": 3,
+        "need": 10,
+        "text": "drag wins"
+       },
+       {
+        "m": "drag_opps",
+        "have": 0,
+        "need": 3,
+        "text": "different drag opponents"
+       }
+      ],
+      [
+       {
+        "m": "drag_win_days",
+        "have": 3,
+        "need": 7,
+        "text": "days with a drag win"
+       }
+      ]
+     ]
+    }
+   }
+  },
+  "try": [
+   {
+    "scene": "ta",
+    "text": "1 route with a medal → Apex Hunter"
+   },
+   {
+    "scene": "cars",
+    "text": "5 car models driven 5 km → Enthusiast"
+   },
+   {
+    "scene": "clean",
+    "text": "50 clean km → Steady Hands"
+   }
+  ],
+  "next": {
+   "scene": "ta",
+   "text": "1 route with a medal → Apex Hunter"
+  },
+  "dims": {
+   "identity": {
+    "showcase": [
+     "drag"
+    ]
+   },
+   "economic": {
+    "wallet": 4600,
+    "income_30": [
+     {
+      "src": "driving",
+      "money": 3850
+     },
+     {
+      "src": "drag",
+      "money": 750
+     }
+    ]
+   },
+   "skill": {
+    "drag": "Green Light"
+   }
+  },
+  "show": {
+   "scenes": [
+    "drag"
+   ],
+   "clean_public": false
+  }
+ },
+ "progress_zero_points": {
+  "v": 1,
+  "realism": {
+   "start": "2027-01-02 18:00:00",
+   "now_pct": 5,
+   "max_pct": 20,
+   "rules": true,
+   "parts": [
+    {
+     "id": "car",
+     "label": "Your car",
+     "pct": 5,
+     "on": null,
+     "text": "",
+     "how": "a car you own, your free starter, or one rented today"
+    },
+    {
+     "id": "licence",
+     "label": "Valid licence",
+     "pct": 5,
+     "on": false,
+     "text": "0/12 points · back after 5 clean driving days (0 of 5), or at once with the course",
+     "how": "1 point or more; at 0, 5 clean driving days or the course"
+    },
+    {
+     "id": "clean",
+     "label": "No fines",
+     "pct": 5,
+     "on": false,
+     "text": "again in 20 km · restarted 17:59: camera fine",
+     "km": 0.0,
+     "need": 20,
+     "why": "camera fine",
+     "how": "20 km without a fine since the last restart"
+    }
+   ],
+   "today": {
+    "money": 0,
+    "xp": 0,
+    "complete": false
+   },
+   "avg_day": 0,
+   "payback": {
+    "street": 1000,
+    "sports": 3000,
+    "super": 8000,
+    "race": 12000,
+    "formula": 20000
+   }
+  },
+  "scenes": {
+   "drag": {
+    "level": 1,
+    "name": "Green Light",
+    "dim": "skill",
+    "since": "2027-01-12",
+    "id": "sc_drag_1",
+    "next": {
+     "name": "Bracket Racer",
+     "sets": [
+      [
+       {
+        "m": "drag_wins",
+        "have": 0,
+        "need": 10,
+        "text": "drag wins"
+       },
+       {
+        "m": "drag_opps",
+        "have": 0,
+        "need": 3,
+        "text": "different drag opponents"
+       }
+      ],
+      [
+       {
+        "m": "drag_win_days",
+        "have": 0,
+        "need": 7,
+        "text": "days with a drag win"
+       }
+      ]
+     ]
+    }
+   }
+  },
+  "try": [
+   {
+    "scene": "cars",
+    "text": "5 car models driven 5 km → Enthusiast"
+   },
+   {
+    "scene": "clean",
+    "text": "50 clean km → Steady Hands"
+   },
+   {
+    "scene": "explore",
+    "text": "10 % of the map → Wanderer"
+   }
+  ],
+  "next": {
+   "scene": "cars",
+   "text": "5 car models driven 5 km → Enthusiast"
+  },
+  "dims": {
+   "identity": {
+    "showcase": [
+     "drag"
+    ]
+   },
+   "economic": {
+    "wallet": 0
+   },
+   "skill": {
+    "drag": "Green Light"
+   }
+  },
+  "show": {
+   "scenes": [
+    "drag"
+   ],
+   "clean_public": false
+  }
+ }
+}

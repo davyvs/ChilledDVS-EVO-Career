@@ -1,0 +1,1133 @@
+{
+  "_note": "EVO Career payouts and prices. Part 1 payouts and part 2 prices approved by the owner 2026-12-15; part 3 (exploit limits, daily contracts, achievements) approved 2026-12-16. Change a number and every wallet is recomputed within a minute (past purchases keep the price paid). Part 4 (medal times, story chapters, weekly challenges, sponsor deals, club races) approved by the owner and switched on 2026-12-16; weekly challenges and sponsors start Monday 2026-12-21; chapters voucher off.",
+  "currency": "EUR",
+  "routes_total": 17,
+  "finish": {
+    "money": 400,
+    "xp": 10,
+    "paid_per_route_per_day": 5
+  },
+  "new_route": {
+    "money": 250,
+    "xp": 10
+  },
+  "personal_best": {
+    "money": 150,
+    "xp": 5,
+    "paid_per_route_per_day": 6
+  },
+  "route_record": {
+    "money": 500,
+    "xp": 15,
+    "paid_per_route_per_day": 1
+  },
+  "race_win": {
+    "money": 300,
+    "xp": 10
+  },
+  "race_per_driver_beaten": {
+    "money": 200,
+    "xp": 10
+  },
+  "races_paid_per_day": 10,
+  "race_min_finishers": 2,
+  "ranks": [
+    [
+      0,
+      "Tourist"
+    ],
+    [
+      100,
+      "Weekend Driver"
+    ],
+    [
+      300,
+      "Local"
+    ],
+    [
+      700,
+      "Ring Regular"
+    ],
+    [
+      1500,
+      "Club Racer"
+    ],
+    [
+      3000,
+      "Eifel Hero"
+    ],
+    [
+      6000,
+      "Ring Legend"
+    ]
+  ],
+  "drag_win": {
+    "money": 150,
+    "xp": 5
+  },
+  "drag_paid_per_day": 5,
+  "drag_paid_per_opponent_per_day": 0,
+  "shop": {
+    "classes": {
+      "street": {
+        "name": "Street",
+        "price": 5000
+      },
+      "sports": {
+        "name": "Sports",
+        "price": 15000
+      },
+      "super": {
+        "name": "Super",
+        "price": 40000
+      },
+      "race": {
+        "name": "Race",
+        "price": 60000
+      },
+      "formula": {
+        "name": "Formula and prototype",
+        "price": 100000
+      }
+    },
+    "starter_class": "street",
+    "sell_back": 0.6,
+    "cars": [
+      {
+        "id": "ks_toyota_ae86_sprinter_trueno",
+        "name": "Toyota Sprinter Trueno AE86",
+        "class": "street"
+      },
+      {
+        "id": "ks_volkswagen_golf_r_mk8",
+        "name": "Volkswagen Golf R (Mk8)",
+        "class": "street"
+      },
+      {
+        "id": "ks_alpine_a290_b",
+        "name": "Alpine A290",
+        "class": "street"
+      },
+      {
+        "id": "ks_honda_s2000_ap1",
+        "name": "Honda S2000 (AP1)",
+        "class": "street"
+      },
+      {
+        "id": "ks_mazda_rx7_fd",
+        "name": "Mazda RX-7 (FD)",
+        "class": "street"
+      },
+      {
+        "id": "ks_toyota_supra_mkiv",
+        "name": "Toyota Supra (Mk IV)",
+        "class": "sports"
+      },
+      {
+        "id": "ks_bmw_m2_coupe",
+        "name": "BMW M2 Coupe",
+        "class": "sports"
+      },
+      {
+        "id": "ks_bmw_m3_e46_csl",
+        "name": "BMW M3 CSL (E46)",
+        "class": "sports"
+      },
+      {
+        "id": "ks_bmw_m4_csl",
+        "name": "BMW M4 CSL",
+        "class": "sports"
+      },
+      {
+        "id": "ks_honda_nsx_r",
+        "name": "Honda NSX-R",
+        "class": "sports"
+      },
+      {
+        "id": "ks_audi_rs_6_avant",
+        "name": "Audi RS 6 Avant",
+        "class": "sports"
+      },
+      {
+        "id": "ks_chevrolet_camaro_zl1",
+        "name": "Chevrolet Camaro ZL1",
+        "class": "sports"
+      },
+      {
+        "id": "ks_porsche_964_turbo_3_6",
+        "name": "Porsche 911 Turbo 3.6 (964)",
+        "class": "sports"
+      },
+      {
+        "id": "ks_porsche_992_gt3_rs",
+        "name": "Porsche 911 GT3 RS (992)",
+        "class": "super"
+      },
+      {
+        "id": "ks_ferrari_daytona_sp3",
+        "name": "Ferrari Daytona SP3",
+        "class": "super"
+      },
+      {
+        "id": "ks_porsche_718_cayman_gt4_cs_mr",
+        "name": "Porsche 718 Cayman GT4 Clubsport MR",
+        "class": "race"
+      },
+      {
+        "id": "ks_bmw_m4_gt3",
+        "name": "BMW M4 GT3",
+        "class": "race"
+      },
+      {
+        "id": "ks_ferrari_296_gt3",
+        "name": "Ferrari 296 GT3",
+        "class": "race"
+      },
+      {
+        "id": "ks_audi_r8_lms_gt3_evo_2",
+        "name": "Audi R8 LMS GT3 evo II",
+        "class": "race"
+      },
+      {
+        "id": "ks_mercedes_amg_gt2",
+        "name": "Mercedes-AMG GT2",
+        "class": "race"
+      },
+      {
+        "id": "ks_ktm_x_bow_gt2",
+        "name": "KTM X-Bow GT2",
+        "class": "race"
+      },
+      {
+        "id": "ks_porsche_992_gt3_r_rennsport",
+        "name": "Porsche 911 GT3 R rennsport",
+        "class": "race"
+      },
+      {
+        "id": "ks_ferrari_f40_lm",
+        "name": "Ferrari F40 LM",
+        "class": "race"
+      },
+      {
+        "id": "ks_dallara_exp",
+        "name": "Dallara EXP",
+        "class": "formula"
+      },
+      {
+        "id": "ks_ferrari_f2004",
+        "name": "Ferrari F2004",
+        "class": "formula"
+      },
+      {
+        "id": "ks_ferrari_sf_25",
+        "name": "Ferrari SF-25",
+        "class": "formula"
+      }
+    ],
+    "titles": [
+      {
+        "id": "rookie",
+        "name": "Ring Rookie",
+        "price": 1000
+      },
+      {
+        "id": "climber",
+        "name": "Hill Climber",
+        "price": 3000
+      },
+      {
+        "id": "nightowl",
+        "name": "Night Owl",
+        "price": 4000
+      },
+      {
+        "id": "launch",
+        "name": "Launch Control",
+        "price": 6000
+      },
+      {
+        "id": "greenhell",
+        "name": "Green Hell Regular",
+        "price": 10000
+      },
+      {
+        "id": "spender",
+        "name": "Big Spender",
+        "price": 25000
+      }
+    ],
+    "plate_price": 2000,
+    "bet": {
+      "min": 500,
+      "max": 10000,
+      "offer_minutes": 30,
+      "race_window_minutes": 120,
+      "offers_per_day": 10,
+      "offers_per_pair_per_day": 3
+    }
+  },
+  "contracts": {
+    "_note": "Daily contracts (approved by the owner 2026-12-16): the same 3 for every driver, new at local midnight, routes picked only from routes finished before that day. Editing this block recomputes every day since start; to change something from a date on, add {\"from\": \"YYYY-MM-DD\", ...} to changes.",
+    "enabled": true,
+    "start": "2026-12-16",
+    "per_day": 3,
+    "salt": "CHANGE-ME",
+    "route_window_days": 60,
+    "exclude_routes": [],
+    "slots": [
+      [
+        "finish_route"
+      ],
+      [
+        "beat_time"
+      ],
+      [
+        "routes_count",
+        "race_win",
+        "drag_win"
+      ]
+    ],
+    "types": {
+      "finish_route": {
+        "name": "Finish {route}",
+        "tag": "Route",
+        "money": 250,
+        "xp": 10,
+        "weight": 1
+      },
+      "beat_time": {
+        "name": "Finish {route} in {target} or faster",
+        "tag": "Time",
+        "money": 400,
+        "xp": 15,
+        "weight": 1,
+        "slack_pct": 10,
+        "max_slack_pct": 25
+      },
+      "routes_count": {
+        "name": "Finish {count} different routes",
+        "tag": "Tour",
+        "money": 500,
+        "xp": 20,
+        "weight": 1,
+        "count": 3,
+        "min_routes": 2
+      },
+      "race_win": {
+        "name": "Win a race against another player",
+        "tag": "Race",
+        "money": 500,
+        "xp": 20,
+        "weight": 1
+      },
+      "drag_win": {
+        "name": "Win a drag duel in the drift & drag app",
+        "tag": "Drag",
+        "money": 300,
+        "xp": 10,
+        "weight": 1
+      }
+    },
+    "changes": [
+      {
+        "from": "2026-12-18",
+        "types": {
+          "race_win": {
+            "min_racers": 3
+          },
+          "drag_win": {
+            "min_draggers": 3
+          }
+        }
+      }
+    ]
+  },
+  "achievements": {
+    "enabled": true,
+    "list": [
+      {
+        "id": "first_route",
+        "name": "First Finish",
+        "group": "Routes",
+        "metric": "routes",
+        "target": 1,
+        "money": 500,
+        "xp": 10,
+        "order": 10,
+        "desc": "Finish any free-roam route"
+      },
+      {
+        "id": "routes_5",
+        "name": "Explorer",
+        "group": "Routes",
+        "metric": "routes",
+        "target": 5,
+        "money": 2000,
+        "xp": 25,
+        "order": 20,
+        "desc": "Finish 5 different routes"
+      },
+      {
+        "id": "routes_10",
+        "name": "Route Collector",
+        "group": "Routes",
+        "metric": "routes",
+        "target": 10,
+        "money": 5000,
+        "xp": 50,
+        "order": 30,
+        "desc": "Finish 10 different routes"
+      },
+      {
+        "id": "routes_all",
+        "name": "Every Corner",
+        "group": "Routes",
+        "metric": "routes",
+        "target": "all",
+        "money": 15000,
+        "xp": 100,
+        "order": 40,
+        "desc": "Finish every free-roam route on the map"
+      },
+      {
+        "id": "pbs_10",
+        "name": "Chasing Tenths",
+        "group": "Speed",
+        "metric": "pbs",
+        "target": 10,
+        "money": 1500,
+        "xp": 20,
+        "order": 50,
+        "desc": "Beat your own best time 10 times"
+      },
+      {
+        "id": "record_1",
+        "name": "Record Breaker",
+        "group": "Speed",
+        "metric": "records",
+        "target": 1,
+        "money": 2000,
+        "xp": 25,
+        "order": 60,
+        "desc": "Take a route record from another driver"
+      },
+      {
+        "id": "records_held_3",
+        "name": "King of the Eifel",
+        "group": "Speed",
+        "metric": "records_held",
+        "target": 3,
+        "money": 5000,
+        "xp": 50,
+        "order": 70,
+        "desc": "Hold the record on 3 routes at the same time (routes with 2 or more drivers)"
+      },
+      {
+        "id": "race_finish_1",
+        "name": "Lights Out",
+        "group": "Racing",
+        "metric": "race_finishes",
+        "target": 1,
+        "money": 500,
+        "xp": 10,
+        "order": 80,
+        "desc": "Finish a race against another player"
+      },
+      {
+        "id": "race_win_1",
+        "name": "First Win",
+        "group": "Racing",
+        "metric": "wins",
+        "target": 1,
+        "money": 1000,
+        "xp": 20,
+        "order": 90,
+        "desc": "Win a race against other players"
+      },
+      {
+        "id": "race_win_10",
+        "name": "Ten Wins",
+        "group": "Racing",
+        "metric": "wins",
+        "target": 10,
+        "money": 5000,
+        "xp": 50,
+        "order": 100,
+        "desc": "Win 10 races against other players"
+      },
+      {
+        "id": "race_beat_3",
+        "name": "Beat the Pack",
+        "group": "Racing",
+        "metric": "win_vs",
+        "target": 3,
+        "money": 2500,
+        "xp": 25,
+        "order": 110,
+        "hidden": true,
+        "desc": "Win a race with 3 or more drivers behind you"
+      },
+      {
+        "id": "drag_1",
+        "name": "Off the Line",
+        "group": "Drag",
+        "metric": "drag_wins",
+        "target": 1,
+        "money": 500,
+        "xp": 5,
+        "order": 120,
+        "desc": "Win a drag duel in the drift & drag app"
+      },
+      {
+        "id": "drag_25",
+        "name": "Strip Regular",
+        "group": "Drag",
+        "metric": "drag_wins",
+        "target": 25,
+        "money": 3000,
+        "xp": 25,
+        "order": 130,
+        "desc": "Win 25 drag duels"
+      },
+      {
+        "id": "bet_won_1",
+        "name": "Called It",
+        "group": "Bets",
+        "metric": "bets_won",
+        "target": 1,
+        "money": 1000,
+        "xp": 0,
+        "order": 140,
+        "desc": "Win a race bet"
+      },
+      {
+        "id": "bet_won_5",
+        "name": "High Roller",
+        "group": "Bets",
+        "metric": "bets_won",
+        "target": 5,
+        "money": 3000,
+        "xp": 0,
+        "order": 150,
+        "hidden": true,
+        "desc": "Win 5 race bets"
+      },
+      {
+        "id": "garage_1",
+        "name": "Keys in Hand",
+        "group": "Garage",
+        "metric": "cars",
+        "target": 1,
+        "money": 500,
+        "xp": 0,
+        "order": 160,
+        "desc": "Get your first car (the free starter car counts)"
+      },
+      {
+        "id": "garage_5",
+        "name": "Collector",
+        "group": "Garage",
+        "metric": "cars",
+        "target": 5,
+        "money": 5000,
+        "xp": 0,
+        "order": 170,
+        "desc": "Have 5 cars in your garage at the same time"
+      },
+      {
+        "id": "garage_classes",
+        "name": "Full Spectrum",
+        "group": "Garage",
+        "metric": "classes",
+        "target": "all",
+        "money": 10000,
+        "xp": 0,
+        "order": 180,
+        "hidden": true,
+        "desc": "Have a car of every class in your garage at the same time"
+      },
+      {
+        "id": "rank_local",
+        "name": "Rank: Local",
+        "group": "Ranks",
+        "metric": "rank",
+        "target": "Local",
+        "money": 1000,
+        "xp": 0,
+        "order": 190,
+        "desc": "Reach the rank Local"
+      },
+      {
+        "id": "rank_club",
+        "name": "Rank: Club Racer",
+        "group": "Ranks",
+        "metric": "rank",
+        "target": "Club Racer",
+        "money": 5000,
+        "xp": 0,
+        "order": 200,
+        "desc": "Reach the rank Club Racer"
+      },
+      {
+        "id": "rank_legend",
+        "name": "Rank: Ring Legend",
+        "group": "Ranks",
+        "metric": "rank",
+        "target": "Ring Legend",
+        "money": 20000,
+        "xp": 0,
+        "order": 210,
+        "desc": "Reach the rank Ring Legend"
+      },
+      {
+        "id": "days_3",
+        "name": "Coming Back",
+        "group": "Loyalty",
+        "metric": "days",
+        "target": 3,
+        "money": 1000,
+        "xp": 10,
+        "order": 220,
+        "desc": "Drive on the Eifel server on 3 different days"
+      },
+      {
+        "id": "days_7",
+        "name": "Regular",
+        "group": "Loyalty",
+        "metric": "days",
+        "target": 7,
+        "money": 2500,
+        "xp": 25,
+        "order": 230,
+        "desc": "Drive on the Eifel server on 7 different days"
+      },
+      {
+        "id": "days_30",
+        "name": "Eifel Resident",
+        "group": "Loyalty",
+        "metric": "days",
+        "target": 30,
+        "money": 10000,
+        "xp": 75,
+        "order": 240,
+        "desc": "Drive on the Eifel server on 30 different days"
+      },
+      {
+        "id": "clean_week",
+        "name": "Clean Week",
+        "group": "Loyalty",
+        "metric": "streak_clean",
+        "target": 7,
+        "money": 5000,
+        "xp": 50,
+        "order": 250,
+        "hidden": true,
+        "desc": "Drive 7 days in a row without a DNF in a race"
+      }
+    ]
+  },
+  "medals": {
+    "_note": "Approved by the owner 2026-12-16. Medal times per route (approved by the owner 2026-12-16). A run earns the best medal whose time it meets (equal counts), judged against the times valid on the run's day; each medal pays once per driver per route, a gold also pays a skipped silver and bronze. routes: {\"<activity id>\": {\"gold\": \"1:45\", \"silver\": \"1:54\", \"bronze\": \"2:13\"}} or a list of such rows with \"from\": \"YYYY-MM-DD\"; to change times later ADD a row with from = tomorrow (editing a row rewrites history). Ints are milliseconds, strings are m:ss(.fff) or seconds. Routes without set times get automatic times from the route record (as it stood before that day) once min_drivers different drivers finished it.",
+    "enabled": true,
+    "start": "",
+    "kinds": [
+      "TIMEATTACK",
+      "SPRINT",
+      "RACE"
+    ],
+    "pay": {
+      "bronze": {
+        "money": 250,
+        "xp": 5
+      },
+      "silver": {
+        "money": 500,
+        "xp": 10
+      },
+      "gold": {
+        "money": 1000,
+        "xp": 20
+      }
+    },
+    "auto": {
+      "enabled": true,
+      "min_drivers": 2,
+      "gold_pct": 103,
+      "silver_pct": 112,
+      "bronze_pct": 130,
+      "round_ms": 1000
+    },
+    "routes": {
+      "18335403421119708122": {
+        "gold": "1:45",
+        "silver": "1:54",
+        "bronze": "2:13"
+      },
+      "6831132587020722815": {
+        "gold": "1:53",
+        "silver": "2:03",
+        "bronze": "2:23"
+      },
+      "7058693981942357548": {
+        "gold": "2:15",
+        "silver": "2:27",
+        "bronze": "2:51"
+      }
+    }
+  },
+  "chapters": {
+    "_note": "Approved by the owner 2026-12-16. Story chapters (approved by the owner 2026-12-16): done in order; a goal is a career total (routes, PBs, medals, ...) so what you did before a chapter opens counts the moment you get there. Each chapter pays once. A goal whose feature is off (medal times, daily contracts) stays in its chapter and waits for that feature (its text says so), so switching medals on later never reopens a chapter: switch medals on with or before chapters, or every driver waits at chapter 2. voucher: one car of the listed classes at pct off, once, after the named chapter (off until its own enabled flag is set).",
+    "enabled": true,
+    "voucher": {
+      "enabled": false,
+      "chapter": "club_night",
+      "pct": 20,
+      "classes": [
+        "sports",
+        "super",
+        "race",
+        "formula"
+      ]
+    },
+    "list": [
+      {
+        "id": "arrival",
+        "name": "Arrival",
+        "money": 1000,
+        "xp": 15,
+        "text": "A borrowed key, a paper map and a valley full of forest roads. Get your bearings in the Eifel and find a car to call your own.",
+        "goals": [
+          {
+            "metric": "routes",
+            "target": 1,
+            "text": "Finish any free-roam route"
+          },
+          {
+            "metric": "cars_got",
+            "target": 1,
+            "text": "Take your free starter car (or buy one) on /evo/me"
+          },
+          {
+            "metric": "finishes",
+            "target": 3,
+            "text": "Finish 3 runs (repeats count)"
+          }
+        ]
+      },
+      {
+        "id": "roads",
+        "name": "Reading the Roads",
+        "money": 2000,
+        "xp": 20,
+        "text": "Locals say every hill out here has a mind of its own. Learn a few routes until the corners stop surprising you.",
+        "goals": [
+          {
+            "metric": "routes",
+            "target": 3,
+            "text": "Finish 3 different routes"
+          },
+          {
+            "metric": "pbs",
+            "target": 2,
+            "text": "Beat your own best time twice"
+          },
+          {
+            "metric": "medals_bronze",
+            "target": 1,
+            "text": "Earn a bronze medal on any route"
+          },
+          {
+            "metric": "days",
+            "target": 2,
+            "text": "Drive on 2 different days"
+          }
+        ]
+      },
+      {
+        "id": "valley",
+        "name": "A Name in the Valley",
+        "money": 3000,
+        "xp": 30,
+        "title": {
+          "id": "story_pumps",
+          "name": "Known at the Pumps"
+        },
+        "text": "People at the fuel stop start to nod when you roll in. Take on the daily jobs and put your own mark on the car.",
+        "goals": [
+          {
+            "metric": "routes",
+            "target": 5,
+            "text": "Finish 5 different routes"
+          },
+          {
+            "metric": "contracts",
+            "target": 3,
+            "text": "Complete 3 daily contracts"
+          },
+          {
+            "metric": "style",
+            "target": 1,
+            "text": "Buy a title or a number plate"
+          },
+          {
+            "metric": "medals_silver",
+            "target": 1,
+            "text": "Earn a silver medal on any route"
+          }
+        ]
+      },
+      {
+        "id": "clock",
+        "name": "Against the Clock",
+        "money": 4000,
+        "xp": 40,
+        "title": {
+          "id": "story_clock",
+          "name": "Clock Chaser"
+        },
+        "text": "Stopwatches come out in the car park. The club only looks twice at drivers who hold a pace on more than one road.",
+        "goals": [
+          {
+            "metric": "medals_bronze",
+            "target": 3,
+            "text": "Earn a medal on 3 different routes"
+          },
+          {
+            "metric": "medals_silver",
+            "target": 2,
+            "text": "Earn silver or better on 2 routes"
+          },
+          {
+            "metric": "pbs",
+            "target": 8,
+            "text": "Beat your own best time 8 times"
+          },
+          {
+            "metric": "days",
+            "target": 4,
+            "text": "Drive on 4 different days"
+          }
+        ]
+      },
+      {
+        "id": "club_night",
+        "name": "Club Night",
+        "money": 5000,
+        "xp": 50,
+        "title": {
+          "id": "story_club",
+          "name": "Club Licence"
+        },
+        "text": "When the lobby fills up, the club goes racing. Line up against real drivers, bring the car home, then bring it home first.",
+        "goals": [
+          {
+            "metric": "race_finishes",
+            "target": 3,
+            "text": "Finish 3 races against other players"
+          },
+          {
+            "metric": "wins",
+            "target": 1,
+            "text": "Win a race against another player"
+          },
+          {
+            "metric": "days",
+            "target": 5,
+            "text": "Drive on 5 different days"
+          }
+        ]
+      }
+    ]
+  },
+  "weekly": {
+    "_note": "Approved by the owner 2026-12-16. Weekly challenges (approved by the owner 2026-12-16): the same goals for every driver each ISO week, new on Monday 00:00 local, picked from a hash of the week; paid once per driver the moment the goal is reached. medal_week has weight 0 (never picked): once medals are live, offer it from a LATER Monday with a changes row {\"from\": \"YYYY-MM-DD\", \"types\": {\"medal_week\": {\"weight\": 2}}}; the medals switch itself never changes a week's picks.",
+    "enabled": true,
+    "start": "2026-12-21",
+    "per_week": 2,
+    "salt": "CHANGE-ME",
+    "route_window_days": 60,
+    "recent_days": 28,
+    "exclude_routes": [],
+    "slots": [
+      [
+        "routes_week",
+        "days_week",
+        "improve_week",
+        "route_week"
+      ],
+      [
+        "contracts_week",
+        "race_wins_week",
+        "drag_wins_week",
+        "medal_week"
+      ]
+    ],
+    "types": {
+      "routes_week": {
+        "name": "Finish {count} different routes this week",
+        "tag": "Tour",
+        "money": 2500,
+        "xp": 50,
+        "weight": 2,
+        "count": 5,
+        "min_routes": 3
+      },
+      "days_week": {
+        "name": "Drive on {count} different days this week",
+        "tag": "Regular",
+        "money": 2000,
+        "xp": 40,
+        "weight": 2,
+        "count": 4
+      },
+      "improve_week": {
+        "name": "Beat your best time from before this week on {count} routes",
+        "tag": "Faster",
+        "money": 3000,
+        "xp": 50,
+        "weight": 1,
+        "count": 3,
+        "min_routes": 3
+      },
+      "route_week": {
+        "name": "Route of the week: {route} in {target} or faster",
+        "tag": "Time",
+        "money": 3000,
+        "xp": 50,
+        "weight": 2,
+        "slack_pct": 5,
+        "max_slack_pct": 15,
+        "min_drivers": 1
+      },
+      "contracts_week": {
+        "name": "Complete {count} daily contracts this week",
+        "tag": "Contracts",
+        "money": 3000,
+        "xp": 50,
+        "weight": 2,
+        "count": 8
+      },
+      "race_wins_week": {
+        "name": "Win {count} races against other players, {count} different drivers beaten",
+        "tag": "Race",
+        "money": 4000,
+        "xp": 60,
+        "weight": 1,
+        "count": 2,
+        "min_racers": 3
+      },
+      "drag_wins_week": {
+        "name": "Win {count} drag duels against {count} different drivers",
+        "tag": "Drag",
+        "money": 2500,
+        "xp": 40,
+        "weight": 1,
+        "count": 3,
+        "min_draggers": 3
+      },
+      "medal_week": {
+        "name": "Earn {count} route medals this week",
+        "tag": "Medal",
+        "money": 3000,
+        "xp": 50,
+        "weight": 0,
+        "count": 3
+      }
+    },
+    "changes": []
+  },
+  "sponsors": {
+    "_note": "Approved by the owner 2026-12-16. Sponsor deals (approved by the owner 2026-12-16): one made-up sponsor at a time, signed on /evo/me. Weekly bonus at Sunday 23:59:59 when every weekly term held since signing; per-event bonuses on pay the career already gives (inside its daily limits). Missing the terms miss_weeks_to_drop weeks in a row ends the deal; a first week never counts as a miss. Nothing is ever charged.",
+    "enabled": true,
+    "start": "2026-12-21",
+    "signs_per_week": 2,
+    "miss_weeks_to_drop": 2,
+    "resign_days": 7,
+    "loyalty_step_pct": 10,
+    "loyalty_max_pct": 50,
+    "event_cap_per_day": 500,
+    "deals": {
+      "kurvenkind": {
+        "name": "Kurvenkind Coffee",
+        "order": 10,
+        "tagline": "A roastery that likes drivers who see a lot of road.",
+        "requires": {},
+        "terms": {
+          "routes": 3
+        },
+        "weekly": {
+          "money": 1500,
+          "xp": 20
+        },
+        "per": {
+          "finish": 50
+        }
+      },
+      "graufalke": {
+        "name": "Graufalke Insurance",
+        "order": 20,
+        "tagline": "Pays for steady drivers who bring the car home.",
+        "requires": {
+          "rank": "Weekend Driver"
+        },
+        "terms": {
+          "days": 3,
+          "max_dnf": 0
+        },
+        "weekly": {
+          "money": 2500,
+          "xp": 30
+        },
+        "per": {}
+      },
+      "funkenflug": {
+        "name": "Funkenflug Spark Plugs",
+        "order": 30,
+        "tagline": "Quick off the line or not at all.",
+        "requires": {
+          "rank": "Weekend Driver"
+        },
+        "terms": {
+          "drag_wins": 3
+        },
+        "weekly": {
+          "money": 1500,
+          "xp": 20
+        },
+        "per": {
+          "drag_win": 75
+        }
+      },
+      "steilhang": {
+        "name": "Steilhang Energy",
+        "order": 40,
+        "tagline": "For drivers who chase tenths on the hill climbs.",
+        "requires": {
+          "rank": "Local"
+        },
+        "terms": {
+          "improve": 2
+        },
+        "weekly": {
+          "money": 2000,
+          "xp": 30
+        },
+        "per": {
+          "pb": 100
+        }
+      },
+      "nachtschicht": {
+        "name": "Nachtschicht Motor Oil",
+        "order": 50,
+        "tagline": "Backs drivers who race other drivers, wheel to wheel.",
+        "requires": {
+          "rank": "Ring Regular"
+        },
+        "terms": {
+          "races": 2,
+          "max_dnf": 1
+        },
+        "weekly": {
+          "money": 3000,
+          "xp": 40
+        },
+        "per": {
+          "race_finish": 150
+        }
+      },
+      "schotterfrei": {
+        "name": "Schotterfrei Tyres",
+        "order": 60,
+        "tagline": "Wants its name on a serious car and on every corner of the map.",
+        "requires": {
+          "rank": "Club Racer",
+          "chapter": 3
+        },
+        "terms": {
+          "routes": 5,
+          "garage": [
+            "sports",
+            "super",
+            "race",
+            "formula"
+          ]
+        },
+        "weekly": {
+          "money": 4000,
+          "xp": 50
+        },
+        "per": {
+          "finish": 50,
+          "contract": 100
+        }
+      }
+    },
+    "changes": []
+  },
+  "club": {
+    "_note": "Approved by the owner 2026-12-16. Club races (approved by the owner 2026-12-16): enter on /evo/me at a fee level; the next race that 2+ drivers entered at that level start together (it must start after their entry) decides. All their fees are split by place (split: entered starters -> % per place, the table with the largest size <= the field); a DNF loses the fee; nobody of them finished = fees back; no race in window_minutes = fee back. house_pct adds money from the house to the pot (0 = none). To change split/bonus from a date on (past races keep their pay), add {\"from\": \"YYYY-MM-DD\", ...} to changes.",
+    "enabled": true,
+    "levels": [
+      {
+        "id": "club",
+        "name": "Club",
+        "fee": 500
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "fee": 2000
+      },
+      {
+        "id": "elite",
+        "name": "Elite",
+        "fee": 5000
+      }
+    ],
+    "window_minutes": 120,
+    "min_starters": 2,
+    "entries_per_day": 6,
+    "split": {
+      "2": [
+        100
+      ],
+      "3": [
+        65,
+        35
+      ],
+      "4": [
+        50,
+        30,
+        20
+      ],
+      "5": [
+        45,
+        30,
+        25
+      ],
+      "6": [
+        40,
+        25,
+        20,
+        15
+      ]
+    },
+    "house_pct": 0,
+    "house_max": 2000,
+    "house_min_finishers": 3,
+    "finish_bonus": {
+      "money": 250,
+      "xp": 10,
+      "min_finishers": 3,
+      "paid_per_day": 3
+    },
+    "keep_results": 20,
+    "changes": []
+  },
+  "crews": {
+    "enabled": true
+  },
+  "backs": {
+    "enabled": true
+  }
+}

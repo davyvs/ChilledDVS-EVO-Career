@@ -1,0 +1,37 @@
+{
+  "_note": "2026-12-20 (6.2) B3 crews2 fixture: cbook.person_facts(sid) (crews2 D8 + K50) and cbook.drain_changed(). The 6 E10 badge metric ids are frozen (F7): crew_hosted, crew_visits, crew_attended, crew_vs_won, crew_goals, crew_builder. They count only from their part's start: the first moment the activities part is on (crew_hosted, crew_visits, crew_attended, crew_vs_won, crew_goals) and the first moment rep is on (crew_builder), never earlier history. No money. The other keys are the D8 personal facts for P2's social and legacy dimensions (display only).",
+  "metric_ids": ["crew_hosted", "crew_visits", "crew_attended", "crew_vs_won", "crew_goals", "crew_builder"],
+  "badges": [
+    {"id": "crew_host_1", "name": "Host", "metric": "crew_hosted", "target": 1},
+    {"id": "crew_host_5", "name": "Regular Host", "metric": "crew_hosted", "target": 5},
+    {"id": "crew_host_20", "name": "Scene Maker", "metric": "crew_hosted", "target": 20},
+    {"id": "crew_guest_3", "name": "Good Guest", "metric": "crew_visits", "target": 3},
+    {"id": "crew_guest_10", "name": "Welcome Everywhere", "metric": "crew_visits", "target": 10},
+    {"id": "crew_att_5", "name": "Show Up", "metric": "crew_attended", "target": 5},
+    {"id": "crew_att_25", "name": "Familiar Face", "metric": "crew_attended", "target": 25},
+    {"id": "crew_att_100", "name": "Pillar", "metric": "crew_attended", "target": 100},
+    {"id": "crew_vs_1", "name": "Rival", "metric": "crew_vs_won", "target": 1},
+    {"id": "crew_vs_5", "name": "Crew Champion", "metric": "crew_vs_won", "target": 5},
+    {"id": "crew_goal_1", "name": "Team Effort", "metric": "crew_goals", "target": 1},
+    {"id": "crew_builder", "name": "Builder", "metric": "crew_builder", "target": 1}
+  ],
+  "units": {"crew_hosted": "events", "crew_visits": "crews", "crew_attended": "events", "crew_vs_won": "wins",
+            "crew_goals": "goals", "crew_builder": "crews"},
+  "person_facts": {
+    "driver_a": {"crew_hosted": 6, "crew_visits": 1, "crew_attended": 9, "crew_vs_won": 1, "crew_goals": 1,
+                 "crew_builder": 0,
+                 "hosted_held": 6, "attended_held": 9, "guest_visits": 2, "crews_visited": 1, "vs_played": 2,
+                 "vs_won": 1, "goals_done": 1, "founded": 1, "crew": "a1b2c3d4e5", "tag": "NS", "rank": 5,
+                 "tier": 1, "days_in_crew": 62},
+    "driver_e": {"crew_hosted": 0, "crew_visits": 0, "crew_attended": 0, "crew_vs_won": 0, "crew_goals": 0,
+                 "crew_builder": 0,
+                 "hosted_held": 0, "attended_held": 0, "guest_visits": 0, "crews_visited": 0, "vs_played": 0,
+                 "vs_won": 0, "goals_done": 0, "founded": 0, "crew": "", "tag": "", "rank": -1, "tier": 0,
+                 "days_in_crew": 0}
+  },
+  "drain_changed": {"_note": "sorted sids whose person_facts changed since the last call; [] when nothing changed. The engine calls it once per entry inside the main loop's try and stamps ach_check(sid, e[\"ts\"]) for each.",
+                    "example": ["<SID>"]},
+  "rep": {"_note": "cbook.rep(crew_id, t=None) for display on personal surfaces (D8)",
+          "a1b2c3d4e5": {"rep": 169, "tier": 1, "parts": {"ev": 29, "pr": 40, "pt": 75, "ch": 25, "cp": 0, "co": 0},
+                         "pos": 3, "state": "active"}}
+}

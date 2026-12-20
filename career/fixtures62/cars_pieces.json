@@ -1,0 +1,407 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): car pieces with all 11 fields (K37, F3), the rp_car_use system item, the car_use, rent_car and buy_car entries (CARS_RENT 2.1). A piece without km counts 0 km; rules missing = true. 'bad' lists one broken field each (evo_cars.clean_piece drops the piece; the box shape check in evo_actions refuses the item).",
+ "piece_full": {
+  "car": "Toyota Supra MKIV",
+  "from": 1798486200,
+  "to": 1798486800,
+  "mv": 571,
+  "id": "",
+  "km": 21.35,
+  "duty": 0,
+  "rules": true,
+  "sq": [
+   "12:-40",
+   "12:-41",
+   "13:-41"
+  ],
+  "sil": 0,
+  "unc": [
+   1798486320
+  ]
+ },
+ "piece_cars_only": {
+  "car": "Toyota Supra MKIV",
+  "from": 1798486800,
+  "to": 1798487250,
+  "mv": 430,
+  "id": ""
+ },
+ "bad": [
+  {
+   "why": "from not after 1.7e9",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1600000000,
+    "to": 1600000300,
+    "mv": 430,
+    "id": ""
+   }
+  },
+  {
+   "why": "to more than 1800 s after from",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486800,
+    "to": 1798488601,
+    "mv": 430,
+    "id": ""
+   }
+  },
+  {
+   "why": "mv above to - from + 30",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486800,
+    "to": 1798487250,
+    "mv": 481,
+    "id": ""
+   }
+  },
+  {
+   "why": "id not matching ^[A-Za-z0-9_]{1,60}$",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486800,
+    "to": 1798487250,
+    "mv": 430,
+    "id": "preset supra"
+   }
+  },
+  {
+   "why": "car name longer than 48",
+   "piece": {
+    "car": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "from": 1798486800,
+    "to": 1798487250,
+    "mv": 430,
+    "id": ""
+   }
+  },
+  {
+   "why": "car name empty",
+   "piece": {
+    "car": "",
+    "from": 1798486800,
+    "to": 1798487250,
+    "mv": 430,
+    "id": ""
+   }
+  },
+  {
+   "why": "km above (to - from) * 0.09",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 54.01,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486320
+    ]
+   }
+  },
+  {
+   "why": "duty above to - from + 30",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 631,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486320
+    ]
+   }
+  },
+  {
+   "why": "rules not a bool",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": "yes",
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486320
+    ]
+   }
+  },
+  {
+   "why": "sq item not -?d{1,3}:-?d{1,3}",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "1234:0"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486320
+    ]
+   }
+  },
+  {
+   "why": "sq longer than 30",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1",
+     "1:1"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486320
+    ]
+   }
+  },
+  {
+   "why": "sil above 86400",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 86401,
+    "unc": [
+     1798486320
+    ]
+   }
+  },
+  {
+   "why": "unc outside [from - 60, to]",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486139
+    ]
+   }
+  },
+  {
+   "why": "unc longer than 5",
+   "piece": {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486200,
+     1798486200,
+     1798486200,
+     1798486200,
+     1798486200,
+     1798486200
+    ]
+   }
+  }
+ ],
+ "rp_car_use_params": {
+  "pieces": [
+   {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486320
+    ]
+   },
+   {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486800,
+    "to": 1798487250,
+    "mv": 430,
+    "id": ""
+   }
+  ]
+ },
+ "car_use_entry": {
+  "sig": "web|rp_car_use|<SID>|2026-12-28 20:48:41|1798486121000000000",
+  "ts": "2026-12-28 20:48:41",
+  "seq": 1798486121000000000,
+  "sid": "<SID>",
+  "t": 1798487321,
+  "type": "car_use",
+  "pieces": [
+   {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486200,
+    "to": 1798486800,
+    "mv": 571,
+    "id": "",
+    "km": 21.35,
+    "duty": 0,
+    "rules": true,
+    "sq": [
+     "12:-40",
+     "12:-41",
+     "13:-41"
+    ],
+    "sil": 0,
+    "unc": [
+     1798486320
+    ]
+   },
+   {
+    "car": "Toyota Supra MKIV",
+    "from": 1798486800,
+    "to": 1798487250,
+    "mv": 430,
+    "id": ""
+   }
+  ],
+  "ref": "box|5121|1798487321",
+  "msg": "car seen: Toyota Supra MKIV (10 min) +1 more",
+  "via": "site"
+ },
+ "rent_car_params": {
+  "car": "ks_toyota_supra_mkiv"
+ },
+ "rent_car_entry": {
+  "sig": "web|rent_car|<SID>|2026-12-28 20:15:02|1798484102000000000",
+  "ts": "2026-12-28 20:15:02",
+  "seq": 1798484102000000000,
+  "sid": "<SID>",
+  "t": 1798485302,
+  "type": "rent_car",
+  "car": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "cls": "sports",
+  "price": 150,
+  "day": "2026-12-28",
+  "until": 1798498800,
+  "ref": "box|5120|1798485302",
+  "msg": "rented the Toyota Supra MKIV until midnight for €150",
+  "via": "app"
+ },
+ "rent_history_row": "day pass: Toyota Supra MKIV (until midnight)",
+ "buy_car_with_credit_entry": {
+  "sig": "web|buy_car|<SID>|2026-12-28 22:01:09|1798490469000000000",
+  "ts": "2026-12-28 22:01:09",
+  "seq": 1798490469000000000,
+  "sid": "<SID>",
+  "t": 1798491669,
+  "type": "buy_car",
+  "car": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "price": 14850,
+  "pass_credit": 150,
+  "via": "app"
+ },
+ "buy_history_row": "bought a Toyota Supra MKIV (today's €150 day pass taken off)",
+ "describe": {
+  "rent_car": "Rent the ks_toyota_supra_mkiv for today",
+  "rp_car_use": "Car seen: Toyota Supra MKIV (10 min) +1 more"
+ }
+}

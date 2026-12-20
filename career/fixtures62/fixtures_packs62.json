@@ -1,0 +1,2103 @@
+{
+ "_note": "PHYSICS_PACKS_SPEC Appendix A, written by make_packs62.py --fixtures (2026-12-20, 6.2). A.3, A.5 to A.7 are opening-release shapes (LATER): nothing in 6.2 writes them. <SID> = a Steam ID.",
+ "A1_shop_row_closed": {
+  "id": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "class": "sports",
+  "price": 15000,
+  "variants": [
+   {
+    "key": "preset_supramkiv_mech_1",
+    "name": "Standard",
+    "pi": 10.04,
+    "gain": 0.0,
+    "base": true,
+    "pack": false,
+    "tier": "base",
+    "kinds": [],
+    "conf": "high",
+    "label": ""
+   },
+   {
+    "key": "preset_supramkiv_mech_2",
+    "name": "Drift",
+    "pi": 12.8,
+    "gain": 2.76,
+    "base": false,
+    "pack": true,
+    "tier": "major",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "high",
+    "label": "Kunos drift build: engine, steering, suspension"
+   }
+  ]
+ },
+ "A2_shop_packs": {
+  "enabled": false,
+  "start": "",
+  "start_t": null,
+  "sources": [],
+  "build": "0.10.2",
+  "texts": {
+   "ver_count": "{n} variants in EVO"
+  }
+ },
+ "A3_shop_row_open": {
+  "id": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "class": "sports",
+  "price": 15000,
+  "variants": [
+   {
+    "key": "preset_supramkiv_mech_1",
+    "name": "Standard",
+    "pi": 10.04,
+    "gain": 0.0,
+    "base": true,
+    "pack": false,
+    "tier": "base",
+    "kinds": [],
+    "conf": "high",
+    "label": ""
+   },
+   {
+    "key": "preset_supramkiv_mech_2",
+    "name": "Drift",
+    "pi": 12.8,
+    "gain": 2.76,
+    "base": false,
+    "pack": true,
+    "tier": "major",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "high",
+    "label": "Kunos drift build: engine, steering, suspension",
+    "price": 4500,
+    "build": "0.10.2",
+    "proven": true,
+    "start": "2027-01-24 20:00:00"
+   }
+  ]
+ },
+ "A3_shop_packs_open": {
+  "enabled": true,
+  "start": "2027-01-17 20:00:00",
+  "start_t": 1800212400,
+  "sources": [
+   "log"
+  ],
+  "build": "0.10.2",
+  "texts": {}
+ },
+ "A4_included_row": {
+  "key": "preset_ae86_mech_2",
+  "name": "Kouki",
+  "pi": 8.51,
+  "gain": 0.0,
+  "base": false,
+  "pack": false,
+  "tier": "edition",
+  "kinds": [
+   "trim"
+  ],
+  "conf": "high",
+  "label": "Late facelift body; same 4A-GE engine"
+ },
+ "A5_garage_row_open": {
+  "id": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "class": "sports",
+  "price": 15000,
+  "paid": 15000,
+  "starter": false,
+  "packs": [
+   {
+    "key": "preset_supramkiv_mech_2",
+    "name": "Drift",
+    "paid": 4500
+   }
+  ],
+  "included": []
+ },
+ "A6_me_car_open": {
+  "name": "Toyota Supra MKIV",
+  "id": "ks_toyota_supra_mkiv",
+  "cls": "sports",
+  "state": "borrowed",
+  "until": null,
+  "rent": 150,
+  "price": null,
+  "starter_free": false,
+  "pct": 5,
+  "variant": "preset_supramkiv_mech_2",
+  "vname": "Drift",
+  "pack": true,
+  "incl": false,
+  "why": "pack"
+ },
+ "A7_ledger_open": [
+  {
+   "sig": "web|buy_pack|<SID>|2027-01-10 20:15:02|1799608502000000000",
+   "ts": "2027-01-10 20:15:02",
+   "seq": 1799608502000000000,
+   "sid": "<SID>",
+   "t": 1799608502,
+   "type": "buy_pack",
+   "car": "ks_toyota_supra_mkiv",
+   "pack": "preset_supramkiv_mech_2",
+   "name": "Toyota Supra MKIV Drift",
+   "price": 4500,
+   "build": "0.10.2",
+   "ref": "box|12|1799608490",
+   "via": "app"
+  }
+ ],
+ "A8_packs62_head": {
+  "evo_build": "0.10.2",
+  "cars_json_sha256": "782cf8ad9e45067c02043edd949cae2a3f2fd3e6b8947fb6deac3dc70d1e7d59",
+  "labels_sha256": "be9c71bfea055dc707e2e7dc6fecc01cb24cf198292de1f0ec7e5994a85ff012",
+  "bands": {
+   "minor": [
+    0.01,
+    5
+   ],
+   "performance": [
+    0.15,
+    15
+   ],
+   "major": [
+    1.0,
+    30
+   ]
+  }
+ },
+ "A9_labels_row": {
+  "rows": {
+   "preset_supramkiv_mech_2": {
+    "label": "Kunos drift build: engine, steering, suspension",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "high"
+   }
+  },
+  "free_parts_pi": {}
+ },
+ "A10_aliases_head": {
+  "_note": "merge into shop.car_names only if P1 shows variant-suffixed app names",
+  "names": {
+   "Toyota Supra MKIV - Drift": "ks_toyota_supra_mkiv",
+   "Toyota Supra MKIV - Standard": "ks_toyota_supra_mkiv"
+  }
+ },
+ "labels_091": {
+  "rows": {
+   "preset_240z_mech_2": {
+    "label": "Modified 240Z, not factory (parts not published)",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "low"
+   },
+   "preset_i30n_hb_mech_2": {
+    "label": "Probably a limited edition (parts not published)",
+    "kinds": [
+     "lightweight"
+    ],
+    "conf": "low"
+   },
+   "preset_hfevoii_mech_2": {
+    "label": "1994 one-off by Maggiora (parts not published)",
+    "kinds": [
+     "engine"
+    ],
+    "conf": "low"
+   },
+   "preset_mx5na_mech_2": {
+    "label": "1994 RS Limited: Bilstein dampers, strut brace",
+    "kinds": [
+     "suspension"
+    ],
+    "conf": "medium"
+   },
+   "preset_jcs_mech_2": {
+    "label": "Tuned version, not factory (parts not published)",
+    "kinds": [
+     "engine"
+    ],
+    "conf": "medium"
+   },
+   "preset_gr86_mech_2": {
+    "label": "Performance Package: Sachs dampers, Brembos",
+    "kinds": [
+     "suspension"
+    ],
+    "conf": "high"
+   },
+   "preset_gr86_mech_3": {
+    "label": "Performance Package: Sachs dampers, Brembos",
+    "kinds": [
+     "suspension"
+    ],
+    "conf": "high"
+   },
+   "preset_ae86_mech_4": {
+    "label": "Anime tribute build, not factory (parts not published)",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "medium"
+   },
+   "preset_m2_mech_2": {
+    "label": "M Performance Parts (EVO's parts not published)",
+    "kinds": [
+     "aero",
+     "suspension"
+    ],
+    "conf": "medium"
+   },
+   "preset_m2csr_mech_2": {
+    "label": "Higher power level: the 450 hp club-racing version",
+    "kinds": [
+     "engine"
+    ],
+    "conf": "high"
+   },
+   "preset_zl1_mech_2": {
+    "label": "1LE track package: DSSV dampers, wing, about 27 kg lighter",
+    "kinds": [
+     "aero",
+     "suspension",
+     "lightweight"
+    ],
+    "conf": "high"
+   },
+   "preset_emira_mech_2": {
+    "label": "Sports chassis: stiffer springs, dampers, bars",
+    "kinds": [
+     "suspension"
+    ],
+    "conf": "high"
+   },
+   "preset_exigev6_mech_2": {
+    "label": "Lotus Motorsport race spec (details not published)",
+    "kinds": [
+     "motorsport"
+    ],
+    "conf": "medium"
+   },
+   "preset_mx5ndcup_mech_2": {
+    "label": "ND2 cup engine: 181 hp instead of 155",
+    "kinds": [
+     "engine"
+    ],
+    "conf": "high"
+   },
+   "preset_964_mech_2": {
+    "label": "X88 kit: 385 PS (+25), bigger turbo",
+    "kinds": [
+     "engine"
+    ],
+    "conf": "high"
+   },
+   "preset_supramkiv_mech_2": {
+    "label": "Kunos drift build: engine, steering, suspension",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "high"
+   },
+   "preset_dalsc_mech_3": {
+    "label": "Track rear wing: far more downforce, lower top speed",
+    "kinds": [
+     "aero"
+    ],
+    "conf": "high"
+   },
+   "preset_992ren_mech_2": {
+    "label": "Full 620 PS, free of Balance of Performance",
+    "kinds": [
+     "engine"
+    ],
+    "conf": "high"
+   },
+   "preset_ae86_mech_2": {
+    "label": "Late facelift body; same 4A-GE engine",
+    "kinds": [
+     "trim"
+    ],
+    "conf": "high"
+   },
+   "preset_ae86_mech_3": {
+    "label": "1986 Black Limited: black and gold trim, same mechanics",
+    "kinds": [
+     "trim"
+    ],
+    "conf": "high"
+   },
+   "ks_caterham_485_csr_mech_2": {
+    "label": "Track spec in real life (EVO's parts not published)",
+    "kinds": [
+     "suspension"
+    ],
+    "conf": "low"
+   },
+   "ks_caterham_485_csr_mech_3": {
+    "label": "2024 Final Edition: colours, trim and badges",
+    "kinds": [
+     "trim"
+    ],
+    "conf": "medium"
+   },
+   "preset_718gt4rs_mech_2": {
+    "label": "Weissach package: carbon ducts and covers, trim",
+    "kinds": [
+     "trim"
+    ],
+    "conf": "medium"
+   },
+   "preset_dalsc_mech_2": {
+    "label": "Open-body version of the same car",
+    "kinds": [
+     "trim"
+    ],
+    "conf": "medium"
+   },
+   "preset_296gtb_mech_2": {
+    "label": "Assetto Fiorano track version (EVO's parts not published)",
+    "kinds": [
+     "suspension",
+     "lightweight",
+     "aero"
+    ],
+    "conf": "low"
+   },
+   "preset_sto_mech_2": {
+    "label": "Track settings version (details not published)",
+    "kinds": [
+     "suspension"
+    ],
+    "conf": "low"
+   },
+   "preset_gt3rs_mech_2": {
+    "label": "Weissach package: carbon parts, lighter wheels",
+    "kinds": [
+     "trim"
+    ],
+    "conf": "medium"
+   },
+   "preset_992c_mech_2": {
+    "label": "ABS on, traction control off",
+    "kinds": [
+     "aids"
+    ],
+    "conf": "high"
+   },
+   "preset_992c_mech_3": {
+    "label": "ABS and traction control off, as in the Supercup",
+    "kinds": [
+     "aids"
+    ],
+    "conf": "high"
+   }
+  },
+  "free_parts_pi": {}
+ },
+ "cars_json_091": {
+  "cars": [
+   {
+    "name": "preset_695b_mech_1",
+    "display_name": "Abarth 695 Biposto - Standard",
+    "performance_indicator": 10.178277,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_75t_mech_1",
+    "display_name": "Alfa Romeo 75 Turbo Evoluzione - Standard",
+    "performance_indicator": 7.95794582,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sprintgta_mech_1",
+    "display_name": "Alfa Romeo Giulia Sprint GTA - Standard",
+    "performance_indicator": 7.72337198,
+    "property_1": 1,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gtam_mech_1",
+    "display_name": "Alfa Romeo Giulia GTAm - Standard",
+    "performance_indicator": 12.7652826,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mln_mech_1",
+    "display_name": "Alfa Romeo Junior - Elettrica 280 CV Veloce",
+    "performance_indicator": 10.5126143,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 1
+   },
+   {
+    "name": "preset_a110s_mech_1",
+    "display_name": "Alpine A110 S - Aero Package",
+    "performance_indicator": 11.9882078,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_a290b_mech_1",
+    "display_name": "Alpine A290 Beta - Standard",
+    "performance_indicator": 9.77468,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 1
+   },
+   {
+    "name": "preset_r8gt2_mech_1",
+    "display_name": "Audi R8 LMS GT2 - GT2",
+    "performance_indicator": 17.8733597,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r8gt3_mech_1",
+    "display_name": "Audi R8 LMS GT3 Evo II - GT3",
+    "performance_indicator": 19.4821548,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r8gt4_mech_1",
+    "display_name": "Audi R8 LMS GT4 Evo - GT4",
+    "performance_indicator": 14.6620588,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r8v10_mech_1",
+    "display_name": "Audi R8 V10 performance quattro - Coupe quattro",
+    "performance_indicator": 13.4648924,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_rs3_mech_1",
+    "display_name": "Audi RS 3 Sportback - Sportback",
+    "performance_indicator": 11.5046272,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_rs6_mech_1",
+    "display_name": "Audi RS 6 Avant - Standard",
+    "performance_indicator": 11.919507,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sq_mech_1",
+    "display_name": "Audi Sport quattro - Standard",
+    "performance_indicator": 10.7589931,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2_mech_1",
+    "display_name": "BMW M2 Coupe - Standard",
+    "performance_indicator": 11.5433779,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2_mech_2",
+    "display_name": "BMW M2 Coupe - Performance",
+    "performance_indicator": 11.7109776,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2csr_mech_1",
+    "display_name": "BMW M2 CS Racing - 350",
+    "performance_indicator": 11.666214,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2csr_mech_2",
+    "display_name": "BMW M2 CS Racing - 450",
+    "performance_indicator": 12.0288105,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m3evoiii_mech_1",
+    "display_name": "BMW M3 E30 Sport Evo (Evolution III) - Standard",
+    "performance_indicator": 9.3645668,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_e46csl_mech_1",
+    "display_name": "BMW M3 E46 CSL - Standard",
+    "performance_indicator": 10.0000191,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m4csl_mech_1",
+    "display_name": "BMW M4 CSL - Standard",
+    "performance_indicator": 11.8838902,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m4gt3_mech_1",
+    "display_name": "BMW M4 GT3 Evo - GT3",
+    "performance_indicator": 19.955698,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m8c_mech_1",
+    "display_name": "BMW M8 Competition - Standard",
+    "performance_indicator": 11.5657339,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_485_csr_mech_1",
+    "display_name": "Caterham 485 CSR - Road",
+    "performance_indicator": 7.82292652,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_485_csr_mech_2",
+    "display_name": "Caterham 485 CSR - Track",
+    "performance_indicator": 7.82292652,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_485_csr_mech_3",
+    "display_name": "Caterham 485 CSR - Final Edition",
+    "performance_indicator": 7.82292652,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_acmd_mech_1",
+    "display_name": "Caterham Academy - Academy",
+    "performance_indicator": 8.75334454,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_zl1_mech_1",
+    "display_name": "Chevrolet Camaro ZL1 - Standard",
+    "performance_indicator": 12.3291807,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_zl1_mech_2",
+    "display_name": "Chevrolet Camaro ZL1 - 1LE",
+    "performance_indicator": 12.4970236,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalexp_mech_1",
+    "display_name": "Dallara EXP - Standard",
+    "performance_indicator": 21.633091,
+    "property_1": 2,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalsc_mech_1",
+    "display_name": "Dallara Stradale - Coupe",
+    "performance_indicator": 18.9922981,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalsc_mech_2",
+    "display_name": "Dallara Stradale - Spider",
+    "performance_indicator": 18.9922981,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalsc_mech_3",
+    "display_name": "Dallara Stradale - Track",
+    "performance_indicator": 20.4225845,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_240z_mech_1",
+    "display_name": "Datsun 240Z (S30) - Standard",
+    "performance_indicator": 7.29449606,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_240z_mech_2",
+    "display_name": "Datsun 240Z (S30) - Tuned",
+    "performance_indicator": 8.10298824,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_288gto_mech_1",
+    "display_name": "Ferrari 288 GTO - Standard",
+    "performance_indicator": 11.0566072,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_296gt3_mech_1",
+    "display_name": "Ferrari 296 GT3 - GT3",
+    "performance_indicator": 21.1987076,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_296gtb_mech_1",
+    "display_name": "Ferrari 296 GTB - Standard",
+    "performance_indicator": 14.7102699,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_296gtb_mech_2",
+    "display_name": "Ferrari 296 GTB - Assetto Fiorano",
+    "performance_indicator": 14.7102699,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_f488ce_mech_1",
+    "display_name": "Ferrari 488 Challenge Evo - Ferrari Challenge",
+    "performance_indicator": 19.0988026,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sp3_mech_1",
+    "display_name": "Ferrari Daytona SP3 - Standard",
+    "performance_indicator": 16.0725269,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_f2004_mech_1",
+    "display_name": "Ferrari F2004 - Standard",
+    "performance_indicator": 41.3726273,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_f40lm_mech_1",
+    "display_name": "Ferrari F40 LM - Standard",
+    "performance_indicator": 19.2176037,
+    "property_1": 1,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sf25_mech_1",
+    "display_name": "Ferrari SF-25 - F1 2025",
+    "performance_indicator": 42.9716568,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_escortrs_mech_1",
+    "display_name": "Ford Escort RS Cosworth - Standard",
+    "performance_indicator": 8.35298347,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_msggt3_mech_1",
+    "display_name": "Ford Mustang GT3 - GT3",
+    "performance_indicator": 18.2781258,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_nsxr_mech_1",
+    "display_name": "Honda NSX-R 92R - Standard",
+    "performance_indicator": 9.93019104,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_s2000ap1_mech_1",
+    "display_name": "Honda S2000 AP1 - Standard",
+    "performance_indicator": 9.89116764,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_i30n_hb_mech_1",
+    "display_name": "Hyundai i30 N Hatchback - Performance",
+    "performance_indicator": 9.36728191,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_i30n_hb_mech_2",
+    "display_name": "Hyundai i30 N Hatchback - Performance N Limited",
+    "performance_indicator": 9.56921,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_xbgt2_mech_1",
+    "display_name": "KTM X-Bow GT2 - GT2",
+    "performance_indicator": 18.2303219,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_xbgt4_mech_1",
+    "display_name": "KTM X-Bow GT4 - GT4",
+    "performance_indicator": 17.9966812,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_cntqv_mech_1",
+    "display_name": "Lamborghini Countach LP5000 QV - LP5000 QV",
+    "performance_indicator": 9.51107407,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_stevo2_mech_1",
+    "display_name": "Lamborghini Huracán ST EVO2 - Super Trofeo",
+    "performance_indicator": 17.3964825,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sto_mech_1",
+    "display_name": "Lamborghini Huracán STO - Road",
+    "performance_indicator": 15.0845432,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sto_mech_2",
+    "display_name": "Lamborghini Huracán STO - Trackday",
+    "performance_indicator": 15.0845432,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_hfevoii_mech_1",
+    "display_name": "Lancia Delta HF integrale Evoluzione II - Standard",
+    "performance_indicator": 9.04829693,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_hfevoii_mech_2",
+    "display_name": "Lancia Delta HF integrale Evoluzione II - Evo 3 \"Violet\"",
+    "performance_indicator": 9.12997055,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_emira_mech_1",
+    "display_name": "Lotus Emira - Touring",
+    "performance_indicator": 13.1456022,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_emira_mech_2",
+    "display_name": "Lotus Emira - Sports",
+    "performance_indicator": 13.2767525,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_exigev6_mech_1",
+    "display_name": "Lotus Exige V6 Cup - Standard",
+    "performance_indicator": 12.6052475,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_exigev6_mech_2",
+    "display_name": "Lotus Exige V6 Cup - Lotus Motorsport",
+    "performance_indicator": 13.887722,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mcgt2_mech_1",
+    "display_name": "Maserati GT2 - GT2",
+    "performance_indicator": 16.7095242,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5na_mech_1",
+    "display_name": "Mazda MX-5 NA - Standard",
+    "performance_indicator": 9.05722713,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5na_mech_2",
+    "display_name": "Mazda MX-5 NA - RS Limited",
+    "performance_indicator": 9.31289768,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5ndcup_mech_1",
+    "display_name": "Mazda MX-5 ND Cup - Global Cup ND1",
+    "performance_indicator": 10.0767899,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5ndcup_mech_2",
+    "display_name": "Mazda MX-5 ND Cup - Global Cup ND2",
+    "performance_indicator": 10.3730679,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_rx7fd_mech_1",
+    "display_name": "Mazda RX-7 FD Spirit R - Standard",
+    "performance_indicator": 9.8123951,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_190e_mech_1",
+    "display_name": "Mercedes-Benz 190E 2.5-16 Evo II - Standard",
+    "performance_indicator": 9.79123497,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_amggt2_mech_1",
+    "display_name": "Mercedes-AMG GT2 - GT2",
+    "performance_indicator": 16.9706535,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_jcs_mech_1",
+    "display_name": "Mini John Cooper S - Standard",
+    "performance_indicator": 9.50207138,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_jcs_mech_2",
+    "display_name": "Mini John Cooper S - Tune",
+    "performance_indicator": 10.7533054,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_t16_mech_1",
+    "display_name": "Peugeot 205 T16 - Standard",
+    "performance_indicator": 9.83931923,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt4csmr_mech_1",
+    "display_name": "Porsche 718 Cayman GT4 Clubsport - GT4",
+    "performance_indicator": 15.405736,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_718gt4rs_mech_1",
+    "display_name": "Porsche 718 Cayman GT4 RS - Standard",
+    "performance_indicator": 12.6674089,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_718gt4rs_mech_2",
+    "display_name": "Porsche 718 Cayman GT4 RS - Weissach",
+    "performance_indicator": 12.6674089,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_935_mech_1",
+    "display_name": "Porsche 935 - GT2",
+    "performance_indicator": 16.8805275,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_964_mech_1",
+    "display_name": "Porsche 911 Turbo 3.6 (964) - Standard",
+    "performance_indicator": 12.1816187,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_964_mech_2",
+    "display_name": "Porsche 911 Turbo 3.6 (964) - X88",
+    "performance_indicator": 12.3185015,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt2rscs_mech_1",
+    "display_name": "Porsche 911 GT2 RS Clubsport Evo (991II) - GT2",
+    "performance_indicator": 17.1910248,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992c_mech_1",
+    "display_name": "Porsche 911 GT3 Cup (992) - ABS TC",
+    "performance_indicator": 16.2818317,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992c_mech_2",
+    "display_name": "Porsche 911 GT3 Cup (992) - ABS",
+    "performance_indicator": 16.2818317,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992c_mech_3",
+    "display_name": "Porsche 911 GT3 Cup (992) - No ABS No TC",
+    "performance_indicator": 16.2818317,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992ren_mech_1",
+    "display_name": "Porsche 911 GT3 R Rennsport (992) - GT3",
+    "performance_indicator": 18.6443176,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992ren_mech_2",
+    "display_name": "Porsche 911 GT3 R Rennsport (992) - Unrestricted",
+    "performance_indicator": 19.1701813,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt3rs_mech_1",
+    "display_name": "Porsche 911 GT3 RS (992) - Clubsport",
+    "performance_indicator": 16.6361027,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt3rs_mech_2",
+    "display_name": "Porsche 911 GT3 RS (992) - Weissach",
+    "performance_indicator": 16.6361027,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r5gt_mech_1",
+    "display_name": "Renault 5 GT Turbo - Standard",
+    "performance_indicator": 8.49209881,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_1",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Zenki",
+    "performance_indicator": 8.32389069,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_2",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Kouki",
+    "performance_indicator": 8.32389069,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_3",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Kouki Black Limited",
+    "performance_indicator": 8.32389069,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_4",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Anime Tribute",
+    "performance_indicator": 9.62917,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gr86_mech_1",
+    "display_name": "Toyota GR86 - Standard",
+    "performance_indicator": 8.85755157,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gr86_mech_2",
+    "display_name": "Toyota GR86 - Trueno Edition",
+    "performance_indicator": 8.8891,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gr86_mech_3",
+    "display_name": "Toyota GR86 - Hakone Edition",
+    "performance_indicator": 8.8891,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_supramkiv_mech_1",
+    "display_name": "Toyota Supra MKIV - Standard",
+    "performance_indicator": 10.0787344,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_supramkiv_mech_2",
+    "display_name": "Toyota Supra MKIV - Drift",
+    "performance_indicator": 13.0261793,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gtimk1_mech_1",
+    "display_name": "Volkswagen Golf GTI Mk1 - Standard",
+    "performance_indicator": 7.39166498,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mk8gti_mech_1",
+    "display_name": "Volkswagen Golf 8 GTI - Clubsport",
+    "performance_indicator": 10.6219606,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mk8r_mech_1",
+    "display_name": "Volkswagen Golf 8 R - Standard",
+    "performance_indicator": 9.81273746,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   }
+  ]
+ },
+ "cars_json_0102": {
+  "cars": [
+   {
+    "name": "preset_695b_mech_1",
+    "display_name": "Abarth 695 Biposto - Standard",
+    "performance_indicator": 10.2205915,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_75t_mech_1",
+    "display_name": "Alfa Romeo 75 Turbo Evoluzione - Standard",
+    "performance_indicator": 8.15863609,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sprintgta_mech_1",
+    "display_name": "Alfa Romeo Giulia Sprint GTA - Standard",
+    "performance_indicator": 7.72366285,
+    "property_1": 1,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gtam_mech_1",
+    "display_name": "Alfa Romeo Giulia GTAm - Standard",
+    "performance_indicator": 11.5340166,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mln_mech_1",
+    "display_name": "Alfa Romeo Junior - Elettrica 280 CV Veloce",
+    "performance_indicator": 10.4886189,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 1
+   },
+   {
+    "name": "preset_a110s_mech_1",
+    "display_name": "Alpine A110 S - Aero Package",
+    "performance_indicator": 11.9453335,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_a290b_mech_1",
+    "display_name": "Alpine A290 Beta - Standard",
+    "performance_indicator": 9.68701,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 1
+   },
+   {
+    "name": "preset_r8gt2_mech_1",
+    "display_name": "Audi R8 LMS GT2 - GT2",
+    "performance_indicator": 17.700676,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r8gt3_mech_1",
+    "display_name": "Audi R8 LMS GT3 Evo II - GT3",
+    "performance_indicator": 19.2236691,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r8gt4_mech_1",
+    "display_name": "Audi R8 LMS GT4 Evo - GT4",
+    "performance_indicator": 14.6165209,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r8v10_mech_1",
+    "display_name": "Audi R8 V10 performance quattro - Coupe quattro",
+    "performance_indicator": 13.161932,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_rs3_mech_1",
+    "display_name": "Audi RS 3 Sportback - Sportback",
+    "performance_indicator": 11.1914692,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_rs6_mech_1",
+    "display_name": "Audi RS 6 Avant - Standard",
+    "performance_indicator": 11.4274368,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sq_mech_1",
+    "display_name": "Audi Sport quattro - Standard",
+    "performance_indicator": 10.8239946,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2_mech_1",
+    "display_name": "BMW M2 Coupe - Standard",
+    "performance_indicator": 11.1324282,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2_mech_2",
+    "display_name": "BMW M2 Coupe - Performance",
+    "performance_indicator": 11.2263279,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2csr_mech_1",
+    "display_name": "BMW M2 CS Racing - 350",
+    "performance_indicator": 11.7985592,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m2csr_mech_2",
+    "display_name": "BMW M2 CS Racing - 450",
+    "performance_indicator": 12.1578045,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m3evoiii_mech_1",
+    "display_name": "BMW M3 E30 Sport Evo (Evolution III) - Standard",
+    "performance_indicator": 9.43852425,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_e46csl_mech_1",
+    "display_name": "BMW M3 E46 CSL - Standard",
+    "performance_indicator": 10.0852661,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m4csl_mech_1",
+    "display_name": "BMW M4 CSL - Standard",
+    "performance_indicator": 11.3745651,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m4gt3_mech_1",
+    "display_name": "BMW M4 GT3 Evo - GT3",
+    "performance_indicator": 19.6088581,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_m8c_mech_1",
+    "display_name": "BMW M8 Competition - Standard",
+    "performance_indicator": 11.2424889,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_485_csr_mech_1",
+    "display_name": "Caterham 485 CSR - Road",
+    "performance_indicator": 10.3009214,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_485_csr_mech_2",
+    "display_name": "Caterham 485 CSR - Track",
+    "performance_indicator": 10.3009214,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_485_csr_mech_3",
+    "display_name": "Caterham 485 CSR - Final Edition",
+    "performance_indicator": 10.3009214,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "ks_caterham_acmd_mech_1",
+    "display_name": "Caterham Academy - Academy",
+    "performance_indicator": 8.22548103,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_zl1_mech_1",
+    "display_name": "Chevrolet Camaro ZL1 - Standard",
+    "performance_indicator": 11.2346125,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_zl1_mech_2",
+    "display_name": "Chevrolet Camaro ZL1 - 1LE",
+    "performance_indicator": 11.2887125,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalexp_mech_1",
+    "display_name": "Dallara EXP - Standard",
+    "performance_indicator": 22.0273285,
+    "property_1": 2,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalsc_mech_1",
+    "display_name": "Dallara Stradale - Coupe",
+    "performance_indicator": 19.0196171,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalsc_mech_2",
+    "display_name": "Dallara Stradale - Spider",
+    "performance_indicator": 19.0196171,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_dalsc_mech_3",
+    "display_name": "Dallara Stradale - Track",
+    "performance_indicator": 20.7925129,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_240z_mech_1",
+    "display_name": "Datsun 240Z (S30) - Standard",
+    "performance_indicator": 7.4724946,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_240z_mech_2",
+    "display_name": "Datsun 240Z (S30) - Tuned",
+    "performance_indicator": 8.18035412,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_288gto_mech_1",
+    "display_name": "Ferrari 288 GTO - Standard",
+    "performance_indicator": 11.0459,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_296gt3_mech_1",
+    "display_name": "Ferrari 296 GT3 - GT3",
+    "performance_indicator": 20.8905945,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_296gtb_mech_1",
+    "display_name": "Ferrari 296 GTB - Standard",
+    "performance_indicator": 14.319129,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_296gtb_mech_2",
+    "display_name": "Ferrari 296 GTB - Assetto Fiorano",
+    "performance_indicator": 14.319129,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_f488ce_mech_1",
+    "display_name": "Ferrari 488 Challenge Evo - Ferrari Challenge",
+    "performance_indicator": 18.9557648,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sp3_mech_1",
+    "display_name": "Ferrari Daytona SP3 - Standard",
+    "performance_indicator": 15.5046749,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_f2004_mech_1",
+    "display_name": "Ferrari F2004 - Standard",
+    "performance_indicator": 41.3747978,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_f40lm_mech_1",
+    "display_name": "Ferrari F40 LM - Standard",
+    "performance_indicator": 18.8915329,
+    "property_1": 1,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_puro_mech_1",
+    "display_name": "Ferrari Purosangue - Standard",
+    "performance_indicator": 11.8692141,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_puro_mech_2",
+    "display_name": "Ferrari Purosangue - Design",
+    "performance_indicator": 11.8734293,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sf25_mech_1",
+    "display_name": "Ferrari SF-25 - F1 2025",
+    "performance_indicator": 42.9728661,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_escortrs_mech_1",
+    "display_name": "Ford Escort RS Cosworth - Standard",
+    "performance_indicator": 8.45621872,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_msggt3_mech_1",
+    "display_name": "Ford Mustang GT3 - GT3",
+    "performance_indicator": 18.1996479,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_nsxr_mech_1",
+    "display_name": "Honda NSX-R 92R - Standard",
+    "performance_indicator": 10.0230722,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_s2000ap1_mech_1",
+    "display_name": "Honda S2000 AP1 - Standard",
+    "performance_indicator": 9.25723648,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_i30n_hb_mech_1",
+    "display_name": "Hyundai i30 N Hatchback - Performance",
+    "performance_indicator": 9.24588585,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_i30n_hb_mech_2",
+    "display_name": "Hyundai i30 N Hatchback - Performance N Limited",
+    "performance_indicator": 9.44781208,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_xbgt2_mech_1",
+    "display_name": "KTM X-Bow GT2 - GT2",
+    "performance_indicator": 18.1067924,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_xbgt4_mech_1",
+    "display_name": "KTM X-Bow GT4 - GT4",
+    "performance_indicator": 17.9960175,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_cntqv_mech_1",
+    "display_name": "Lamborghini Countach LP5000 QV - LP5000 QV",
+    "performance_indicator": 9.3879261,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_stevo2_mech_1",
+    "display_name": "Lamborghini Huracán ST EVO2 - Super Trofeo",
+    "performance_indicator": 17.3133297,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sto_mech_1",
+    "display_name": "Lamborghini Huracán STO - Road",
+    "performance_indicator": 14.5508184,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_sto_mech_2",
+    "display_name": "Lamborghini Huracán STO - Trackday",
+    "performance_indicator": 14.5508184,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_tem_mech_1",
+    "display_name": "Lamborghini Temerario - Standard",
+    "performance_indicator": 15.0963192,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_tem_mech_2",
+    "display_name": "Lamborghini Temerario - Alleggerita",
+    "performance_indicator": 15.5750885,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 2
+   },
+   {
+    "name": "preset_hfevoii_mech_1",
+    "display_name": "Lancia Delta HF integrale Evoluzione II - Standard",
+    "performance_indicator": 9.20494,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_hfevoii_mech_2",
+    "display_name": "Lancia Delta HF integrale Evoluzione II - Evo 3 \"Violet\"",
+    "performance_indicator": 9.28864479,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_emira_mech_1",
+    "display_name": "Lotus Emira - Touring",
+    "performance_indicator": 12.8477573,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_emira_mech_2",
+    "display_name": "Lotus Emira - Sports",
+    "performance_indicator": 12.9752846,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_exigev6_mech_1",
+    "display_name": "Lotus Exige V6 Cup - Standard",
+    "performance_indicator": 12.23773,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_exigev6_mech_2",
+    "display_name": "Lotus Exige V6 Cup - Lotus Motorsport",
+    "performance_indicator": 13.3862286,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mcgt2_mech_1",
+    "display_name": "Maserati GT2 - GT2",
+    "performance_indicator": 16.5471363,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5na_mech_1",
+    "display_name": "Mazda MX-5 NA - Standard",
+    "performance_indicator": 9.31180573,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5na_mech_2",
+    "display_name": "Mazda MX-5 NA - RS Limited",
+    "performance_indicator": 9.53403664,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5ndcup_mech_1",
+    "display_name": "Mazda MX-5 ND Cup - Global Cup ND1",
+    "performance_indicator": 10.6551752,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mx5ndcup_mech_2",
+    "display_name": "Mazda MX-5 ND Cup - Global Cup ND2",
+    "performance_indicator": 10.9520187,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_rx7fd_mech_1",
+    "display_name": "Mazda RX-7 FD Spirit R - Standard",
+    "performance_indicator": 9.78337097,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_190e_mech_1",
+    "display_name": "Mercedes-Benz 190E 2.5-16 Evo II - Standard",
+    "performance_indicator": 9.77329063,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_a45s_mech_1",
+    "display_name": "Mercedes-AMG A45 S 4MATIC+ - Aero Pack",
+    "performance_indicator": 11.1363287,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_g63_mech_1",
+    "display_name": "Mercedes-AMG G 63 - Standard",
+    "performance_indicator": 7.71347427,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_amggt2_mech_1",
+    "display_name": "Mercedes-AMG GT2 - GT2",
+    "performance_indicator": 16.8664761,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt63_mech_1",
+    "display_name": "Mercedes-AMG GT 63 - Standard",
+    "performance_indicator": 11.447813,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt63_mech_2",
+    "display_name": "Mercedes-AMG GT 63 - Aerodynamic",
+    "performance_indicator": 11.5338736,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_jcs_mech_1",
+    "display_name": "Mini John Cooper S - Standard",
+    "performance_indicator": 9.78386593,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_jcs_mech_2",
+    "display_name": "Mini John Cooper S - Tune",
+    "performance_indicator": 10.978734,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_super3_mech_1",
+    "display_name": "Morgan Super 3 - Standard",
+    "performance_indicator": 7.3249383,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_super3_mech_2",
+    "display_name": "Morgan Super 3 - Special",
+    "performance_indicator": 7.3249383,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_t16_mech_1",
+    "display_name": "Peugeot 205 T16 - Standard",
+    "performance_indicator": 9.99048138,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt4csmr_mech_1",
+    "display_name": "Porsche 718 Cayman GT4 Clubsport - GT4",
+    "performance_indicator": 15.4174671,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_718gt4rs_mech_1",
+    "display_name": "Porsche 718 Cayman GT4 RS - Standard",
+    "performance_indicator": 12.4002972,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_718gt4rs_mech_2",
+    "display_name": "Porsche 718 Cayman GT4 RS - Weissach",
+    "performance_indicator": 12.4002972,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_935_mech_1",
+    "display_name": "Porsche 935 - GT2",
+    "performance_indicator": 16.7833214,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_964_mech_1",
+    "display_name": "Porsche 911 Turbo 3.6 (964) - Standard",
+    "performance_indicator": 11.789609,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_964_mech_2",
+    "display_name": "Porsche 911 Turbo 3.6 (964) - X88",
+    "performance_indicator": 11.8475046,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt2rscs_mech_1",
+    "display_name": "Porsche 911 GT2 RS Clubsport Evo (991II) - GT2",
+    "performance_indicator": 17.0973988,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992c_mech_1",
+    "display_name": "Porsche 911 GT3 Cup (992) - ABS TC",
+    "performance_indicator": 16.0055809,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992c_mech_2",
+    "display_name": "Porsche 911 GT3 Cup (992) - ABS",
+    "performance_indicator": 16.0055809,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992c_mech_3",
+    "display_name": "Porsche 911 GT3 Cup (992) - No ABS No TC",
+    "performance_indicator": 16.0055809,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992ren_mech_1",
+    "display_name": "Porsche 911 GT3 R Rennsport (992) - GT3",
+    "performance_indicator": 18.5431824,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_992ren_mech_2",
+    "display_name": "Porsche 911 GT3 R Rennsport (992) - Unrestricted",
+    "performance_indicator": 19.0709858,
+    "property_1": 1,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt3rs_mech_1",
+    "display_name": "Porsche 911 GT3 RS (992) - Clubsport",
+    "performance_indicator": 16.218914,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gt3rs_mech_2",
+    "display_name": "Porsche 911 GT3 RS (992) - Weissach",
+    "performance_indicator": 16.218914,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_r5gt_mech_1",
+    "display_name": "Renault 5 GT Turbo - Standard",
+    "performance_indicator": 8.67343235,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_1",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Zenki",
+    "performance_indicator": 8.51341152,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_2",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Kouki",
+    "performance_indicator": 8.51341152,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_3",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Kouki Black Limited",
+    "performance_indicator": 8.51341152,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_ae86_mech_4",
+    "display_name": "Toyota Sprinter Trueno 1600GT-Apex (AE86) - Anime Tribute",
+    "performance_indicator": 9.82030678,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gr86_mech_1",
+    "display_name": "Toyota GR86 - Standard",
+    "performance_indicator": 9.11496258,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gr86_mech_2",
+    "display_name": "Toyota GR86 - Trueno Edition",
+    "performance_indicator": 9.2073946,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gr86_mech_3",
+    "display_name": "Toyota GR86 - Hakone Edition",
+    "performance_indicator": 9.2073946,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_supramkiv_mech_1",
+    "display_name": "Toyota Supra MKIV - Standard",
+    "performance_indicator": 10.0428162,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_supramkiv_mech_2",
+    "display_name": "Toyota Supra MKIV - Drift",
+    "performance_indicator": 12.7955885,
+    "property_1": 0,
+    "property_2": 2,
+    "property_3": 0
+   },
+   {
+    "name": "preset_gtimk1_mech_1",
+    "display_name": "Volkswagen Golf GTI Mk1 - Standard",
+    "performance_indicator": 7.62999678,
+    "property_1": 0,
+    "property_2": 1,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mk8gti_mech_1",
+    "display_name": "Volkswagen Golf 8 GTI - Clubsport",
+    "performance_indicator": 10.6029663,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   },
+   {
+    "name": "preset_mk8r_mech_1",
+    "display_name": "Volkswagen Golf 8 R - Standard",
+    "performance_indicator": 9.7937746,
+    "property_1": 0,
+    "property_2": 0,
+    "property_3": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="referrer" content="same-origin">
+<title>Crew - ChilledDVS EVO</title>
+<meta name="description" content="A crew of the ChilledDVS AC EVO Eifel free roam server: its members, events, results and crew Rep.">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 2026-12-20 (6.2) crews2 E6: the crew page /evo/crew?id=<crew id>, built from /api/evo-crew?id= ({crew, page}).
+     Every crew text is a text node (overflow-wrap: anywhere; unicode-bidi: isolate). Times show in the viewer's zone
+     with the server time in brackets. A block whose keys are missing stays hidden. The URL carries only the crew id.
+     No police state on this page (D8h). -->
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--dim:#77746d;--line:#2c2c31;--amber:#ffb000;--red:#ff2d4d;--lcd:#2dff8a;--lcdbg:#04120a;--blue:#3d8bff;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--amber);color:#0b0b0d}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1000px;margin:auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;max-width:none}
+.top a{text-decoration:none}
+.back{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.back:hover,.top nav a:hover{color:var(--amber)}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:20px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top nav a{white-space:nowrap}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+main{padding:28px 0 54px}
+.txt{overflow-wrap:anywhere;unicode-bidi:isolate}
+.pre{white-space:pre-line}
+.msg{font:400 13px/1.7 var(--mono);color:var(--muted);margin:24px 0}
+.msg a{color:var(--amber)}
+.hero{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px 26px;align-items:center}
+.emb{width:120px;height:120px;display:grid;place-items:center}
+.emb .plain{width:96px;height:96px;border-radius:18px;border:6px solid}
+.hero h1{font-size:42px;line-height:1.02;letter-spacing:.03em}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.line b{font-size:20px;color:var(--lcd);letter-spacing:.02em}
+.line .tag{font:700 13px/1.3 Bahnschrift,"Arial Narrow",Arial,sans-serif;border:1px solid #45454b;border-radius:3px;padding:0 5px;color:var(--fg);text-transform:none}
+.line .dorm{color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid #45454b;border-radius:999px;padding:1px 10px;font:400 11.5px/1.6 var(--mono);color:#cfccc4}
+.chips li.multi{border-color:var(--amber);color:var(--amber)}
+.facts{margin:8px 0 0;font:400 12px/1.8 var(--mono);color:var(--muted)}
+.facts b{font-weight:700;color:#cfccc4}
+.blk{border-top:1px dashed #45454b;margin-top:26px;padding-top:20px}
+.blk h2{font-size:22px;margin-bottom:10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.blk h2 small{font:400 11px var(--mono);letter-spacing:.06em;text-transform:none;color:var(--muted)}
+.blk p{margin:6px 0}
+.body{font:500 17px/1.55 var(--head);color:#dcd9d1}
+.note{font:400 11.5px/1.7 var(--mono);color:var(--muted)}
+.note a,.list a{color:var(--amber)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list li{background:#141416;border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+.list li b{font-size:17px;line-height:1.25}
+.list li small{display:block;font:400 11.5px/1.6 var(--mono);color:var(--muted)}
+.list .fm{display:inline-block;font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid #6b4f14;color:var(--amber);border-radius:3px;padding:0 5px;margin-right:7px;vertical-align:2px}
+.list .st{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lcd)}
+.list .st.no{color:var(--muted)}
+.mem li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.mem .rk{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.mem .nm{font-size:17px}
+.bars{display:grid;gap:9px;margin:4px 0 0}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:2px 12px;align-items:center}
+.bar span{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#cfccc4}
+.bar i{display:block;height:9px;background:#0d3a22;border-radius:3px;overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--lcd);text-decoration:none}
+.bar b{font:700 14px var(--mono);color:var(--lcd);text-align:right}
+.bar small{grid-column:1/4;font:400 11px/1.5 var(--mono);color:var(--muted)}
+.chart{margin:16px 0 0;background:#0d0e10;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.chart svg{display:block;width:100%;height:120px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.ladder li{border:1px solid #45454b;border-radius:5px;padding:4px 10px;font:400 11.5px/1.5 var(--mono);color:var(--muted)}
+.ladder li.got{border-color:var(--lcd);color:var(--lcd)}
+.ladder li.now{background:var(--lcdbg)}
+.life{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0 0}
+.life div{background:#141416;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.life b{display:block;font:700 20px/1.2 var(--mono);color:var(--fg)}
+.life small{font:400 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:10px;background:var(--amber);color:#0b0b0d;text-decoration:none;border:0;border-radius:6px;padding:9px 16px;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.form{display:grid;gap:8px;max-width:520px;margin:10px 0 0}
+.form label{font:400 12px var(--mono);color:#cfccc4;display:grid;gap:4px}
+.form select{background:#141416;border:1px solid #45454b;border-radius:5px;padding:7px 9px;font:400 13px var(--mono)}
+.ok{color:var(--lcd)}.bad{color:#ff6b80}
+footer{padding:14px 0 18px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.06em;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+footer a{color:var(--amber)}
+@media(max-width:620px){.wrap{padding:0 14px}.top nav{gap:10px;letter-spacing:.06em}.brand{font-size:16px;letter-spacing:.06em}.back span{display:none}
+  .hero{grid-template-columns:1fr}.hero h1{font-size:32px}.mem li{grid-template-columns:1fr}.bar{grid-template-columns:110px minmax(0,1fr) 40px}}
+@media(max-width:520px){.top nav a.nb{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/leaderboards#evo">&larr; <span>Race control</span></a>
+  <a class="brand" href="/leaderboards#evo">Chilled<b>DVS</b> &middot; Crew</a>
+  <nav aria-label="Page"><a class="nb" href="/leaderboards#evo">Career board</a><a href="/evo/map">Live map</a><a href="/evo/guide#crews">Guide</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap" id="main">
+  <p class="msg" id="msg" role="status">Loading the crew&hellip;</p>
+  <section class="hero" id="hero" hidden>
+    <div class="emb" id="emb" aria-hidden="true"></div>
+    <div>
+      <h1 class="txt" id="name"></h1>
+      <p class="line" id="line"></p>
+      <ul class="chips" id="specs" hidden></ul>
+      <p class="facts" id="facts"></p>
+    </div>
+  </section>
+  <section class="blk" id="sAbout" hidden><h2>About</h2><p class="body txt pre" id="about"></p></section>
+  <section class="blk" id="sRules" hidden><h2>House rules</h2><p class="body txt pre" id="rules"></p></section>
+  <section class="blk" id="sMembers" hidden><h2>Members <small id="memN"></small></h2><ul class="list mem" id="members"></ul></section>
+  <section class="blk" id="sNext" hidden><h2>Upcoming <small>open to everyone</small></h2><ul class="list" id="next"></ul>
+    <p class="note"><a href="/leaderboards#events">All events on the calendar &rarr;</a> Check in with the app or on My EVO Career once you are there, and keep the app running: the server sees you at the place only through the app.</p></section>
+  <section class="blk" id="sResults" hidden><h2>Results <small>the latest open events</small></h2><ul class="list" id="results"></ul>
+    <p class="note">Results show counts. A member's name shows only when they chose to show it in their crew settings. Guests are never named.</p></section>
+  <section class="blk" id="sRep" hidden><h2>Reputation <small id="repSub"></small></h2>
+    <div class="bars" id="bars"></div>
+    <div class="chart" id="chart" hidden></div>
+    <ul class="ladder" id="ladder"></ul>
+    <div class="life" id="life"></div>
+    <p class="note">Rep counts the last 30 days and fades after 14. Size does not count: a small crew that shows up beats a big one that does not. <a href="/evo/guide#crews">How crew Rep works &rarr;</a></p></section>
+  <section class="blk" id="sJoin" hidden><h2>Join</h2><p class="body" id="joinHow"></p><ul class="chips" id="joinReqs" hidden></ul>
+    <a class="btn" id="joinBtn" href="/evo/me">Join on My EVO Career</a></section>
+  <section class="blk" id="sReport" hidden><h2>Report</h2>
+    <p class="note">Something wrong with this crew's name, emblem, texts or events? Reports go to the server team only. Nothing is hidden automatically.</p>
+    <button type="button" class="btn ghost" id="repOpen">Report this crew</button>
+    <p class="note" id="repMsg" role="status" hidden></p>
+    <div class="form" id="repForm" hidden>
+      <label>What is wrong<select id="repWhy"></select></label>
+      <label id="repEvL" hidden>Which event<select id="repEv"></select></label>
+      <div><button type="button" class="btn" id="repSend">Send the report</button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>ChilledDVS &middot; EVO crews on the Eifel free roam server</span><span><a href="/evo/me">My EVO Career</a> &middot; <a href="/evo/map">Live map</a> &middot; <a href="https://discord.gg/qbJjDrnttW" target="_blank" rel="noopener noreferrer">Discord &nearr;</a></span></div></footer>
+<script src="/evo-crew-emblem-v1.js"></script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function num(v){return Math.floor(Number(v)||0).toLocaleString('en-GB');}
+function int(v,lo,hi){v=Math.floor(Number(v));return isFinite(v)?Math.max(lo,Math.min(hi,v)):lo;}
+function str(v,n){return typeof v==='string'?v.slice(0,n):'';}
+var RANKS=['Trial','Member','Recruiter','Officer','Leader','Founder'],
+    TIERS=[['Known',100],['Respected',200],['Renowned',300],['Elite',400],['Legendary',500]],
+    SPECS={street:'Street racing',drift:'Drift',touge:'Touge',motorsport:'Motorsport',meets:'Car culture & meets',tuning:'Tuning & builds',cruise:'Exploration & cruising'},
+    TONES={casual:'Casual',competitive:'Competitive',newcomers:'Newcomers welcome'},
+    LANGS={en:'English',de:'German',nl:'Dutch',fr:'French',it:'Italian',es:'Spanish',pt:'Portuguese',pl:'Polish',cs:'Czech',sk:'Slovak',hu:'Hungarian',
+      ro:'Romanian',sv:'Swedish',da:'Danish',no:'Norwegian',fi:'Finnish',tr:'Turkish',ru:'Russian',uk:'Ukrainian',el:'Greek',ja:'Japanese',zh:'Chinese',ko:'Korean'},
+    FMT={meet:'Meet',drift:'Drift session',cruise:'Cruise',race:'Race',record:'Record',counter:'Crew challenge',goal:'Goal',vs:'Match'},
+    STATES={held:'held',not_held:'not held',done:'done',failed:'not done',won:'won',lost:'lost',draw:'draw',walkover:'walkover',lapsed:'lapsed'},
+    PARTS=[['ev','Events held','Open and joint events the crew held: worth more when guests from outside the crew came.'],
+      ['pr','Presence','Guests welcomed at the crew\u2019s events, and members visiting other crews\u2019 events.'],
+      ['pt','Participation','How many members did something with the crew in the last 14 days.'],
+      ['ch','Challenges','Crew challenges, goals and records completed.'],
+      ['cp','Competition','Results of matches against other crews.'],
+      ['co','Collaborations','Events run together with other crews.']],
+    REASONS=[['name','Its name'],['emblem','Its emblem'],['text','Its description or house rules'],['event','An event'],['cheating','Cheating'],['other','Something else']];
+var ID=(function(){var v='';try{v=new URLSearchParams(location.search).get('id')||'';}catch(e){}return /^[0-9a-f]{10}$/.test(v)?v:'';})();
+var CREW=null,EVENTS=[],busy=false;
+
+function fail(text){
+  var m=$('msg');m.textContent=text+' ';var a=el('a','','Crews on the career board \u2192');a.href='/leaderboards#evo';m.append(a);m.hidden=false;
+}
+function when(x){   // the viewer's own time, the server time in brackets
+  var t=Number(x&&x.t),hm=/ (\d{2}:\d{2})/.exec(str(x&&x.start,19));
+  if(t>0){var d=new Date(t*1000);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+
+    d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(hm?' (server '+hm[1]+')':'');}
+  return str(x&&x.start,16)+(hm?' server time':'');
+}
+function day(x){var t=Number(x&&x.t);if(t>0)return new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});return str(x&&x.start,10);}
+function mins(m){m=int(m,0,20160);return m>=1440&&m%1440===0?(m/1440)+(m===1440?' day':' days'):(m>=120&&m%60===0?(m/60)+' h':m+' min');}
+function tierName(t){t=int(t,0,5);return t?TIERS[t-1][0]:'';}
+function show(id,on){$(id).hidden=!on;return on;}
+
+function rulesFrom(rv){
+  if(!rv||typeof rv!=='object')return;
+  if(Array.isArray(rv.specs))rv.specs.forEach(function(s){if(Array.isArray(s)&&typeof s[0]==='string'&&typeof s[1]==='string')SPECS[s[0]]=s[1].slice(0,40);});
+  if(Array.isArray(rv.tiers)&&rv.tiers.length===5&&rv.tiers.every(function(t){return Array.isArray(t)&&typeof t[0]==='string'&&isFinite(t[1]);}))
+    TIERS=rv.tiers.map(function(t){return [t[0].slice(0,16),Math.floor(+t[1])];});
+}
+
+function hero(cr,v){
+  var box=$('emb'),look=v&&v.emblem&&typeof v.emblem==='object'?v.emblem:null;box.textContent='';
+  if(look&&typeof window.crewEmblemSVG==='function'){try{box.append(window.crewEmblemSVG(look,str(cr.tag,4),120));}catch(e){}}
+  if(!box.firstChild&&look&&typeof window.crewColour==='function'){var p=el('span','plain');p.style.background=window.crewColour(look.c1)||'#2b313b';
+    p.style.borderColor=window.crewColour(look.c2)||'#aeb7c2';box.append(p);}
+  box.hidden=!box.firstChild;
+  $('name').textContent=cr.name;
+  var line=$('line');line.textContent='';
+  if(cr.tag){var chip=null;
+    if(look&&typeof window.crewChip==='function'){try{chip=window.crewChip(str(cr.tag,4),look.c1,look.c2,v.tier);}catch(e){chip=null;}}
+    line.append(chip||el('span','tag txt','['+str(cr.tag,4)+']'));}
+  if(v){
+    var tn=tierName(v.tier);if(tn)line.append(el('span','',tn));
+    if(isFinite(v.rep)){var r=el('span','');r.append(el('b','',num(v.rep)),' Rep');line.append(r);}
+    if(int(v.pos,0,999)>0)line.append(el('span','','#'+int(v.pos,0,999)+' in the ranking'));
+    if(v.state==='dormant')line.append(el('span','dorm','Dormant'+(v.dormant_since?' since '+str(v.dormant_since,10):'')));
+    else if(v.state==='forming')line.append(el('span','','Forming'));
+    else if(v.state==='active')line.append(el('span','','Active'));
+  }
+  var sp=$('specs');sp.textContent='';
+  var specs=v&&Array.isArray(v.specs)?v.specs.filter(function(s){return SPECS[s];}).slice(0,3):[];
+  specs.forEach(function(s){sp.append(el('li','',SPECS[s]));});
+  if(specs.length>=2)sp.append(el('li','multi','Multi'));
+  sp.hidden=!specs.length;
+  var f=$('facts');f.textContent='';
+  function fact(k,val){if(!val)return;if(f.firstChild)f.append(' \u00b7 ');f.append(k+' ');var b=el('b','txt',val);f.append(b);}
+  fact('Founded',str(cr.founded,10));
+  if(v){fact('Focus',str(v.focus,24));
+    fact('Speaks',(Array.isArray(v.langs)?v.langs:[]).filter(function(l){return LANGS[l];}).slice(0,3).map(function(l){return LANGS[l];}).join(', '));
+    fact('Style',TONES[v.tone]||'');fact('Formerly',str(v.formerly,24));}
+  show('hero',true);
+}
+function about(v){var t=v&&typeof v.desc==='string'?v.desc:'';$('about').textContent=t;show('sAbout',!!t);}
+function houseRules(pg){var t=typeof pg.rules==='string'?pg.rules:'';$('rules').textContent=t;show('sRules',!!t);}
+function members(cr,v){
+  var ul=$('members');ul.textContent='';
+  var rows=v&&Array.isArray(v.ranks)?v.ranks.filter(function(r){return Array.isArray(r)&&typeof r[0]==='string'&&r[0];}):null,
+      titles=v&&v.titles&&typeof v.titles==='object'?v.titles:{},shown=0,size=int(cr.size,0,999);
+  function add(rank,names){if(!names.length)return;var li=el('li'),nm=el('span','nm txt',names.join(', '));li.append(el('span','rk txt',rank),nm);ul.append(li);shown+=names.length;}
+  if(rows){
+    for(var k=5;k>=0;k--){
+      var title=k===5?(str(titles.founder,16)||RANKS[5]):(k===4?(str(titles.leader,16)||RANKS[4]):RANKS[k]);
+      add(title,rows.filter(function(r){return int(r[1],0,5)===k;}).map(function(r){return str(r[0],40);}));
+    }
+  }else if(Array.isArray(cr.members)){
+    var lead=str(cr.leader,40),all=cr.members.filter(function(n){return typeof n==='string'&&n;}).map(function(n){return n.slice(0,40);});
+    add('Leader',all.filter(function(n){return n===lead;}));add('Members',all.filter(function(n){return n!==lead;}));
+  }
+  var more=Math.max(0,size-shown);
+  if(more){var li=el('li');li.append(el('span','rk','More'),el('span','nm','+'+more+' who keep their name off public pages'));ul.append(li);}
+  $('memN').textContent=size?num(size)+' of '+num(cr.max||8)+' drivers':'';
+  show('sMembers',!!ul.firstChild);
+}
+function upcoming(v){
+  var ul=$('next');ul.textContent='';
+  if(!v||!Array.isArray(v.next)){show('sNext',false);return;}
+  v.next.slice(0,3).forEach(function(x){if(!x||typeof x!=='object')return;
+    var li=el('li'),b=el('b','txt',str(x.title,40)||FMT[x.fmt]||'Event'),sm=el('small','',when(x)+' \u00b7 '+mins(x.mins));
+    li.append(el('span','fm',FMT[x.fmt]||'Event'),b,sm);
+    if(/^[0-9a-f]{10}$/.test(str(x.id,10))){var a=el('a','','On the calendar');a.href='/leaderboards#ev-'+x.id;sm.append(' \u00b7 ',a);}
+    ul.append(li);});
+  if(!ul.firstChild)ul.append(el('li','','Nothing on the calendar right now.'));
+  show('sNext',true);
+}
+function results(pg){
+  var ul=$('results');ul.textContent='';
+  if(!Array.isArray(pg.acts)){show('sResults',false);return;}
+  pg.acts.slice(0,20).forEach(function(x){if(!x||typeof x!=='object')return;
+    var st=STATES[x.state]||'',li=el('li'),sm=el('small'),att=int(x.att,0,999),g=int(x.guests,0,999),c=int(x.crews,0,99),
+        names=(Array.isArray(x.names)?x.names:[]).filter(function(n){return typeof n==='string'&&n;}).slice(0,20),more=int(x.more,0,999);
+    li.append(el('span','fm',FMT[x.fmt]||'Event'),el('b','txt',str(x.title,40)||FMT[x.fmt]||'Event'),' ');
+    if(st)li.append(el('span','st'+(st==='held'||st==='done'||st==='won'?'':' no'),st));
+    sm.append(day(x)+' \u00b7 '+num(att)+' came'+(g?' \u00b7 '+num(g)+' guest'+(g===1?'':'s'):'')+(c?' from '+num(c)+' other crew'+(c===1?'':'s'):''));
+    if(names.length){sm.append(' \u00b7 ');sm.append(el('span','txt',names.join(', ')+(more?' and '+num(more)+' more':'')));}
+    li.append(sm);ul.append(li);});
+  if(!ul.firstChild)ul.append(el('li','','No results yet.'));
+  show('sResults',true);
+}
+function chart(days){
+  var box=$('chart');box.textContent='';
+  var d=(Array.isArray(days)?days:[]).map(function(v){return int(v,0,600);}).slice(-60);
+  if(d.length<2){box.hidden=true;return;}
+  var NS='http://www.w3.org/2000/svg',top=Math.max(100,Math.ceil(Math.max.apply(null,d)/100)*100),w=600,h=120;
+  var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('role','img');svg.setAttribute('aria-label','Rep over the last '+d.length+' days, from '+d[0]+' to '+d[d.length-1]);
+  for(var g=100;g<top;g+=100){var ln=document.createElementNS(NS,'line');ln.setAttribute('x1',0);ln.setAttribute('x2',w);
+    ln.setAttribute('y1',h-g/top*h);ln.setAttribute('y2',h-g/top*h);ln.setAttribute('stroke','rgba(255,255,255,.08)');svg.append(ln);}
+  var pts=d.map(function(v,i){return (i/(d.length-1)*w).toFixed(1)+','+(h-2-v/top*(h-4)).toFixed(1);}).join(' ');
+  var pl=document.createElementNS(NS,'polyline');pl.setAttribute('points',pts);pl.setAttribute('fill','none');pl.setAttribute('stroke','#2dff8a');
+  pl.setAttribute('stroke-width','2');pl.setAttribute('vector-effect','non-scaling-stroke');svg.append(pl);
+  box.append(svg,el('p','note','Rep at the end of each of the last '+d.length+' days: '+d[0]+' then '+d[d.length-1]+' (scale 0 to '+top+').'));
+  box.hidden=false;
+}
+function rep(v,pg){
+  if(!v||!v.parts||typeof v.parts!=='object'){show('sRep',false);return;}
+  var bars=$('bars');bars.textContent='';
+  PARTS.forEach(function(q){var pc=int(v.parts[q[0]],0,100),row=el('div','bar'),bar=el('i'),fill=el('u');
+    fill.style.width=pc+'%';bar.append(fill);bar.setAttribute('role','img');bar.setAttribute('aria-label',q[1]+': '+pc+' of 100');
+    row.append(el('span','',q[1]),bar,el('b','',String(pc)),el('small','',q[2]));bars.append(row);});
+  $('repSub').textContent=isFinite(v.rep)?num(v.rep)+' of 600':'';
+  chart(pg.rep_days);
+  var lad=$('ladder');lad.textContent='';var tier=int(v.tier,0,5),r=int(v.rep,0,600);
+  TIERS.forEach(function(t,i){var li=el('li',(tier>i?'got':'')+(tier===i+1?' now':''),t[0]+' \u00b7 '+t[1]);
+    if(tier===i&&r<t[1])li.append(' \u00b7 '+num(t[1]-r)+' to go');lad.append(li);});
+  var life=$('life');life.textContent='';var L=v.life&&typeof v.life==='object'?v.life:null;
+  if(L){var vs=Array.isArray(L.vs)?L.vs:[0,0,0];
+    [['Events held',num(L.held)],['Guests welcomed',num(L.guests)],['Crews visited',num(L.crews)],['Joint events',num(L.joint)],
+     ['Matches won, drawn, lost',num(vs[0])+' \u00b7 '+num(vs[1])+' \u00b7 '+num(vs[2])],
+     ['Best Rep'+(L.best_rep&&/^\d{4}-\d\d-\d\d/.test(str(L.best_at,10))?' \u00b7 '+new Date(str(L.best_at,10)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''),
+      L.best_rep?num(L.best_rep):'\u2013'],
+     ['Peak tier',tierName(L.peak)||'\u2013'],['Crew of the Month',int(L.cotm,0,999)?num(L.cotm)+' time'+(int(L.cotm,0,999)===1?'':'s'):'not yet']]
+    .forEach(function(x){var d=el('div');d.append(el('b','',x[1]),el('small','',x[0]));life.append(d);});}
+  life.hidden=!L;
+  show('sRep',true);
+}
+function join(cr,v){
+  var how=[],mode=cr.mode,review=!!(v&&v.review),size=int(cr.size,0,999),max=int(cr.max,0,999)||8,reqs=$('joinReqs');
+  reqs.textContent='';
+  if(mode==='invite')how.push('Invite only: a member who may invite sends you an invite, and you accept it on My EVO Career or in the app.');
+  else if(mode==='test'){how.push('Pass the entry test to join'+(review?', then a member who reviews applications answers yours':'')+'.');
+    var rq=(Array.isArray(cr.reqs)?cr.reqs:[]).filter(function(q){return q&&typeof q.text==='string'&&q.text;});
+    if(rq.length>1)how.push(cr.gate==='any'?'Any one of these:':'All of these:');
+    rq.slice(0,3).forEach(function(q){reqs.append(el('li','txt',q.text.slice(0,80)+(q.type==='time'?(q.bench?' (now '+str(String(q.bench),16)+')':' (any finish for now)'):'')));});}
+  else how.push(review?'Anyone can apply: a member who reviews applications answers yours.':'Anyone can join.');
+  if(v&&Array.isArray(v.ranks))how.push('New members start as Trial for a few days.');
+  if(size>=max)how.push('The crew is full right now: '+num(size)+' of '+num(max)+' drivers.');
+  how.push('You can be in one crew at a time.');
+  $('joinHow').textContent=how.join(' ');reqs.hidden=!reqs.firstChild;
+  var b=$('joinBtn');b.href='/evo/me#crew='+ID;
+  b.textContent=mode==='invite'?'Open My EVO Career':(review?'Apply on My EVO Career':'Join on My EVO Career');
+  show('sJoin',v?v.state!=='closed':true);
+}
+function report(cr,v,pg){
+  if(!v){show('sReport',false);return;}
+  EVENTS=[];var seen={};
+  (Array.isArray(v.next)?v.next:[]).concat(Array.isArray(pg.acts)?pg.acts:[]).forEach(function(x){
+    if(x&&/^[0-9a-f]{10}$/.test(str(x.id,10))&&!seen[x.id]){seen[x.id]=1;EVENTS.push([x.id,(str(x.title,40)||FMT[x.fmt]||'Event')+' \u00b7 '+day(x)]);}});
+  var why=$('repWhy');why.textContent='';
+  REASONS.forEach(function(r){var o=el('option','',r[1]);o.value=r[0];if(r[0]==='event'&&!EVENTS.length)o.disabled=true;why.append(o);});
+  var ev=$('repEv');ev.textContent='';EVENTS.forEach(function(x){var o=el('option','',x[1]);o.value=x[0];ev.append(o);});
+  show('sReport',true);
+}
+function say(text,bad){var m=$('repMsg');m.textContent='';m.className='note'+(bad?' bad':' ok');
+  if(text&&typeof text==='object'){m.append(text);}else m.textContent=text;m.hidden=!text;}
+$('repWhy').addEventListener('change',function(){$('repEvL').hidden=$('repWhy').value!=='event';});
+$('repOpen').addEventListener('click',function(){
+  if(busy)return;busy=true;say('Checking that you are signed in\u2026');
+  fetch('/api/evo-me',{credentials:'same-origin',cache:'no-store'}).then(function(r){
+    return r.json().catch(function(){return {};}).then(function(j){j._status=r.status;return j;});
+  }).then(function(j){busy=false;
+    if(j._status===401||j.signed_in===false){var s=el('span','','Sign in to report a crew: ');var a=el('a','','sign in through Steam');a.href='/evo/login';s.append(a,'.');say(s,true);return;}
+    if(j._status!==200){say('My EVO Career is not available right now. Try again in a minute.',true);return;}
+    if(!j.known){say('You need an EVO career to report a crew: finish any free-roam route on the Eifel server first.',true);return;}
+    say('');$('repOpen').hidden=true;$('repForm').hidden=false;$('repEvL').hidden=$('repWhy').value!=='event';
+  }).catch(function(){busy=false;say('No connection. Try again.',true);});
+});
+$('repSend').addEventListener('click',function(){
+  if(busy)return;
+  var why=$('repWhy').value,p={crew:ID,why:why};
+  if(why==='event'){if(!$('repEv').value){say('Pick the event.',true);return;}p.ch=$('repEv').value;}
+  busy=true;$('repSend').disabled=true;say('Sending\u2026');
+  fetch('/api/evo-action',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-SDC-Action':'1'},
+    body:JSON.stringify({action:'crew_report',params:p})})
+  .then(function(r){return r.json().catch(function(){return {ok:false,error:'unavailable'};});})
+  .then(function(j){busy=false;$('repSend').disabled=false;
+    if(!j.ok){say(typeof j.error==='string'&&j.error?j.error.slice(0,200):'That did not work.',true);return;}
+    $('repForm').hidden=true;say('Sent. The career server checks it within a few seconds; the answer shows under Your last actions on My EVO Career.');})
+  .catch(function(){busy=false;$('repSend').disabled=false;say('No connection. Try again.',true);});
+});
+
+function draw(j){
+  var cr=j&&j.crew;
+  if(!cr||typeof cr!=='object'||typeof cr.name!=='string'||!cr.name){fail('This crew does not exist, or it has closed.');return;}
+  var v=cr.v2&&typeof cr.v2==='object'?cr.v2:null,pg=j.page&&typeof j.page==='object'?j.page:{};
+  CREW=cr;rulesFrom(j.rules_v2);
+  document.title=cr.name+' - ChilledDVS EVO crew';
+  $('msg').hidden=true;
+  hero(cr,v);about(v);houseRules(pg);members(cr,v);upcoming(v);results(pg);rep(v,pg);join(cr,v);report(cr,v,pg);
+}
+if(!ID){fail('No crew picked.');return;}
+fetch('/api/evo-crew?id='+ID,{credentials:'omit'}).then(function(r){
+  if(r.status===404)throw 'gone';if(!r.ok)throw 'bad';return r.json();
+}).then(draw).catch(function(e){fail(e==='gone'?'This crew does not exist, or it has closed.':'The crew page is not available right now. Try again in a minute.');});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<title>Race control - ChilledDVS leaderboards for Assetto Corsa and AC EVO</title>
+<meta name="description" content="Race control at ChilledDVS: lap records, drift and overtake scores combined per track across 30 Assetto Corsa servers, the AC EVO boards, the hall of fame and every driver's file.">
+<link rel="canonical" href="https://chilleddvs.com/leaderboards">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Race control - ChilledDVS leaderboards">
+<meta property="og:description" content="Lap records, drift and overtake scores per track across 30 Assetto Corsa servers, plus AC EVO and the hall of fame.">
+<meta property="og:url" content="https://chilleddvs.com/leaderboards">
+<meta property="og:image" content="https://chilleddvs.com/og-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Garage world: race control, the timing room above the workshop. Trophy shelf, key board with a tag per track,
+   wall monitors with the timing screens, camera tickets, and a paper file per driver. */
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--dim:#77746d;--line:#2c2c31;--amber:#ffb000;--red:#ff2d4d;--lcd:#2dff8a;--lcdbg:#04120a;
+  --paper:#f3efe2;--ink:#17150f;--ink2:#5a5546;--stamp:#b3121f;--mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--amber);color:#0b0b0d}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px}
+.top a{text-decoration:none}
+.back{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.back:hover,.top nav a:hover{color:var(--amber)}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:20px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top nav a{white-space:nowrap}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+
+/* hero */
+.hero{padding-top:54px;padding-bottom:10px}
+.kick{font:700 12px var(--mono);letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+h1{font-size:clamp(56px,11vw,168px);line-height:.8;margin-top:10px;color:rgba(233,230,223,.95);
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 46px,rgba(0,0,0,.35) 46px 49px);mask-image:repeating-linear-gradient(90deg,#000 0 46px,rgba(0,0,0,.35) 46px 49px)}
+h1 b{color:var(--amber)}
+.lede{max-width:640px;margin:20px 0 0;color:#cfccc4;font-size:19px}
+.lcds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.lcd{border-radius:6px;padding:12px 16px 10px;background:var(--lcdbg);box-shadow:inset 0 0 0 1px #0d3a22,inset 0 0 26px rgba(45,255,138,.07),0 4px 0 #000}
+.lcd b{display:block;font:700 clamp(26px,3.4vw,40px)/1.1 var(--mono);color:var(--lcd);text-shadow:0 0 10px rgba(45,255,138,.55)}
+.lcd span{font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6f9a80}
+
+/* section titles */
+section{padding:70px 0 10px;scroll-margin-top:60px}
+.tagline{font:700 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--amber);border-left:4px solid var(--red);padding:3px 0 2px 10px}
+h2{font-size:clamp(40px,6vw,92px);line-height:.85;margin-top:12px;color:rgba(233,230,223,.92);
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 46px,rgba(0,0,0,.35) 46px 49px);mask-image:repeating-linear-gradient(90deg,#000 0 46px,rgba(0,0,0,.35) 46px 49px)}
+h2 em{font-style:normal;color:var(--amber)}
+.sticky{display:inline-block;max-width:540px;margin:18px 0 0;padding:12px 16px 13px;background:#ffe36e;color:#2a2400;font:15px/1.45 'Segoe Print','Ink Free','Bradley Hand',cursive;transform:rotate(-.7deg);box-shadow:0 10px 16px -8px rgba(0,0,0,.6)}
+
+/* trophy shelf */
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;padding:0 14px}
+.plq{position:relative;min-width:0;border-radius:4px;padding:16px 18px 18px;color:#1c1404;
+  background:radial-gradient(circle at 10px 10px,#5a4310 0 2.5px,rgba(0,0,0,0) 3.5px),radial-gradient(circle at calc(100% - 10px) 10px,#5a4310 0 2.5px,rgba(0,0,0,0) 3.5px),linear-gradient(160deg,#e3c06a,#9a7626 58%,#cfa84e);
+  box-shadow:inset 0 1px 0 #f6e1a3,inset 0 -2px 0 #6b4f14,0 10px 14px -8px #000}
+.plq small{display:block;font:700 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;padding:0 12px}
+.plq button{all:unset;display:block;cursor:pointer;font:700 28px/1 var(--head);text-transform:uppercase;margin-top:10px;overflow-wrap:anywhere}
+.plq button:hover{text-decoration:underline}
+.plq button:focus-visible{outline:2px solid #1c1404;outline-offset:2px}
+.plq p{margin:8px 0 0;font:400 12px/1.5 var(--mono)}
+.plq p b{font-size:17px}
+.plank{height:18px;margin-top:0;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,rgba(0,0,0,0) 2px 90px),linear-gradient(180deg,#8a6238,#5b3d20);box-shadow:inset 0 2px 0 #a67a49,0 16px 22px -6px #000}
+
+/* switches */
+.sw{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:7px;background:#0b0b0d;box-shadow:inset 0 0 0 1px #2c2c31}
+.sw button{border:0;cursor:pointer;border-radius:4px;padding:9px 16px 7px;background:linear-gradient(180deg,#3a3a40,#1c1c1f);color:#b9b6ae;font:700 15px var(--head);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 1px 0 #55555c,0 3px 0 #000}
+.sw button::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:#45454b;vertical-align:2px}
+.sw button.on{background:linear-gradient(180deg,#ffc640,#e09a00);color:#0b0b0d;box-shadow:inset 0 1px 0 #ffe29a,0 3px 0 #000}
+.sw button.on::before{background:#0b0b0d}
+
+/* name plates (top five) */
+.plates{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+.np{position:relative;min-width:0;border-radius:6px;padding:16px 16px 14px;
+  background:radial-gradient(circle at 12px 12px,#8a8a92 0 3px,rgba(0,0,0,0) 4px),radial-gradient(circle at calc(100% - 12px) 12px,#8a8a92 0 3px,rgba(0,0,0,0) 4px),linear-gradient(170deg,#232327,#141416 60%);
+  box-shadow:inset 0 1px 0 #3a3a40,inset 0 -1px 0 #000,0 10px 18px -10px #000;border-top:5px solid #45454b}
+.np.r1{border-top-color:#ffb000}.np.r2{border-top-color:#cfd3dc}.np.r3{border-top-color:#c9773a}
+.np .no{font:700 12px var(--mono);letter-spacing:.14em;color:var(--muted);padding-left:14px}
+.np button{all:unset;display:block;cursor:pointer;margin-top:10px;font:700 24px/1 var(--head);text-transform:uppercase;overflow-wrap:anywhere}
+.np button:hover{color:var(--amber)}
+.np button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.np p{margin:8px 0 0;font:400 11.5px/1.6 var(--mono);color:var(--muted)}
+.np p b{color:var(--lcd)}
+
+/* key board: one tag per track */
+.keys{display:flex;flex-wrap:wrap;gap:10px 10px;margin-top:30px;padding:16px 16px 18px;border-radius:6px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,rgba(0,0,0,0) 2px 90px),linear-gradient(180deg,#6f4e2b,#51371d);box-shadow:inset 0 2px 0 #8f6a3f,inset 0 -3px 0 #2e1f0f,0 16px 22px -10px #000}
+.key{position:relative;border:0;cursor:pointer;border-radius:3px 12px 12px 3px;padding:8px 14px 6px 26px;background:var(--paper);color:var(--ink);font:700 16px var(--head);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 0 rgba(0,0,0,.55)}
+.key::before{content:"";position:absolute;left:8px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#3a2815;box-shadow:inset 0 1px 2px #000}
+.key:nth-child(3n){transform:rotate(-1.2deg)}.key:nth-child(4n+1){transform:rotate(1deg)}
+.key small{font:700 10px var(--mono);color:var(--ink2);margin-left:6px}
+.key.nodata{background:#b9b3a0;color:#4a463a}
+.key:hover{background:#fff8dc}
+.key.on{background:var(--amber);color:#0b0b0d;transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.55)}
+.key.on small{color:#3a2c00}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}
+
+/* wall monitor */
+.mon{margin-top:18px;border-radius:12px;padding:14px 14px 30px;background:#0b0b0d;position:relative;box-shadow:inset 0 0 0 2px #2c2c31,0 0 0 8px #18181b,0 0 0 9px #000,0 34px 40px -22px #000}
+.mon::after{content:"CDVS \00B7 TIMING";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 9px var(--mono);letter-spacing:.3em;color:#45454b}
+.screen{border-radius:4px;background:#04080a;box-shadow:inset 0 0 0 1px #0d3a22,inset 0 0 70px rgba(45,255,138,.04);overflow:hidden}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding:12px 16px 10px;border-bottom:1px solid rgba(45,255,138,.2)}
+.shead b{font:700 26px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.shead span{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6f9a80}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(45,255,138,.12)}
+.tools[hidden]{display:none}
+.cat{border:0;cursor:pointer;border-radius:2px;padding:5px 9px 4px;background:#0c1a12;color:#8fc4a6;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 1px #0d3a22}
+.cat.on{background:var(--lcd);color:#04120a}
+.tools select,.tools input{border:0;border-radius:2px;padding:6px 9px 5px;background:#0c1a12;color:#cfeedd;font:400 12px var(--mono);box-shadow:inset 0 0 0 1px #0d3a22;min-width:0}
+.tools input{flex:1 1 200px}
+.tools input::placeholder{color:#4f8a6a}
+.tools .cnt{font:400 11px var(--mono);color:var(--amber)}
+.tools .grow{flex:1 1 0}
+.rows{max-height:640px;overflow:auto;scrollbar-color:#0d3a22 #04080a}
+.row{display:grid;grid-template-columns:52px minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr) minmax(96px,auto);gap:12px;align-items:center;padding:7px 16px;border-bottom:1px solid rgba(45,255,138,.08);font:400 12.5px/1.35 var(--mono);color:#a9cdb9}
+.row.hd{position:sticky;top:0;z-index:1;background:#07100b;color:#4f8a6a;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding-block:6px}
+.row .p{font-weight:700;color:#6f9a80}
+.row.t3 .p{color:var(--amber)}
+.row .d{min-width:0}
+.row .d button{all:unset;cursor:pointer;font:700 18px/1.1 var(--head);letter-spacing:.03em;text-transform:uppercase;color:#e9e6df;overflow-wrap:anywhere}
+.row .d button:hover{color:var(--amber)}
+.row .d button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.row .d i{font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#4f8a6a;border:1px solid #0d3a22;border-radius:2px;padding:0 4px;margin-left:8px;vertical-align:2px}
+.row .c,.row .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .c u{text-decoration:none;color:#04120a;background:#6f9a80;border-radius:2px;padding:0 4px;margin-right:7px;font-size:9.5px;font-weight:700;letter-spacing:.06em}
+.row .s{color:#6f9a80}
+.row .t{text-align:right;font-weight:700;font-size:15px;color:var(--lcd);text-shadow:0 0 8px rgba(45,255,138,.4);white-space:nowrap}
+.row .t small{display:block;font-weight:400;font-size:10.5px;color:#6f9a80;text-shadow:none}
+.row.p1 .t{color:#d58bff;text-shadow:0 0 8px rgba(213,139,255,.5)}
+.row.hit{background:rgba(255,176,0,.14);box-shadow:inset 4px 0 0 var(--amber)}
+.sec{padding:9px 16px 7px;background:#07100b;border-bottom:1px solid rgba(45,255,138,.2);font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.msg{margin:0;padding:34px 16px;text-align:center;font:400 13px var(--mono);color:#6f9a80}
+.msg a{color:var(--amber)}
+.msg.sm{padding:12px 16px}
+/* 2026-12-16 EVO Career: contract tag, badge count, a second line under a row's main text (.ph: phones only) */
+.row .d i.tg{margin:0 8px 0 0;color:var(--amber);border-color:#6b4f14;white-space:nowrap}
+.row .d i.bd{color:var(--amber);border-color:#6b4f14;white-space:nowrap}
+/* 2026-12-16 EVO Career part 4: story chapter, medal count and sponsor chips on a driver row */
+.row .d i.ch{color:#cfccc4;border-color:#45454b;white-space:nowrap}
+.row .d i.md{color:#e8c46a;border-color:#6b4f14;white-space:nowrap}
+.row .d i.sp{color:#9ad1ff;border-color:#1d3e5a;white-space:nowrap}
+.row .d i.bd,.row .d i.ch,.row .d i.md,.row .d i.sp{display:inline-block}   /* a row of chips may wrap between chips on phones */
+/* 2026-12-17 EVO Career crews: the crew tag next to a driver's name */
+.row .d i.cw{display:inline-block;color:#ff8a9c;border-color:#5a1d2a;white-space:nowrap}
+.msg.sm a{color:var(--amber)}
+.row .d small{display:block;margin-top:3px;font:400 11px/1.4 var(--mono);color:#6f9a80;overflow-wrap:anywhere}
+.row .d small.ph{display:none}
+/* 6.1 (2026-12-20): the achievements, one collapsible line per badge group (110 badges) */
+details.achg>summary{cursor:pointer;list-style:none}
+details.achg>summary::-webkit-details-marker{display:none}
+details.achg>summary .p::before{content:"+";color:var(--amber)}
+details.achg[open]>summary .p::before{content:"\2212"}
+details.achg>summary .d{font-weight:700;color:#e9e6df;letter-spacing:.04em;text-transform:uppercase}
+details.achg>summary:hover .d,details.achg>summary:focus-visible .d{color:var(--amber)}
+details.achg>summary:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+details.achg[open]>summary{background:rgba(45,255,138,.04)}
+.more{display:block;width:100%;border:0;cursor:pointer;padding:12px;background:#07100b;color:var(--amber);font:700 11px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+
+/* track files: the filing cabinet */
+.cab{margin-top:30px;border-radius:6px;padding:10px;background:linear-gradient(170deg,#2a2a2f,#17171a);box-shadow:inset 0 1px 0 #3a3a40,0 20px 30px -16px #000}
+.tf{border-radius:3px;background:linear-gradient(180deg,#3a3a40,#26262a);box-shadow:inset 0 1px 0 #55555c,inset 0 -2px 0 #111}
+.tf + .tf{margin-top:8px}
+.tf summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;cursor:pointer;list-style:none;padding:14px 18px 12px}
+.tf summary::-webkit-details-marker{display:none}
+.tf summary b{flex:0 1 auto;background:var(--paper);color:var(--ink);font:700 20px/1 var(--head);letter-spacing:.06em;padding:7px 12px 5px;border-radius:2px;box-shadow:0 0 0 2px #111}
+.tf summary span{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#b9b6ae}
+.tf summary::after{content:"";margin-left:auto;width:74px;height:12px;border-radius:6px;background:linear-gradient(180deg,#d6d6dc,#77777f);box-shadow:0 3px 0 #111}
+.tf[open] summary::after{background:linear-gradient(180deg,#ffc640,#e09a00)}
+.tfb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;margin:0 10px 10px;padding:20px 22px;background:var(--paper);color:var(--ink)}
+.tfb img{width:100%;height:auto;background:#17150f;padding:14px;border-radius:2px}
+.tfb p{margin:0 0 12px;font-size:17px;line-height:1.5}
+.tfb dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.tfb dl div{border:2px solid var(--ink);padding:6px 10px 4px}
+.tfb dt{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.tfb dd{margin:0;font:700 16px var(--mono)}
+.tfb .cn{font:400 12px/1.7 var(--mono);color:var(--ink2)}
+.tfb .cn b{color:var(--stamp);letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+@media(max-width:760px){.tfb{grid-template-columns:1fr;padding:16px}.tf summary::after{display:none}}
+
+/* camera tickets */
+.tix{display:flex;gap:16px;margin-top:30px;padding:8px 4px 22px;overflow-x:auto;scrollbar-color:#45454b #0c0c0d}
+.tk{flex:0 0 210px;padding:14px 14px 12px;background:#f6e7a1;color:var(--ink);box-shadow:0 12px 18px -8px rgba(0,0,0,.7)}
+.tk:nth-child(odd){transform:rotate(-.8deg)}.tk:nth-child(even){transform:rotate(.7deg)}
+.tk small{display:block;font:700 9.5px var(--mono);letter-spacing:.18em;color:var(--stamp);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.tk b{display:block;margin-top:8px;font:700 22px/1.05 var(--head);text-transform:uppercase;overflow-wrap:anywhere}
+.tk span{display:block;margin-top:6px;font:400 11px/1.45 var(--mono);color:var(--ink2)}
+
+/* doors to the other rooms */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.door{display:block;text-decoration:none;border-radius:6px;padding:22px 26px;
+  background:radial-gradient(circle at 12px 12px,#8a8a92 0 3px,rgba(0,0,0,0) 4px),radial-gradient(circle at calc(100% - 12px) 12px,#8a8a92 0 3px,rgba(0,0,0,0) 4px),radial-gradient(circle at 12px calc(100% - 12px),#8a8a92 0 3px,rgba(0,0,0,0) 4px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#8a8a92 0 3px,rgba(0,0,0,0) 4px),linear-gradient(170deg,#232327,#141416 60%);
+  box-shadow:inset 0 1px 0 #3a3a40,inset 0 -1px 0 #000,0 10px 18px -10px #000}
+.door:hover{box-shadow:inset 0 1px 0 #3a3a40,inset 0 -1px 0 #000,0 0 0 2px var(--amber),0 10px 18px -10px #000}
+.door b{display:block;font:700 28px/1 var(--head);text-transform:uppercase}
+.door span{display:block;margin-top:6px;color:#b9b6ae;font-size:16px}
+.door i{display:block;margin-top:12px;font:700 11px var(--mono);font-style:normal;letter-spacing:.16em;color:var(--amber)}
+footer{margin-top:70px;padding:22px 0 34px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.06em;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+footer a{color:var(--amber)}
+
+/* driver file */
+dialog.file{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;border:0;border-radius:2px;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px #000;overflow:auto}
+dialog.file::backdrop{background:rgba(0,0,0,.72)}
+.fhead{position:sticky;top:0;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:18px 22px 10px;background:var(--paper);border-bottom:4px solid var(--ink)}
+.fhead small{display:block;font:700 10.5px var(--mono);letter-spacing:.2em;color:var(--stamp)}
+.fhead h3{font-size:clamp(30px,6vw,52px);line-height:.9;overflow-wrap:anywhere}
+.fhead button{flex:none;border:2px solid var(--ink);border-radius:2px;background:none;color:var(--ink);cursor:pointer;font:700 12px var(--mono);letter-spacing:.14em;padding:7px 12px 6px}
+.fhead button:hover{background:var(--ink);color:var(--paper)}
+.fbody{padding:16px 22px 24px}
+.fstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.fstats div{border:2px solid var(--ink);padding:8px 12px 6px}
+.fstats b{display:block;font:700 26px/1 var(--mono)}
+.fstats span{font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.fbody h4{margin:20px 0 4px;font:700 22px/1 var(--head);text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:5px}
+.fr{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.26)}
+.fr .fp{font:700 12px var(--mono);color:var(--ink2)}
+.fr .fp.w{color:var(--stamp)}
+.fr .fn{font-weight:700;font-size:17px;line-height:1.2}
+.fr .fn small{display:block;font:400 11px var(--mono);color:var(--ink2)}
+.fr .fv{font:700 14px var(--mono);color:var(--stamp);white-space:nowrap}
+.fnote{margin:16px 0 0;font:400 11px/1.5 var(--mono);color:var(--ink2)}
+.fbody .fmsg{margin:20px 0;font:400 13px var(--mono);color:var(--ink2)}
+
+@media(max-width:1000px){.shelf{grid-template-columns:1fr 1fr}.plates{grid-template-columns:1fr 1fr}.doors{grid-template-columns:1fr}
+  .row{grid-template-columns:44px minmax(0,1fr) minmax(90px,auto)}.row .c,.row .s{display:none}.row.hd .c,.row.hd .s{display:none}.row .d small.ph{display:block}}
+@media(max-width:620px){.wrap{padding:0 16px}.top nav a.hide{display:none}.top nav{gap:10px;letter-spacing:.06em}.brand{font-size:16px;letter-spacing:.06em}.back span{display:none}
+  .hero{padding-top:36px}.lcds{grid-template-columns:1fr 1fr}.shelf{grid-template-columns:1fr;padding:0 6px}.plates{grid-template-columns:1fr}
+  section{padding-top:52px}.mon{padding:8px 8px 26px;border-radius:8px}.row{padding-inline:10px;gap:8px}.row .d button{font-size:16px}
+  .key,.tk,.sticky{transform:none!important}.fstats{grid-template-columns:1fr 1fr 1fr}.fr{grid-template-columns:58px minmax(0,1fr) auto}}
+@media(max-width:400px){.top .wrap{gap:10px}}
+@media(max-width:340px){.brand{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.key,.tk,.sticky{transform:none!important}}
+</style>
+<!-- crews 2.0 -->
+<style>
+/* 2026-12-20 (6.2) crews2 E6: the crew ranking by Rep: emblem, [TAG] chip in the crew colours (bold, 12.5 px), mini-bars */
+.row .d i.cc{display:inline-block;font:700 12.5px/1.3 var(--mono);letter-spacing:.04em;text-transform:none;border:1px solid transparent;border-radius:3px;padding:0 5px;margin:0 0 0 8px;vertical-align:1px;white-space:nowrap;unicode-bidi:isolate}
+.row .d .ce{display:inline-block;width:32px;height:32px;border-radius:7px;border:3px solid;box-sizing:border-box;vertical-align:middle;margin-right:10px}
+.row .d>svg{width:32px;height:32px;vertical-align:middle;margin-right:10px}
+.row .d .cn{font:700 16px/1.1 var(--head);letter-spacing:.03em;text-transform:uppercase;color:#e9e6df;overflow-wrap:anywhere;unicode-bidi:isolate}
+.row .d .cb{display:flex;gap:3px;margin-top:6px;max-width:190px}
+.row .d .cb>span{flex:1;height:5px;background:#0d3a22;border-radius:2px;overflow:hidden}
+.row .d .cb>span>span{display:block;height:100%;background:var(--lcd)}
+.msg.cotm{color:var(--amber);font-weight:700}
+</style>
+<!-- crews 2.0 -->
+<!-- challenges 2.0 -->
+<style>
+/* 2026-12-20 (6.2) C2 10.9: the Career blocks (Route of the Day, Together, Open challenges, Records to beat, Events) */
+.row .d .et{overflow-wrap:anywhere;unicode-bidi:isolate}
+.row.dh{color:var(--amber)}
+.evs .row[hidden]{display:none}
+.evs .sw{margin:8px 16px}
+.evs .sw button{padding:6px 12px 5px;font-size:13px;text-transform:none}
+.tg2{margin:0;padding:12px 16px;font:400 12.5px var(--mono);color:#a9cdb9}
+.tg2 .bar{display:block;height:7px;margin-top:6px;background:#0d3a22;border-radius:3px;overflow:hidden}
+.tg2 .bar span{display:block;height:100%;background:var(--amber)}
+</style>
+<!-- challenges 2.0 -->
+<!-- progression 2.0 -->
+<style>
+/* 2026-12-20 (6.2) P2 step B: scene chips, the "Career XP | Scenes" switch and the Scenes tab */
+.row .d i.sc{display:inline-block;color:#b8f5cf;border-color:#1f6b45;white-space:nowrap}
+.cvbar{padding:10px 16px 4px}
+.sw.cv button{padding:6px 12px 5px;font-size:13px}
+h4.scg{margin:0;padding:16px 16px 4px;font:700 13px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+#fileBody .fcard{margin:0 0 6px}
+</style>
+<!-- progression 2.0 -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/">&larr; <span>Front door</span></a>
+  <a class="brand" href="#top">Chilled<b>DVS</b> &middot; Race control</a>
+  <nav aria-label="Page"><a class="hide" href="#fame">Hall of fame</a><a class="hide" href="#ac">Track records</a><a class="hide" href="#evo">AC EVO</a><a class="hide" href="#tracks">Track files</a><a href="/sdc">SDCU</a><a href="/drive">Racing &rarr;</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+
+<main id="top">
+<div class="wrap hero">
+  <p class="kick">Bay 01 &middot; upstairs &middot; timing room</p>
+  <h1>Race <b>control</b></h1>
+  <p class="lede">Every lap record, drift score and overtake score from the ChilledDVS servers. Pick a track and the board combines every server that runs it. Click a name to open that driver's file.</p>
+  <div class="lcds" role="group" aria-label="Totals">
+    <div class="lcd"><b id="cDrivers">&ndash;</b><span>Unique drivers</span></div>
+    <div class="lcd"><b id="cLaps">&ndash;</b><span>Lap records</span></div>
+    <div class="lcd"><b id="cDrift">&ndash;</b><span>Drift runs</span></div>
+    <div class="lcd"><b id="cRace">&ndash;</b><span>Race records</span></div>
+  </div>
+</div>
+
+<section id="fame"><div class="wrap">
+  <p class="tagline">Hall of fame</p>
+  <h2>The trophy <em>shelf</em></h2>
+  <div class="shelf" id="shelf" aria-live="polite"></div>
+  <div class="plank" aria-hidden="true"></div>
+  <div class="ctl">
+    <div class="sw" id="tdSw" role="group" aria-label="Top five by">
+      <button type="button" class="on" data-k="laptimes">Lap records</button>
+      <button type="button" data-k="drift">Drift</button>
+      <button type="button" data-k="overtake">Overtake</button>
+      <button type="button" data-k="active">Most active</button>
+    </div>
+  </div>
+  <div class="plates" id="plates" aria-live="polite"></div>
+</div></section>
+
+<section id="ac"><div class="wrap">
+  <p class="tagline">Assetto Corsa &middot; 30 servers</p>
+  <h2>Track <em>records</em></h2>
+  <p class="sticky">Grab a key tag: one board per track, combined across every server that runs it. The small number is how many servers.</p>
+  <div class="keys" id="keys" role="group" aria-label="Track"></div>
+  <div class="ctl">
+    <div class="sw" id="typeSw" role="group" aria-label="Board">
+      <button type="button" class="on" data-k="laptimes">Lap times</button>
+      <button type="button" data-k="scores" id="scoresBtn">Scores</button>
+      <button type="button" data-k="sectors">Sectors</button>
+    </div>
+  </div>
+  <div class="mon"><div class="screen">
+    <div class="shead"><b id="acTitle">Pick a track</b><span id="acSub" aria-live="polite">Loading tracks</span></div>
+    <div class="tools" id="acTools">
+      <span id="acCats"></span>
+      <select id="acCar" aria-label="Car"><option value="all">All cars</option></select>
+      <input id="acFind" type="search" placeholder="Find a driver on this board" autocomplete="off" spellcheck="false" aria-label="Find a driver">
+      <button type="button" class="cat" id="acMe" hidden>Find me</button>
+      <span class="cnt" id="acCnt" aria-live="polite"></span>
+    </div>
+    <div class="rows" id="acRows"><p class="msg">Loading the boards&hellip;</p></div>
+  </div></div>
+</div></section>
+
+<style>
+/* 2026-12-16: how to join the AC EVO servers + their live state (from /api/evo-status) */
+.evo-join{margin:14px 0 0;max-width:760px;color:var(--muted);font-size:15px;line-height:1.5}
+.evo-join b{color:var(--paper)}
+.evo-live{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.evo-live span::before{content:"\25CF";margin-right:6px;color:var(--dim)}
+.evo-live span.up::before{color:#2dff8a}
+</style>
+<section id="evo"><div class="wrap">
+  <p class="tagline">Assetto Corsa EVO &middot; Nordschleife &middot; Suzuka &middot; Spa</p>
+  <h2>The <em>EVO</em> screen</h2>
+  <p class="evo-join">Three AC EVO servers. To join, open the server browser inside AC EVO and search <b>ChilledDvs</b> (there is no one-click join link for EVO).</p>
+  <p class="evo-live" id="evoLive" aria-live="polite"></p>
+  <div class="ctl">
+    <div class="sw" id="evoSrv" role="group" aria-label="EVO server">
+      <button type="button" class="on" data-k="nords">Nordschleife</button>
+      <button type="button" data-k="suzuka">Suzuka</button>
+      <button type="button" data-k="spa">Spa GT3</button>
+    </div>
+    <div class="sw" id="evoType" role="group" aria-label="EVO board">
+      <button type="button" class="on" data-k="timing">Timing</button>
+      <button type="button" data-k="drift">Drift</button>
+      <button type="button" data-k="freeroam">Free roam</button>
+      <button type="button" data-k="races">Races</button>
+      <button type="button" data-k="drag">Drag</button>
+      <button type="button" data-k="career">Career</button>
+    </div>
+  </div>
+  <div class="mon"><div class="screen">
+    <div class="shead"><b id="evoTitle">Nordschleife</b><span id="evoSub" aria-live="polite">Timing</span></div>
+    <div class="tools" id="evoTools" hidden><span id="evoCats"></span><span class="grow"></span></div>
+    <div class="rows" id="evoRows"><p class="msg">Loading&hellip;</p></div>
+  </div></div>
+</div></section>
+
+<section id="tracks"><div class="wrap">
+  <p class="tagline">The filing cabinet</p>
+  <h2>Track <em>files</em></h2>
+  <p class="sticky">The real circuits behind the servers: history, numbers and corner names. Open a drawer.</p>
+  <div class="cab">
+  <details class="tf">
+    <summary><b>SPA-FRANCORCHAMPS</b><span>Belgium &middot; 7.004 km &middot; Est. 1921</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/spa.webp" alt="Spa-Francorchamps circuit map" width="400" height="225" loading="lazy" decoding="async">
+      <div>
+        <p>Born in 1921 from public roads connecting the towns of Spa, Malmedy and Stavelot, Spa-Francorchamps is widely regarded as the greatest racing circuit in the world. Nestled in the Belgian Ardennes forest, the original 15km triangle was terrifyingly fast — pure public roads with hay bales for safety. The Raidillon, that iconic uphill sweep after Eau Rouge, was added in 1939 and instantly became one of motorsport's most legendary corners. Fatal accidents plagued the old circuit for decades, forcing a radical redesign in 1979 that created the modern 7km layout we still race today. Jackie Stewart, who won here three times, famously called it the greatest challenge in racing. The circuit hosts the Belgian Grand Prix, the 24 Hours of Spa and remains the spiritual home of endurance racing.</p>
+        <dl><div><dt>Length</dt><dd>7.004 km</dd></div><div><dt>Corners</dt><dd>20</dd></div><div><dt>Lap Record</dt><dd>1:44.701</dd></div><div><dt>First Race</dt><dd>1921</dd></div></dl>
+        <p class="cn"><b>Corners</b> La Source &middot; Eau Rouge &middot; Raidillon &middot; Kemmel &middot; Les Combes &middot; Malmedy &middot; Rivage &middot; Pouhon &middot; Les Fagnes &middot; Campus &middot; Paul Frère &middot; Stavelot &middot; Blanchimont &middot; Bus Stop Chicane</p>
+      </div>
+    </div>
+  </details>
+  <details class="tf">
+    <summary><b>NÜRBURGRING NORDSCHLEIFE</b><span>Germany &middot; 20.832 km &middot; Est. 1927</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/nordschleife.webp" alt="Nurburgring circuit map" width="400" height="225" loading="lazy" decoding="async">
+      <div>
+        <p>Built between 1925 and 1927 in Germany's Eifel mountains, the Nordschleife is the longest and most demanding permanent racing circuit ever built. Jackie Stewart earned its legendary nickname — "The Green Hell" — after winning here in 1968 through rain and fog with a broken wrist. At over 20km with 300 metres of elevation change and more than 170 corners by some counts, a lap here is said to be worth thousands of kilometres of normal road testing. Every major car manufacturer still tests here. Niki Lauda's near-fatal fire at Bergwerk in the 1976 German Grand Prix ended Formula 1 on the Nordschleife. The fastest ever lap belongs to Timo Bernhard in a Porsche 919 Hybrid Evo — a staggering 5:19.546. Today it remains open to the public for tourist drives at €30 a lap.</p>
+        <dl><div><dt>Length</dt><dd>20.832 km</dd></div><div><dt>Corners</dt><dd>73+ official</dd></div><div><dt>Lap Record</dt><dd>5:19.546</dd></div><div><dt>Elevation</dt><dd>300m change</dd></div></dl>
+        <p class="cn"><b>Corners</b> Sabine-Schmitz-Kurve &middot; Hatzenbach &middot; Hocheichen &middot; Flugplatz &middot; Schwedenkreuz &middot; Aremberg &middot; Fuchsröhre &middot; Adenauer Forst &middot; Metzgesfeld &middot; Kallenhard &middot; Wehrseifen &middot; Breidscheid &middot; Bergwerk &middot; Kesselchen &middot; Karussell &middot; Hohe Acht &middot; Wippermann &middot; Brünnchen &middot; Pflanzgarten &middot; Schwalbenschwanz &middot; Döttinger Höhe</p>
+      </div>
+    </div>
+  </details>
+  <details class="tf">
+    <summary><b>SILVERSTONE</b><span>United Kingdom &middot; 5.891 km &middot; Est. 1948</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/silverstone.webp" alt="Silverstone circuit map" width="400" height="225" loading="lazy" decoding="async">
+      <div>
+        <p>Silverstone began life as a RAF bomber base in World War II. In 1948, the Royal Automobile Club transformed the perimeter and runway roads into a racing circuit, and the very first Formula 1 World Championship Grand Prix was held here in May 1950, won by Giuseppe Farina in an Alfa Romeo. The circuit has been heavily modified over the decades — most notably with the addition of the Maggots-Becketts-Chapel complex, one of the most thrilling high-speed sequences in all of motorsport. Copse Corner, which was once taken flat out at over 270km/h, had to be chicaned for safety in the 1990s. The Abbey complex and new Arena section added after 2010 give modern cars the room to race. Home to the British Grand Prix and a beloved test circuit, Silverstone remains the spiritual home of British motorsport.</p>
+        <dl><div><dt>Length</dt><dd>5.891 km</dd></div><div><dt>Corners</dt><dd>18</dd></div><div><dt>Lap Record</dt><dd>1:27.097</dd></div><div><dt>First F1</dt><dd>1950</dd></div></dl>
+        <p class="cn"><b>Corners</b> Abbey &middot; Farm Curve &middot; Village &middot; The Loop &middot; Aintree &middot; Wellington Straight &middot; Brooklands &middot; Luffield &middot; Woodcote &middot; Copse &middot; Maggots &middot; Becketts &middot; Chapel &middot; Hangar Straight &middot; Stowe &middot; Vale &middot; Club</p>
+      </div>
+    </div>
+  </details>
+  <details class="tf">
+    <summary><b>MONZA</b><span>Italy &middot; 5.793 km &middot; Est. 1922</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/monza.webp" alt="Monza circuit map" width="400" height="225" loading="lazy" decoding="async">
+      <div>
+        <p>The Temple of Speed. Built in just 110 days in 1922 in the Royal Park of Monza north of Milan, it is the oldest purpose-built racing circuit still in use. Monza has hosted the Italian Grand Prix almost every year since the first F1 World Championship in 1950. The original circuit featured a banked oval combined with the road course, but safety concerns led to its removal after 1961. What remains is the fastest circuit on the F1 calendar — average speeds above 260km/h, with cars hitting over 360km/h on the main straight. The slipstream battles and late braking into the Variante Ascari and Parabolica make for some of the most dramatic racing in the world. The tifosi — Ferrari's passionate Italian fans — create an atmosphere unlike anywhere else in motorsport.</p>
+        <dl><div><dt>Length</dt><dd>5.793 km</dd></div><div><dt>Corners</dt><dd>11</dd></div><div><dt>Lap Record</dt><dd>1:21.046</dd></div><div><dt>First Race</dt><dd>1922</dd></div></dl>
+        <p class="cn"><b>Corners</b> Prima Variante &middot; Seconda Variante &middot; Curva Grande &middot; Variante Ascari &middot; Parabolica (Curva Alboreto) &middot; Roggia &middot; Lesmo 1 &middot; Lesmo 2</p>
+      </div>
+    </div>
+  </details>
+  <details class="tf">
+    <summary><b>RED BULL RING</b><span>Austria &middot; 4.318 km &middot; Est. 1969</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/redbullring.webp" alt="Red Bull Ring circuit map" width="400" height="225" loading="lazy" decoding="async">
+      <div>
+        <p>Carved into the Styrian hills in 1969 as the Österreichring, this circuit became famous for its fast, sweeping layout with dramatic elevation changes and stunning Alpine scenery. The original 5.9km track was one of F1's fastest — an average lap speed exceeding 230km/h. Shortened and rebuilt in 1996 as the A1 Ring, it was then purchased by Red Bull Energy Drinks founder Dietrich Mateschitz and completely renovated in 2011 as the Red Bull Ring. The rebuilt circuit retained the iconic uphill start, the fast approach to Turn 1 and the sweeping final sector. At just 4.3km it is one of F1's shortest circuits, but the combination of heavy braking, fast sweepers and altitude makes it technically demanding. It has hosted both the Austrian and Styrian Grand Prix in recent years.</p>
+        <dl><div><dt>Length</dt><dd>4.318 km</dd></div><div><dt>Corners</dt><dd>10</dd></div><div><dt>Lap Record</dt><dd>1:05.619</dd></div><div><dt>Altitude</dt><dd>678m</dd></div></dl>
+        <p class="cn"><b>Corners</b> Castrol Edge (T1) &middot; Remus (T2) &middot; Rauch (T3) &middot; Schlossgold (T4) &middot; Rindt (T5) &middot; Tiroch (T7) &middot; Jochen Rindt (T8) &middot; Nissan (T9) &middot; Moto GP Kehre (T10)</p>
+      </div>
+    </div>
+  </details>
+  <details class="tf">
+    <summary><b>CIRCUIT DE BARCELONA-CATALUNYA</b><span>Spain &middot; 4.657 km &middot; Est. 1991</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/barcelona.webp" alt="Barcelona circuit map" width="400" height="225" loading="lazy" decoding="async">
+      <div>
+        <p>Opened in 1991 in Montmeló, north of Barcelona, the Circuit de Catalunya was purpose-built to bring Formula 1 back to Spain following decades without a permanent home. The circuit quickly became a favourite testing venue — its variety of high-speed corners, technical sections and long straights make it ideal for evaluating car setups across all conditions. The iconic Turn 3 (Renault) is taken at over 240km/h and is one of the hardest corners in F1. The 2016 Spanish GP saw the famous first-lap collision between Lewis Hamilton and Nico Rosberg. The circuit was updated in 2021 with a new chicane replacing the old Turn 10 to encourage more overtaking. Home to both the Spanish and Catalan motorsport scene, it remains one of the most-used test venues in the world.</p>
+        <dl><div><dt>Length</dt><dd>4.675 km</dd></div><div><dt>Corners</dt><dd>16</dd></div><div><dt>Lap Record</dt><dd>1:18.149</dd></div><div><dt>First F1</dt><dd>1991</dd></div></dl>
+        <p class="cn"><b>Corners</b> Elf (T1) &middot; Renault (T3) &middot; Repsol (T4) &middot; Seat (T5) &middot; Wurth (T7) &middot; Campsa (T9) &middot; La Caixa (T10) &middot; Banc Sabadell (T12) &middot; New Holland (T13) &middot; Europcar (T14) &middot; Chicane (T15-16)</p>
+      </div>
+    </div>
+  </details>
+  <details class="tf">
+    <summary><b>VALLELUNGA</b><span>Italy &middot; 3.240 km &middot; Est. 1951</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/vallelunga-map-v3.webp" alt="Vallelunga circuit map" width="800" height="450" loading="lazy" decoding="async">
+      <div>
+        <p>Located 30km north of Rome in the hills of the Castelli Romani, Autodromo di Vallelunga is one of Italy's oldest and most beloved club racing circuits. Founded in 1951 on land owned by the Diocese of Rome, the circuit started as a simple loop and was expanded several times, with the modern 3.24km layout taking shape in the 1970s. The circuit sits in a natural bowl-shaped valley, giving spectators excellent views across the entire track. Vallelunga has a rich history in Formula 2, Formula 3 and endurance racing, and has served as a development track for Ferrari, Alfa Romeo and many Italian teams. The technical mix of slow hairpins, flowing medium-speed bends and a long main straight reward a well-balanced car setup and precise, smooth driving.</p>
+        <dl><div><dt>Length</dt><dd>3.240 km</dd></div><div><dt>Corners</dt><dd>14</dd></div><div><dt>Country</dt><dd>Italy</dd></div><div><dt>Founded</dt><dd>1951</dd></div></dl>
+        <p class="cn"><b>Corners</b> Prima Variante &middot; Curva Campagnano &middot; Curva Grande &middot; Curva del Laghetto &middot; Tornantino &middot; Curva Lunga &middot; Ultima Curva</p>
+      </div>
+    </div>
+  </details>
+  <details class="tf">
+    <summary><b>LAGUNA SECA</b><span>USA &middot; 3.602 km &middot; Est. 1957</span></summary>
+    <div class="tfb">
+      <img src="/images/tracks/lagunaseca-map-v3.webp" alt="Laguna Seca circuit map" width="800" height="450" loading="lazy" decoding="async">
+      <div>
+        <p>Nestled in the hills of Monterey County, California, WeatherTech Raceway Laguna Seca opened in 1957 on land leased from the US Army. Its name comes from Spanish meaning "dry lake" — the valley it occupies was once a seasonal lake. The circuit is world-famous for one corner above all others: the Corkscrew. Turns 8 and 8A drop nearly 18 metres in elevation while twisting 180 degrees, making it one of the most visually dramatic and technically demanding corners anywhere in the world. The 1996 CART race saw Alex Zanardi's legendary "The Pass" on Bryan Herta through the Corkscrew — arguably the greatest overtake in American motorsport history. Home to IMSA, IndyCar and MotoGP rounds, Laguna Seca is a beloved classic that perfectly represents the wild, hillside character of American road racing.</p>
+        <dl><div><dt>Length</dt><dd>3.602 km</dd></div><div><dt>Corners</dt><dd>11</dd></div><div><dt>Elevation Drop</dt><dd>61m</dd></div><div><dt>Founded</dt><dd>1957</dd></div></dl>
+        <p class="cn"><b>Corners</b> Turn 1 &middot; Turn 2 &middot; Andretti Hairpin (T3) &middot; Turn 4 &middot; Turn 5 &middot; The Rahal Straight &middot; Turn 6 &middot; Turn 7 &middot; The Corkscrew (T8) &middot; Rainey Curve (T9) &middot; Turn 10 &middot; Fog Line (T11)</p>
+      </div>
+    </div>
+  </details>
+  </div>
+</div></section>
+
+<section id="traps"><div class="wrap">
+  <p class="tagline">Live from the speed cameras</p>
+  <h2>Latest <em>flashes</em></h2>
+  <div class="tix" id="tix"><p class="msg">Loading&hellip;</p></div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <p class="tagline">Other rooms</p>
+  <h2>More <em>boards</em></h2>
+  <div class="doors">
+    <a class="door" href="/sdc"><b>SDC Underground</b><span>The street career has its own case board: reputation, net worth, style, race times, drag strip, pink slips and the live map.</span><i>OPEN THE CASE BOARD &rarr;</i></a>
+    <a class="door" href="/drive"><b>The dashboard</b><span>All racing servers with live driver counts and one-click join.</span><i>BACK TO THE CAR &rarr;</i></a>
+    <a class="door" href="/start-here"><b>Start here</b><span>New? The owner's manual gets you from Steam to the track.</span><i>READ THE MANUAL &rarr;</i></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>ChilledDVS &middot; race control &middot; boards are matched by driver name</span><span><a href="/">Front door</a> &middot; <a href="/drive">Racing</a> &middot; <a href="/studio">Studio</a> &middot; <a href="https://discord.gg/qbJjDrnttW" target="_blank" rel="noopener noreferrer">Discord &nearr;</a></span></div></footer>
+
+<dialog class="file" id="file" aria-labelledby="fileName">
+  <div class="fhead"><div><small>Race control &middot; driver file</small><h3 id="fileName"></h3></div><button type="button" id="fileClose">CLOSE</button></div>
+  <div class="fbody" id="fileBody"></div>
+</dialog>
+<!-- crews 2.0 -->
+<script src="/evo-crew-emblem-v1.js" defer></script>
+<!-- crews 2.0 -->
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  function hidden(n){return false;}
+  function num(v){return Number(v||0).toLocaleString('en-US');}
+  function get(url){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();});}
+  function msg(box,text){box.textContent='';box.append(el('p','msg',text));}
+
+  function prettyCar(c){
+    if(!c||c==='unknown') return '';
+    var s=String(c).replace(/^(ks_|rss_|acdfr_\d*_?|matsuri_mayhem_|rw_|ddm_|vrc_|urd_)/i,'').replace(/_(by_|by)[a-z0-9]+$/i,'').replace(/_/g,' ').trim();
+    return s.replace(/\b\w/g,function(m){return m.toUpperCase();}).replace(/\b(Wrc|Gt3|Gt2|Gt1|Gt4|Gtr|Bmw|Amg|Rs|Rx7|Mx5)\b/g,function(m){return m.toUpperCase();});
+  }
+  function carCat(id){
+    var s=String(id||'').toLowerCase();
+    if(!s||s==='unknown') return 'Other';
+    if(/f2004|f2002|f2005|formula|open.?wheel|_f1\b|\bf1\b|ferrari_sf|\bsf_?\d{2}|sf15|sf70|sf1000|dallara_f|tatuus|gp2|rss_formula/.test(s)) return 'F1';
+    if(/gt3|_lms|huracan_gt3|488_gt3|amg_gt3|911_gt3_r|r8_lms|gtr_nismo_gt3|650s_gt3|720s_gt3/.test(s)) return 'GT3';
+    if(/gt2|gte/.test(s)) return 'GT2';
+    if(/gt1|zonda_r|mc12_gt1|maserati_mc12/.test(s)) return 'GT1';
+    if(/wrc|rally|gravel|tarmac|group_?b|_rx_|rallyeturbo|cordoba_evo|ds3_wrc|polo_wrc|fiesta_wrc|puma_2022|yaris_2022|\bi20\b/.test(s)) return 'Rally';
+    if(/drift|acdfr|matsuri_mayhem|pushin_p|_tuned|jzx|silvia|_s13|_s14|_s15|onevia|sil80|rocket_bunny|_ae86/.test(s)) return 'Drift';
+    if(/p1\b|laferrari|_918|senna|chiron|agera|jesko|regera|hypercar|_lmp|787b|p4-5|valkyrie|yellowbird|rt12r|superfast|zonda|_x_bow|one_77|veyron/.test(s)) return 'Hyper';
+    if(/kart|shifter/.test(s)) return 'Kart';
+    return 'Street';
+  }
+  var CATS=['F1','GT3','GT2','GT1','Hyper','Street','Drift','Rally','Kart','Other'];
+  function toMs(t){var m=String(t||'').match(/(?:(\d+):)?(\d+)\.(\d+)/);if(!m)return 1e12;
+    return ((parseInt(m[1]||'0',10)*60)+parseInt(m[2],10))*1000+parseInt((m[3]+'000').slice(0,3),10);}
+  function fmtMs(ms){if(typeof ms!=='number')return '';ms=Math.round(ms);var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),k=Math.round(ms%1000);
+    return m+':'+String(s).padStart(2,'0')+'.'+String(k).padStart(3,'0');}
+  function gap(ms){return '+'+(ms/1000).toFixed(3);}
+  function switches(box,fn){box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.classList.contains('on')?'true':'false');});
+    box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!box.contains(b))return;
+    box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});fn(b.dataset.k,b);});}
+  function nameBtn(name){var b=el('button','',name);b.type='button';b.dataset.driver=name;return b;}
+
+  /* ---- totals + trophy shelf ---- */
+  get('/api/aggregate-stats').then(function(d){
+    $('cDrivers').textContent=num(d.unique_drivers);$('cLaps').textContent=num(d.total_laps);
+    $('cDrift').textContent=num(d.total_drift_runs);$('cRace').textContent=num(d.total_race_records);
+    var shelf=$('shelf'),cards=[];
+    function plq(label,o,big,rest){if(!o||!o.name||hidden(o.name))return;var p=el('div','plq');p.append(el('small','',label),nameBtn(o.name));
+      var line=el('p');line.append(el('b','',big));if(rest)line.append(' '+rest);p.append(line);cards.push(p);}
+    var f=d.fastest_lap;if(f)plq('Fastest lap ever',f,f.time,[prettyCar(f.car),f.server].filter(Boolean).join(' · '));
+    var md=d.most_decorated;if(md)plq('Most decorated',md,String(md.records),'lap record'+(md.records===1?'':'s')+' held');
+    var td=d.top_drift;if(td)plq('Top drift score',td,num(td.score),'pts'+(td.server?' · '+td.server:''));
+    var ma=d.most_active;if(ma)plq('Most active',ma,String(ma.servers),'servers raced');
+    cards.forEach(function(c){shelf.append(c);});
+  }).catch(function(){});
+
+  var top=null,topKey='laptimes';
+  function plates(){
+    var box=$('plates');box.textContent='';
+    if(!top){msg(box,'The hall of fame is not reachable right now.');return;}
+    var list=(top[topKey]||[]).filter(function(d){return !hidden(d.name);});
+    if(!list.length){msg(box,'Nothing on this board yet.');return;}
+    list.forEach(function(d,i){
+      var p=el('div','np r'+(i+1));p.append(el('div','no','NO. '+(i+1)),nameBtn(d.name));
+      var s=el('p');
+      if(topKey==='laptimes'){s.append(el('b','',String(d.wins)),d.wins===1?' record · best ':' records · best ',el('b','',d.best_time||''));}
+      else if(topKey==='active'){s.append(el('b','',String(d.servers)),' servers raced');}
+      else{s.append(el('b','',num(d.score)),' pts');}
+      p.append(s);
+      var where=[topKey==='laptimes'?d.best_server:d.server,prettyCar(d.car),d.servers_count!=null?d.servers_count+(d.servers_count===1?' server':' servers'):''].filter(Boolean).join(' · ');
+      if(where)p.append(el('p','',where));
+      box.append(p);
+    });
+  }
+  switches($('tdSw'),function(k){topKey=k;plates();});
+  get('/api/top-drivers').then(function(d){top=d;plates();}).catch(function(){plates();});
+
+  /* ---- a timing screen: rows + category filter + find ---- */
+  function screen(o){   // o: rows box, tools, cats box, car select, find input, cnt, me button
+    var S={all:[],isScore:false,cat:'all',car:'all',limit:100,cols:null,raw:false};   // raw: the rows box holds a board draw() did not build (sectors)
+    function filtered(){return S.all.filter(function(e){
+      if(S.cat!=='all'&&carCat(e.car)!==S.cat)return false;
+      if(S.car!=='all'&&e.car!==S.car)return false;return true;});}
+    function build(){
+      if(!o.cats)return;
+      var counts={},withCar=S.all.filter(function(e){return e.car;});
+      withCar.forEach(function(e){var c=carCat(e.car);counts[c]=(counts[c]||0)+1;});
+      o.cats.textContent='';
+      if(o.tools)o.tools.hidden=!withCar.length&&!o.find;
+      if(!withCar.length){if(o.car)o.car.hidden=true;return;}
+      function cb(key,label,n){var b=el('button','cat'+(S.cat===key?' on':''),label+' '+n);b.type='button';b.dataset.cat=key;b.setAttribute('aria-pressed',S.cat===key?'true':'false');o.cats.append(b,' ');}
+      cb('all','All',S.all.length);
+      CATS.forEach(function(c){if(counts[c])cb(c,c,counts[c]);});
+      if(o.car){
+        var cars={};withCar.forEach(function(e){cars[e.car]=(cars[e.car]||0)+1;});
+        var keys=Object.keys(cars).sort(function(a,b){return cars[b]-cars[a];});
+        o.car.hidden=false;o.car.textContent='';
+        var all=el('option','','All cars ('+keys.length+')');all.value='all';o.car.append(all);
+        keys.forEach(function(c){var op=el('option','',prettyCar(c)+' ('+cars[c]+')');op.value=c;if(S.car===c)op.selected=true;o.car.append(op);});
+      }
+    }
+    function draw(){
+      var box=o.rows,list=filtered();box.textContent='';
+      if(!list.length){msg(box,S.all.length?'Nothing matches this filter. Try All.':(o.empty||'No entries on this board yet.'));find();return;}
+      var hd=el('div','row hd');hd.append(el('span','p','Pos'),el('span','d','Driver'),el('span','c','Car'),el('span','s',o.thirdHead||'Server'),el('span','t',S.isScore?'Score':'Time'));box.append(hd);
+      var lead=list[0]._m;
+      list.slice(0,S.limit).forEach(function(e,i){
+        var r=el('div','row'+(i<3?' t3':'')+(i===0?' p1':''));r.dataset.name=String(e.name||'').toLowerCase();
+        var d=el('span','d');d.append(nameBtn(e.name||'Unknown'));if(e.input&&e.input!=='Unknown')d.append(el('i','',e.input));
+        var c=el('span','c');if(e.car){c.append(el('u','',carCat(e.car)),prettyCar(e.car));}else if(e.cls){c.append(el('u','',e.cls),'model not logged');c.title='AC EVO 0.10 no longer writes the car model to the server log';}
+        var t=el('span','t',e.val);
+        var small=S.isScore?(e.extra||''):(i&&isFinite(lead)&&e._m<1e11?gap(e._m-lead):'');
+        if(small)t.append(el('small','',small));
+        r.append(el('span','p','P'+(i+1)),d,c,el('span','s',e.third||''),t);box.append(r);
+      });
+      if(list.length>S.limit){var m=el('button','more','Show all '+list.length+' drivers');m.type='button';m.addEventListener('click',function(){S.limit=1e6;draw();});box.append(m);}
+      find();
+    }
+    function find(scroll){
+      if(!o.find)return;
+      var q=o.find.value.trim().toLowerCase(),hits=0,first=null;
+      o.rows.querySelectorAll('.row[data-name]').forEach(function(r){var m=!!q&&r.dataset.name.indexOf(q)!==-1;r.classList.toggle('hit',m);if(m){hits++;first=first||r;}});
+      if(o.cnt)o.cnt.textContent=q?(hits?hits+(hits===1?' match':' matches'):'no match'):'';
+      if(scroll&&first){o.rows.scrollTop=first.offsetTop-o.rows.clientHeight/2;}
+    }
+    /* only the pressed state changes on a category click: flip it in place instead of rebuilding every button and the car list (which also dropped keyboard focus) */
+    if(o.cats)o.cats.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.cat=b.dataset.cat;
+      o.cats.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});draw();});
+    if(o.car)o.car.addEventListener('change',function(){S.car=o.car.value;draw();});
+    if(o.find){
+      var KEY='chilleddvs-lb-name',timer=0;
+      var saved='';try{saved=localStorage.getItem(KEY)||'';}catch(e){}
+      var me=function(){if(o.me)o.me.hidden=!saved||o.find.value.trim().toLowerCase()===saved.toLowerCase();};me();
+      o.find.addEventListener('input',function(){var v=o.find.value.trim();if(v){saved=v;try{localStorage.setItem(KEY,v);}catch(e){}}
+        if(!S.raw&&S.limit<1e6&&v){S.limit=1e6;draw();}
+        me();clearTimeout(timer);timer=setTimeout(function(){find(true);},350);find();});
+      if(o.me)o.me.addEventListener('click',function(){o.find.value=saved;if(!S.raw){S.limit=1e6;draw();}me();find(true);});
+    }
+    return {set:function(rows,isScore){S.raw=false;S.all=rows;S.isScore=!!isScore;S.cat='all';S.car='all';S.limit=o.find&&o.find.value.trim()?1e6:100;build();draw();},
+            raw:function(fn){S.raw=true;fn(o.rows);if(o.tools&&!o.find)o.tools.hidden=true;if(o.cats)o.cats.textContent='';if(o.car)o.car.hidden=true;find();},find:find};
+  }
+
+  /* ---- Assetto Corsa: one board per track ---- */
+  var TRACKS=[['Shutoko',/shutoko/i],['Nordschleife',/nordschleife|nurburg|n[uü]rburg/i],['Spa',/\bspa\b/i],['Red Bull Ring',/red\s*bull/i],['Silverstone',/silverstone/i],
+    ['Monza',/monza/i],['Barcelona',/barcelona/i],['Vallelunga',/vallelunga/i],['Laguna Seca',/laguna/i],['Karting',/kart/i],['Brooklyn',/brooklyn/i],['Odawara',/odawara/i],['NEZ Ring',/\bnez\b/i],['Touge',/touge/i],
+    ['Arrabassada',/arrabassada/i],['Mulholland',/mulholland/i],['Bella Vista',/bella\s*vista/i],['Dutch Highway',/dutch\s*highway/i],['Truck Sim',/truck/i],
+    ['Rally Cross',/rally\s*cross/i],['Sierra de Cádiz WRC',/\bwrc\b/i],['Forest Rally',/rally/i],['Sierra de Cádiz',/\bsdc\b|sierra/i],['Spa drift',/drift\s*2024/i],['Drift Arena',/drift/i]];
+  function trackOf(name){var n=String(name||'');for(var i=0;i<TRACKS.length;i++)if(TRACKS[i][1].test(n))return TRACKS[i][0];
+    return n.split(/\s+[-–]\s+/)[0].replace(/\(.*?\)/g,'').trim()||n;}
+  var servers=[],byTrack={},cur='',type='laptimes',seq=0;
+  var ac=screen({rows:$('acRows'),tools:$('acTools'),cats:$('acCats'),car:$('acCar'),find:$('acFind'),cnt:$('acCnt'),me:$('acMe')});
+  function isDrift(){return (byTrack[cur]||[]).some(function(id){var s=servers.find(function(x){return x.id===id;});return s&&s.cat==='drift';});}
+  function typeLabel(){return type==='scores'?(isDrift()?'Drift scores':'Overtake scores'):type==='sectors'?'Sectors':'Lap times';}
+  function loadAc(){
+    if(!cur)return;
+    var ids=byTrack[cur]||[],mine=++seq;
+    $('scoresBtn').textContent=isDrift()?'Drift scores':'Overtake scores';
+    $('acTitle').textContent=cur;$('acSub').textContent=typeLabel()+' · combined across '+ids.length+' server'+(ids.length===1?'':'s');
+    msg($('acRows'),'Loading '+cur+'…');
+    Promise.all(ids.map(function(id){return get('/api/leaderboard/'+id+'/'+type).catch(function(){return null;});})).then(function(res){
+      if(mine!==seq)return;
+      if(type==='sectors'){
+        var merged={};
+        res.forEach(function(d){if(!d||!d.sectors)return;Object.keys(d.sectors).forEach(function(sec){var b=merged[sec]=merged[sec]||Object.create(null);
+          d.sectors[sec].forEach(function(e){if(hidden(e.name))return;var mt=e.time_ms||toMs(e.time);if(!b[e.name]||mt<b[e.name]._m){b[e.name]={name:e.name,car:e.car,time:e.time,_m:mt};}});});});
+        var names=Object.keys(merged);
+        ac.raw(function(box){box.textContent='';
+          if(!names.length){box.append(el('p','msg','No sector times on this track yet.'));return;}
+          names.forEach(function(sec){
+            box.append(el('div','sec',sec));
+            Object.keys(merged[sec]).map(function(k){return merged[sec][k];}).sort(function(a,b){return a._m-b._m;}).forEach(function(e,i,arr){
+              var r=el('div','row'+(i<3?' t3':'')+(i===0?' p1':''));r.dataset.name=String(e.name||'').toLowerCase();
+              var d=el('span','d');d.append(nameBtn(e.name));var c=el('span','c');if(e.car){c.append(el('u','',carCat(e.car)),prettyCar(e.car));}
+              var t=el('span','t',e.time);if(i)t.append(el('small','',gap(e._m-arr[0]._m)));
+              r.append(el('span','p','P'+(i+1)),d,c,el('span','s',''),t);box.append(r);});
+          });});
+        return;
+      }
+      var isScore=type==='scores',best=Object.create(null);   // keyed by driver name: no prototype, so a driver called "constructor" still gets a row
+      res.forEach(function(d){if(!d||!d.entries)return;var sname=String(d.server||'');
+        d.entries.forEach(function(e){if(hidden(e.name))return;
+          var m=isScore?Number(e.score||0):(e.time_ms||toMs(e.time)),c=best[e.name];
+          if(!c||(isScore?m>c._m:m<c._m)){
+            var ex=[];if(isScore){if(e.combo)ex.push('×'+e.combo);if(e.run_time)ex.push(e.run_time);if(e.tandem&&String(e.tandem).indexOf('▣')!==-1)ex.push('tandem');}
+            best[e.name]={name:e.name,car:e.car,input:e.input,third:sname,_m:m,val:isScore?num(e.score):String(e.time||''),extra:ex.join(' · ')};}
+        });});
+      var arr=Object.keys(best).map(function(k){return best[k];}).sort(function(a,b){return isScore?b._m-a._m:a._m-b._m;});
+      ac.set(arr,isScore);
+      $('acSub').textContent=typeLabel()+' · '+arr.length+' driver'+(arr.length===1?'':'s')+' · '+ids.length+' server'+(ids.length===1?'':'s');
+    }).catch(function(){if(mine!==seq)return;ac.raw(function(box){msg(box,'The boards are not reachable right now. Try again in a minute.');});});   // a reply in a shape the code above cannot read: say so instead of "Loading" forever
+  }
+  switches($('typeSw'),function(k){type=k;loadAc();});
+  $('keys').addEventListener('click',function(e){var b=e.target.closest('.key');if(!b)return;
+    $('keys').querySelectorAll('.key').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
+    cur=b.dataset.track;try{history.replaceState(null,'','#track='+encodeURIComponent(cur));}catch(err){}loadAc();});
+  Promise.all([get('/api/servers'),get('/api/lb-servers').catch(function(){return [];})]).then(function(r){
+    servers=r[0]||[];var have={};(r[1]||[]).forEach(function(s){have[s.id]=s.has_laptimes||s.has_scores||s.has_sectors;});
+    servers.forEach(function(s){var t=trackOf(s.name);(byTrack[t]=byTrack[t]||[]).push(s.id);});
+    var data=function(t){return byTrack[t].some(function(id){return have[id];});};
+    var names=Object.keys(byTrack).sort(function(a,b){var da=data(a),db=data(b);if(da!==db)return da?-1:1;return byTrack[b].length-byTrack[a].length;});
+    var box=$('keys'),want='';try{want=decodeURIComponent((location.hash.match(/track=([^&]+)/)||[])[1]||'');}catch(e){}
+    names.forEach(function(t){var b=el('button','key'+(data(t)?'':' nodata'),t);b.type='button';b.dataset.track=t;b.setAttribute('aria-pressed','false');
+      if(byTrack[t].length>1)b.append(el('small','','×'+byTrack[t].length));box.append(b);});
+    var first=null;box.querySelectorAll('.key').forEach(function(b){if(b.dataset.track===want)first=b;});
+    first=first||box.querySelector('.key');
+    if(first){first.classList.add('on');first.setAttribute('aria-pressed','true');cur=first.dataset.track;loadAc();}else{$('acSub').textContent='';msg($('acRows'),'No tracks found.');}
+  }).catch(function(){$('acTitle').textContent='Offline';$('acSub').textContent='';msg($('acRows'),'The boards are not reachable right now. Try again in a minute.');});
+
+  /* ---- AC EVO ---- */
+  /* live state of the three EVO servers next to the how-to-join line (2026-12-16) */
+  (function(){var box=document.getElementById('evoLive');if(!box)return;
+    function paint(){fetch('/api/evo-status').then(function(r){return r.json();}).then(function(d){box.textContent='';
+      ((d&&d.servers)||[]).forEach(function(s){var n=el('span',s.online?'up':'',s.name+(s.online?' · online'+(s.clients?' · '+s.clients+' driving':''):' · offline'));box.append(n);});}).catch(function(){});}
+    paint();setInterval(function(){if(!document.hidden)paint();},60000);})();
+  var evoData=null,evoBusy=false,evoSrvKey='nords',evoTab='timing',evoSeq=0,EVO={nords:'Nordschleife',suzuka:'Suzuka',spa:'Spa GT3'};
+  var evo=screen({rows:$('evoRows'),tools:$('evoTools'),cats:$('evoCats'),thirdHead:'Set on',empty:''});
+  function day(ts){var t=Number(ts);return t?new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';}
+  function drawEvo(){
+    $('evoTitle').textContent=EVO[evoSrvKey];$('evoSub').textContent=evoTab==='drift'?'Drift':evoTab==='freeroam'?'Free roam':evoTab==='races'?'Races':evoTab==='drag'?'Drag':evoTab==='career'?'Career':'Timing';
+    if(evoBusy)return;   // this server's reply is still on its way (the rows say Loading): do not draw the previous server's data under this title
+    if(evoTab==='drag'){drawDrag();return;}
+    if(!evoData){msg($('evoRows'),'The EVO board is not reachable right now.');return;}
+    if(evoTab==='races'){drawRaces();return;}
+    if(evoTab==='career'){drawCareer();return;}
+    if(evoTab==='freeroam'){
+      /* 2026-12-09: AC EVO 0.10 free-roam activities (Eifel), one block per activity, best run per driver.
+         2026-12-15: plus each activity's launch block: best time from lights out to the first checkpoint (server log) */
+      var boards=(evoData.freeroam||[]).filter(function(b){return b&&((b.rows&&b.rows.length)||(b.launch&&b.launch.length));}),box=$('evoRows');box.textContent='';$('evoTools').hidden=true;
+      if(!boards.length){msg(box,evoSrvKey==='nords'?'No free-roam runs yet. Drive a Time Attack or sprint on the Eifel server and you are on.':'Free roam runs on the Nordschleife server only.');$('evoSub').textContent='Free roam';return;}
+      var block=function(title,note,list){var rows=(list||[]).filter(function(r){return r&&!hidden(r.driver);}).slice(0,10),lead=rows.length?rows[0].ms:0;if(!rows.length)return;
+        var hd=el('div','row hd');hd.append(el('span','p','Pos'),el('span','d',title),el('span','c',note),el('span','s','Set on'),el('span','t','Time'));box.append(hd);
+        rows.forEach(function(r,i){var row=el('div','row'+(i<3?' t3':'')+(i===0?' p1':''));var d=el('span','d');d.append(nameBtn(r.driver||'Unknown'));
+          var tm=el('span','t',r.time);if(i&&lead&&r.ms)tm.append(el('small','',gap(r.ms-lead)));
+          row.append(el('span','p','P'+(i+1)),d,el('span','c',''),el('span','s',r.at?String(r.at).slice(0,10):''),tm);box.append(row);});};
+      boards.forEach(function(b){block(b.name+' · '+b.runs+' run'+(b.runs===1?'':'s'),'',b.rows);
+        block(b.name+' · launch to 1st checkpoint','From lights out',b.launch);});
+      $('evoSub').textContent='Free roam · '+boards.length+' activit'+(boards.length===1?'y':'ies');return;}
+    var list=(evoData[evoTab]||[]).filter(function(e){return !hidden(e.name);}),rows;
+    if(evoTab==='timing'){rows=list.map(function(e){return {name:e.name,car:e.car,cls:(!e.car&&evoSrvKey==='spa')?'GT3':'',third:day(e.ts),_m:e.ms,val:fmtMs(e.ms)};}).sort(function(a,b){return a._m-b._m;});}
+    else{rows=list.map(function(e){var x=[];if(e.angle)x.push(Math.round(e.angle)+'°');if(e.mult)x.push(e.mult+'x');if(e.speed)x.push(Math.round(e.speed)+' km/h');
+      return {name:e.name,car:e.car,third:day(e.ts),_m:Number(e.score||0),val:num(Math.round(e.score)),extra:x.join(' · ')};}).sort(function(a,b){return b._m-a._m;});}
+    evo.set(rows,evoTab==='drift');
+    if(!rows.length){var p=el('p','msg',evoTab==='drift'?'No drift runs logged yet. ':'No lap times yet. Be the first.');
+      if(evoTab==='drift'){var a=el('a','','Get the drift & drag tool');a.href='https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.1.zip?v=61';a.rel='noopener';p.append(a,' and run it while you play AC EVO.');}
+      $('evoRows').textContent='';$('evoRows').append(p);}
+    $('evoSub').textContent=(evoTab==='drift'?'Drift':'Timing')+' · '+rows.length+' driver'+(rows.length===1?'':'s');
+  }
+  /* 2026-12-14: AC EVO drag (the drift app times standing starts and 1v1 duels): best 1/4 and 1/8 mile per driver + recent duels */
+  var dragData,dragSeq=0;
+  function dragTime(ms){return (ms/1000).toFixed(3)+' s';}
+  /* 2026-12-15: races between players in EVO's own free-roam Race activity, read from the server log (no download) */
+  function drawRaces(){
+    var box=$('evoRows');box.textContent='';$('evoTools').hidden=true;
+    var fr=evoData.freeroam_races||{},racers=(fr.racers||[]).filter(function(r){return r&&!hidden(r.driver);}),
+        races=(fr.races||[]).filter(function(u){return u&&u.players&&u.players.length>1&&!u.players.some(function(p){return hidden(p.driver);});});
+    if(!racers.length&&!races.length){msg(box,evoSrvKey==='nords'?'No races between players yet. Start one of EVO\u2019s own races in free roam on the Eifel server and let others join: the result lands here a few minutes after the finish. No download needed.':'Races run on the Nordschleife server only.');$('evoSub').textContent='Races';return;}
+    if(racers.length){var hd=el('div','row hd');hd.append(el('span','p','Pos'),el('span','d','Driver'),el('span','c','Races'),el('span','s','Last race'),el('span','t','W \u2013 L'));box.append(hd);
+      racers.slice(0,15).forEach(function(r,i){var row=el('div','row'+(i<3?' t3':'')+(i===0?' p1':''));var d=el('span','d');d.append(nameBtn(r.driver||'Unknown'));
+        row.append(el('span','p','P'+(i+1)),d,el('span','c',r.races+' race'+(r.races===1?'':'s')),el('span','s',r.last?String(r.last).slice(0,10):''),el('span','t',r.wins+' \u2013 '+r.losses));box.append(row);});}
+    if(races.length){var hd2=el('div','row hd');hd2.append(el('span','p',''),el('span','d','Recent races'),el('span','c','Route'),el('span','s','When'),el('span','t','Margin'));box.append(hd2);
+      races.slice(0,10).forEach(function(u){var others=u.players.slice(1).map(function(p){return p.driver+(p.status==='dnf'?' (DNF)':'');}),row=el('div','row');
+        row.append(el('span','p',''),el('span','d',(u.winner||u.players[0].driver)+' beat '+others.join(', ')),el('span','c',u.name||''),el('span','s',u.at?String(u.at).slice(0,10):''),
+          el('span','t',u.margin!=null?dragTime(u.margin):'DNF'));box.append(row);});}
+    $('evoSub').textContent='Races \u00b7 '+racers.length+' driver'+(racers.length===1?'':'s');
+  }
+  /* 2026-12-15: EVO Career, free and online: money + XP per driver from free-roam routes and races (server log, no download).
+     Rank sits as a badge next to the name and money in the right column, so phones (which hide the middle columns) keep both. */
+  function cash(cur,n){return (cur==='EUR'?'\u20ac':cur+' ')+num(n);}
+  function inMin(s){var m=Math.max(1,Math.ceil(s/60));return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min';}
+  /* 2026-12-16: today's daily contracts (the same for every driver) and who completed them, first finishers first */
+  function drawContracts(box,cr,cur){
+    var k=cr.contracts,items=k&&Array.isArray(k.items)?k.items.filter(function(x){return x&&x.title;}):[];
+    if(!items.length)return;
+    var rest=k.ends_epoch?k.ends_epoch-Date.now()/1000:null,ended=rest!==null&&rest<=0;
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d',ended?'Daily contracts of '+(k.date||'yesterday')+' \u00b7 new ones on their way':
+      'Today\u2019s contracts'+(rest!==null?' \u00b7 new in '+inMin(rest):'')),el('span','c','Done'),el('span','s','First'),el('span','t','Pay'));box.append(hd);
+    items.forEach(function(x){
+      var who=(x.done||[]).filter(function(r){return r&&r.driver&&!hidden(r.driver);}),n=Math.max(who.length,Number(x.done_total)||0),shown=who.slice(0,8),
+          row=el('div','row'),d=el('span','d'),t=el('span','t','+'+cash(cur,x.money));
+      d.append(el('i','tg',x.tag||'Contract'),x.title);
+      d.append(el('small','',n?'Done by '+shown.map(function(r){return r.driver;}).join(', ')+(n>shown.length?' and '+num(n-shown.length)+' more':''):'Nobody yet: be the first.'));
+      if(x.xp)t.append(el('small','','+'+num(x.xp)+' XP'));
+      row.append(el('span','p',''),d,el('span','c',n?num(n)+' driver'+(n===1?'':'s'):'nobody yet'),el('span','s',who.length?String(who[0].at||'').slice(11,16):''),t);box.append(row);});
+  }
+  /* 2026-12-16: the achievements: one-time bonuses with a badge; a hidden one is listed once somebody has it.
+     6.1 (2026-12-20): the whole catalogue (110 badges): one collapsible line per group (closed), the badges inside */
+  function drawAchievements(box,cr,cur){
+    var ach=(cr.achievements||[]).filter(function(a){return a&&a.name;});
+    if(!ach.length)return;
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Achievements \u00b7 '+num(ach.length)+' one-time bonuses + badge'),el('span','c','Group'),el('span','s','Earned by'),el('span','t','Bonus'));box.append(hd);
+    var groups=[],byg={};
+    ach.forEach(function(a){var g=String(a.group||'Other');if(!byg[g]){byg[g]=[];groups.push(g);}byg[g].push(a);});
+    groups.forEach(function(g){
+      var list=byg[g],got=list.filter(function(a){return a.earned_by>0;}).length,sum=0,det=el('details','achg'),sm=el('summary','row'),
+          d=el('span','d',g),info=num(list.length)+' badge'+(list.length===1?'':'s'),seen=got?num(got)+' earned':'none earned yet';
+      list.forEach(function(a){sum+=Number(a.money)||0;});
+      d.append(el('small','ph',info+' \u00b7 '+seen));
+      var t=el('span','t','+'+cash(cur,sum));t.append(el('small','','all '+num(list.length)));
+      sm.append(el('span','p',''),d,el('span','c',info),el('span','s',seen),t);det.append(sm);
+      list.forEach(function(a){
+        var by=a.earned_by?num(a.earned_by)+' driver'+(a.earned_by===1?'':'s'):'nobody yet',row=el('div','row'),
+            d=el('span','d',a.name+(a.desc?' \u00b7 '+a.desc:(a.hidden?' \u00b7 hidden achievement':''))),t=el('span','t','+'+cash(cur,a.money));
+        d.append(el('small','ph',(a.group?a.group+' \u00b7 ':'')+(a.earned_by?'earned by '+by:'nobody has it yet')));
+        if(a.xp)t.append(el('small','','+'+num(a.xp)+' XP'));
+        row.append(el('span','p',''),d,el('span','c',a.group||''),el('span','s',by),t);det.append(row);});
+      box.append(det);});
+    var left=Number(cr.achievements_hidden)||0;
+    if(left)box.append(el('p','msg sm',left+' hidden achievement'+(left===1?'':'s')+' still to find.'));
+  }
+  /* ---- 2026-12-16 EVO Career part 4: weekly challenges, club races, story chapters, medal times, sponsors. Each block shows
+     only when the career export has it (every feature has its own switch in career_config.json). el() sets textContent,
+     so names and titles are escaped by construction. ---- */
+  function inDays(s){return s>=172800?Math.floor(s/86400)+' days':inMin(s);}
+  function wkName(l){var x=/W(\d{1,2})$/.exec(String(l||''));return x?'week '+(+x[1]):String(l||'');}
+  function mt(ms){var t=fmtMs(Math.round(ms||0));return /\.000$/.test(t)?t.slice(0,-4):t;}
+  /* this week's challenges (the same for every driver) and who completed them, first finishers first */
+  function drawWeekly(box,cr,cur){
+    var k=cr.weekly,items=k&&Array.isArray(k.items)?k.items.filter(function(x){return x&&x.title;}):[];
+    if(!items.length)return;
+    var rest=k.ends_epoch?k.ends_epoch-Date.now()/1000:null,ended=rest!==null&&rest<=0;
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d',ended?'Weekly challenges of '+(wkName(k.label)||'last week')+' \u00b7 new ones on their way':
+      'This week\u2019s challenges'+(k.label?' \u00b7 '+wkName(k.label):'')+(rest!==null?' \u00b7 new in '+inDays(rest):'')),el('span','c','Done'),el('span','s','First'),el('span','t','Pay'));box.append(hd);
+    items.forEach(function(x){
+      var who=(x.done||[]).filter(function(r){return r&&r.driver&&!hidden(r.driver);}),n=Math.max(who.length,Number(x.done_total)||0),shown=who.slice(0,8),
+          row=el('div','row'),d=el('span','d'),t=el('span','t','+'+cash(cur,x.money));
+      d.append(el('i','tg',x.tag||'Weekly'),x.title);
+      d.append(el('small','',n?'Done by '+shown.map(function(r){return r.driver;}).join(', ')+(n>shown.length?' and '+num(n-shown.length)+' more':''):'Nobody yet: be the first.'));
+      if(x.xp)t.append(el('small','','+'+num(x.xp)+' XP'));
+      row.append(el('span','p',''),d,el('span','c',n?num(n)+' driver'+(n===1?'':'s'):'nobody yet'),el('span','s',who.length?String(who[0].at||'').slice(5,16):''),t);box.append(row);});
+  }
+  /* club races: who waits at which level (the pot if one more driver joins) and the last results */
+  function drawClub(box,cr,cur){
+    var k=cr.club;if(!k||typeof k!=='object')return;
+    var lv=Array.isArray(k.levels)?k.levels.filter(function(x){return x&&x.name;}):[],
+        res=(Array.isArray(k.results)?k.results:[]).filter(function(r){return r&&Array.isArray(r.places)&&r.places.length&&!r.places.some(function(p){return !p||hidden(p.driver);});});
+    if(!k.enabled&&!res.length)return;
+    if(k.enabled&&lv.length){
+      var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Club races \u00b7 pay in, race, split the pot'),el('span','c','Waiting'),el('span','s','First ends'),el('span','t','Pot'));box.append(hd);
+      lv.forEach(function(x){
+        var who=(x.entered||[]).filter(function(y){return y&&y.driver&&!hidden(y.driver);}),n=who.length,fee=Number(x.fee)||0,row=el('div','row'),d=el('span','d'),
+            until=who.map(function(y){return String(y.until||'');}).filter(Boolean).sort()[0]||'',t=el('span','t',n?cash(cur,fee*n):'\u2013');
+        d.append(el('i','tg',x.name),'Entry '+cash(cur,fee));
+        d.append(el('small','',n?who.map(function(y){return y.driver;}).join(', ')+(n===1?' is':' are')+' waiting'+(n<2?' for a rival: enter and the pot is '+cash(cur,fee*2):': next race they start decides it')+(until?' \u00b7 open until '+until.slice(11,16):''):'Nobody entered yet.'));
+        if(n)t.append(el('small','',num(n)+' in'));
+        row.append(el('span','p',''),d,el('span','c',n?num(n)+' driver'+(n===1?'':'s'):'nobody'),el('span','s',until?until.slice(11,16):''),t);box.append(row);});
+    }
+    if(res.length){
+      var h2=el('div','row hd');h2.append(el('span','p',''),el('span','d','Recent club races'),el('span','c','Level'),el('span','s','When'),el('span','t','Pot'));box.append(h2);
+      res.slice(0,5).forEach(function(r){
+        var pl=r.places.slice().sort(function(a,b){return (a.status==='dnf')-(b.status==='dnf')||(a.pos||99)-(b.pos||99);}),row=el('div','row'),
+            d=el('span','d',pl[0].status==='dnf'?(r.route||'Club race'):pl[0].driver+' won'+(r.route?' \u00b7 '+r.route:''));
+        d.append(el('small','',pl.map(function(p){return (p.status==='dnf'?'DNF ':'P'+num(p.pos)+' ')+p.driver+(p.money?' +'+cash(cur,p.money):'');}).join(' \u00b7 ')));
+        d.append(el('small','ph',(r.name||'')+' \u00b7 '+String(r.at||'').slice(5,16)));
+        row.append(el('span','p',''),d,el('span','c',r.name||''),el('span','s',String(r.at||'').slice(5,16)),el('span','t',cash(cur,r.pot)));box.append(row);});
+    }
+  }
+  /* the story chapters: what each asks, what it pays and how many drivers finished it */
+  function drawStory(box,cr,cur){
+    var k=cr.chapters,items=k&&Array.isArray(k.items)?k.items.filter(function(x){return x&&x.name;}):[];
+    if(!items.length)return;
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Story \u00b7 '+num(items.length)+' chapters in order, each pays once'),el('span','c','Done by'),el('span','s','First'),el('span','t','Pay'));box.append(hd);
+    items.forEach(function(x){
+      var first=(x.first||[]).filter(function(r){return r&&r.driver&&!hidden(r.driver);}),by=x.done_by?num(x.done_by)+' driver'+(x.done_by===1?'':'s'):'nobody yet',
+          row=el('div','row'),d=el('span','d'),t=el('span','t','+'+cash(cur,x.money));
+      d.append(el('i','tg','Chapter '+x.n),x.name);
+      d.append(el('small','',(x.goals||[]).join(' \u00b7 ')+(x.title?' \u00b7 title: '+x.title:'')));
+      d.append(el('small','ph','Done by '+by));
+      if(x.xp)t.append(el('small','','+'+num(x.xp)+' XP'));
+      row.append(el('span','p',''),d,el('span','c',by),el('span','s',first.length?first[0].driver:''),t);box.append(row);});
+  }
+  /* today's medal times per route and who holds gold */
+  function drawMedals(box,cr,cur){
+    var k=cr.medals,rows=k&&Array.isArray(k.routes)?k.routes.filter(function(r){return r&&r.route;}):[];
+    if(!rows.length)return;
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Medal times'+(k.date?' of '+k.date:'')+' \u00b7 bronze \u00b7 silver \u00b7 gold'),el('span','c','Gold'),el('span','s','Medals won'),el('span','t','Gold time'));box.append(hd);
+    rows.slice(0,17).forEach(function(r){
+      var g=(r.gold_by||[]).filter(function(x){return x&&x.driver&&!hidden(x.driver);}),c=r.counts||{},row=el('div','row'),d=el('span','d',r.route),
+          won=num(c.gold)+'G '+num(c.silver)+'S '+num(c.bronze)+'B',gl=g.length?g.slice(0,3).map(function(x){return x.driver;}).join(', ')+(g.length>3?' +'+num(g.length-3):''):'';
+      d.append(el('small','',r.gold_ms?'bronze '+mt(r.bronze_ms)+' \u00b7 silver '+mt(r.silver_ms)+' \u00b7 gold '+mt(r.gold_ms)+(r.src==='auto'?' \u00b7 automatic':''):
+        (r.needs>0?'Medal times once '+num(r.needs)+' more driver'+(r.needs===1?' finishes':'s finish')+' it':'Automatic medal times from tomorrow')));
+      d.append(el('small','ph',won+(gl?' \u00b7 gold: '+gl:'')));
+      row.append(el('span','p',''),d,el('span','c',gl||'nobody yet'),el('span','s',won),el('span','t',r.gold_ms?mt(r.gold_ms):'\u2013'));box.append(row);});
+    var p=k.pay||{},pc=k.pct||{};
+    box.append(el('p','msg sm','Each medal pays once per route: bronze '+cash(cur,(p.bronze||{}).money)+', silver '+cash(cur,(p.silver||{}).money)+', gold '+cash(cur,(p.gold||{}).money)+
+      '; a straight gold pays all three. The times are fixed for the day.'+(k.auto?' Routes without set times get automatic ones from the record (gold '+num(pc.gold)+'%, silver '+num(pc.silver)+'%, bronze '+num(pc.bronze)+'%) once '+num(k.min_drivers)+' different drivers have finished them.':'')));
+  }
+  /* the sponsors on offer (made-up companies), what they want, and how many drivers drive for each */
+  function drawSponsors(box,cr,cur){
+    var sp=cr.sponsors,list=sp&&sp.open&&Array.isArray(sp.list)?sp.list.filter(function(x){return x&&x.name;}):[];
+    if(!list.length)return;
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Sponsors \u00b7 sign one on My EVO Career'),el('span','c','Signs'),el('span','s','Drivers'),el('span','t','Per week'));box.append(hd);
+    list.forEach(function(x){
+      var row=el('div','row'),d=el('span','d',x.name),t=el('span','t','+'+cash(cur,x.weekly_money));
+      d.append(el('small','',(x.terms||[]).join(', ')+((x.per||[]).length?' \u00b7 '+x.per.join(' \u00b7 '):'')));
+      d.append(el('small','ph',((x.requires||[]).length?'Signs: '+x.requires.join(', ')+' \u00b7 ':'')+num(x.drivers||0)+' driver'+(x.drivers===1?'':'s')));
+      if(x.weekly_xp)t.append(el('small','','+'+num(x.weekly_xp)+' XP'));
+      row.append(el('span','p',''),d,el('span','c',(x.requires||[]).join(', ')||'anyone'),el('span','s',num(x.drivers||0)),t);box.append(row);});
+  }
+  /* 2026-12-17 crews: every crew by total XP with its tag, leader, members, how to join and the requirements (a time test
+     shows the benchmark to beat right now: the slowest member's best there). Shows only when the export has "crews". */
+  var CREW_HOW={open:'Open: anyone can join on My EVO Career',invite:'Invite only: the leader invites drivers',test:'Test: drivers who pass join by themselves'};
+  function drawCrews(box,cr){
+    var k=cr.crews;if(!k||typeof k!=='object')return;
+    // -- crews 2.0 --
+    if(drawCrews2(box,k))return;   // 2026-12-20 (6.2) crews2 E6: the ranking by Rep (v2.rep on)
+    // -- crews 2.0 --
+    var list=(Array.isArray(k.list)?k.list:[]).filter(function(x){return x&&x.name;}),rl=k.rules||{};
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Crews · up to '+num(rl.max_members||8)+' drivers each · by total XP'),el('span','c','Leader'),el('span','s','Drivers'),el('span','t','Total XP'));box.append(hd);
+    if(!list.length){box.append(el('p','msg sm','No crews yet. Found the first one on My EVO Career.'));return;}
+    list.slice(0,25).forEach(function(x,i){
+      var row=el('div','row'+(i<3?' t3':'')),d=el('span','d'),t=el('span','t',num(x.xp)),
+          who=(x.members||[]).filter(function(n){return n&&!hidden(n);}),reqs=(x.reqs||[]).filter(function(q){return q&&q.text;}),how=CREW_HOW[x.mode]||CREW_HOW.open;
+      if(x.mode==='test'&&reqs.length)how+=(reqs.length>1?(x.gate==='any'?', any one of':', all of'):'')+': '+reqs.map(function(q){
+        return q.text+(q.type==='time'?(q.bench?' (now '+q.bench+')':' (any finish for now)'):'');}).join(' · ');
+      if(x.tag)d.append(el('i','tg','['+x.tag+']'));
+      d.append(x.name,el('small','',who.length?who.join(', '):'no drivers shown'),el('small','',how),
+        el('small','ph',(x.leader?'Leader '+x.leader+' · ':'')+num(x.size)+' of '+num(x.max)+' drivers'));
+      t.append(el('small','','XP'));
+      row.append(el('span','p','P'+(i+1)),d,el('span','c',x.leader||''),el('span','s',num(x.size)+' of '+num(x.max)),t);box.append(row);});
+  }
+  /* 2026-12-17 (release 5.2, the owner: "Pool"): backing a driver. The money on each driver right now (never who put it there)
+     and the last pots that paid out. Shows only while backing is open (the export has "backs" with rules.enabled). */
+  function drawBacks(box,cr,cur){
+    var k=cr.backs;if(!k||typeof k!=='object'||!(k.rules&&k.rules.enabled===true))return;
+    var on=(Array.isArray(k.open)?k.open:[]).filter(function(x){return x&&x.driver&&!hidden(x.driver);}),
+        paid=(Array.isArray(k.results)?k.results:[]).filter(function(x){return x&&x.paid===true&&x.winner&&!hidden(x.winner);});
+    var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Money on drivers right now · back one on My EVO Career'),el('span','c','Open until'),el('span','s','Backers'),el('span','t','On them'));box.append(hd);
+    if(!on.length)box.append(el('p','msg sm','Nobody is backed right now. Back a driver to win their next race: all the money on one race is one pot, and the backers of the winner share it.'));
+    on.slice(0,10).forEach(function(x){var row=el('div','row');
+      row.append(el('span','p',''),el('span','d',x.driver),el('span','c',x.until?String(x.until).slice(11,16):''),el('span','s',num(x.backers)),el('span','t',cash(cur,x.total)));box.append(row);});
+    if(paid.length){var h2=el('div','row hd');h2.append(el('span','p',''),el('span','d','Last pots won'),el('span','c','When'),el('span','s','Winners'),el('span','t','Pot'));box.append(h2);
+      paid.slice(0,5).forEach(function(x){var row=el('div','row');
+        row.append(el('span','p',''),el('span','d',x.winner+' won'+(x.route?' · '+x.route:'')),el('span','c',x.at?String(x.at).slice(5,16):''),
+          el('span','s',num(x.winners)+' of '+num(x.backers)),el('span','t',cash(cur,x.pool)));box.append(row);});}
+  }
+  /* 2026-12-19 EVO Roleplay: the drivers who drove the most of the Eifel map and this week's top job earners, plus the
+     link to the live map. Each shows only when the export has the block (roleplay switched on). */
+  function drawRoleplay(box,cr,cur){
+    var ex=cr.explorers,jb=cr.jobs,shown=false;
+    var er=(ex&&Array.isArray(ex.rows)?ex.rows:[]).filter(function(x){return x&&x.driver&&!hidden(x.driver);}),
+        jr=(jb&&Array.isArray(jb.rows)?jb.rows:[]).filter(function(x){return x&&x.driver&&!hidden(x.driver);});
+    if(ex&&typeof ex==='object'){shown=true;
+      var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Explorers · most of the Eifel map driven'),el('span','c','Title'),el('span','s','Squares'),el('span','t','Map'));box.append(hd);
+      if(!er.length)box.append(el('p','msg sm','Nobody has driven the map yet. Drive with the ChilledDVS app running: every road square of 50 m counts once.'));
+      er.slice(0,10).forEach(function(x,i){var row=el('div','row'+(i<3?' t3':'')),d=el('span','d');d.append(nameBtn(x.driver));
+        row.append(el('span','p','P'+(i+1)),d,el('span','c',x.title||''),el('span','s',num(x.cells||0)),el('span','t',(+x.pct).toFixed(1)+'%'));box.append(row);});}
+    if(jb&&typeof jb==='object'){shown=true;
+      var h2=el('div','row hd');h2.append(el('span','p',''),el('span','d','Job earners this week · deliveries, taxi, convoys'),el('span','c','Distance'),el('span','s','Jobs'),el('span','t','Earned'));box.append(h2);
+      if(!jr.length)box.append(el('p','msg sm','No jobs done this week yet. Take one from the job board in the ChilledDVS app.'));
+      jr.slice(0,10).forEach(function(x,i){var row=el('div','row'+(i<3?' t3':'')),d=el('span','d');d.append(nameBtn(x.driver));
+        row.append(el('span','p','P'+(i+1)),d,el('span','c',x.km?num(x.km)+' km':''),el('span','s',num(x.jobs||0)),el('span','t',cash(cur,x.money||0)));box.append(row);});}
+    if(shown){var mp=el('p','msg sm','Who is on the road right now? '),ma=el('a','','The live map →');ma.href='/evo/map';mp.append(ma,' · ');
+      var ga=el('a','','How roleplay works →');ga.href='/evo/guide#roleplay';mp.append(ga);box.append(mp);}
+  }
+  // -- crews 2.0 --
+  /* 2026-12-20 (6.2) crews2 E6: the crew ranking by Rep, top 50; it replaces the XP view once crews.rules.v2.rep is on.
+     Emblems and [TAG] chips come from evo-crew-emblem-v1.js when it is loaded, else a plain chip in the crew colours. */
+  var CREW_PAL=['#FFB000','#E8002D','#FF6A13','#F5C542','#9BE22D','#2ECC71','#14B8A6','#22B8F0','#2F6BFF','#8B5CF6','#E040A0','#FF7EB6','#F2F4F7','#AEB7C2','#2B313B','#0B0D12'],
+      CREW_TIER=['','Known','Respected','Renowned','Elite','Legendary'],
+      CREW_PARTS=[['ev','Events held'],['pr','Presence'],['pt','Participation'],['ch','Challenges'],['cp','Competition'],['co','Collaborations']];
+  function crewIx(v){v=Math.floor(Number(v));return v>=0&&v<16?v:0;}
+  function crewLum(h){var f=function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4);};
+    return 0.2126*f(1)+0.7152*f(3)+0.0722*f(5);
+  }
+  function crewClash(rows){   // A3: when two crews on one screen share c1, the one founded later shows its c2
+    var seen={},out={};rows.slice().sort(function(a,b){var x=String(a.founded||'~'),y=String(b.founded||'~');return x<y?-1:x>y?1:0;})
+      .forEach(function(r){var c=crewIx(r.c1);out[r.id]=seen[c]?crewIx(r.c2):c;seen[c]=1;});
+    return out;
+  }
+  function crewChipOf(tag,c,c2,tier){
+    if(typeof window.crewChip==='function'){try{var n=window.crewChip(tag,c,c2,tier);if(n&&n.nodeType===1)return n;}catch(e){}}
+    var bg=CREW_PAL[crewIx(c)],t=Math.max(0,Math.min(5,Math.floor(Number(tier)||0))),i=el('i','cc','['+tag+']');
+    i.style.background=bg;i.style.color=crewLum(bg)>0.18?'#0B0D12':'#F2F4F7';if(crewIx(c)>=14)i.style.borderColor='#AEB7C2';
+    if(t){i.style.outline=(t===5?3:t===1?1:2)+'px solid '+(t<3?CREW_PAL[crewIx(c2)]:t===3?'#AEB7C2':'#F5C542');i.style.outlineOffset='1px';}
+    return i;
+  }
+  function crewMark(look,tag){
+    if(typeof window.crewEmblemSVG==='function'){try{var n=window.crewEmblemSVG(look||{},tag,32);if(n&&n.nodeType===1)return n;}catch(e){}}
+    var s=el('span','ce');s.style.background=CREW_PAL[crewIx((look||{}).c1)];s.style.borderColor=CREW_PAL[crewIx((look||{}).c2)];
+    return s;
+  }
+  function crewWhen(x){   // the viewer's time, the server time in brackets
+    var t=Number(x&&x.t),hm=/ (\d{2}:\d{2})/.exec(String(x&&x.start||''));
+    if(t>0){var d=new Date(t*1000);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+
+      d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(hm?' (server '+hm[1]+')':'');}
+    return String(x&&x.start||'').slice(0,16)+(hm?' server time':'');
+  }
+  function drawCrews2(box,k){
+    var v2=(k.rules&&k.rules.v2)||{};if(v2.on!==true)return false;
+    if(v2.rep!==true){if(v2.rank_from)box.append(el('p','msg sm','Crew ranking starts on '+String(v2.rank_from).slice(0,10)+'.'));return false;}
+    var list=(Array.isArray(k.list)?k.list:[]).filter(function(x){return x&&x.name&&x.v2&&x.v2.pos>0;})
+          .sort(function(a,b){return a.v2.pos-b.v2.pos;}).slice(0,50),
+        col=crewClash(list.map(function(x){var e=x.v2.emblem||{};return {id:x.id,c1:e.c1,c2:e.c2,founded:x.founded};})),cm=k.cotm;
+    var hd=el('div','row hd');hd.id='crews';
+    hd.append(el('span','p',''),el('span','d','Crew ranking \u00b7 by Rep'),el('span','c','Next event'),el('span','s','Tier'),el('span','t','Rep'));box.append(hd);
+    if(cm&&typeof cm==='object'&&cm.name){var b=el('p','msg sm cotm','Crew of the Month'+(cm.month?' '+cm.month:'')+': ');
+      if(cm.tag)b.append('['+cm.tag+'] ');b.append(cm.name+(cm.rep!=null?' \u00b7 '+num(cm.rep)+' Rep':''));box.append(b);}
+    box.append(el('p','msg sm','Ranked by Rep: events held, guests welcomed, participation, challenges, competition and collaborations. Not by size.'));
+    if(!list.length){box.append(el('p','msg sm','No crew is ranked yet: a crew needs 2 members past their trial.'));return true;}
+    list.forEach(function(x,i){var v=x.v2,e=v.emblem||{},c=col[x.id],row=el('div','row'+(i<3?' t3':'')),d=el('span','d'),bars=el('span','cb'),
+        nx=(Array.isArray(v.next)?v.next:[])[0],n=Number(x.size)||(x.members||[]).length,tier=Math.max(0,Math.min(5,Math.floor(Number(v.tier)||0)));
+      d.append(crewMark(e,x.tag),el('span','cn',x.name));
+      if(x.tag)d.append(crewChipOf(x.tag,c,c===crewIx(e.c1)?e.c2:e.c1,tier));
+      CREW_PARTS.forEach(function(q){var pc=Math.max(0,Math.min(100,Math.round(Number((v.parts||{})[q[0]])||0))),w=el('span',''),f=el('span','');
+        f.style.width=pc+'%';w.title=q[1]+': '+pc+' of 100';w.append(f);bars.append(w);});
+      d.append(bars,el('small','',num(n)+' member'+(n===1?'':'s')));
+      row.append(el('span','p','P'+v.pos),d,el('span','c',nx?crewWhen(nx)+' \u00b7 '+(nx.title||nx.fmt||''):''),el('span','s',CREW_TIER[tier]),el('span','t',num(v.rep)));
+      box.append(row);});
+    return true;
+  }
+  // -- crews 2.0 --
+  // -- challenges 2.0 --
+  /* 2026-12-20 (6.2) C2 10.9: after the contracts, Route of the Day, Together, Open challenges (up to 5), Records to beat
+     (with the Local Legend) and Events (#events, rows #ev-<id>: open events of the next 7 days, grouped by day, crew chips,
+     a crew filter). Every block shows only when the export has "challenges". */
+  function chName(box,name){if(name&&name!=='a driver'&&!hidden(name))box.append(nameBtn(name));else box.append(name||'a driver');}
+  function evStart(x){var t=Number(x&&x.t);if(t>0)return t;
+    var m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(String(x&&x.start||''));return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime()/1000:0;
+  }
+  function evDay(x){var t=Number(x&&x.t),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(x&&x.start||''));
+    if(t>0)return new Date(t*1000).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    return m?new Date(Date.UTC(+m[1],m[2]-1,+m[3])).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}):'';
+  }
+  function evWhen(x){var t=Number(x&&x.t),hm=/ (\d{2}:\d{2})/.exec(String(x&&x.start||''));
+    if(t>0)return new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(hm?' (server '+hm[1]+')':'');
+    return hm?hm[1]+' server time':'';
+  }
+  function crewTagChip(tag,c1,c2){   // a [TAG] chip in the crew colours, without tier styling (C2 rows carry no tier)
+    return typeof crewChipOf==='function'?crewChipOf(tag,c1,c2,0):el('i','cw','['+tag+']');
+  }
+  function drawChallenges(box,cr,cur){
+    var ch=cr.challenges;if(!ch||typeof ch!=='object')return;
+    var head=function(a,b,c,d,into){var h=el('div','row hd');h.append(el('span','p',''),el('span','d',a),el('span','c',b),el('span','s',c),el('span','t',d));(into||box).append(h);return h;};
+    var rd=ch.rotd;
+    if(rd&&typeof rd==='object'&&rd.route){
+      var bd=(Array.isArray(rd.board)?rd.board:[]).filter(function(r){return r&&r.driver&&!hidden(r.driver);}),rw=[];
+      head('Route of the Day \u00b7 '+rd.route,'Gap','Finishers '+num(rd.count||0),'Time');
+      bd.slice(0,10).forEach(function(r,i){var row=el('div','row'+(i<3?' t3':'')+(i===0?' p1':'')),d=el('span','d');chName(d,r.driver);
+        row.append(el('span','p','P'+(i+1)),d,el('span','c',i&&r.gap_ms?gap(r.gap_ms):''),el('span','s',''),el('span','t',fmtMs(r.ms)));box.append(row);});
+      if(!bd.length)box.append(el('p','msg sm','Nobody has finished it today yet.'));
+      else if(rd.laurel===false&&Number(rd.count)===1)box.append(el('p','msg sm','1 finisher: no mark today.'));
+      if(rd.money)rw.push('+'+cash(cur,rd.money));if(rd.xp)rw.push('+'+num(rd.xp)+' XP');
+      var y=rd.yesterday||{},t=(rw.length?'Contract 1 today: finish it for '+rw.join(' \u00b7 ')+'. ':'')+(y.route&&y.fastest?'Yesterday: '+y.route+', fastest '+y.fastest+'.':'');
+      if(t)box.append(el('p','msg sm',t));}
+    var tg=ch.together;
+    if(tg&&typeof tg==='object'&&tg.target>0){
+      var unit=String(tg.title||'').replace(/^\d+\s*/,'')||String(tg.metric||''),done=tg.state==='done',p=el('p','tg2'),
+          bar=el('span','bar'),fill=el('span','');
+      p.append('Together'+(done?' \u00b7 done':'')+': '+num(tg.total)+'/'+num(tg.target)+' '+unit+' \u00b7 '+num(tg.drivers)+' driver'+(tg.drivers===1?'':'s')+' in'+
+        (tg.money>0?' \u00b7 '+cash(cur,tg.money)+' each '+(done?'paid':'when done')+(tg.min?' ('+num(tg.min)+' '+(tg.metric||'')+' each)':''):' \u00b7 recognition only'));
+      fill.style.width=Math.max(0,Math.min(100,Math.round(100*(Number(tg.total)||0)/tg.target)))+'%';bar.append(fill);p.append(bar);box.append(p);}
+    var op=(Array.isArray(ch.open)?ch.open:[]).filter(function(x){return x&&x.title&&x.state==='open';});
+    if(op.length){head('Open challenges \u00b7 enter on My EVO Career','Ends','Entrants','Reward');
+      op.slice(0,5).forEach(function(x){var row=el('div','row'),d=el('span','d'),r=x.reward||{},sum=(+r.minted||0)+(+r.prize||0)+(+r.pot||0),
+          bits=[];if(r.minted)bits.push('bounty '+cash(cur,r.minted));if(r.prize)bits.push('prize '+cash(cur,r.prize));if(r.pot)bits.push('pot '+cash(cur,r.pot));
+        d.append(el('span','et',x.title));if(x.tag)d.append(crewTagChip(x.tag,x.c1,x.c2));
+        d.append(el('small','',(x.route||'')+(x.owner==='system'?' \u00b7 set by the server':x.by?' \u00b7 by '+x.by:'')));
+        var t=el('span','t',sum?cash(cur,sum):'\u2013');if(bits.length)t.append(el('small','',bits.join(' \u00b7 ')));
+        row.append(el('span','p',''),d,el('span','c',x.ends?String(x.ends).slice(5,16):''),el('span','s',num(x.entrants||0)+' in \u00b7 '+num(x.tried||0)+' tried'),t);box.append(row);});}
+    var rc=(Array.isArray(ch.records)?ch.records:[]).filter(function(x){return x&&x.route&&x.holder;});
+    if(rc.length){head('Records to beat','Holder','Time','Bounty \u00b7 pot');
+      rc.slice(0,10).forEach(function(x){var row=el('div','row'),d=el('span','d',x.route),c=el('span','c'),sum=(+x.bounty||0)+(+x.pot||0);chName(c,x.holder);
+        d.append(el('small','','since '+String(x.since||'').slice(0,10)+(x.standing_days?' \u00b7 standing '+num(x.standing_days)+' day'+(x.standing_days===1?'':'s'):'')+' \u00b7 '+num(x.tried||0)+' tried'));
+        if(x.legend)d.append(el('small','','Local Legend: '+x.legend));
+        row.append(el('span','p',''),d,c,el('span','s',fmtMs(x.ms)),el('span','t',sum?cash(cur,sum):'\u2013'));box.append(row);});}
+    if(!(ch.parts&&ch.parts.events===true)&&!(Array.isArray(ch.events)&&ch.events.length))return;
+    var now=Date.now()/1000,evs=(Array.isArray(ch.events)?ch.events:[]).filter(function(x){var s=evStart(x);
+          return x&&x.id&&x.title&&x.scope==='open'&&(!s||(s+60*Math.max(0,Number(x.mins)||0)>=now&&s<=now+7*86400));})
+          .sort(function(a,b){return evStart(a)-evStart(b);}),
+        wrap=el('div','evs'),crews={},col;
+    wrap.id='events';box.append(wrap);
+    head('Events \u00b7 open to everyone \u00b7 next 7 days','Place','Going','Time',wrap);
+    if(!evs.length){wrap.append(el('p','msg sm','No open events in the next 7 days. Crews announce theirs on My EVO Career.'));return;}
+    evs.forEach(function(x){if(x.crew&&x.tag&&!crews[x.crew])crews[x.crew]={id:x.crew,tag:x.tag,c1:x.c1,c2:x.c2};});
+    col=crewClash(Object.keys(crews).map(function(k){var q=crews[k],f=((cr.crews&&cr.crews.list)||[]).filter(function(y){return y&&y.id===k;})[0];
+      return {id:k,c1:q.c1,c2:q.c2,founded:f&&f.founded};}));
+    var keys=Object.keys(crews).sort(function(a,b){return crews[a].tag<crews[b].tag?-1:1;}),last='',rows=[],heads=[];
+    if(keys.length){var sw=el('div','sw');sw.setAttribute('role','group');sw.setAttribute('aria-label','Crew filter');
+      var all=el('button','on','All crews');all.type='button';all.dataset.k='';sw.append(all);
+      keys.forEach(function(k){var b=el('button','','['+crews[k].tag+']');b.type='button';b.dataset.k=k;sw.append(b);});
+      switches(sw,function(k){rows.forEach(function(r){r.hidden=!!k&&r.dataset.crew!==k;});
+        heads.forEach(function(h){h[0].hidden=!h[1].some(function(r){return !r.hidden;});});});
+      wrap.append(sw);}
+    evs.forEach(function(x){var dy=evDay(x);
+      if(dy!==last){var dh=el('div','row dh');dh.append(el('span','p',''),el('span','d',dy),el('span','c',''),el('span','s',''),el('span','t',''));wrap.append(dh);heads.push([dh,[]]);last=dy;}
+      var row=el('div','row'),d=el('span','d');row.id='ev-'+String(x.id);row.dataset.crew=x.crew||'';
+      d.append(el('span','et',x.title));
+      if(x.crew&&x.tag){var c=col[x.crew],q=crews[x.crew];d.append(crewTagChip(x.tag,c,c===crewIx(q.c1)?q.c2:q.c1));}
+      if(x.fmt)d.append(el('small','',String(x.fmt)));
+      row.append(el('span','p',''),d,el('span','c',x.place||''),el('span','s',num(x.going||0)+' going'),el('span','t',evWhen(x)));wrap.append(row);rows.push(row);heads[heads.length-1][1].push(row);});
+  }
+  // -- challenges 2.0 --
+  // -- progression 2.0 --
+  /* 2026-12-20 (6.2) P2 step B: scene chips on driver rows, the "Career XP | Scenes" switch ("Career XP" stays first and
+     the default, P2 7.5), the Scenes tab grouped by dimension, Local Legends and the driver file's public card. Every
+     piece shows only when the export has "progress". Hidden drivers are removed by the site. */
+  var careerView='xp',SC_DIMS=[['skill','Skill'],['social','Social'],['legacy','Legacy']];
+  function sceneDefs(cr){var o={},p=cr&&cr.progress;((p&&Array.isArray(p.scenes))?p.scenes:[]).forEach(function(s){if(s&&s.id)o[s.id]=s;});return o;}
+  function sceneChips(n,d,defs){
+    (Array.isArray(d.scenes)?d.scenes:[]).slice(0,3).forEach(function(x){var l=Math.floor(Number(x&&x.l)||0);
+      if(!x||l<1||!/^[a-z]{2,10}$/.test(String(x.s)))return;
+      var s=defs[x.s],nm=s&&Array.isArray(s.levels)&&s.levels[l-1]?s.levels[l-1]:(s&&s.name?s.name:x.s)+' '+l,c=el('i','sc',nm);
+      c.title=(s&&s.name?s.name:x.s)+' \u00b7 level '+l+(s&&Array.isArray(s.levels)?' of '+s.levels.length:'');n.append(c);});
+  }
+  function sceneBoard(box,s,note){
+    var lv=Array.isArray(s.levels)?s.levels:[],n=Array.isArray(s.n)?s.n:[],
+        rows=(Array.isArray(s.rows)?s.rows:[]).filter(function(r){return r&&r.driver&&!hidden(r.driver);}).slice(0,25);
+    var h=el('div','row hd');h.append(el('span','p',''),el('span','d',s.name||s.id),el('span','c','Level'),el('span','s','Since'),el('span','t',''));box.append(h);
+    rows.forEach(function(r,i){var row=el('div','row'+(i<3?' t3':'')),d=el('span','d'),l=Math.floor(Number(r.level)||0);d.append(nameBtn(r.driver));
+      row.append(el('span','p','P'+(i+1)),d,el('span','c',lv[l-1]||('Level '+l)),el('span','s',String(r.since||'').slice(0,10)),el('span','t','L'+l));box.append(row);});
+    box.append(el('p','msg sm',(rows.length?'':'Nobody holds a level here yet. ')+(note?note+' ':'')+lv.map(function(x,i){return x+' '+num(n[i]||0);}).join(' \u00b7 ')));
+  }
+  function drawScenesTab(box,cr,cur){
+    var p=cr.progress;if(!p||typeof p!=='object'||!Array.isArray(p.scenes)||!p.scenes.length){careerView='xp';return false;}
+    var sw=el('div','sw cv'),bar=el('div','cvbar');sw.setAttribute('role','group');sw.setAttribute('aria-label','Career board');
+    [['xp','Career XP'],['scenes','Scenes']].forEach(function(x){var b=el('button',careerView===x[0]?'on':'',x[1]);b.type='button';b.dataset.k=x[0];sw.append(b);});
+    switches(sw,function(k){careerView=k==='scenes'?'scenes':'xp';drawCareer();});
+    bar.append(sw);box.append(bar);
+    if(careerView!=='scenes')return false;
+    drawScenes(box,cr,cur);return true;
+  }
+  function drawScenes(box,cr,cur){
+    var p=cr.progress,by={},ex=cr.explorers,ch=cr.challenges,v2=cr.crews&&cr.crews.rules&&cr.crews.rules.v2;
+    p.scenes.forEach(function(s){if(s&&s.id&&s.dim)(by[s.dim]=by[s.dim]||[]).push(s);});
+    SC_DIMS.forEach(function(dm){var list=by[dm[0]]||[];
+      if(!list.length&&dm[0]!=='legacy')return;
+      box.append(el('h4','scg',dm[1]));
+      if(dm[0]==='legacy'){var er=(ex&&Array.isArray(ex.rows)?ex.rows:[]).filter(function(x){return x&&x.driver&&!hidden(x.driver);});
+        if(er.length){var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d','Explorers \u00b7 most of the Eifel map driven'),el('span','c','Title'),el('span','s','Squares'),el('span','t','Map'));box.append(hd);
+          er.slice(0,10).forEach(function(x,i){var row=el('div','row'+(i<3?' t3':'')),d=el('span','d');d.append(nameBtn(x.driver));
+            row.append(el('span','p','P'+(i+1)),d,el('span','c',x.title||''),el('span','s',num(x.cells||0)),el('span','t',(+x.pct||0).toFixed(1)+'%'));box.append(row);});}}
+      list.forEach(function(s){sceneBoard(box,s,s.id==='clean'?'Only drivers who show it on their card.':'');});
+      if(dm[0]==='social'&&v2&&v2.on===true){var lp=el('p','msg sm','Crews are ranked by Rep, not by size: '),la=el('a','','the crew ranking \u2192');la.href='#crews';
+        la.addEventListener('click',function(e){e.preventDefault();careerView='xp';drawCareer();var t=$('crews');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'});});
+        lp.append(la);box.append(lp);}
+      if(dm[0]==='legacy'){
+        var held={};((ch&&Array.isArray(ch.records))?ch.records:[]).forEach(function(x){if(x&&x.holder&&x.holder!=='a driver'&&!hidden(x.holder))(held[x.holder]=held[x.holder]||[]).push(x.route);});
+        var hk=Object.keys(held).sort(function(a,b){return held[b].length-held[a].length||(a<b?-1:1);});
+        if(hk.length){var h2=el('div','row hd');h2.append(el('span','p',''),el('span','d','Records held now'),el('span','c','Routes'),el('span','s',''),el('span','t','Records'));box.append(h2);
+          hk.slice(0,25).forEach(function(k,i){var row=el('div','row'+(i<3?' t3':'')),d=el('span','d');d.append(nameBtn(k));
+            row.append(el('span','p','P'+(i+1)),d,el('span','c',held[k].join(', ')),el('span','s',''),el('span','t',num(held[k].length)));box.append(row);});}
+        var lg=(Array.isArray(p.legends)?p.legends:[]).filter(function(x){return x&&x.route&&x.driver&&!hidden(x.driver);});
+        var h3=el('div','row hd');h3.append(el('span','p',''),el('span','d','Local Legends \u00b7 the most days on a route lately'),el('span','c','Route'),el('span','s',''),el('span','t','Days'));box.append(h3);
+        if(!lg.length)box.append(el('p','msg sm','No Local Legend yet: drive one route on 3 different days.'));
+        lg.slice(0,60).forEach(function(x){var row=el('div','row'),d=el('span','d');d.append(nameBtn(x.driver));
+          row.append(el('span','p',''),d,el('span','c',x.route),el('span','s',''),el('span','t',num(x.n||0)));box.append(row);});}
+    });
+    box.append(el('p','msg sm','Scenes are levels for what you do: time attack, racing, drag, clean driving, jobs, police, meets, exploring and cars. Career XP still counts your time and effort.'));
+    $('evoSub').textContent='Career \u00b7 Scenes';
+  }
+  function evoCard(body,name){   // the public card (P2 2.3): never wealth, realism or a Clean level without opt-in
+    var cr=evoData&&evoData.career;if(!cr||!cr.progress||typeof cr.progress!=='object')return;
+    var d=(Array.isArray(cr.drivers)?cr.drivers:[]).filter(function(x){return x&&x.driver===name;})[0],defs=sceneDefs(cr),bits=[],
+        lg=(Array.isArray(cr.progress.legends)?cr.progress.legends:[]).filter(function(x){return x&&x.driver===name&&x.route;}),
+        rc=((cr.challenges&&Array.isArray(cr.challenges.records))?cr.challenges.records:[]).filter(function(x){return x&&x.holder===name;});
+    if(d){if(d.title)bits.push(d.title);if(d.plate)bits.push('plate '+d.plate);if(d.crew_tag)bits.push('['+d.crew_tag+']');
+      (Array.isArray(d.scenes)?d.scenes:[]).slice(0,3).forEach(function(x){var s=x&&defs[x.s],l=Math.floor(Number(x&&x.l)||0);
+        if(s&&l>=1&&Array.isArray(s.levels)&&s.levels[l-1])bits.push(s.levels[l-1]);});}
+    if(rc.length)bits.push(num(rc.length)+' record'+(rc.length===1?'':'s')+' held now');
+    if(lg.length)bits.push('Local Legend: '+lg.map(function(x){return x.route;}).slice(0,5).join(', '));
+    if(!bits.length)return;
+    body.append(el('h4','','AC EVO career'),el('p','fnote fcard',bits.join(' \u00b7 ')));
+  }
+  // -- progression 2.0 --
+  function drawCareer(){
+    var box=$('evoRows');box.textContent='';$('evoTools').hidden=true;
+    if(evoSrvKey!=='nords'){msg(box,'The career runs on the Nordschleife server (Eifel free roam) only.');$('evoSub').textContent='Career';return;}
+    var cr=evoData.career||{},cur=cr.currency||'EUR',total=cr.routes_total||17,
+        drivers=(cr.drivers||[]).filter(function(d){return d&&!hidden(d.driver);}),recent=(cr.recent||[]).filter(function(r){return r&&!hidden(r.driver);}),
+        head=function(a,b,c,d){var hd=el('div','row hd');hd.append(el('span','p',''),el('span','d',a),el('span','c',b),el('span','s',c),el('span','t',d));box.append(hd);};
+    // -- progression 2.0 --
+    if(drawScenesTab(box,cr,cur))return;   // 2026-12-20 (6.2) P2 7.5: "Career XP" (first, the default) | "Scenes"
+    // -- progression 2.0 --
+    drawContracts(box,cr,cur);drawWeekly(box,cr,cur);
+    // -- challenges 2.0 --
+    drawChallenges(box,cr,cur);   // 2026-12-20 (6.2) C2 10.9: after the contracts; only when the export has "challenges"
+    // -- challenges 2.0 --
+    if(drivers.length){var hd=el('div','row hd');hd.append(el('span','p','Pos'),el('span','d','Driver'),el('span','c','Routes \u00b7 races'),el('span','s','XP'),el('span','t','Money'));box.append(hd);
+      drivers.slice(0,25).forEach(function(d,i){var row=el('div','row'+(i<3?' t3':'')+(i===0?' p1':'')),n=el('span','d'),rk=el('i','',(d.rank||'')+(d.title?' \u00b7 '+d.title:''));
+        if(d.next_rank)rk.title=num(d.next_xp-d.xp)+' XP to '+d.next_rank;n.append(nameBtn(d.driver||'Unknown'));
+        if(d.crew_tag){var cw=el('i','cw','['+d.crew_tag+']');cw.title='Crew'+(d.crew?': '+d.crew:'');n.append(cw);}   // crews 2026-12-17
+        n.append(rk);
+        // -- progression 2.0 --
+        sceneChips(n,d,sceneDefs(cr));   // 2026-12-20 (6.2) P2 step B: up to 3 scene chips
+        // -- progression 2.0 --
+        if(d.badges>0){var bd=el('i','bd',num(d.badges)+' badge'+(d.badges===1?'':'s'));
+          if((d.badge_latest||[]).length)bd.title='Latest: '+d.badge_latest.join(', ');n.append(bd);}
+        if(d.chapters_total){var ch=el('i','ch',d.chapter_n>=d.chapters_total?'Story done':'Ch '+(d.chapter_n+1)+'/'+d.chapters_total);   // part 4
+          ch.title=d.chapter?'Story chapter '+(d.chapter_n+1)+': '+d.chapter+(d.chapter_goals&&d.chapter_goals.of?' ('+d.chapter_goals.done+' of '+d.chapter_goals.of+' goals)':''):'All '+d.chapters_total+' story chapters done';n.append(ch);}
+        var md=d.medals;if(md&&typeof md==='object'&&(md.gold||md.silver||md.bronze)){var mi=el('i','md',num(md.gold)+'G '+num(md.silver)+'S '+num(md.bronze)+'B');
+          mi.title='Best medal per route: '+num(md.gold)+' gold, '+num(md.silver)+' silver, '+num(md.bronze)+' bronze';n.append(mi);}
+        if(d.sponsor){var si=el('i','sp',d.sponsor);si.title='Sponsor'+(d.sponsor_weeks?' \u00b7 '+d.sponsor_weeks+' week'+(d.sponsor_weeks===1?'':'s')+' paid':'');n.append(si);}
+        row.append(el('span','p','P'+(i+1)),n,el('span','c',d.routes+'/'+total+' routes \u00b7 '+d.races+' race'+(d.races===1?'':'s')+(d.wins?', '+d.wins+' won':'')+(d.cars?' \u00b7 '+d.cars+' car'+(d.cars===1?'':'s'):'')),
+          el('span','s',num(d.xp)+' XP'),el('span','t',cash(cur,d.money)));box.append(row);});}
+    else box.append(el('p','msg','No careers yet. Drive one of the Time Attack or sprint routes in free roam on the Eifel server, or race another player: your first pay shows up here a few minutes later.'));
+    drawBacks(box,cr,cur);   // release 5.2: backing a driver, right under the standings
+    drawCrews(box,cr);   // crews 2026-12-17
+    drawRoleplay(box,cr,cur);   // EVO Roleplay 2026-12-19: explorers + job earners, only when the export has them
+    drawClub(box,cr,cur);drawStory(box,cr,cur);drawMedals(box,cr,cur);   // part 4: under the standings, so they stay near the top
+    if(recent.length){head('Recent pay','Route','When','Paid');
+      recent.slice(0,10).forEach(function(r){var row=el('div','row');row.append(el('span','p',''),el('span','d',r.driver+' \u00b7 '+r.what),el('span','c',r.route||''),
+        el('span','s',r.at?String(r.at).slice(0,16):''),el('span','t',r.money?'+'+cash(cur,r.money):'\u2013'));box.append(row);});}
+    if((cr.earn||[]).length){head('How to earn','Limit','','Pay');
+      cr.earn.forEach(function(x){var row=el('div','row');row.append(el('span','p',''),el('span','d',x.what+' \u00b7 +'+x.xp+' XP'),el('span','c',x.note||''),el('span','s',''),
+        el('span','t','+'+cash(cur,x.money)));box.append(row);});}
+    drawSponsors(box,cr,cur);drawAchievements(box,cr,cur);
+    box.append(el('p','msg','Free and online: the server log counts your runs and races, no download needed.'+((cr.ranks||[]).length?' Ranks: '+cr.ranks.map(function(r){return r.name+' ('+num(r.xp)+' XP)';}).join(' \u2192 ')+'.':'')));
+    var extra=[];if(cr.contracts&&(cr.contracts.items||[]).length)extra.push('your daily contracts');if((cr.achievements||[]).length)extra.push('your achievements');
+    if(cr.weekly&&(cr.weekly.items||[]).length)extra.push('your weekly challenges');if(cr.chapters&&(cr.chapters.items||[]).length)extra.push('your story chapter');
+    if(cr.medals&&(cr.medals.routes||[]).length)extra.push('your medals');if(cr.club&&cr.club.enabled)extra.push('club race entries');if(cr.sponsors&&cr.sponsors.open)extra.push('a sponsor deal');
+    if(cr.crews)extra.push('your crew');   // crews 2026-12-17
+    if(cr.backs&&cr.backs.rules&&cr.backs.rules.enabled===true)extra.push('backing a driver');   // release 5.2
+    if(cr.explorers||cr.jobs)extra.push('your roleplay phone');   // EVO Roleplay 2026-12-19
+    var mw=['garage','titles','number plate','race bets against other drivers'].concat(extra),
+        mine=el('p','msg','Your wallet, '+mw.slice(0,-1).join(', ')+' and '+mw[mw.length-1]+': '),
+        ma=el('a','','My EVO Career \u2192');ma.href='/evo/me';mine.append(ma,' (sign in with Steam).');box.append(mine);
+    var gp=el('p','msg sm','New here? '),ga=el('a','','How the EVO Career works: the guide \u2192');ga.href='/evo/guide';gp.append(ga);box.append(gp);
+    $('evoSub').textContent='Career \u00b7 '+drivers.length+' driver'+(drivers.length===1?'':'s');
+  }
+  function drawDrag(){
+    var box=$('evoRows');box.textContent='';$('evoTools').hidden=true;
+    if(dragData===undefined){msg(box,'Loading…');return;}
+    if(!dragData){msg(box,'The drag board is not reachable right now.');return;}
+    var shown=0;
+    [['quarter','1/4 mile'],['eighth','1/8 mile']].forEach(function(dd){
+      var rows=(dragData[dd[0]]||[]).filter(function(r){return r&&r.et&&!hidden(r.name);}).slice(0,10);if(!rows.length)return;shown+=rows.length;
+      var hd=el('div','row hd');hd.append(el('span','p','Pos'),el('span','d',dd[1]),el('span','c','Trap · duels'),el('span','s','Set on'),el('span','t','Time'));box.append(hd);
+      var lead=rows[0].et;
+      rows.forEach(function(r,i){var row=el('div','row'+(i<3?' t3':'')+(i===0?' p1':''));var d=el('span','d');d.append(nameBtn(r.name||'Unknown'));
+        var x=[];if(r.trap)x.push(Math.round(r.trap)+' km/h');if(r.wins||r.losses)x.push(r.wins+' W '+r.losses+' L');
+        var tm=el('span','t',dragTime(r.et));if(i&&lead)tm.append(el('small','',gap(r.et-lead)));
+        row.append(el('span','p','P'+(i+1)),d,el('span','c',x.join(' · ')),el('span','s',day(r.ts)),tm);box.append(row);});});
+    var duels=(dragData.duels||[]).filter(function(u){return u&&u.drivers;}).slice(0,8);
+    if(duels.length){var hd2=el('div','row hd');hd2.append(el('span','p',''),el('span','d','Recent duels'),el('span','c',''),el('span','s','When'),el('span','t','Margin'));box.append(hd2);
+      duels.forEach(function(u){var names=u.drivers.map(function(x){return x.name;}),row=el('div','row');
+        var who=u.winner?u.winner+' beat '+names.filter(function(n){return n!==u.winner;}).join(', '):names.join(' vs ');
+        row.append(el('span','p',''),el('span','d',who+' · '+(u.distance===201?'1/8':'1/4')),el('span','c',u.winner?'':(u.reason||'')),el('span','s',day(u.ts)),el('span','t',u.margin!=null?dragTime(u.margin):''));box.append(row);});}
+    if(!shown&&!duels.length){var p=el('p','msg','No drag runs yet. ');var a=el('a','','Get the drift & drag tool');a.href='https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.1.zip?v=61';a.rel='noopener';p.append(a,', stop on a straight and floor it.');box.append(p);}
+    $('evoSub').textContent='Drag · '+shown+' time'+(shown===1?'':'s');
+  }
+  function loadDrag(){var mine=++dragSeq;dragData=undefined;
+    get('/api/drag-board?server='+evoSrvKey).then(function(d){if(mine!==dragSeq)return;dragData=d;if(evoTab==='drag')drawEvo();}).catch(function(){if(mine!==dragSeq)return;dragData=null;if(evoTab==='drag')drawEvo();});}
+  function loadEvo(){var mine=++evoSeq;evoBusy=true;msg($('evoRows'),'Loading…');loadDrag();
+    get('/api/evo-leaderboard?server='+evoSrvKey).then(function(d){if(mine!==evoSeq)return;evoBusy=false;evoData=d;drawEvo();}).catch(function(){if(mine!==evoSeq)return;evoBusy=false;evoData=null;drawEvo();});}
+  switches($('evoSrv'),function(k){evoSrvKey=k;loadEvo();});
+  switches($('evoType'),function(k){evoTab=k;drawEvo();});
+  loadEvo();
+
+  /* ---- speed cameras ---- */
+  function ago(ts){var s=Math.max(0,Date.now()/1000-Number(ts||0));if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago';}
+  get('/api/speedtraps').then(function(list){
+    var box=$('tix');box.textContent='';
+    /* the API lists the last 20 oldest first: keep the newest 14, newest first */
+    list=(list||[]).filter(function(t){return t&&t.driver&&!hidden(t.driver);}).slice(-14).reverse();
+    if(!list.length){msg(box,'No camera flashes recorded yet.');return;}
+    list.forEach(function(t){var k=el('div','tk');k.append(el('small','','SPEED CAMERA · NOTICE'),el('b','',t.driver),
+      el('span','',[t.server_name,t.speed?t.speed+' km/h':'',ago(t.timestamp)].filter(Boolean).join(' · ')));box.append(k);});
+  }).catch(function(){msg($('tix'),'The camera feed is not reachable right now.');});
+
+  /* ---- driver file ---- */
+  var dlg=$('file'),fseq=0;
+  function frow(pos,of,main,sub,val){var r=el('div','fr');var p=el('span','fp'+(pos===1?' w':''),pos?('P'+pos+(of?' / '+of:'')):'');
+    var n=el('span','fn',main||'');if(sub)n.append(el('small','',sub));r.append(p,n,el('span','fv',val||''));return r;}
+  function fsec(body,title,list,fn){if(!list||!list.length)return;body.append(el('h4','',title));list.forEach(function(x){body.append(fn(x));});}
+  function openFile(name){
+    if(!name||hidden(name))return;
+    var mine=++fseq,body=$('fileBody');$('fileName').textContent=name;body.textContent='';body.append(el('p','fmsg','Pulling the file…'));
+    if(dlg.showModal&&!dlg.open)dlg.showModal();
+    get('/api/driver?name='+encodeURIComponent(name)).then(function(d){
+      if(mine!==fseq)return;body.textContent='';
+      if(!d||!d.found){body.append(el('p','fmsg','No file under this name.'));return;}
+      var s=d.summary||{},st=el('div','fstats');
+      [[s.servers,'Servers raced'],[s.wins,'Records held'],[s.podiums,'Podiums']].forEach(function(x){var c=el('div');c.append(el('b','',String(x[0]==null?'–':x[0])),el('span','',x[1]));st.append(c);});
+      body.append(st);
+      // -- progression 2.0 --
+      evoCard(body,name);   // 2026-12-20 (6.2) P2 2.3: the public card from the loaded EVO career
+      // -- progression 2.0 --
+      if(s.car)body.append(el('p','fnote','Most driven: '+prettyCar(s.car)));
+      var sc=d.scores||[],pts=function(r){return num(r.score)+' pts';};
+      fsec(body,'Best laps',d.laps,function(r){return frow(r.pos,r.of,r.server_name,prettyCar(r.car),r.time);});
+      fsec(body,'Drift scores',sc.filter(function(r){return r.kind==='drift';}),function(r){return frow(r.pos,r.of,r.server_name,prettyCar(r.car),pts(r));});
+      fsec(body,'Overtake scores',sc.filter(function(r){return r.kind!=='drift';}),function(r){return frow(r.pos,r.of,r.server_name,prettyCar(r.car),pts(r));});
+      var ev=d.evo||[];
+      fsec(body,'AC EVO · lap times',ev.filter(function(r){return r.board==='timing';}),function(r){return frow(r.pos,r.of,r.server_name||r.server||'',prettyCar(r.car),r.time);});
+      fsec(body,'AC EVO · drift',ev.filter(function(r){return r.board==='drift';}),function(r){return frow(r.pos,r.of,r.server_name||r.server||'','',pts(r));});
+      var sdc=d.sdc;
+      if(sdc){
+        var stand=[];[['reputation','Reputation',''],['cash','Net worth',' CR'],['style','Style','']].forEach(function(k){var b=sdc[k[0]];if(b)stand.push({pos:b.pos,of:b.of,t:k[1],v:num(b.value)+k[2],s:k[0]==='reputation'&&sdc.rank?'Rank '+(sdc.rank_id!=null?sdc.rank_id+' · ':'')+sdc.rank:''});});
+        fsec(body,'SDC Underground',stand,function(r){return frow(r.pos,r.of,r.t,r.s,r.v);});
+        fsec(body,'SDC Underground · race times',sdc.races,function(r){return frow(r.pos,r.of,r.name,'',r.time);});
+        fsec(body,'SDC Underground · speed traps',sdc.speedtraps,function(r){return frow(r.pos,r.of,r.name,r.car,r.kmh+' km/h');});
+      }
+      body.append(el('p','fnote','Boards are matched by driver name, so the same name in another game is not always the same person.'));
+    }).catch(function(){if(mine!==fseq)return;body.textContent='';body.append(el('p','fmsg','This file is not reachable right now.'));});
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('button[data-driver]');if(b)openFile(b.dataset.driver);});
+  $('fileClose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
+<!-- Fleet restart warning. The fleet dashboard writes restart_notice.json at home, deploy/status-sync.ps1
+     pushes it to the box within a minute, and the racing pages show this countdown bar until the restart. -->
+<style>
+#cdvs-restart{display:none;position:fixed;top:0;left:0;right:0;z-index:99999;padding:10px 16px;background:#ffcc00;color:#111;text-align:center;font:700 16px/1.3 'Rajdhani',system-ui,sans-serif;letter-spacing:.4px;box-shadow:0 2px 14px rgba(0,0,0,.45)}
+#cdvs-restart b{font-family:'Space Mono',ui-monospace,monospace}
+</style>
+<div id="cdvs-restart" role="status" aria-live="polite"></div>
+<script>
+(function(){var el=document.getElementById('cdvs-restart');if(!el)return;var at=0,active=false;
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function tick(){var left=at-Date.now()/1000;
+  if(!active||left<-600){el.style.display='none';return;}      /* a notice nobody cleared stops showing 10 min after the restart */
+  el.style.display='block';el.textContent='';
+  if(left<=0){el.textContent='Servers are restarting: reconnect in a moment';return;}
+  var b=document.createElement('b');b.textContent=fmt(left);
+  el.append('Servers restart in ',b,': finish your lap and hop back on shortly');}
+function poll(){if(document.hidden)return;fetch('/api/restart-notice').then(function(r){return r.json();}).then(function(d){active=!!(d&&d.active);at=(d&&d.restart_at)||0;tick();}).catch(function(){});}
+poll();setInterval(poll,60000);setInterval(tick,1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});})();
+</script>
+</body>
+</html>

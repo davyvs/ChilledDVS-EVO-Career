@@ -1,0 +1,533 @@
+{
+ "_note": "2026-12-20 (6.2): real output of evo_challenges.py on a scenario world (scratch realfix.py); Steam IDs masked. Book.private(sid, result, now): a driver with picks, a duel and a meet; the second is a checked-in attendee.",
+ "driver": {
+  "today": {
+   "date": "2027-01-05",
+   "rotd": {
+    "pos": 1,
+    "of": 4,
+    "ms": 258500,
+    "gap_ms": 0
+   }
+  },
+  "eligible": {
+   "money": true,
+   "why": ""
+  },
+  "picks": [
+   {
+    "id": "pk_6bf37b19d9",
+    "cat": "individual",
+    "tpl": "pb",
+    "title": "Beat 4:07.5 on Adenau Bergab",
+    "route_key": "TIMEATTACK:aaaa",
+    "target_ms": 247500,
+    "count": 0,
+    "prog": 0,
+    "done": false,
+    "pays": "the route pays as usual"
+   },
+   {
+    "id": "pk_62c1153f0c",
+    "cat": "social",
+    "tpl": "race",
+    "title": "Finish a counted race",
+    "route_key": "",
+    "target_ms": 0,
+    "count": 1,
+    "prog": 0,
+    "done": false,
+    "pays": "the race pays as usual"
+   }
+  ],
+  "next": [
+   {
+    "k": "entered",
+    "label": "Challenge",
+    "text": "Sunday meet",
+    "prog": 0,
+    "ends": "2027-01-05 21:00",
+    "point": null,
+    "id": "355d7b2832"
+   },
+   {
+    "k": "personal",
+    "label": "Answer back",
+    "text": "Beat 4:07.0 · Adenau Bergab",
+    "prog": 0,
+    "ends": "2027-01-06 11:00",
+    "point": [
+     100,
+     -201
+    ],
+    "id": "em_d1a71ead05"
+   },
+   {
+    "k": "pick",
+    "label": "For you",
+    "text": "Beat 4:07.5 on Adenau Bergab",
+    "prog": 0,
+    "ends": "",
+    "point": [
+     100,
+     -201
+    ],
+    "id": "pk_6bf37b19d9"
+   },
+   {
+    "k": "together",
+    "label": "Together",
+    "text": "7/25 route finishes · you 1/3",
+    "prog": 1,
+    "ends": "",
+    "point": null,
+    "id": "tg_d9b23f803e"
+   }
+  ],
+  "mine": [
+   {
+    "id": "355d7b2832",
+    "fmt": "meet",
+    "title": "Sunday meet",
+    "role": "maker",
+    "me": {
+     "tries": 0,
+     "best_ms": 0,
+     "place": 0
+    },
+    "can": [
+     "checkin"
+    ],
+    "eligible": {
+     "money": true,
+     "why": ""
+    }
+   }
+  ],
+  "personal": [
+   {
+    "id": "em_d1a71ead05",
+    "fmt": "answer",
+    "title": "charlie passed your time",
+    "route_key": "TIMEATTACK:aaaa",
+    "route": "Adenau Bergab",
+    "target_ms": 247000,
+    "ends": "2027-01-06 11:00",
+    "by": "charlie"
+   },
+   {
+    "id": "em_42a4b17b30",
+    "fmt": "bounty",
+    "title": "Take it back: Beat 4:07.0",
+    "route_key": "TIMEATTACK:aaaa",
+    "route": "Adenau Bergab",
+    "target_ms": 247000,
+    "ends": "2027-01-11 11:00",
+    "by": "charlie"
+   }
+  ],
+  "invites": [],
+  "going": [],
+  "crew_events": [],
+  "rivals": [
+   {
+    "driver": "charlie",
+    "score": 17,
+    "w": 4,
+    "l": 3,
+    "last": "2027-01-05 10:20"
+   },
+   {
+    "driver": "bravo",
+    "score": 6,
+    "w": 3,
+    "l": 0,
+    "last": "2027-01-04 10:00"
+   }
+  ],
+  "together": {
+   "mine": 1,
+   "min": 3,
+   "paid": false
+  },
+  "history": [
+   {
+    "id": "41cfec4993",
+    "title": "Duel on Wimbach",
+    "state": "won",
+    "at": "2027-01-05 10:20",
+    "money": 2000,
+    "laurel": ""
+   },
+   {
+    "id": "em_28a9308825",
+    "title": "Beat 4:19.0",
+    "state": "taken",
+    "at": "2027-01-05 09:40",
+    "money": 200,
+    "laurel": "Retaken"
+   },
+   {
+    "id": "em_5a93e72894",
+    "title": "Beat 4:20.0",
+    "state": "lost",
+    "at": "2027-01-04 11:10",
+    "money": 0,
+    "laurel": ""
+   },
+   {
+    "id": "em_1cde4a9bdd",
+    "title": "Beat 4:10.0",
+    "state": "lost",
+    "at": "2027-01-04 11:00",
+    "money": 0,
+    "laurel": ""
+   }
+  ],
+  "laurels": [
+   {
+    "kind": "rival_beaten",
+    "route": "charlie",
+    "at": "2027-01-05 10:20"
+   },
+   {
+    "kind": "retaken",
+    "route": "Wimbach",
+    "at": "2027-01-05 09:40"
+   },
+   {
+    "kind": "rival_beaten",
+    "route": "bravo",
+    "at": "2027-01-04 10:00"
+   },
+   {
+    "kind": "rival_beaten",
+    "route": "charlie",
+    "at": "2027-01-04 10:00"
+   },
+   {
+    "kind": "rival_beaten",
+    "route": "bravo",
+    "at": "2027-01-04 09:30"
+   }
+  ],
+  "influence": {
+   "played": 0.0,
+   "tried_mine": 3,
+   "funded_paid": 0
+  },
+  "prefs": {
+   "like": [
+    "individual"
+   ],
+   "hide": [],
+   "len": "short",
+   "fav": [
+    "TIMEATTACK:aaaa"
+   ],
+   "rivals": true,
+   "public": true,
+   "invites": "anyone",
+   "from": "2027-01-05"
+  },
+  "limits": {
+   "open_left": 2,
+   "make_left_week": 4,
+   "entries_left": 3,
+   "money_wins_left_today": 2,
+   "duels_left_today": 4,
+   "recv_net_left": 19000
+  },
+  "points": [
+   {
+    "id": "em_42a4b17b30",
+    "x": 100,
+    "z": -201,
+    "label": "Bounty €250"
+   }
+  ]
+ },
+ "attendee": {
+  "today": {
+   "date": "2027-01-05",
+   "rotd": {
+    "pos": 2,
+    "of": 4,
+    "ms": 258900,
+    "gap_ms": 400
+   }
+  },
+  "eligible": {
+   "money": true,
+   "why": ""
+  },
+  "picks": [
+   {
+    "id": "pk_4a2bd216b0",
+    "cat": "individual",
+    "tpl": "routes",
+    "title": "Finish 2 different routes today",
+    "route_key": "",
+    "target_ms": 0,
+    "count": 2,
+    "prog": 1,
+    "done": false,
+    "pays": "each route pays as usual"
+   },
+   {
+    "id": "pk_4f7db34820",
+    "cat": "community",
+    "tpl": "goal",
+    "title": "Add 1 route finishes to Together",
+    "route_key": "",
+    "target_ms": 0,
+    "count": 3,
+    "prog": 3,
+    "done": true,
+    "pays": "Together pays when the goal is reached"
+   }
+  ],
+  "next": [
+   {
+    "k": "personal",
+    "label": "Answer back",
+    "text": "Beat 4:18.5 · Wimbach",
+    "prog": 0,
+    "ends": "2027-01-07 09:40",
+    "point": null,
+    "id": "em_1112e96a87"
+   },
+   {
+    "k": "pick",
+    "label": "For you",
+    "text": "Finish 2 different routes today",
+    "prog": 1,
+    "ends": "",
+    "point": null,
+    "id": "pk_4a2bd216b0"
+   }
+  ],
+  "mine": [],
+  "personal": [
+   {
+    "id": "em_1112e96a87",
+    "fmt": "answer",
+    "title": "alpha passed your time",
+    "route_key": "TIMEATTACK:bbbb",
+    "route": "Wimbach",
+    "target_ms": 258500,
+    "ends": "2027-01-07 09:40",
+    "by": "alpha"
+   },
+   {
+    "id": "em_1ab83af079",
+    "fmt": "bounty",
+    "title": "Take it back: Beat 4:18.5",
+    "route_key": "TIMEATTACK:bbbb",
+    "route": "Wimbach",
+    "target_ms": 258500,
+    "ends": "2027-01-12 09:40",
+    "by": "alpha"
+   }
+  ],
+  "invites": [],
+  "going": [
+   {
+    "id": "355d7b2832",
+    "x": 410,
+    "z": 2210,
+    "r": 100,
+    "start": "2027-01-05 20:00",
+    "end": "2027-01-05 21:00",
+    "in": true
+   }
+  ],
+  "crew_events": [],
+  "rivals": [
+   {
+    "driver": "alpha",
+    "score": 17,
+    "w": 3,
+    "l": 4,
+    "last": "2027-01-05 10:20"
+   },
+   {
+    "driver": "bravo",
+    "score": 8,
+    "w": 5,
+    "l": 0,
+    "last": "2027-01-04 11:10"
+   }
+  ],
+  "together": {
+   "mine": 3,
+   "min": 3,
+   "paid": false
+  },
+  "history": [
+   {
+    "id": "41cfec4993",
+    "title": "Duel on Wimbach",
+    "state": "lost",
+    "at": "2027-01-05 10:20",
+    "money": 0,
+    "laurel": ""
+   },
+   {
+    "id": "em_28a9308825",
+    "title": "Beat 4:19.0",
+    "state": "lost",
+    "at": "2027-01-05 09:40",
+    "money": 0,
+    "laurel": ""
+   },
+   {
+    "id": "em_5a93e72894",
+    "title": "Beat 4:20.0",
+    "state": "taken",
+    "at": "2027-01-04 11:10",
+    "money": 200,
+    "laurel": "Retaken"
+   },
+   {
+    "id": "em_1cde4a9bdd",
+    "title": "Beat 4:10.0",
+    "state": "taken",
+    "at": "2027-01-04 11:00",
+    "money": 200,
+    "laurel": "Retaken"
+   }
+  ],
+  "laurels": [
+   {
+    "kind": "retaken",
+    "route": "Wimbach",
+    "at": "2027-01-04 11:10"
+   },
+   {
+    "kind": "retaken",
+    "route": "Adenau Bergab",
+    "at": "2027-01-04 11:00"
+   },
+   {
+    "kind": "rival_beaten",
+    "route": "bravo",
+    "at": "2027-01-04 10:00"
+   },
+   {
+    "kind": "rival_beaten",
+    "route": "bravo",
+    "at": "2027-01-04 09:30"
+   },
+   {
+    "kind": "rival_beaten",
+    "route": "alpha",
+    "at": "2027-01-04 09:30"
+   }
+  ],
+  "influence": {
+   "played": 0.0,
+   "tried_mine": 1,
+   "funded_paid": 1000
+  },
+  "prefs": {
+   "like": [],
+   "hide": [],
+   "len": "any",
+   "fav": [],
+   "rivals": true,
+   "public": true,
+   "invites": "anyone",
+   "from": ""
+  },
+  "limits": {
+   "open_left": 2,
+   "make_left_week": 5,
+   "entries_left": 3,
+   "money_wins_left_today": 3,
+   "duels_left_today": 5,
+   "recv_net_left": 21000
+  },
+  "points": [
+   {
+    "id": "em_42a4b17b30",
+    "x": 100,
+    "z": -201,
+    "label": "Bounty €250"
+   }
+  ]
+ },
+ "crew_invites": {
+  "_note": "a member of crew c2 with the rights, before answering: a versus offer and a joint-event invitation in invites",
+  "invites": [
+   {
+    "id": "385c5ca6cb",
+    "fmt": "vs",
+    "title": "Vs event",
+    "from": "C1",
+    "stake": 1000,
+    "route": "Adenau Bergab",
+    "accept_by": "2027-01-05 19:30",
+    "by": "C1"
+   },
+   {
+    "id": "c16ef61529",
+    "fmt": "meet",
+    "title": "Joint drift night",
+    "from": "C1",
+    "stake": 0,
+    "route": "",
+    "accept_by": "2027-01-05 21:30",
+    "by": "C1"
+   }
+  ],
+  "crew_events": [
+   {
+    "id": "385c5ca6cb",
+    "fmt": "vs",
+    "kind": "time",
+    "title": "Vs event",
+    "vs": "C1",
+    "route": "Adenau Bergab",
+    "start": "2027-01-05 20:00",
+    "end": "2027-01-05 21:00",
+    "stake": 1000,
+    "roster": [],
+    "state": "offered"
+   }
+  ]
+ },
+ "crew_member": {
+  "_note": "the same member after accepting the versus and setting the roster",
+  "invites": [
+   {
+    "id": "c16ef61529",
+    "fmt": "meet",
+    "title": "Joint drift night",
+    "from": "C1",
+    "stake": 0,
+    "route": "",
+    "accept_by": "2027-01-05 21:30",
+    "by": "C1"
+   }
+  ],
+  "crew_events": [
+   {
+    "id": "385c5ca6cb",
+    "fmt": "vs",
+    "kind": "time",
+    "title": "Vs event",
+    "vs": "C1",
+    "route": "Adenau Bergab",
+    "start": "2027-01-05 20:00",
+    "end": "2027-01-05 21:00",
+    "stake": 1000,
+    "roster": [
+     "charlie",
+     "delta"
+    ],
+    "state": "upcoming"
+   }
+  ]
+ }
+}

@@ -1,0 +1,279 @@
+{
+  "_about": "Proposed career_config.json \"roleplay\" block for EVO Roleplay 6.0 (2026-12-19, waiting for the owner). Same numbers as evo_rp.DEFAULTS; here every enabled flag is true (the go-live proposal), in the code they are all false. Paste the \"roleplay\" object into career_config.json once approved; switch parts off by setting their enabled to false. Keys starting with _ are notes and are ignored.",
+  "roleplay": {
+    "_why": "The whole roleplay layer (jobs, cameras, licence, fuel, police, map driven). Every number here is the code default (evo_rp.DEFAULTS); in the code every enabled flag is false. the owner approves before go-live.",
+    "enabled": true,
+    "salt": "",
+    "jobs": {
+      "_why": "Delivery ~EUR 90/km + EUR 60 per drop, taxi EUR 110/km (+30 % at night 20:00-06:00 Brussels), so a 10-15 minute job pays about what 2-3 route finishes pay (EUR 400 each). 27 jobs on the board (12 deliveries, 6 day + 6 night fares, 3 shared convoys); legs are 1-4.5 km straight line (2-9 km of road) so jobs stay village to village. Time limit = 2 min + route at 45 km/h + 45 s per stop: easy for a careful driver; finishing within 70 % gives +10 %. Shift chain +5 % per job picked up within 15 min of the last drop (the drive to the next pickup counts), max +25 %. Taxi stars 1..5 change the fare -20/-10/0/+10/+25 % (5 stars = 25 % tip). Daily cap 25 paid jobs: at ~EUR 900 average that is up to ~EUR 22,000 a day for a grinder, more than all story chapters (EUR 15,000): the owner may want a lower cap (10-12). Crew convoy (design 5b): +10 % more on top when every finisher is in the same crew.",
+      "enabled": true,
+      "per_day": {
+        "delivery": 12,
+        "taxi_day": 6,
+        "taxi_night": 6,
+        "convoy": 3
+      },
+      "daily_cap": 25,
+      "accept_days": 2,
+      "drops": [
+        1,
+        3
+      ],
+      "convoy_drops": [
+        1,
+        2
+      ],
+      "leg_km": {
+        "delivery": [
+          1.0,
+          4.5
+        ],
+        "taxi": [
+          1.5,
+          7.0
+        ],
+        "convoy": [
+          2.5,
+          8.0
+        ]
+      },
+      "road_factor": 1.5,
+      "snap_m": 150,
+      "stop_radius_m": 25,
+      "stop_kmh": 5,
+      "stop_secs": 3,
+      "time": {
+        "base_s": 120,
+        "kmh": 45,
+        "per_stop_s": 45
+      },
+      "goto_pickup_s": 1200,
+      "abandon_idle_s": 600,
+      "teleport_m": 300,
+      "teleport_s": 2.0,
+      "max_avg_kmh": 160,
+      "min_km_ratio": 0.6,
+      "min_feed_ratio": 0.5,
+      "delivery": {
+        "per_km": 90,
+        "per_drop": 60
+      },
+      "taxi": {
+        "per_km": 110,
+        "start_fare": 0,
+        "night_pct": 30,
+        "patience_s": 600,
+        "stars_pct": [
+          -20,
+          -10,
+          0,
+          10,
+          25
+        ]
+      },
+      "convoy": {
+        "per_km": 90,
+        "per_drop": 60,
+        "bonus_pct": 20,
+        "window_min": 15,
+        "min_finishers": 2,
+        "max_drivers": 3,
+        "crew_bonus_pct": 10
+      },
+      "time_bonus": {
+        "under_pct": 70,
+        "bonus_pct": 10
+      },
+      "chain": {
+        "gap_min": 15,
+        "pct_per_job": 5,
+        "max_pct": 25
+      },
+      "night": {
+        "from_h": 20,
+        "to_h": 6
+      },
+      "speeding_tolerance_kmh": 10,
+      "speeding_secs": 2.0,
+      "comfort": {
+        "accel": 3.5,
+        "brake": 5.5,
+        "lateral": 4.5,
+        "min_kmh": 15,
+        "debounce_s": 2.0,
+        "harsh_penalty": 5,
+        "speeding_penalty": 10,
+        "stars_at": [
+          90,
+          75,
+          55,
+          35
+        ]
+      },
+      "cargo_weights": {
+        "food": 3,
+        "pastries": 2,
+        "medicine": 1,
+        "flowers": 1,
+        "groceries": 3,
+        "parts": 2
+      }
+    },
+    "cameras": {
+      "_why": "269 fixed village-entry cameras from OSM (all 50 km/h), measured within 12 m when driving in the camera's inbound direction; 5 km/h tolerance so honest drivers are never fined. Average-speed checks: the 3 longest two-way B/L road stretches (>= 70 km/h limit, 1.5-5 km) in the playable area: today L 92 (70), B 412 (100), L 10 (100).",
+      "enabled": true,
+      "radius_m": 12,
+      "min_dot": 0.5,
+      "tolerance_kmh": 5,
+      "rearm_m": 40,
+      "average": {
+        "enabled": true,
+        "sections": [],
+        "auto": 3,
+        "min_km": 1.5,
+        "max_km": 5.0,
+        "min_limit": 70,
+        "gate_m": 20,
+        "off_road_m": 60,
+        "tolerance_kmh": 5,
+        "max_minutes": 30
+      },
+      "active": {
+        "driven_only": true,
+        "max_per_village_road": 1,
+        "max_per_village": 2,
+        "min_gap_m": 300
+      },
+      "_why_active": "6.1 (2026-12-20, testers: too many speed traps): the app watches and the career fines only cameras on road players really drive, at most 1 per village road and 2 per village, 300 m apart (7 of the 269 with today's world)"
+    },
+    "fines": {
+      "_why": "Small fines stay cheap (EUR 40, no points) so cameras feel like roleplay, not punishment; 31+ over makes you wanted (1 star), 41+ over 2 stars, so the police have someone to chase.",
+      "brackets": [
+        {
+          "max_over": 10,
+          "money": 40,
+          "points": 0,
+          "wanted": 0
+        },
+        {
+          "max_over": 20,
+          "money": 90,
+          "points": 1,
+          "wanted": 0
+        },
+        {
+          "max_over": 30,
+          "money": 180,
+          "points": 1,
+          "wanted": 0
+        },
+        {
+          "max_over": 40,
+          "money": 320,
+          "points": 2,
+          "wanted": 1
+        },
+        {
+          "max_over": null,
+          "money": 550,
+          "points": 3,
+          "wanted": 2
+        }
+      ]
+    },
+    "wanted": {
+      "_why": "Each star fades after 10 minutes; 3 fines within 15 minutes add a star (repeat speeder). Max 3.",
+      "max": 3,
+      "decay_min": 10,
+      "repeat_fines": 3,
+      "repeat_window_min": 15
+    },
+    "licence": {
+      "_why": "12 points; points come back 1 per clean day. At 0 the licence is suspended (no jobs, no police duty) until the driving course is passed: EUR 600, gives 6 points back. The course is a 2 km loop through Adenau (auto) at 50 km/h with 3 km/h tolerance, no speeding allowed, 10 minutes.",
+      "enabled": true,
+      "points": 12,
+      "regen_per_clean_day": 1,
+      "course_fee": 600,
+      "course_restore": 6,
+      "course": {
+        "village": "",
+        "checkpoints": [],
+        "radius_m": 20,
+        "limit_kmh": 50,
+        "tolerance_kmh": 3,
+        "speeding_secs": 1.0,
+        "max_events": 0,
+        "time_limit_s": 600,
+        "min_avg_kmh": 0,
+        "max_avg_kmh": 70
+      }
+    },
+    "fuel": {
+      "_why": "EUR 1.89/L, a normal Eifel price; a 60-70 L tank costs ~EUR 120 to fill, about one short job. Tow EUR 180 for 15 L (enough to reach a station). burn_multiplier 1.0 = the game's own consumption; raise it only if tanks last too long in free roam.",
+      "enabled": true,
+      "price_per_l": 1.89,
+      "station_radius_m": 25,
+      "stop_kmh": 5,
+      "tow_fee": 180,
+      "tow_litres": 15,
+      "default_tank_l": 60,
+      "burn_multiplier": 1.0,
+      "max_drop_l": 3.0,
+      "max_refuel_l": 200
+    },
+    "police": {
+      "_why": "Officers need 300 career XP (rank Local), a valid licence and no stars. A bust needs the target stopped (<= 10 km/h) for 5 s with the officer within 40 m behind or within 15 m. Bust fine by stars EUR 300/700/1,200 (+0/1/2 points); the officer gets 50 %, max 10 busts a day and max 2 a day on the same driver (no farming with a friend).",
+      "enabled": true,
+      "min_xp": 300,
+      "pullover_m": 40,
+      "near_m": 15,
+      "stop_kmh": 10,
+      "stop_secs": 5,
+      "fresh_s": 5,
+      "bust_fine": [
+        300,
+        700,
+        1200
+      ],
+      "bust_points": [
+        0,
+        1,
+        2
+      ],
+      "officer_pct": 50,
+      "busts_per_day": 10,
+      "same_target_per_day": 2
+    },
+    "map": {
+      "_why": "4,703 counted road cells (50 m) in the playable estimate. Tiers 10/25/50/75/90 % pay EUR 500/1,500/4,000/8,000/15,000 once, with titles. Note: 'Local' is also a career rank name and 'Regular' is close to 'Ring Regular': rename if that is confusing.",
+      "enabled": true,
+      "tiers": [
+        {
+          "pct": 10,
+          "pay": 500,
+          "title": "Local"
+        },
+        {
+          "pct": 25,
+          "pay": 1500,
+          "title": "Regular"
+        },
+        {
+          "pct": 50,
+          "pay": 4000,
+          "title": "Pathfinder"
+        },
+        {
+          "pct": 75,
+          "pay": 8000,
+          "title": "Road Scholar"
+        },
+        {
+          "pct": 90,
+          "pay": 15000,
+          "title": "Eifel Atlas"
+        }
+      ]
+    }
+  }
+}

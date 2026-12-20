@@ -1,0 +1,62 @@
+{
+  "_note": "2026-12-20 (6.2) B3 crews2 fixture: the private me.crew block (crews2 Appendix C, E4), keyed by private_key in evo_private.json, never a Steam ID. The 1.0 keys (mine, application, invites, finder) keep their 6.1 shape. New: mine.v2 (from cbook.private_v2), mine.members[] gain rank/title/away/trial_until (cbook.member_info), pref (cbook.pref), finder rows keep their 1.0 keys and take can from cbook.finder_can. The 1.0 invited/applying lists stay for the Founder (lead) only.",
+  "officer": {
+    "mine": {"id": "a1b2c3d4e5", "name": "Night Shift", "tag": "NS", "lead": false, "leader": "driver_a",
+             "founded": "2026-12-17 22:10:00", "mode": "test", "gate": "all", "max": 8, "size": 3, "reqs": [],
+             "members": [
+               {"driver": "driver_a", "since": "2026-12-17 22:10:00", "leader": true, "xp": 200,
+                "rank": 5, "title": "Boss", "away": false, "trial_until": ""},
+               {"driver": "driver_b", "since": "2026-12-20 18:00:00", "leader": false, "xp": 150,
+                "rank": 3, "title": "Pit Boss", "away": false, "trial_until": ""},
+               {"driver": "driver_c", "since": "2027-02-14 21:30:00", "leader": false, "xp": 60,
+                "rank": 0, "title": "Trial", "away": false, "trial_until": "2027-02-17 21:30:00"}],
+             "v2": {"rank": 3, "role": "officer", "title": "Pit Boss",
+                    "can": ["events", "goals", "invite", "kick", "notice", "promote", "review"],
+                    "notice": "Meet Friday 21:00 at the Breidscheid car park.",
+                    "acts": [{"id": "0f1e2d3c4b", "fmt": "meet", "title": "Friday meet", "start": "2027-02-19 21:00:00",
+                              "t": 1803067200, "mins": 60, "scope": "open", "state": "upcoming", "going": 5,
+                              "me": "going", "checkin": null, "names": []},
+                             {"id": "9a8b7c6d5e", "fmt": "meet", "title": "Sunday cruise-in",
+                              "start": "2027-02-14 20:00:00", "t": 1802631600, "mins": 45, "scope": "open",
+                              "state": "held", "att": 6, "guests": 3, "crews": 1, "me": "going",
+                              "checkin": "2027-02-14 19:52:10",
+                              "names": ["driver_a", "driver_b", "driver_c", "guest_x", "guest_y", "guest_z"]}],
+                    "warn": [],
+                    "rep": {"rep": 169, "tier": 1, "parts": {"ev": 29, "pr": 40, "pt": 75, "ch": 25, "cp": 0, "co": 0},
+                            "next_tier": 2, "to_next": 31},
+                    "limits": {"texts_left": 3, "edits_left": 5, "starts_left_week": 4, "upcoming_left": 2},
+                    "applying": [{"name": "driver_d", "at": "2027-02-16 18:04:00",
+                                  "note": "Drive most evenings, EU time.", "state": "pending"}],
+                    "invited": [{"name": "driver_e", "at": "2027-02-16 20:00:00", "until": "2027-02-18 20:00:00"}]}},
+    "application": null,
+    "invites": [],
+    "finder": [{"id": "b2c3d4e5f6", "name": "Ring Rats", "tag": "RR", "leader": "driver_d", "size": 2, "max": 8,
+                "mode": "open", "gate": "all", "invited": false, "can": "join", "reqs": []}],
+    "pref": {"named": false, "invites": "all", "scout": false, "block": []}
+  },
+  "founder_cfg": {"titles": {"founder": "Boss", "officer": "Pit Boss"}, "members_events": true,
+                  "recruiters_review": true, "trial_days": 3, "trial_auto": true, "prize_share": "split"},
+  "_founder_cfg_note": "mine.v2.cfg is present only for rank 4 (Leader) and 5 (Founder).",
+  "member": {
+    "v2": {"rank": 1, "role": "member", "title": "Member", "can": ["events"], "notice": "",
+           "acts": [], "warn": [{"kind": "close_soon", "text": "Night Shift closes on 2027-05-18 unless a member plays"}],
+           "rep": {"rep": 0, "tier": 0, "parts": {"ev": 0, "pr": 0, "pt": 0, "ch": 0, "cp": 0, "co": 0},
+                   "next_tier": 1, "to_next": 100},
+           "limits": {"texts_left": 0, "edits_left": 0, "starts_left_week": 5, "upcoming_left": 3}},
+    "_note": "no applying (needs the review right), no invited (needs the invite right), no cfg (rank < 4)."
+  },
+  "crewless": {
+    "mine": null, "application": null, "invites": [],
+    "finder": [{"id": "a1b2c3d4e5", "name": "Night Shift", "tag": "NS", "leader": "driver_a", "size": 3, "max": 8,
+                "mode": "test", "gate": "all", "invited": false, "can": "invite_only", "reqs": []}],
+    "pref": {"named": false, "invites": "none", "scout": true, "block": ["b2c3d4e5f6"]},
+    "_note": "Night Shift removed this driver earlier, so its finder row says invite_only (1.0 offered join)."
+  },
+  "warn_kinds": ["trial_due", "dormant_soon", "close_soon", "founder_away"],
+  "warn_texts": {
+    "trial_due": "driver_c has been Trial for 14 days",
+    "dormant_soon": "Night Shift goes dormant on 2027-03-19 unless a member plays",
+    "close_soon": "Night Shift closes on 2027-05-18 unless a member plays",
+    "founder_away": "The Founder has been away for 14 days: on 2027-03-10 driver_b takes over as caretaker"
+  }
+}

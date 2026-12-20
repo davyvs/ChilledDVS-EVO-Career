@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<title>How the EVO Career works - ChilledDVS</title>
+<meta name="description" content="Player guide to the free ChilledDVS EVO Career on the AC EVO Eifel free roam server: how you earn money and XP, ranks, daily contracts, achievements, garage, titles, number plate, race bets and drag duels.">
+<link rel="canonical" href="https://chilleddvs.com/evo/guide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How the EVO Career works · ChilledDVS">
+<meta property="og:description" content="Free online career on the AC EVO Eifel free roam server: drive, earn money and XP, spend it on your own page. The free ChilledDVS app adds the HUD, drift and drag timing, roleplay and the F7 career menu.">
+<meta property="og:url" content="https://chilleddvs.com/evo/guide">
+<meta property="og:image" content="https://chilleddvs.com/og-banner.jpg">
+<meta property="og:site_name" content="ChilledDVS">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--dim:#77746d;--line:#2c2c31;--amber:#ffb000;--red:#ff2d4d;--lcd:#2dff8a;--lcdbg:#04120a;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+::selection{background:var(--amber);color:#0b0b0d}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1100px;margin:auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px}
+.top a{text-decoration:none}
+.back{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.back:hover,.top nav a:hover{color:var(--amber)}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:20px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top nav a{white-space:nowrap}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+.kick{font:700 12px var(--mono);letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin:0}
+.hero{padding-top:44px}
+.hero h1{font-size:clamp(40px,8vw,96px);line-height:.9;margin-top:10px;overflow-wrap:anywhere}
+.hero h1 b{color:var(--amber)}
+.lede{max-width:720px;margin:16px 0 0;color:#cfccc4;font-size:19px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.fact{border-radius:6px;padding:12px 14px 10px;background:var(--lcdbg);box-shadow:inset 0 0 0 1px #0d3a22,inset 0 0 26px rgba(45,255,138,.07),0 4px 0 #000;min-width:0}
+.fact b{display:block;font:700 clamp(18px,2.4vw,26px)/1.1 var(--mono);color:var(--lcd);text-shadow:0 0 10px rgba(45,255,138,.55);overflow-wrap:anywhere}
+.fact span{display:block;margin-top:4px;font:400 11px/1.4 var(--mono);letter-spacing:.06em;color:#6f9a80}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;border-radius:4px;padding:10px 18px;font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--amber);color:#0b0b0d;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px #45454b}
+.btn:hover{filter:brightness(1.1)}
+.toc{margin-top:30px;border:1px solid var(--line);border-radius:8px;background:#141417;padding:14px 16px}
+.toc p{margin:0 0 8px;font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px;counter-reset:t}
+.toc li{counter-increment:t;font:400 13px/1.7 var(--mono)}
+.toc li::before{content:counter(t,decimal-leading-zero) " ";color:var(--dim)}
+.toc a{color:var(--fg);text-decoration:none}
+.toc a:hover{color:var(--amber)}
+section{padding-top:56px}
+section h2{font-size:clamp(26px,4vw,34px);line-height:1.05;overflow-wrap:anywhere}
+section h2 small{display:block;margin-top:6px;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:none;color:var(--muted)}
+h3{font-size:20px;margin-top:26px}
+p,li{color:#d8d5cd}
+section p{max-width:780px;margin:12px 0 0}
+section ul,section ol{max-width:780px;margin:12px 0 0;padding-left:22px}
+section li{margin:4px 0}
+b,strong{color:var(--fg)}
+a.in{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,176,0,.4)}
+a.in:hover{border-bottom-color:var(--amber)}
+.note{font:400 13px/1.6 var(--mono);color:var(--muted);margin:10px 0 0;max-width:780px}
+.card{background:#141417;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:16px;max-width:820px}
+.card>p:first-child,.card>h3:first-child{margin-top:0}
+.why{border-left:3px solid var(--amber);background:#17150f;border-radius:0 6px 6px 0;padding:10px 14px;margin-top:14px;max-width:780px}
+.why p{margin:0;font:400 13px/1.6 var(--mono);color:#cfccc4}
+.why p+p{margin-top:6px}
+.why b{color:var(--amber)}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:10px;max-width:820px}
+.steps li{counter-increment:s;position:relative;background:#18181c;border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 56px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:11px;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#0b0b0d;display:grid;place-items:center;font:700 14px var(--mono)}
+.tbl{max-width:100%;overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font:700 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:8px 8px;border-bottom:1px solid #1f1f23;vertical-align:top;color:#d8d5cd}
+td.n,th.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+td.n{color:var(--amber);font-size:14px}
+td.x{font:400 12.5px/1.5 var(--mono);color:var(--muted)}
+td b{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.item{background:#18181c;border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.item b{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.item p{margin:0;font:400 12.5px/1.55 var(--mono);color:var(--muted)}
+.item .pay{margin-top:auto;font:700 14px var(--mono);color:var(--amber)}
+.item i{font-style:italic;color:#cfccc4;font-size:16px;line-height:1.35}
+.ktag{display:inline-block;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid #6b4f14;padding:1px 6px;border-radius:3px;align-self:flex-start}
+.ranks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.ranks li{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:#18181c;padding:8px 12px;min-width:120px}
+.ranks li b{font-size:17px}
+.ranks li span{font:400 12px var(--mono);color:var(--amber)}
+.plate{display:inline-flex;align-items:stretch;border-radius:5px;overflow:hidden;background:#f2c400;color:#111;box-shadow:inset 0 0 0 2px #111,0 3px 0 #000;font:700 20px/1 var(--mono);letter-spacing:.08em;vertical-align:middle}
+.plate i{font-style:normal;background:#1d3c9a;color:#ffd84d;font-size:10px;padding:6px 5px;display:flex;align-items:flex-end}
+.plate span{padding:6px 11px 5px}
+.soon{display:inline-block;vertical-align:middle;margin-left:10px;font:700 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#0b0b0d;background:var(--amber);padding:5px 7px;border-radius:3px;position:relative;top:-3px}
+.soon-note{border:1px dashed var(--amber);border-radius:6px;padding:10px 14px;margin-top:14px;max-width:780px;font:400 13px/1.6 var(--mono);color:#cfccc4}
+.part{margin-top:60px;padding-top:6px;border-top:1px dashed #45454b}
+.part>.kick{margin-top:18px}
+details.faq{border:1px solid var(--line);border-radius:6px;background:#141417;margin-top:10px;max-width:820px}
+details.faq summary{cursor:pointer;padding:12px 16px;font:700 19px/1.3 var(--head);list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"+";display:inline-block;width:20px;color:var(--amber);font-family:var(--mono)}
+details.faq[open] summary::before{content:"\2013"}
+details.faq>div{padding:0 16px 14px 36px}
+details.faq>div p:first-child{margin-top:0}
+details.ach summary .cnt{font:400 12px var(--mono);color:var(--muted);margin-left:6px}  /* 6.1: badge groups */
+details.ach .tbl{margin-top:4px}
+ul.cars{columns:3 240px;column-gap:24px;margin:12px 0 0;padding-left:18px;font:400 13px/1.7 var(--mono);color:#cfccc4}
+ul.cars li{break-inside:avoid}
+code{font:400 .86em var(--mono);background:#1d1d22;border:1px solid #2c2c31;border-radius:3px;padding:1px 5px;color:#e9e6df;overflow-wrap:anywhere}
+footer{margin-top:70px;padding:22px 0 34px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.06em;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+footer a{color:var(--amber)}
+@media(max-width:820px){.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{padding:0 16px}.top nav{gap:10px;letter-spacing:.06em}.brand{font-size:16px;letter-spacing:.06em}.back span{display:none}
+  table{font-size:15px}td,th{padding:6px 5px}.hide-s{display:none}.steps li{padding-left:50px}.steps li::before{left:11px}.lede{font-size:18px}}
+@media(max-width:520px){.top nav a.nb{display:none}}
+@media(max-width:400px){.top .wrap{gap:10px}.brand{font-size:14px}}
+</style>
+<!-- cars -->
+<style>
+/* 2026-12-20 (6.2): every 6.2 line waits for its part (a data-p62 attribute naming the part, hidden until the script at
+   the end sees the part open on the public career board); the 6.1 line it replaces (data-p62-pre) hides once it opens. No answer or
+   no script: the 6.1 guide stays as it was. The rule serves every part: F12 has no HTML marker for the shared block. */
+[data-p62][hidden],[data-p62-pre][hidden]{display:none!important}
+</style>
+<!-- cars -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/leaderboards#evo">&larr; <span>Race control</span></a>
+  <a class="brand" href="/evo/guide">Chilled<b>DVS</b> &middot; EVO Guide</a>
+  <nav aria-label="Page"><a class="nb" href="/leaderboards#evo">Career board</a><a href="/evo/me">My career</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap" id="top">
+
+<section class="hero">
+  <p class="kick">EVO Career &middot; player guide</p>
+  <h1>How the EVO <b>Career</b> works</h1>
+  <p class="lede">A free career for everyone who drives on our AC EVO server <b>ChilledDvs - Nords Free Roam (Eifel)</b>. Drive the free-roam routes and race other players, earn money and XP, climb the ranks and spend it on your own page. You just drive: the server keeps score.</p>
+  <div class="facts">
+    <div class="fact"><b>Free</b><span>no real money anywhere, ever</span></div>
+    <div class="fact"><b>Online</b><span>earned on the live Eifel server</span></div>
+    <div class="fact"><b>Shared</b><span>one board for every driver</span></div>
+    <div class="fact"><b>0 installs</b><span>the server log counts your runs</span></div>
+  </div>
+  <div class="btns"><a class="btn" href="/evo/me">My EVO Career</a><a class="btn ghost" href="/leaderboards#evo">Career board</a></div>
+  <nav class="toc" aria-label="Contents"><p>In this guide</p><ol>
+<!-- cars -->
+    <li data-p62="e" hidden><a href="#new62">New in 6.2</a></li>
+<!-- cars -->
+    <li><a href="#new61">New in 6.1</a></li>
+    <li><a href="#start">Start in three steps</a></li>
+    <li><a href="#server">On the server: cars, traffic, route names</a></li>
+    <li><a href="#earn">Money and XP</a></li>
+    <li><a href="#ranks">Ranks</a></li>
+<!-- progression 2.0 -->
+    <li data-p62="e" hidden><a href="#progress"><span data-p62="scenes" hidden>Scenes and the realism bonus</span><span data-p62-pre="scenes">The realism bonus</span></a></li>
+<!-- progression 2.0 -->
+    <li><a href="#contracts">Daily contracts</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#garage">Garage, titles and plate</a></li>
+<!-- cars -->
+    <li data-p62="e" hidden><a href="#cars">Own, rent or borrow</a></li>
+<!-- cars -->
+<!-- packs (D6) -->
+    <li><a href="#packs">Car variants</a></li>
+<!-- packs (D6) -->
+    <li><a href="#bets">Race bets</a></li>
+    <li><a href="#backs">Backing a driver</a></li>
+    <li><a href="#drag">Drag duels and the app</a></li>
+    <li><a href="#story">Story chapters</a></li>
+    <li><a href="#medals">Medal times</a></li>
+    <li><a href="#weekly">Weekly challenges</a></li>
+<!-- challenges 2.0 -->
+    <li data-p62="c2" hidden><a href="#challenges">Challenges</a></li>
+<!-- challenges 2.0 -->
+    <li><a href="#sponsors">Sponsor deals</a></li>
+    <li><a href="#club">Club races</a></li>
+    <li><a href="#crews">Crews</a></li>
+    <li><a href="#roleplay">Roleplay: jobs, fuel, cameras, police</a></li>
+<!-- police2 -->
+    <li data-p62="police" hidden><a href="#police">Police: warnings, fake plates and the impound</a></li>
+<!-- police2 -->
+    <li><a href="#fair">Limits and fair play</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+</section>
+
+<!-- cars -->
+<section id="new62" data-p62="e" hidden>
+  <!-- 2026-12-20 (6.2): the 10 lines of "6.2 in players' words" (INTEGRATION_62 section 0); each line, or part of a
+       line, shows once its part is open. Lines of every part: F12 has no HTML marker for the shared block. -->
+  <h2>New in 6.2<small>the ChilledDVS app 6.2 and the website; the parts open one evening at a time</small></h2>
+  <ul>
+    <li><b>The server now sees which car you drive:</b> cars you own (or your free starter) and cars you rent count as yours; any other car is &ldquo;borrowed&rdquo;, always allowed, at standard pay.</li>
+    <li><b><a class="in" href="#cars">Day passes</a>:</b> rent any car until midnight for 1&nbsp;% of its class price (street &euro;50 to formula &euro;1,000). Never charged automatically; buy the car the same day and the pass comes off the price.</li>
+    <li><b><a class="in" href="#progress">Realism bonus</a>:</b> drive realistically and your driving pay goes up, by as much as 15&nbsp;%: +5&nbsp;% when the car is yours (bought, your starter car, or rented for the day; a borrowed car gets normal pay), +5&nbsp;% with a valid licence and +5&nbsp;% once you have driven 20&nbsp;km without a speed camera fine. It comes on top of what you earn (up to &euro;1,000 and 30 XP a day). Never negative and never a lock: licence locks are gone, so jobs and police duty are open to everyone.</li>
+    <li data-p62="c2gen" hidden><b><a class="in" href="#challenges">Challenges 2.0</a>:</b> Route of the Day, personal picks<span data-p62="c2com" hidden>, record bounties anyone can add to, &ldquo;answer back&rdquo; duels, Pioneer laurels and Together, a weekly goal the whole server drives for</span>.</li>
+    <li data-p62="c2player" hidden><b>Make your own challenge</b> (a route, a time or a count; for friends, your crew or everyone) with prizes and stakes held safely until the result.</li>
+    <li data-p62="crews" hidden><b><a class="in" href="#crews">Crews 2.0</a>:</b> emblems<span data-p62="crewroles" hidden>, ranks from Trial to Founder</span>, a crew page<span data-p62="crewact" hidden>, crew events on one calendar with check-in and &euro;200 attendance pay, crew records and versus</span><span data-p62="crewrep" hidden>, crew Rep and Crew of the Month</span>.</li>
+    <li data-p62="scenes" hidden><b><a class="in" href="#progress">Progression 2.0</a>:</b> scenes with levels and titles, a profile you choose to show, XP from every way you play, and Local Legends on every route.</li>
+    <li data-p62="police" hidden><b><a class="in" href="#police">Police</a>:</b><span data-p62="policew" hidden> the first speed-camera flash of each session is a warning (up to 3 a day).</span><span data-p62="plates" hidden> New, and your choice: a fake plate (&euro;2,500) that cameras cannot read, but police can check it. Caught = fine, plate gone, car in the impound until you pay the release fee. No car is ever lost for good.</span></li>
+    <li><b>In the app:</b> a new F7 &ldquo;You&rdquo; section, a calmer HUD (at most 3 pills, one &ldquo;Next&rdquo; item, one toast queue); every new action also works on your own page on the website.</li>
+    <li><b><a class="in" href="#packs">Physics packs, honestly</a>:</b> EVO&rsquo;s official car variants are listed in the guide and owning or renting a model covers all its variants. Nothing you earned in 6.1 is taken away.</li>
+  </ul>
+</section>
+<!-- cars -->
+
+<section id="new61">
+  <h2>New in 6.1<small>the ChilledDVS app 6.1 and the website</small></h2>
+  <ul>
+    <li><b>One HUD bar.</b> The drift, drag and career panels are now one slim bar at the top centre of the screen: your drift score, money, rank and XP, the next contract or medal, the drag lights and the pay flashes. Put it at the bottom in <b>F7 &rarr; Settings &rarr; HUD position</b>; it keeps clear of the roleplay overlay.</li>
+    <li><b>The drag timer arms only when you rev at a standstill</b> (revs up on the brake for half a second, or for a full second with a gear in and the brake off), so stopping at a junction no longer starts a run. <b>F7 &rarr; Settings &rarr; Drag timer</b> turns the solo timer off; duels arm as before.</li>
+    <li><b>Minimap:</b> sizes S, M and L and a <b>3D view</b> (F7 &rarr; Driver &rarr; Settings &rarr; Map view: north up, my way or 3D; <b>Ctrl+F7</b> switches between the flat map and 3D).</li>
+    <li><b>Pick the overlay corner</b> for the roleplay overlay (F7 &rarr; Driver &rarr; Settings &rarr; HUD corner). It starts top left.</li>
+    <li><b>Sponsor reasons:</b> a sponsor you cannot sign yet says why, like &ldquo;From rank Local: 230/300 XP&rdquo;.</li>
+    <li><b>Real route names:</b> the website learns where free-roam routes start from drivers with the app and names them, with the real name where the start tells which route it is; see <a class="in" href="#server">route names</a>.</li>
+    <li><b>Jobs and places only on roads players drive:</b> job pickups and stops, the places in the GPS, the fuel stations it lists and the speed cameras it watches are all on roads drivers really use on the server. A running job says in plain words what to do next, like &ldquo;Pick up 2 passengers at &hellip;&rdquo;.</li>
+    <li><b>More badges:</b> 110 <a class="in" href="#achievements">achievements</a> in 17 groups, the roleplay ones included.</li>
+    <li><b>Safer sign-in:</b> to link the app you now <b>type the check code</b> the app shows, and your page can <b>make a new token</b> if yours ever got out (see <a class="in" href="#drag">the app</a>).</li>
+  </ul>
+  <p><a class="btn" href="https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.1.zip?v=61" rel="noopener">Download the app (6.2)</a></p>
+</section>
+
+<section id="start">
+  <h2>Start in three steps<small>what the career is and how you get in</small></h2>
+  <ol class="steps">
+    <li>In AC EVO, open the server browser, search for <b>ChilledDvs</b> and join <b>ChilledDvs - Nords Free Roam (Eifel)</b>.</li>
+    <li>Drive one of the free-roam activities on the map: a <b>Time Attack</b>, a <b>sprint</b> or a <b>race</b> route. Cross the finish line.</li>
+    <li>A minute or two later your career exists. Open <a class="in" href="/evo/me">My EVO Career</a>, sign in through Steam and you see your wallet, your rank and everything you can spend it on.</li>
+  </ol>
+  <p>That is all. The career is <b>free</b>, it runs <b>online</b> on the live server, and it is <b>shared</b>: every driver on the server is on the same <a class="in" href="/leaderboards#evo">career board</a> (Race control &rarr; AC EVO &rarr; Career). The basics need <b>no install</b>: the server writes every finish, lap time and race result in its log, and the website reads that log once a minute. For the HUD, drift and drag timing, roleplay jobs and the F7 career menu you need the free <a class="in" href="#drag">ChilledDVS app</a>.</p>
+  <p>The free <a class="in" href="#drag">ChilledDVS app</a> is optional for the career. You need it for <a class="in" href="#roleplay">roleplay</a> (jobs, fuel, speed cameras, police and the map you have driven), for drag duels, and to see your career on screen while you drive.</p>
+  <p class="note">The career runs on the Nordschleife (Eifel) server only. Our Suzuka and Spa EVO servers have timing boards, but no career.</p>
+</section>
+
+<section id="server">
+  <h2>On the server<small>cars, traffic and route names</small></h2>
+  <ul>
+<!-- cars -->
+    <li data-p62="e" hidden><b>Every car is allowed.</b> All 110 cars of the game can drive on the Nords (77 models, 27 of them in 2-4 variants: see <a class="in" href="#packs">car variants</a>). Every car and every variant is free to drive; a car you own or rent for the day also earns the realism bonus: see <a class="in" href="#cars">own, rent or borrow</a>.</li>
+    <li data-p62-pre="e"><b>Every car is allowed.</b> The server does not limit the car list, so all <b>110</b> cars of the game can drive on it (77 models, some in more than one version, like the Caterham 485 CSR Road, Track and Final Edition). Which one you drive does not change your career yet: see <a class="in" href="#faq">why it does not matter which car I drive</a>.</li>
+<!-- cars -->
+    <li><b>Traffic is set to Low</b> (realistic traffic mode) and <b>collisions with traffic are off</b>: traffic cars cannot crash into you or wreck a timed run. Up to <b>100 drivers</b> fit on the map.</li>
+  </ul>
+  <details class="faq"><summary>All 110 cars you can drive</summary><div>
+    <p class="note">From the server&rsquo;s own car list (AC EVO 0.10), A to Z.</p>
+    <ul class="cars"><li>Abarth 695 Biposto - Standard</li><li>Alfa Romeo 75 Turbo Evoluzione - Standard</li><li>Alfa Romeo Giulia GTAm - Standard</li><li>Alfa Romeo Giulia Sprint GTA - Standard</li><li>Alfa Romeo Junior - Elettrica 280 CV Veloce</li><li>Alpine A110 S - Aero Package</li><li>Alpine A290 Beta - Standard</li><li>Audi R8 LMS GT2 - GT2</li><li>Audi R8 LMS GT3 Evo II - GT3</li><li>Audi R8 LMS GT4 Evo - GT4</li><li>Audi R8 V10 performance quattro - Coupe quattro</li><li>Audi RS 3 Sportback - Sportback</li><li>Audi RS 6 Avant - Standard</li><li>Audi Sport quattro - Standard</li><li>BMW M2 Coupe - Performance</li><li>BMW M2 Coupe - Standard</li><li>BMW M2 CS Racing - 350</li><li>BMW M2 CS Racing - 450</li><li>BMW M3 E30 Sport Evo (Evolution III) - Standard</li><li>BMW M3 E46 CSL - Standard</li><li>BMW M4 CSL - Standard</li><li>BMW M4 GT3 Evo - GT3</li><li>BMW M8 Competition - Standard</li><li>Caterham 485 CSR - Final Edition</li><li>Caterham 485 CSR - Road</li><li>Caterham 485 CSR - Track</li><li>Caterham Academy - Academy</li><li>Chevrolet Camaro ZL1 - 1LE</li><li>Chevrolet Camaro ZL1 - Standard</li><li>Dallara EXP - Standard</li><li>Dallara Stradale - Coupe</li><li>Dallara Stradale - Spider</li><li>Dallara Stradale - Track</li><li>Datsun 240Z (S30) - Standard</li><li>Datsun 240Z (S30) - Tuned</li><li>Ferrari 288 GTO - Standard</li><li>Ferrari 296 GT3 - GT3</li><li>Ferrari 296 GTB - Assetto Fiorano</li><li>Ferrari 296 GTB - Standard</li><li>Ferrari 488 Challenge Evo - Ferrari Challenge</li><li>Ferrari Daytona SP3 - Standard</li><li>Ferrari F2004 - Standard</li><li>Ferrari F40 LM - Standard</li><li>Ferrari Purosangue - Design</li><li>Ferrari Purosangue - Standard</li><li>Ferrari SF-25 - F1 2025</li><li>Ford Escort RS Cosworth - Standard</li><li>Ford Mustang GT3 - GT3</li><li>Honda NSX-R 92R - Standard</li><li>Honda S2000 AP1 - Standard</li><li>Hyundai i30 N Hatchback - Performance</li><li>Hyundai i30 N Hatchback - Performance N Limited</li><li>KTM X-Bow GT2 - GT2</li><li>KTM X-Bow GT4 - GT4</li><li>Lamborghini Countach LP5000 QV - LP5000 QV</li><li>Lamborghini Huracán ST EVO2 - Super Trofeo</li><li>Lamborghini Huracán STO - Road</li><li>Lamborghini Huracán STO - Trackday</li><li>Lamborghini Temerario - Alleggerita</li><li>Lamborghini Temerario - Standard</li><li>Lancia Delta HF integrale Evoluzione II - Evo 3 &quot;Violet&quot;</li><li>Lancia Delta HF integrale Evoluzione II - Standard</li><li>Lotus Emira - Sports</li><li>Lotus Emira - Touring</li><li>Lotus Exige V6 Cup - Lotus Motorsport</li><li>Lotus Exige V6 Cup - Standard</li><li>Maserati GT2 - GT2</li><li>Mazda MX-5 NA - RS Limited</li><li>Mazda MX-5 NA - Standard</li><li>Mazda MX-5 ND Cup - Global Cup ND1</li><li>Mazda MX-5 ND Cup - Global Cup ND2</li><li>Mazda RX-7 FD Spirit R - Standard</li><li>Mercedes-AMG A45 S 4MATIC+ - Aero Pack</li><li>Mercedes-AMG G 63 - Standard</li><li>Mercedes-AMG GT 63 - Aerodynamic</li><li>Mercedes-AMG GT 63 - Standard</li><li>Mercedes-AMG GT2 - GT2</li><li>Mercedes-Benz 190E 2.5-16 Evo II - Standard</li><li>Mini John Cooper S - Standard</li><li>Mini John Cooper S - Tune</li><li>Morgan Super 3 - Special</li><li>Morgan Super 3 - Standard</li><li>Peugeot 205 T16 - Standard</li><li>Porsche 718 Cayman GT4 Clubsport - GT4</li><li>Porsche 718 Cayman GT4 RS - Standard</li><li>Porsche 718 Cayman GT4 RS - Weissach</li><li>Porsche 911 GT2 RS Clubsport Evo (991II) - GT2</li><li>Porsche 911 GT3 Cup (992) - ABS</li><li>Porsche 911 GT3 Cup (992) - ABS TC</li><li>Porsche 911 GT3 Cup (992) - No ABS No TC</li><li>Porsche 911 GT3 R Rennsport (992) - GT3</li><li>Porsche 911 GT3 R Rennsport (992) - Unrestricted</li><li>Porsche 911 GT3 RS (992) - Clubsport</li><li>Porsche 911 GT3 RS (992) - Weissach</li><li>Porsche 911 Turbo 3.6 (964) - Standard</li><li>Porsche 911 Turbo 3.6 (964) - X88</li><li>Porsche 935 - GT2</li><li>Renault 5 GT Turbo - Standard</li><li>Toyota GR86 - Hakone Edition</li><li>Toyota GR86 - Standard</li><li>Toyota GR86 - Trueno Edition</li><li>Toyota Sprinter Trueno 1600GT-Apex (AE86) - Anime Tribute</li><li>Toyota Sprinter Trueno 1600GT-Apex (AE86) - Kouki</li><li>Toyota Sprinter Trueno 1600GT-Apex (AE86) - Kouki Black Limited</li><li>Toyota Sprinter Trueno 1600GT-Apex (AE86) - Zenki</li><li>Toyota Supra MKIV - Drift</li><li>Toyota Supra MKIV - Standard</li><li>Volkswagen Golf 8 GTI - Clubsport</li><li>Volkswagen Golf 8 R - Standard</li><li>Volkswagen Golf GTI Mk1 - Standard</li></ul>
+  </div></details>
+  <h3>Route names like &ldquo;Time Attack #2815&rdquo;</h3>
+  <p>EVO&rsquo;s server log names no routes, only a long number for each free-roam activity. A route we have matched to its real name shows that name. One we have not matched yet shows its type and the <b>last 4 digits</b> of its number, like <b>Time Attack #2815</b>; the game itself does not show that number. To find out which route it is:</p>
+  <ol>
+    <li>Drive a route and open <a class="in" href="/evo/me#pay">your page</a> a minute or two later: the <b>Pay</b> list names the route the server saw, number and all.</li>
+    <li>The route boards on the <a class="in" href="/leaderboards#evo">career board</a> show who drove each route and their times.</li>
+    <li>Worked out which road it is? Tell us on <a class="in" href="https://discord.gg/qbJjDrnttW" rel="noopener noreferrer">Discord</a> where it starts and we give it its name for everyone.</li>
+  </ol>
+  <p><b>New in 6.1:</b> when a driver with the ChilledDVS app starts a route, the game moves the car to its start, and the website learns where that route starts (sometimes also where it ends). Once at least 2 drivers with the app have started it, the route gets a name by itself: its real name where the start tells which route it is, otherwise one like <b>Time Attack near Meuspath</b> (or <b>Time Attack Honerath &rarr; Wirft</b> when the finish is known too). Until then it keeps its number, unless we name it by hand.</p>
+</section>
+
+<section id="earn">
+  <h2>Money and XP<small>what pays, how much, and how often</small></h2>
+  <p>Everything you do on the Eifel server pays two things: <b>money</b> (euros) to spend on your page, and <b>XP</b> that moves you up the ranks. Spending money never costs you XP.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>What you do</th><th class="n">Money</th><th class="n">XP</th><th>Paid</th></tr></thead>
+    <tbody>
+      <tr><td>Finish a free-roam route</td><td class="n">&euro;400</td><td class="n">10</td><td class="x">5 times per route per day</td></tr>
+      <tr><td>Finish a route for the first time (on top of the finish)</td><td class="n">+&euro;250</td><td class="n">+10</td><td class="x">once per route: a first finish pays &euro;650 and 20 XP</td></tr>
+      <tr><td>Beat your own best time on a route</td><td class="n">&euro;150</td><td class="n">5</td><td class="x">6 times per route per day</td></tr>
+      <tr><td>Take a route record from another driver</td><td class="n">&euro;500</td><td class="n">15</td><td class="x">once per route per day</td></tr>
+      <tr><td>Win a race against other players</td><td class="n">&euro;300</td><td class="n">10</td><td class="x">at least 2 drivers must finish</td></tr>
+      <tr><td>Each driver you beat in a race</td><td class="n">&euro;200</td><td class="n">10</td><td class="x">10 paid races per day</td></tr>
+      <tr><td>Win a drag duel in the drift &amp; drag app</td><td class="n">&euro;150</td><td class="n">5</td><td class="x">5 paid wins per day, with a <a class="in" href="#drag">drag token</a></td></tr>
+      <tr><td><a class="in" href="#contracts">Daily contracts</a></td><td class="n">&euro;250&ndash;500</td><td class="n">10&ndash;20</td><td class="x">3 new ones every day</td></tr>
+      <tr><td><a class="in" href="#achievements">Achievements</a></td><td class="n">&euro;0&ndash;25,000</td><td class="n">0&ndash;150</td><td class="x">once each, 110 of them</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Races</b> are EVO&rsquo;s own Race activity in free roam: start one on the Eifel server and let other players join. Places, finishes and DNFs come straight from the server log. A race pays only when at least 2 drivers finish it.</p>
+  <p><b>Payday</b> is about a minute or two after you cross the line: the website reads the server log once a minute, works out every driver&rsquo;s career from it and updates the board and your page.</p>
+  <p class="note">The euros are career money only. They are not real money: you cannot buy them, sell them or cash them out.</p>
+</section>
+
+<section id="ranks">
+  <h2>Ranks<small>XP only goes up</small></h2>
+  <p>Your rank comes from your XP. XP never goes down: buying a car or losing a bet costs money, never XP.</p>
+  <ol class="ranks">
+    <li><b>Tourist</b><span>0 XP</span></li>
+    <li><b>Weekend Driver</b><span>100 XP</span></li>
+    <li><b>Local</b><span>300 XP</span></li>
+    <li><b>Ring Regular</b><span>700 XP</span></li>
+    <li><b>Club Racer</b><span>1,500 XP</span></li>
+    <li><b>Eifel Hero</b><span>3,000 XP</span></li>
+    <li><b>Ring Legend</b><span>6,000 XP</span></li>
+  </ol>
+  <p>Your rank shows next to your name on the career board and on your page. Reaching Local, Club Racer and Ring Legend also pays an <a class="in" href="#achievements">achievement</a> bonus.</p>
+<!-- progression 2.0 -->
+  <p data-p62="scenes" hidden>XP and your rank are a record of time and effort. They no longer open sponsors or police duty: scenes do. Jobs, busts, events, exploring and clean driving give XP too.</p>
+<!-- progression 2.0 -->
+</section>
+
+<!-- progression 2.0 -->
+<section id="progress" data-p62="e" hidden>
+  <h2><span data-p62="scenes" hidden>Scenes and the realism bonus</span><span data-p62-pre="scenes">The realism bonus</span><small>play however you want; drive realistically and earn more</small></h2>
+  <h3>The realism bonus</h3>
+  <p>Play however you want: every activity is open to everyone, in any car. Drive realistically and your driving pay grows, by up to 15&nbsp;%:</p>
+  <ul>
+    <li><b>Your car (+5&nbsp;%):</b> a car you own, your free starter car, or one you rented for the day. The bonus starts here: in a borrowed car you get standard pay, with no realism bonus at all.</li>
+    <li><b>Valid licence (+5&nbsp;%):</b> at least 1 licence point. At 0 points you can still do everything; the part comes back after 5 clean driving days, or at once with the driving course (&euro;600, Adenau).</li>
+    <li><b>No fines (+5&nbsp;%):</b> 20&nbsp;km of driving since the count last restarted. A camera fine restarts it, and so do passing a camera far too fast without a fine report, the app going silent while you are online, and switching the realism rules off. Fines inside EVO events do not count.</li>
+  </ul>
+  <p>It is added to route finishes, races, club races, drag duels, jobs, convoys, police busts and crew event attendance: at most +20&nbsp;% on one pay, &euro;1,000 and 30 XP a day. It arrives as its own &ldquo;Realism bonus&rdquo; line a few minutes after the pay, once the app&rsquo;s data for that drive is in. It needs the drift &amp; drag app with roleplay on (&ldquo;Realism rules&rdquo; on in app 6.2), so the server sees your drive. It is never negative and nothing is taken back. Only you see the line; your wallet and Career XP include it.</p>
+  <p class="note">Your page shows today&rsquo;s parts under <a class="in" href="/evo/me#realism">Realism</a>; in the game it is F7 &rarr; You.</p>
+  <div data-p62="scenes" hidden>
+    <h3>Your profile and scenes</h3>
+    <p>There is no overall level. Your profile shows five sides of your career: who you are, what you own (only you see this), who you drive with, what you can do and what you leave behind. Every scene has three levels you keep for good: time attack, racing, drag, clean driving, jobs, police, exploring, cars and meets; drift follows. A level opens things in its own scene, such as a sponsor, and gives you a title. Nothing is locked behind another scene, your rank or your money. Scenes count with &ldquo;Share my drive&rdquo; on, even with the realism rules off. See F7 &gt; You &gt; Scenes or <a class="in" href="/evo/me#profile">your page</a> for what each level needs.</p>
+  </div>
+</section>
+<!-- progression 2.0 -->
+
+<section id="contracts">
+  <h2>Daily contracts<small>three jobs a day, the same for everyone</small></h2>
+  <p>Every day there are <b>3 contracts</b>, the same for every driver. New ones arrive at midnight server time (Central European Time). Each one pays once, the moment you complete it, on top of the normal pay for the drive.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Slot</th><th>Contract</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody>
+      <tr><td class="x">1</td><td>Finish a named route</td><td class="n">&euro;250</td><td class="n">10</td></tr>
+      <tr><td class="x">2</td><td>Finish a named route in a target time or faster</td><td class="n">&euro;400</td><td class="n">15</td></tr>
+      <tr><td class="x" rowspan="3">3, one of</td><td>Finish 3 different routes</td><td class="n">&euro;500</td><td class="n">20</td></tr>
+      <tr><td>Win a race against another player</td><td class="n">&euro;500</td><td class="n">20</td></tr>
+      <tr><td>Win a drag duel in the drift &amp; drag app</td><td class="n">&euro;300</td><td class="n">10</td></tr>
+    </tbody>
+  </table></div>
+  <p>The routes come from routes that drivers finished before that day (in the last 60 days), so a contract never sends you to a road nobody drives. The <b>target time</b> is the middle of the drivers&rsquo; best times on that route, kept between 10% and 25% slower than the record and rounded up to a whole second: a good run gets it, you do not need a record.</p>
+  <p>Today&rsquo;s contracts and who already did them are on the career board; your own progress is on your page.</p>
+</section>
+
+<section id="achievements">
+  <h2>Achievements<small>110 one-time bonuses, each with a badge</small></h2>
+  <p>Achievements pay once, the moment you get there, and add a badge to your page; your row on the board shows how many badges you have. There are <b>110</b> in <b>17 groups</b>, from your first finish to roleplay jobs, taxi stars, the map you have driven and police busts. <b>88</b> are listed below; <b>22 are hidden</b>: they show up on the board once somebody earns one.</p>
+  <p class="note">Open a group to see its badges. Your page and the career board show the whole list too, with your progress.</p>
+  <details class="faq ach"><summary>Routes <span class="cnt">10 + 1 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Getting the Hang</b></td><td>Finish 10 runs</td><td class="n">&euro;1,000</td><td class="n">10</td></tr><tr><td><b>Mileage</b></td><td>Finish 50 runs</td><td class="n">&euro;3,000</td><td class="n">30</td></tr><tr><td><b>Centurion</b></td><td>Finish 100 runs</td><td class="n">&euro;6,000</td><td class="n">60</td></tr><tr><td><b>Eifel Veteran</b></td><td>Finish 250 runs</td><td class="n">&euro;12,000</td><td class="n">100</td></tr><tr><td><b>First Finish</b></td><td>Finish any free-roam route</td><td class="n">&euro;500</td><td class="n">10</td></tr><tr><td><b>Sightseer</b></td><td>Finish 3 different routes</td><td class="n">&euro;1,000</td><td class="n">15</td></tr><tr><td><b>Explorer</b></td><td>Finish 5 different routes</td><td class="n">&euro;2,000</td><td class="n">25</td></tr><tr><td><b>Route Collector</b></td><td>Finish 10 different routes</td><td class="n">&euro;5,000</td><td class="n">50</td></tr><tr><td><b>Nearly There</b></td><td>Finish 15 different routes</td><td class="n">&euro;7,500</td><td class="n">75</td></tr><tr><td><b>Every Corner</b></td><td>Finish every free-roam route on the map</td><td class="n">&euro;15,000</td><td class="n">100</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Speed <span class="cnt">10 + 2 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Faster Than Yesterday</b></td><td>Set your first personal best</td><td class="n">&euro;250</td><td class="n">5</td></tr><tr><td><b>Chasing Tenths</b></td><td>Beat your own best time 10 times</td><td class="n">&euro;1,500</td><td class="n">20</td></tr><tr><td><b>Tenth Hunter</b></td><td>Set 25 personal bests</td><td class="n">&euro;3,000</td><td class="n">30</td></tr><tr><td><b>Obsessed</b></td><td>Set 50 personal bests</td><td class="n">&euro;6,000</td><td class="n">50</td></tr><tr><td><b>Record Breaker</b></td><td>Take a route record from another driver</td><td class="n">&euro;2,000</td><td class="n">25</td></tr><tr><td><b>Hat Trick</b></td><td>Take 3 route records</td><td class="n">&euro;3,500</td><td class="n">35</td></tr><tr><td><b>Record Machine</b></td><td>Take 10 route records</td><td class="n">&euro;10,000</td><td class="n">80</td></tr><tr><td><b>On Top</b></td><td>Hold a route record</td><td class="n">&euro;1,500</td><td class="n">15</td></tr><tr><td><b>King of the Eifel</b></td><td>Hold the record on 3 routes at the same time (routes with 2 or more drivers)</td><td class="n">&euro;5,000</td><td class="n">50</td></tr><tr><td><b>Eifel Royalty</b></td><td>Hold 5 route records at once</td><td class="n">&euro;8,000</td><td class="n">70</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Medals <span class="cnt">5 + 1 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Bronze Age</b></td><td>Earn a bronze medal</td><td class="n">&euro;500</td><td class="n">10</td></tr><tr><td><b>Podium Collector</b></td><td>Bronze or better on 10 routes</td><td class="n">&euro;4,000</td><td class="n">40</td></tr><tr><td><b>Golden Touch</b></td><td>Earn a gold medal</td><td class="n">&euro;2,500</td><td class="n">25</td></tr><tr><td><b>Gold Rush</b></td><td>Gold on 5 routes</td><td class="n">&euro;7,500</td><td class="n">60</td></tr><tr><td><b>Silver Lining</b></td><td>Earn a silver medal</td><td class="n">&euro;1,000</td><td class="n">15</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Racing <span class="cnt">9 + 2 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Lights Out</b></td><td>Finish a race against another player</td><td class="n">&euro;500</td><td class="n">10</td></tr><tr><td><b>Grid Regular</b></td><td>Finish 10 races</td><td class="n">&euro;2,000</td><td class="n">20</td></tr><tr><td><b>Wheel to Wheel</b></td><td>Finish 50 races</td><td class="n">&euro;8,000</td><td class="n">60</td></tr><tr><td><b>Pack Hunter</b></td><td>Beat 10 drivers in races</td><td class="n">&euro;3,000</td><td class="n">30</td></tr><tr><td><b>Giant Killer</b></td><td>Beat 50 drivers in races</td><td class="n">&euro;10,000</td><td class="n">75</td></tr><tr><td><b>First Win</b></td><td>Win a race against other players</td><td class="n">&euro;1,000</td><td class="n">20</td></tr><tr><td><b>Three Times</b></td><td>Win 3 races</td><td class="n">&euro;2,000</td><td class="n">25</td></tr><tr><td><b>Ten Wins</b></td><td>Win 10 races against other players</td><td class="n">&euro;5,000</td><td class="n">50</td></tr><tr><td><b>Silverware</b></td><td>Win 25 races</td><td class="n">&euro;10,000</td><td class="n">80</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Club <span class="cnt">3</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Members Only</b></td><td>Enter a club race</td><td class="n">&euro;500</td><td class="n">10</td></tr><tr><td><b>Club Champion</b></td><td>Win a club race</td><td class="n">&euro;2,000</td><td class="n">20</td></tr><tr><td><b>Clubhouse Legend</b></td><td>Win 10 club races</td><td class="n">&euro;8,000</td><td class="n">60</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Drag <span class="cnt">5 + 1 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Off the Line</b></td><td>Win a drag duel in the drift &amp; drag app</td><td class="n">&euro;500</td><td class="n">5</td></tr><tr><td><b>Launch Control</b></td><td>Win 5 drag duels</td><td class="n">&euro;1,000</td><td class="n">10</td></tr><tr><td><b>Quarter Mile Club</b></td><td>Win 10 drag duels</td><td class="n">&euro;2,000</td><td class="n">15</td></tr><tr><td><b>Strip Regular</b></td><td>Win 25 drag duels</td><td class="n">&euro;3,000</td><td class="n">25</td></tr><tr><td><b>Strip Legend</b></td><td>Win 50 drag duels</td><td class="n">&euro;7,500</td><td class="n">50</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Bets <span class="cnt">1 + 2 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Called It</b></td><td>Win a race bet</td><td class="n">&euro;1,000</td><td class="n">0</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Contracts <span class="cnt">5</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>On the Clock</b></td><td>Finish a daily contract</td><td class="n">&euro;300</td><td class="n">5</td></tr><tr><td><b>Reliable</b></td><td>Finish 25 daily contracts</td><td class="n">&euro;3,000</td><td class="n">30</td></tr><tr><td><b>Contractor</b></td><td>Finish 100 daily contracts</td><td class="n">&euro;10,000</td><td class="n">80</td></tr><tr><td><b>Weekly Warrior</b></td><td>Finish a weekly challenge</td><td class="n">&euro;1,000</td><td class="n">10</td></tr><tr><td><b>Every Monday</b></td><td>Finish 10 weekly challenges</td><td class="n">&euro;6,000</td><td class="n">50</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Jobs <span class="cnt">7 + 2 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Convoy!</b></td><td>Finish a convoy job</td><td class="n">&euro;500</td><td class="n">10</td></tr><tr><td><b>Road Train</b></td><td>Finish 10 convoy jobs</td><td class="n">&euro;3,000</td><td class="n">30</td></tr><tr><td><b>Parcel Pro</b></td><td>Finish 10 deliveries</td><td class="n">&euro;1,500</td><td class="n">15</td></tr><tr><td><b>Last Mile</b></td><td>Finish 50 deliveries</td><td class="n">&euro;5,000</td><td class="n">40</td></tr><tr><td><b>First Shift</b></td><td>Finish a roleplay job</td><td class="n">&euro;250</td><td class="n">5</td></tr><tr><td><b>Working Week</b></td><td>Finish 25 jobs</td><td class="n">&euro;2,500</td><td class="n">25</td></tr><tr><td><b>Workhorse</b></td><td>Finish 100 jobs</td><td class="n">&euro;8,000</td><td class="n">60</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Taxi <span class="cnt">4</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Five Star Service</b></td><td>10 taxi rides rated 5 stars</td><td class="n">&euro;3,000</td><td class="n">30</td></tr><tr><td><b>Night Owl</b></td><td>Finish 10 night fares</td><td class="n">&euro;2,000</td><td class="n">20</td></tr><tr><td><b>Cabbie</b></td><td>Finish 10 taxi rides</td><td class="n">&euro;1,500</td><td class="n">15</td></tr><tr><td><b>Meter Running</b></td><td>Finish 50 taxi rides</td><td class="n">&euro;5,000</td><td class="n">40</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Explorer <span class="cnt">4 + 1 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Out and About</b></td><td>Drive 2% of the Eifel roads</td><td class="n">&euro;500</td><td class="n">5</td></tr><tr><td><b>Local Knowledge</b></td><td>Drive 5% of the Eifel roads</td><td class="n">&euro;1,500</td><td class="n">15</td></tr><tr><td><b>Cartographer</b></td><td>Drive 10% of the Eifel roads</td><td class="n">&euro;4,000</td><td class="n">35</td></tr><tr><td><b>Test Driver</b></td><td>Drive 5 different cars with the app on</td><td class="n">&euro;1,000</td><td class="n">10</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Road life <span class="cnt">2 + 3 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Fill Her Up</b></td><td>Refuel at a petrol station</td><td class="n">&euro;200</td><td class="n">5</td></tr><tr><td><b>Loyalty Card</b></td><td>Refuel 25 times</td><td class="n">&euro;1,500</td><td class="n">15</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Police <span class="cnt">2 + 1 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Long Arm of the Law</b></td><td>Make a police bust</td><td class="n">&euro;1,000</td><td class="n">10</td></tr><tr><td><b>Highway Patrol</b></td><td>Make 10 police busts</td><td class="n">&euro;4,000</td><td class="n">40</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Crew <span class="cnt">1</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Squad Up</b></td><td>Join or start a crew</td><td class="n">&euro;500</td><td class="n">10</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Garage <span class="cnt">8 + 3 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Keys in Hand</b></td><td>Get your first car (the free starter car counts)</td><td class="n">&euro;500</td><td class="n">0</td></tr><tr><td><b>Second Set of Keys</b></td><td>Own 2 cars</td><td class="n">&euro;750</td><td class="n">0</td></tr><tr><td><b>Collector</b></td><td>Have 5 cars in your garage at the same time</td><td class="n">&euro;5,000</td><td class="n">0</td></tr><tr><td><b>Car Park</b></td><td>Own 10 cars</td><td class="n">&euro;10,000</td><td class="n">0</td></tr><tr><td><b>Mixed Garage</b></td><td>Own cars of 3 different classes</td><td class="n">&euro;3,000</td><td class="n">0</td></tr><tr><td><b>Personalised</b></td><td>Put your own number plate on</td><td class="n">&euro;500</td><td class="n">5</td></tr><tr><td><b>Dressed Up</b></td><td>Buy a title</td><td class="n">&euro;500</td><td class="n">5</td></tr><tr><td><b>Title Collector</b></td><td>Own 5 titles</td><td class="n">&euro;3,000</td><td class="n">20</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Ranks <span class="cnt">6</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Rank: Weekend Driver</b></td><td>Reach the rank Weekend Driver</td><td class="n">&euro;500</td><td class="n">0</td></tr><tr><td><b>Rank: Local</b></td><td>Reach the rank Local</td><td class="n">&euro;1,000</td><td class="n">0</td></tr><tr><td><b>Rank: Ring Regular</b></td><td>Reach the rank Ring Regular</td><td class="n">&euro;2,500</td><td class="n">0</td></tr><tr><td><b>Rank: Club Racer</b></td><td>Reach the rank Club Racer</td><td class="n">&euro;5,000</td><td class="n">0</td></tr><tr><td><b>Rank: Eifel Hero</b></td><td>Reach the rank Eifel Hero</td><td class="n">&euro;10,000</td><td class="n">0</td></tr><tr><td><b>Rank: Ring Legend</b></td><td>Reach the rank Ring Legend</td><td class="n">&euro;20,000</td><td class="n">0</td></tr></tbody></table></div>
+  </div></details>
+  <details class="faq ach"><summary>Loyalty <span class="cnt">6 + 3 hidden</span></summary><div>
+    <div class="tbl"><table><thead><tr><th>Achievement</th><th>How</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody><tr><td><b>Coming Back</b></td><td>Drive on the Eifel server on 3 different days</td><td class="n">&euro;1,000</td><td class="n">10</td></tr><tr><td><b>Regular</b></td><td>Drive on the Eifel server on 7 different days</td><td class="n">&euro;2,500</td><td class="n">25</td></tr><tr><td><b>Two Weeks In</b></td><td>Drive on 14 different days</td><td class="n">&euro;4,000</td><td class="n">40</td></tr><tr><td><b>Eifel Resident</b></td><td>Drive on the Eifel server on 30 different days</td><td class="n">&euro;10,000</td><td class="n">75</td></tr><tr><td><b>Part of the Furniture</b></td><td>Drive on 60 different days</td><td class="n">&euro;15,000</td><td class="n">100</td></tr><tr><td><b>Behaving</b></td><td>3 days in a row without a DNF</td><td class="n">&euro;1,000</td><td class="n">10</td></tr></tbody></table></div>
+  </div></details>
+  <p class="note">A day counts as a driving day when you finish any route or drive in any race on the Eifel server. The roleplay badges (jobs, taxi, map, fuel, police) need the <a class="in" href="#drag">ChilledDVS app</a>.</p>
+</section>
+
+<section id="garage">
+  <h2>Garage, titles and plate<small>what you spend it on, on My EVO Career</small></h2>
+  <h3>Garage</h3>
+<!-- cars -->
+  <p>Your first car is free: take a <b>Street</b> starter car on your page. After that you buy cars from the dealer by class. There are 77 models in five classes:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Class</th><th class="n">Price per car</th><th class="n">Models</th><th class="n" data-p62="e" hidden>Day pass</th></tr></thead>
+    <tbody>
+      <tr><td>Street</td><td class="n">&euro;5,000</td><td class="n">22</td><td class="n" data-p62="e" hidden>&euro;50</td></tr>
+      <tr><td>Sports</td><td class="n">&euro;15,000</td><td class="n">24</td><td class="n" data-p62="e" hidden>&euro;150</td></tr>
+      <tr><td>Super</td><td class="n">&euro;40,000</td><td class="n">10</td><td class="n" data-p62="e" hidden>&euro;400</td></tr>
+      <tr><td>Race</td><td class="n">&euro;60,000</td><td class="n">18</td><td class="n" data-p62="e" hidden>&euro;600</td></tr>
+      <tr><td>Formula and prototype</td><td class="n">&euro;100,000</td><td class="n">3</td><td class="n" data-p62="e" hidden>&euro;1,000</td></tr>
+    </tbody>
+  </table></div>
+  <p data-p62="e" hidden>Selling a car gives back <b>60%</b> of what you paid. The free starter car cannot be sold. Cars you own earn the realism bonus whenever the app sees you drive them; every other car stays free to drive as a borrowed car.</p>
+  <p data-p62-pre="e">Selling a car gives back <b>60%</b> of what you paid. The free starter car cannot be sold. Your garage is your collection on your page; the career board shows how many cars you have. In the game every car stays free to drive, whatever is in your garage.</p>
+<!-- cars -->
+  <h3>Titles</h3>
+  <p>A title shows next to your name on the career board and on your page. Buy as many as you like and pick the one to show (or none).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Title</th><th class="n">Price</th></tr></thead>
+    <tbody>
+      <tr><td>Ring Rookie</td><td class="n">&euro;1,000</td></tr>
+      <tr><td>Hill Climber</td><td class="n">&euro;3,000</td></tr>
+      <tr><td>Night Owl</td><td class="n">&euro;4,000</td></tr>
+      <tr><td>Launch Control</td><td class="n">&euro;6,000</td></tr>
+      <tr><td>Green Hell Regular</td><td class="n">&euro;10,000</td></tr>
+      <tr><td>Big Spender</td><td class="n">&euro;25,000</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Number plate</h3>
+  <p>Your own plate, like <span class="plate" aria-label="Number plate DVS 001"><i>EVO</i><span>DVS 001</span></span>, for <b>&euro;2,000</b>. Up to 8 characters: letters A&ndash;Z, digits, spaces and dashes, starting with a letter or digit. Rude words are refused. A new plate costs &euro;2,000 again.</p>
+</section>
+
+<!-- cars -->
+<section id="cars" data-p62="e" hidden>
+  <h2>Own, rent or borrow<small>which cars count as yours</small></h2>
+  <p>Every car is free to drive. A car you own (or your free starter car) or rent for the day earns the realism bonus on your driving pay; any other car is borrowed and earns standard pay.</p>
+  <ul>
+    <li><b>Owned:</b> bought at the dealer, or your free starter car. Yours for good; sells back for 60&nbsp;% of what you paid.</li>
+    <li><b>Rented:</b> a day pass you buy yourself in F7 &gt; Garage or on your page: 1&nbsp;% of the car&rsquo;s price. It lasts until midnight, and a drive you start before midnight counts to its finish. Buy the car the same day and the pass is taken off the price.</li>
+    <li><b>Borrowed:</b> every other car. Allowed everywhere, never charged, standard pay.</li>
+    <li><b>How the server knows your car:</b> the drift &amp; drag app (signed in, roleplay on) reads the car name from the game and sends it with your position. Without the app, or with roleplay off, every car counts as borrowed. The HUD shows YOUR CAR, RENTED, BORROWED or CAR NOT RECOGNISED.</li>
+    <li><b>Nothing is ever taken for the car you drive.</b> A day pass is only bought when you click Rent.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Class</th><th class="n">Buy</th><th class="n">Day pass</th></tr></thead>
+    <tbody>
+      <tr><td>Street</td><td class="n">&euro;5,000</td><td class="n">&euro;50</td></tr>
+      <tr><td>Sports</td><td class="n">&euro;15,000</td><td class="n">&euro;150</td></tr>
+      <tr><td>Super</td><td class="n">&euro;40,000</td><td class="n">&euro;400</td></tr>
+      <tr><td>Race</td><td class="n">&euro;60,000</td><td class="n">&euro;600</td></tr>
+      <tr><td>Formula and prototype</td><td class="n">&euro;100,000</td><td class="n">&euro;1,000</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<!-- cars -->
+
+<!-- packs (D6) -->
+<section id="packs">
+  <h2>Car variants<small>physics packs: what is real</small></h2>
+  <p>You asked for engine, aero and suspension packs. Here is what AC EVO really allows.</p>
+  <ol>
+    <li><b>Kunos already built variants into EVO.</b> 19 cars come in variants that EVO rates higher than the standard car (from +0.06 to +2.76 on EVO&rsquo;s rating): real versions like the Dallara Stradale with the Track wing, the BMW M2 CS Racing 450 and the Camaro ZL1 1LE, and Kunos&rsquo; own builds like the Supra MKIV Drift and the Mini Tune. Each variant is one fixed car: you cannot fit one car&rsquo;s engine, aero or suspension to another. You pick the variant in EVO&rsquo;s car list. <b>On the Nords every variant is free for everyone.</b></li>
+    <li><b>EVO&rsquo;s setup menu is your tuning shop.</b> Tyre pressures and compounds, alignment, springs, dampers, anti-roll bars on some cars, ride height where the car allows it, wings and splitter on race cars, differential, brake bias, ABS and TC, within the limits Kunos set for each car (narrow on most road cars). Free for everyone, and allowed on our servers. EVO&rsquo;s Customize Vehicle screen may also offer official parts on some cars (Kunos&rsquo; patch notes mention an MX-5 turbo engine and parts for the AE86 and the 964 Turbo). We are checking which ones work on our servers.</li>
+    <li><b>We cannot add more.</b> EVO gives a server no way to change a car&rsquo;s engine, aero or suspension, the game refuses changed car files, and we will not unpack or modify the game. The only physics controls a server has (ballast and restrictor) make cars slower. We will never make anyone&rsquo;s car slower so that a pack feels faster.</li>
+    <li><b>What a ChilledDVS pack would be.</b> A career record that registers one of those EVO variants to a car you own, like owning the car itself. Drives in it would count as your own car for the realism bonus. It would not change the car you drive: EVO&rsquo;s car list does that, for everyone, for free.</li>
+    <li><b>Why there are no packs.</b> Since EVO 0.10 our server cannot see which variant you drive: the server log no longer names the car. Our app reads the car&rsquo;s name from the game, but a player&rsquo;s own app cannot be the proof we charge for. So packs stay closed until the server itself can see the variant again. Until then, a car you own covers all its variants. If packs ever open, cars you own by then keep all their variants, and your free starter car always covers all of its own.</li>
+    <li><b>Later.</b> If EVO ever lets a server see or fit parts, we will look at real part packs again. Nothing is promised.</li>
+  </ol>
+  <h3>Variants EVO rates higher</h3>
+  <p class="note">EVO rating = Kunos&rsquo; performance index (PI), their overall rating of the car, not a lap time. Ratings of EVO 0.10.2, 17 Dec 2026; they can change with EVO updates. Descriptions are of the real car or of Kunos&rsquo; notes; EVO&rsquo;s rating is the only in-game measure we have.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Model</th><th>Variant</th><th class="hide-s">EVO rating</th><th>What it is</th></tr></thead>
+    <tbody>
+<!-- packs (D6): make_packs62.py --guide-rows, EVO 0.10.2, 17 Dec 2026, 20 rows -->
+      <tr><td>Datsun 240Z (S30)</td><td>Tuned</td><td class="hide-s">7.47 → 8.18 (+0.71)</td><td>Modified 240Z, not factory (parts not published)</td></tr>
+      <tr><td>Hyundai i30 N Hatchback</td><td>Performance N Limited</td><td class="hide-s">9.25 → 9.45 (+0.20)</td><td>Probably a limited edition (parts not published)</td></tr>
+      <tr><td>Lancia Delta HF integrale Evoluzione II</td><td>Evo 3 &quot;Violet&quot;</td><td class="hide-s">9.20 → 9.29 (+0.09)</td><td>1994 one-off by Maggiora (parts not published)</td></tr>
+      <tr><td>Mazda MX-5 NA</td><td>RS Limited</td><td class="hide-s">9.31 → 9.53 (+0.22)</td><td>1994 RS Limited: Bilstein dampers, strut brace</td></tr>
+      <tr><td>Mini John Cooper S</td><td>Tune</td><td class="hide-s">9.78 → 10.98 (+1.20)</td><td>Tuned version, not factory (parts not published)</td></tr>
+      <tr><td>Toyota GR86</td><td>Hakone Edition</td><td class="hide-s">9.11 → 9.21 (+0.10)</td><td>Performance Package: Sachs dampers, Brembos</td></tr>
+      <tr><td>Toyota GR86</td><td>Trueno Edition</td><td class="hide-s">9.11 → 9.21 (+0.10)</td><td>Performance Package: Sachs dampers, Brembos</td></tr>
+      <tr><td>Toyota Sprinter Trueno 1600GT-Apex (AE86)</td><td>Anime Tribute</td><td class="hide-s">8.51 → 9.82 (+1.31)</td><td>Anime tribute build, not factory (parts not published)</td></tr>
+      <tr><td>BMW M2 Coupe</td><td>Performance</td><td class="hide-s">11.13 → 11.23 (+0.10)</td><td>M Performance Parts (EVO&#x27;s parts not published)</td></tr>
+      <tr><td>BMW M2 CS Racing</td><td>450</td><td class="hide-s">11.80 → 12.16 (+0.36)</td><td>Higher power level: the 450 hp club-racing version</td></tr>
+      <tr><td>Chevrolet Camaro ZL1</td><td>1LE</td><td class="hide-s">11.23 → 11.29 (+0.06)</td><td>1LE track package: DSSV dampers, wing, about 27 kg lighter</td></tr>
+      <tr><td>Lotus Emira</td><td>Sports</td><td class="hide-s">12.85 → 12.98 (+0.13)</td><td>Sports chassis: stiffer springs, dampers, bars</td></tr>
+      <tr><td>Lotus Exige V6 Cup</td><td>Lotus Motorsport</td><td class="hide-s">12.24 → 13.39 (+1.15)</td><td>Lotus Motorsport race spec (details not published)</td></tr>
+      <tr><td>Mazda MX-5 ND Cup</td><td>Global Cup ND2</td><td class="hide-s">10.66 → 10.95 (+0.29)</td><td>ND2 cup engine: 181 hp instead of 155</td></tr>
+      <tr><td>Mercedes-AMG GT 63</td><td>Aerodynamic</td><td class="hide-s">11.45 → 11.53 (+0.08)</td><td>AMG Aerodynamics package: wing, active aero</td></tr>
+      <tr><td>Porsche 911 Turbo 3.6 (964)</td><td>X88</td><td class="hide-s">11.79 → 11.85 (+0.06)</td><td>X88 kit: 385 PS (+25), bigger turbo</td></tr>
+      <tr><td>Toyota Supra MKIV</td><td>Drift</td><td class="hide-s">10.04 → 12.80 (+2.76)</td><td>Kunos drift build: engine, steering, suspension</td></tr>
+      <tr><td>Dallara Stradale</td><td>Track</td><td class="hide-s">19.02 → 20.79 (+1.77)</td><td>Track rear wing: far more downforce, lower top speed</td></tr>
+      <tr><td>Lamborghini Temerario</td><td>Alleggerita</td><td class="hide-s">15.10 → 15.58 (+0.48)</td><td>Alleggerita: over 25 kg lighter, more downforce</td></tr>
+      <tr><td>Porsche 911 GT3 R Rennsport (992)</td><td>Unrestricted</td><td class="hide-s">18.54 → 19.07 (+0.53)</td><td>Full 620 PS, free of Balance of Performance</td></tr>
+    </tbody>
+  </table></div>
+  <p>Eight more models come in variants that EVO rates like the standard car: the Morgan Super 3 Special, the Caterham 485 CSR Track and Final Edition, the Porsche 718 Cayman GT4 RS Weissach, the Ferrari 296 GTB Assetto Fiorano, the Ferrari Purosangue Design, the Lamborghini Hurac&aacute;n STO Trackday, the Porsche 911 GT3 RS (992) Weissach and the Porsche 911 GT3 Cup (992) ABS and No ABS No TC (driver aids only). So do the AE86 Kouki and Kouki Black Limited and the Dallara Stradale Spider. They may differ in equipment, handling, aids or looks; they are included with the car and never sold.</p>
+  <h3>How to drive a variant</h3>
+  <p>Pick it in EVO&rsquo;s car list. Each variant is one fixed car, free to drive for everyone.</p>
+  <h3>If packs open</h3>
+  <p>Cars you own by then keep all their variants, and the starter car always covers all of its own. Registering a variant would cost a share of the car&rsquo;s price set by EVO&rsquo;s rating and could be sold back for 60&nbsp;%. It would add at most the car part of the realism bonus (+5&nbsp;%) on pay in that variant. It would never make your car faster than anyone else&rsquo;s: every variant stays free for everyone. A pack would never change your car or anyone else&rsquo;s.</p>
+</section>
+<!-- packs (D6) -->
+
+<section id="bets">
+  <h2>Race bets<small>put your money where your mouth is</small></h2>
+  <p>On your page you can offer a bet to another driver. When they accept, the <b>next race between the two of you</b> on the Eifel server whose lobby opens <b>after</b> the accept decides it.</p>
+  <p class="why"><b>Open a new lobby after the accept.</b> A race lobby that was already open when the bet was accepted does not count, even if you both finish it: accept first, then one of you opens a new race and the other joins. Your page shows a race that did not count, and why.</p>
+  <ul>
+    <li>Stake: <b>&euro;500 to &euro;10,000</b>, the same from both of you.</li>
+    <li>The winner takes both stakes. A driver who does not finish loses; if neither of you finishes, both get their stake back.</li>
+    <li>An offer runs out after <b>30 minutes</b>. An accepted bet needs a race within <b>120 minutes</b>, or both stakes go back.</li>
+    <li>One offer out or one accepted bet at a time; at most <b>10 offers a day</b>, 3 of them to the same driver.</li>
+  </ul>
+</section>
+
+<section id="backs">
+  <h2>Backing a driver<small>watch, pick the winner, share the pot</small></h2>
+  <p>Not in the race yourself? Put money on <b>another</b> driver to win their next race. Do it on <a class="in" href="/evo/me">My EVO Career</a> or in the game with the drift &amp; drag app (F7).</p>
+  <ul>
+    <li>Your back counts for that driver&rsquo;s <b>next race on the Eifel server that starts after your back</b>, within <b>60 minutes</b>. No race in time: your stake comes back.</li>
+    <li>Everything backed on one race is <b>one pot</b>. The drivers who backed the winner share the whole pot, by how much each of them put in. Example: you put &euro;1,000 on Anna, somebody else puts &euro;3,000 on Bert, Anna wins: you get &euro;4,000.</li>
+    <li>Nobody backed the winner, everybody backed the winner, or the race did not count (fewer than 2 drivers finished): every stake goes back. Backing both drivers yourself only gets your own money back.</li>
+    <li>Race in it yourself and your stake goes back.</li>
+    <li>A back cannot be taken back. Stake <b>&euro;500 to &euro;10,000</b>; up to <b>3 open backs</b> and <b>10 backs a day</b>.</li>
+    <li>The <a class="in" href="/leaderboards#evo">career board</a>, your page and the app show how much money is on each driver right now, never who put it there. After the race a winning back shows under Recent pay like any other pay, and it counts for the bet badges.</li>
+  </ul>
+  <p class="why"><b>Back before the lights go out.</b> A race that started before your back does not count for it: your page shows that race, and your back waits for the driver&rsquo;s next one.</p>
+</section>
+
+<section id="drag">
+  <h2>Drag duels and the app<small>the free ChilledDVS app 6.2 (drift, drag, career and roleplay)</small></h2>
+  <p>A small free Windows app from ChilledDVS that runs next to the game on your own PC. It reads the game&rsquo;s own telemetry and does three things:</p>
+  <ul>
+    <li><b>Drift score</b> per lap, with your best runs on the drift board.</li>
+    <li><b>Drag timing</b> (60 ft, 1/8 and 1/4 mile, 0&ndash;100, 0&ndash;200 km/h) and <b>1v1 drag duels</b> against other drivers who have the app on the same server. The solo timer arms itself when you <b>rev at a standstill</b> (revs up on the brake for half a second, or for a full second with a gear in and the brake off), then times the launch.</li>
+    <li>The <b>HUD bar</b>: one slim bar at the top of the screen (or the bottom) with your drift score, wallet, rank and XP, the next contract or medal, the drag lights and a flash when pay comes in.</li>
+    <li><b>Roleplay</b> (on by default): the minimap with your job, fuel, the speed cameras and your licence; see <a class="in" href="#roleplay">Roleplay</a>.</li>
+    <li>The <b>career menu on F7</b> (new in v5): your whole career over the game while you are parked: contracts and weekly challenges, story chapters, medal times, garage and dealer, titles and plate, bets, club races, sponsors and your crew. Signed in with Steam (type the check code the app shows, see below) you can also buy, sell, bet, back a driver, enter, sign, and found and run a crew from it (backing and crew founding new in v5.2); every one of those asks you to confirm first. While you drive, F7 only shows a small read-only card.</li>
+  </ul>
+  <p><a class="btn" href="https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.1.zip?v=61" rel="noopener">Download the app (6.2)</a></p>
+  <h3>Setting it up</h3>
+  <ol>
+    <li>Unzip it anywhere and start <b>ChilledDVS-Drift.exe</b>. There is <b>nothing to set up</b>: no config file. The app waits for AC EVO and takes your driver name from the game.</li>
+    <li>Run AC EVO in borderless or windowed mode (the on-screen windows cannot show over exclusive fullscreen) and join a ChilledDVS EVO server.</li>
+    <li>Get paid: press <b>F7</b> &rarr; <b>Settings</b> &rarr; <b>Sign in with Steam</b>. Your browser opens chilleddvs.com, you sign in with Steam, <b>type the check code the app shows</b> (like <b>AB12-CD34</b>) and press <b>Link this app</b>. The app signs in by itself and restarts once. You never have to do this again on that PC; <b>Sign out</b> in the same place forgets it.</li>
+  </ol>
+  <h3>The sign-in (drag token)</h3>
+  <p>A duel win pays <b>&euro;150 and 5 XP</b> (5 paid wins a day) only when <b>both</b> drivers&rsquo; apps are signed in (the app sends your own drag token). Not signed in, you can still race duels, just not for money. The token ties duels to your career, so nobody can race paid duels under your name.</p>
+  <p><b>Sign in with Steam</b> keeps the token on your PC, so you never see or paste it. If you copy it from your page (older apps), <b>keep it secret, like a password</b>: do not post it or show it on stream. Only ever type the check code of <b>your own</b> app: a link somebody else sent you cannot be linked without the code their app shows, so close it. The app only sends it to ChilledDVS (the drag relay, and chilleddvs.com for the F7 menu), never inside a link. Anyone who has your token can race paid duels under your name and spend your career money from the app&rsquo;s F7 menu. If it ever got out: on your page, <b>Drift &amp; drag app</b> &rarr; <b>Make a new token</b> (up to 3 a day). The old one stops working at once, in every app that has it; then press <b>Sign in with Steam</b> in your own app again (older apps: paste the new token into config.json). Once your name has been used with its token, the website refuses that name without it.</p>
+</section>
+
+<section id="story" class="p4">
+  <h2>Story chapters<small>five chapters, in order, each pays once</small></h2>
+  <p>The story walks you through the Eifel one chapter at a time. Each chapter has a few goals; finish them all and the chapter pays out and the next one opens. Every goal is a <b>career total</b>, so whatever you did before still counts: reach a chapter whose goals you already met, and it pays at once.</p>
+  <div class="grid">
+    <div class="item"><span class="ktag">Chapter 1</span><b>Arrival</b><i>A borrowed key, a paper map and a valley full of forest roads.</i><p>Finish any free-roam route &middot; take your free starter car (or buy one) &middot; finish 3 runs (repeats count)</p><span class="pay">&euro;1,000 &middot; 15 XP</span></div>
+    <div class="item"><span class="ktag">Chapter 2</span><b>Reading the Roads</b><i>Learn a few routes until the corners stop surprising you.</i><p>Finish 3 different routes &middot; beat your own best time twice &middot; earn a bronze medal &middot; drive on 2 different days</p><span class="pay">&euro;2,000 &middot; 20 XP</span></div>
+    <div class="item"><span class="ktag">Chapter 3</span><b>A Name in the Valley</b><i>People at the fuel stop start to nod when you roll in.</i><p>Finish 5 different routes &middot; complete 3 daily contracts &middot; buy a title or a number plate &middot; earn a silver medal</p><span class="pay">&euro;3,000 &middot; 30 XP &middot; title Known at the Pumps</span></div>
+    <div class="item"><span class="ktag">Chapter 4</span><b>Against the Clock</b><i>The club only looks twice at drivers who hold a pace on more than one road.</i><p>Earn a medal on 3 different routes &middot; silver or better on 2 routes &middot; beat your own best time 8 times &middot; drive on 4 different days</p><span class="pay">&euro;4,000 &middot; 40 XP &middot; title Clock Chaser</span></div>
+    <div class="item"><span class="ktag">Chapter 5</span><b>Club Night</b><i>Line up against real drivers, bring the car home, then bring it home first.</i><p>Finish 3 races against other players &middot; win a race against another player &middot; drive on 5 different days</p><span class="pay">&euro;5,000 &middot; 50 XP &middot; title Club Licence</span></div>
+  </div>
+  <p>All five together pay <b>&euro;15,000 and 155 XP</b>. Story titles are never sold: you earn them, then show them like any other title.</p>
+</section>
+
+<section id="medals" class="p4">
+  <h2>Medal times<small>bronze, silver and gold on every route</small></h2>
+  <p>Every Time Attack, sprint and race route gets three target times. Beat one on the Eifel server and that medal is yours for good.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Medal</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody>
+      <tr><td>Bronze</td><td class="n">&euro;250</td><td class="n">5</td></tr>
+      <tr><td>Silver</td><td class="n">&euro;500</td><td class="n">10</td></tr>
+      <tr><td>Gold</td><td class="n">&euro;1,000</td><td class="n">20</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each medal pays <b>once per route</b>. Go straight for gold and you get the silver and bronze pay as well. Some routes have set times. Every other route gets <b>automatic times</b> once at least 2 different drivers have finished it: gold within 3% of the route record, silver within 12%, bronze within 30%, rounded up to a whole second. The times are fixed for the whole day and are worked out from the record as it stood before that day, so a new record never moves the targets in the middle of a day.</p>
+</section>
+
+<section id="weekly" class="p4">
+  <h2>Weekly challenges<small>two bigger goals a week, the same for everyone</small></h2>
+  <p>From <b>Monday 21 December 2026</b>, every week from Monday 00:00 to Sunday midnight there are <b>2 weekly challenges</b>, the same for every driver. Everything you drive that week counts, and the pay lands the moment you reach the goal.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Challenge</th><th class="n">Money</th><th class="n">XP</th></tr></thead>
+    <tbody>
+      <tr><td>Finish 5 different routes this week</td><td class="n">&euro;2,500</td><td class="n">50</td></tr>
+      <tr><td>Drive on 4 different days this week</td><td class="n">&euro;2,000</td><td class="n">40</td></tr>
+      <tr><td>Beat your best time from before this week on 3 routes</td><td class="n">&euro;3,000</td><td class="n">50</td></tr>
+      <tr><td>Route of the week: one route in a target time (5% to 15% slower than the record)</td><td class="n">&euro;3,000</td><td class="n">50</td></tr>
+      <tr><td>Complete 8 daily contracts this week</td><td class="n">&euro;3,000</td><td class="n">50</td></tr>
+      <tr><td>Win 2 races against other players, beating 2 different drivers</td><td class="n">&euro;4,000</td><td class="n">60</td></tr>
+      <tr><td>Win 3 drag duels against 3 different drivers</td><td class="n">&euro;2,500</td><td class="n">40</td></tr>
+      <tr><td>Earn 3 route medals this week</td><td class="n">&euro;3,000</td><td class="n">50</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Two of these are picked each week. Wins only count once per rival, so you need different drivers.</p>
+</section>
+
+<!-- challenges 2.0 -->
+<section id="challenges" data-p62="c2" hidden>
+  <h2>Challenges<small>every day, every week, records, your own and your crew&rsquo;s</small></h2>
+  <p><b>Challenges.</b> F7 &rarr; Challenges in the 6.2 app, or Challenges on <a class="in" href="/evo/me#challenges">your own page</a>. Update to the 6.2 app to see challenges in the game; with an older app, use your page.</p>
+  <p data-p62="c2gen" hidden><b>Every day.</b> Three contracts, the same for everyone. The first is the <b>Route of the Day</b>: it has its own board, and when two or more drivers finish it, the fastest gets the &ldquo;Day&rsquo;s fastest&rdquo; mark. You also get <b>two picks for you</b>: a time to beat, a medal, a route you never drove, a race, a few deliveries. Tell us what you like under &ldquo;Tune picks&rdquo;; it counts from the next day. Picks point you at things that pay anyway, and they say what.</p>
+  <p data-p62="c2com" hidden><b>Every week.</b> Two weekly challenges, and <b>Together</b>: one goal for the whole server, such as &ldquo;40 route finishes&rdquo;. When it is reached, everyone who did their part (the bar shows it) gets &euro;500.</p>
+  <p data-p62="c2com" hidden><b>Records and rivals.</b> When someone takes a route record, a bounty opens for 7 days. Beat the new time by a clear margin and you get &euro;200 plus up to &euro;50 for every other driver who tried and failed (at most &euro;400), on top of the record pay. If nobody takes it, the holder gets a &ldquo;defended&rdquo; bonus. Anyone can add money to a bounty&rsquo;s pot. When a rival passes your time, you can answer back.</p>
+  <p data-p62="c2player" hidden><b>Make your own.</b> Pick a route you have driven, a time you have driven, a deadline and who may enter: everyone, your crew or up to 5 drivers. Add a prize if you like; it is held from your wallet straight away. The server log decides. If nobody makes it, the prize comes back to you, and you can cancel while nobody has entered. You can also challenge one driver to a time duel on a route, with or without a stake: you both drive it before the deadline, and if only one of you drives, both stakes come back. They have up to 24 hours to accept, on the website too.</p>
+  <p data-p62="c2events" hidden><b>Crews.</b> Crew meets, drift sessions, cruises, races, records, goals and crew matches are in the same list. Open ones are for everyone. Say &ldquo;going&rdquo; to get a reminder; when you arrive, check in (F7 or your page, from 15 minutes before the start) and stay with the app to count. With roleplay off, the app shares your position only near an event you joined, and only while it runs. Races count your entry instead. A crew&rsquo;s open meet, drift session or cruise pays &euro;200 to each driver who attended it, up to 3 a week.</p>
+  <p><b>Money and fair play.</b> Money comes only from the server&rsquo;s own capped pay, or from prizes and stakes players put up themselves. Money from challenges pays from your 3rd day with a finished route or race; before that you get the result and the mark. Making challenges, adding to a pot and event pay need 3 driving days (finished routes and races, drag duels, jobs and police work all count). Any car may enter: nothing is locked. You cannot enter your own challenge or win back money you funded. You can win player money 3 times a day, and the money between two drivers is limited each week.</p>
+</section>
+<!-- challenges 2.0 -->
+
+<section id="sponsors" class="p4">
+  <h2>Sponsor deals<small>one sponsor at a time, a bonus every week</small></h2>
+  <p>Sponsors sign from <b>Monday 21 December 2026</b>. Sign one sponsor on your page. Meet its <b>weekly terms</b> and it pays a bonus every Sunday night at 23:59, and some sponsors add a little extra to pay you already get. Each paid week adds <b>10% loyalty</b> to the weekly bonus, up to +50%. The extras are capped at &euro;500 a day.</p>
+<!-- progression 2.0 -->
+  <div class="tbl" data-p62="scenes" hidden><table>
+    <thead><tr><th>Sponsor</th><th>Every week</th><th class="n">Weekly</th><th class="hide-s">Extra</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kurvenkind Coffee</b><br><span class="note">anyone can sign</span></td><td>Finish 3 different routes</td><td class="n">&euro;1,500<br>20 XP</td><td class="x hide-s">+&euro;50 per paid route finish</td></tr>
+      <tr><td><b>Graufalke Insurance</b><br><span class="note">anyone can sign</span></td><td>Drive on 3 different days, no race DNF</td><td class="n">&euro;2,500<br>30 XP</td><td class="x hide-s">&ndash;</td></tr>
+      <tr><td><b>Funkenflug Spark Plugs</b><br><span class="note">drag level 1, Green Light</span></td><td>Win 3 drag duels</td><td class="n">&euro;1,500<br>20 XP</td><td class="x hide-s">+&euro;75 per paid drag win</td></tr>
+      <tr><td><b>Steilhang Energy</b><br><span class="note">time attack level 1, Apex Hunter</span></td><td>Beat your best time from before the week on 2 routes</td><td class="n">&euro;2,000<br>30 XP</td><td class="x hide-s">+&euro;100 per paid personal best</td></tr>
+      <tr><td><b>Nachtschicht Motor Oil</b><br><span class="note">racing level 1, Contender</span></td><td>Drive 2 races against other players, at most 1 DNF</td><td class="n">&euro;3,000<br>40 XP</td><td class="x hide-s">+&euro;150 per paid race finish</td></tr>
+      <tr><td><b>Schotterfrei Tyres</b><br><span class="note">cars level 2, Connoisseur</span></td><td>Drive on 3 different days, and drive 2 different car models at least 5&nbsp;km each (with the app)</td><td class="n">&euro;4,000<br>50 XP</td><td class="x hide-s">+&euro;50 per paid route finish, +&euro;100 per daily contract</td></tr>
+      <tr><td><b>Botengang Logistics</b><br><span class="note">jobs level 1, Courier</span></td><td>Drive 8 jobs, to 4 different villages</td><td class="n">&euro;2,000<br>25 XP</td><td class="x hide-s">&ndash;</td></tr>
+      <tr><td><b>Kartenfuchs Maps</b><br><span class="note">exploring level 1, Wanderer</span></td><td>Drive roads in 15 different 2&nbsp;km squares of the map (with the app)</td><td class="n">&euro;1,500<br>20 XP</td><td class="x hide-s">&ndash;</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" data-p62="scenes" hidden>Sponsors now sign by scene level (see <a class="in" href="#progress">scenes</a>). If you could sign a deal before the scenes opened (by your rank, and story chapter 3 for Schotterfrei), you keep that right. A deal you signed keeps its terms until it ends.</p>
+  <div class="tbl" data-p62-pre="scenes"><table>
+<!-- progression 2.0 -->
+    <thead><tr><th>Sponsor</th><th>Every week</th><th class="n">Weekly</th><th class="hide-s">Extra</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kurvenkind Coffee</b><br><span class="note">anyone can sign</span></td><td>Finish 3 different routes</td><td class="n">&euro;1,500<br>20 XP</td><td class="x hide-s">+&euro;50 per paid route finish</td></tr>
+      <tr><td><b>Graufalke Insurance</b><br><span class="note">Weekend Driver or higher</span></td><td>Drive on 3 different days, no race DNF</td><td class="n">&euro;2,500<br>30 XP</td><td class="x hide-s">&ndash;</td></tr>
+      <tr><td><b>Funkenflug Spark Plugs</b><br><span class="note">Weekend Driver or higher</span></td><td>Win 3 drag duels</td><td class="n">&euro;1,500<br>20 XP</td><td class="x hide-s">+&euro;75 per paid drag win</td></tr>
+      <tr><td><b>Steilhang Energy</b><br><span class="note">Local or higher</span></td><td>Beat your best time from before the week on 2 routes</td><td class="n">&euro;2,000<br>30 XP</td><td class="x hide-s">+&euro;100 per paid personal best</td></tr>
+      <tr><td><b>Nachtschicht Motor Oil</b><br><span class="note">Ring Regular or higher</span></td><td>Drive 2 races against other players, at most 1 DNF</td><td class="n">&euro;3,000<br>40 XP</td><td class="x hide-s">+&euro;150 per paid race finish</td></tr>
+      <tr><td><b>Schotterfrei Tyres</b><br><span class="note">Club Racer or higher, story chapter 3 done</span></td><td>Finish 5 different routes, with a Sports, Super, Race or Formula and prototype car in your garage</td><td class="n">&euro;4,000<br>50 XP</td><td class="x hide-s">+&euro;50 per paid route finish, +&euro;100 per daily contract</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>A sponsor <b>never charges you</b>. Your first week never counts as a miss.</li>
+    <li>Miss the terms 2 weeks in a row and the sponsor ends the deal; that sponsor signs you again after 7 days.</li>
+    <li>You can end a deal yourself on your page (that week&rsquo;s bonus is lost). You can sign at most 2 deals a week.</li>
+<!-- cars -->
+    <li data-p62="e" hidden>A car term checks your garage: a car you own counts, a rented one does not.</li>
+<!-- cars -->
+<!-- police2 -->
+    <li data-p62="plates" hidden>An impounded car does not count for sponsor deals.</li>
+<!-- police2 -->
+  </ul>
+  <p class="note">The sponsors are made-up companies, just for fun.</p>
+</section>
+
+<section id="club" class="p4">
+  <h2>Club races<small>pay in, race, split the pot</small></h2>
+  <p>On your page, pick a level and pay its entry fee: <b>Club &euro;500</b>, <b>Pro &euro;2,000</b> or <b>Elite &euro;5,000</b>. The next race on the Eifel server that you and at least one other driver who entered at the same level <b>start</b> together decides it. Only a race that starts after your entry counts, so enter <b>before</b> anyone opens the race lobby.</p>
+  <p>All fees of that level go into the pot, paid out by finishing place among the entered drivers (drivers who did not enter do not count):</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Entered drivers who start</th><th>Share of the pot for place 1, 2, 3, 4</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>100%</td></tr>
+      <tr><td>3</td><td>65% &middot; 35%</td></tr>
+      <tr><td>4</td><td>50% &middot; 30% &middot; 20%</td></tr>
+      <tr><td>5</td><td>45% &middot; 30% &middot; 25%</td></tr>
+      <tr><td>6 or more</td><td>40% &middot; 25% &middot; 20% &middot; 15%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Not finishing loses your fee. No such race within <b>120 minutes</b>, or none of you finished: your fee comes back.</li>
+    <li>When 3 or more entered drivers finish, each of them also gets a <b>&euro;250 + 10 XP</b> finish bonus (up to 3 a day).</li>
+    <li>You can take your entry back while nobody else has entered at your level. Up to 6 entries a day.</li>
+  </ul>
+</section>
+
+<section id="crews" class="p4">
+  <h2>Crews<small>up to 8 drivers under one name and tag</small></h2>
+  <p>A crew is a group of drivers with its own name and a short tag. The tag shows next to every member&rsquo;s name on the <a class="in" href="/leaderboards#evo">career board</a>, and the board lists every crew with its leader, its drivers, how to join and the members&rsquo; XP added up. You can be in <b>one crew</b> at a time, and a crew has room for <b>8 drivers</b>.</p>
+  <h3>Founding a crew</h3>
+  <p>On <a class="in" href="/evo/me">My EVO Career</a>, or in the game with the ChilledDVS app (F7 &rarr; Crew, app 5.2 and later), give your crew a name and, if you like, a tag. The name is 3 to 24 letters, digits, spaces or <code>' &amp; . ! -</code>, starting with a letter or digit; the tag is up to 4 letters or digits. Two crews cannot have the same name or tag, and rude names are refused. Founding is <b>free</b>, and no crew step costs or pays money. You are the leader, and your crew starts <b>open</b>.</p>
+  <h3>Three ways in</h3>
+  <p>The leader picks who can join:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Mode</th><th>Who joins</th></tr></thead>
+    <tbody>
+      <tr><td><b>Open</b></td><td>Anyone, at once, while there is room.</td></tr>
+      <tr><td><b>Invite only</b></td><td>Only drivers the leader invites. An invite lasts <b>48 hours</b>. Switching to invite only closes the open applications.</td></tr>
+      <tr><td><b>Test</b></td><td>Drivers who meet the crew&rsquo;s requirements join <b>by themselves</b>: nobody has to approve them.</td></tr>
+    </tbody>
+  </table></div>
+  <p>An invite works in every mode and skips the test. Accept it with <b>Join</b> on your page or in the app, or ignore it and it runs out.</p>
+  <p>Everything in this chapter works on your page <b>and</b> in the game: founding, the rules and the test, invites, joining, applying, leaving and removing a member.</p>
+  <h3>The test</h3>
+  <p>A test has up to <b>3 requirements</b>. With 2 or more, the leader picks whether you must pass <b>all</b> of them or <b>any</b> one. Each requirement is one of two kinds:</p>
+  <ul>
+    <li><b>A time test</b>: your best time on a route must be <b>faster than the slowest member&rsquo;s best</b> there. Members without a time on that route do not count; when no member has a time there, any finish passes. The time to beat moves with the crew: when the slowest member leaves it gets harder, when a slower driver joins it gets easier. The leader can only pick routes where somebody already has a time.</li>
+    <li><b>A total</b>: reach a number of different routes, finishes, personal bests, records taken, races finished, race wins, drag wins, daily contracts or driving days, or a rank (counted in XP).</li>
+  </ul>
+  <p>Your page shows each requirement with your own number next to it: your best time against the time to beat, or your total against the one needed.</p>
+  <h3>Joining by yourself</h3>
+  <p>Pass the test and <b>Join</b> puts you in at once. Not there yet? <b>Apply</b>: your application waits up to <b>7 days</b>, and the moment a run (or anything else in your career) makes you pass and there is a free place, you are in. No button to press, no leader to wait for. When a full crew frees a place, the oldest application goes first.</p>
+  <ul>
+    <li>One open application at a time: applying to another crew withdraws the old one. You can withdraw it yourself on your page.</li>
+    <li>An application ends when it runs out after 7 days, when you join another crew, or when the crew goes invite only or closes.</li>
+  </ul>
+  <h3>Leaving, the lead and removal</h3>
+  <ul>
+    <li>Any member can <b>leave</b> at any time on their page.</li>
+<!-- crews 2.0 -->
+    <li data-p62="crewroles" hidden>When the Founder leaves, the member with the highest rank becomes Founder (the longest-serving one first); your page and app 6.2 name them before you confirm.</li>
+    <li data-p62-pre="crewroles">When the leader leaves, the lead goes to the member who <b>joined first</b>.</li>
+<!-- crews 2.0 -->
+    <li>When the last member leaves, the crew <b>closes</b> and its name is free again.</li>
+<!-- crews 2.0 -->
+    <li data-p62="crewroles" hidden>Officers and above can <b>remove</b> a member of a lower rank. A removed driver can only come back with an invite.</li>
+    <li data-p62-pre="crewroles">The leader can <b>remove</b> a member. A removed driver can only come back with an invite from the leader.</li>
+<!-- crews 2.0 -->
+  </ul>
+<!-- crews 2.0 -->
+  <div data-p62="crews" hidden>
+    <h3>Crews 2.0</h3>
+    <p><b>Crews.</b> Found a crew or join one on <a class="in" href="/evo/me">/evo/me</a> or in the app (F7 &rarr; Crew). A crew has a name, a tag, an emblem built from a shape, a symbol and two colours, a description, house rules and what it is into.</p>
+    <p data-p62="crewroles" hidden><b>Ranks.</b> Founder, Leader, Officer, Recruiter, Member and Trial. New members start as Trial for a few days. Each rank has fixed rights; the Founder decides whether Members may put events on the calendar and whether Recruiters may accept applications. Ranks have nothing to do with XP.</p>
+    <p data-p62="crewact" hidden><b>Activities.</b> Members put meets, drift sessions, cruises, races, records, crew challenges, goals and matches against other crews on the calendar, at least an hour ahead. When you get there, check in (F7 &rarr; Crew, or on /evo/me): the app reports your position and the server checks that you are online. You do not need roleplay on: the app shares your position only near an event you joined, and only while it runs. Attending a crew&rsquo;s held open meet, drift session or cruise pays &euro;200 (once a day, 3 times a week, from your 3rd driving day; repeat visits to the same crew pay less).<span data-p62="crewrep" hidden> Hosting earns your crew Rep.</span></p>
+    <p data-p62="crewrep" hidden><b>Crew Rep.</b> Six parts, up to 100 each: events held, guests welcomed, how many members take part, challenges completed, results against other crews, and events run together with other crews. It fades over 30 days. Size does not count: a small crew that shows up beats a big one that does not. Tiers: Known, Respected, Renowned, Elite, Legendary.</p>
+    <p data-p62="crewact" hidden><b>Fair play and privacy.</b> Guests must be outside your crew (leaving it for a day does not count) and have driven on 3 different days. Only drivers who checked in count, and each driver counts for at most 2 events a day. Public pages show numbers, not who came: your name appears in your crew&rsquo;s public results only if you turn that on.<span data-p62="crewrep" hidden> Nobody can buy Rep.</span></p>
+    <p>A crew closes after 90 days with nobody playing; its founder gets a notice 14 days before.</p>
+  </div>
+<!-- crews 2.0 -->
+</section>
+
+<section id="roleplay" class="p4">
+  <h2>Roleplay<small>jobs, fuel, speed cameras, licence, police and the map you have driven</small></h2>
+  <p class="note">Roleplay is on for everyone on the Eifel free roam server. It only counts there: on other tracks and servers the app does not charge or pay anything. <a class="in" href="/evo/me">Your page</a> shows your own licence, jobs and map.</p>
+  <p>Roleplay turns the Eifel free roam into a place to live in: drive jobs between the villages, fill up at real fuel stations, slow down for the speed cameras, keep your licence clean and, once you have some XP, work as police. Everything runs through the <b>ChilledDVS app</b> (the same one as for <a class="in" href="#drag">drag duels</a>, roleplay is on by default): it reads where your car is, shows a small map with your job, and sends what you did to the server. The server checks it and pays into your normal career wallet.</p>
+  <div class="btns"><a class="btn" href="/evo/map">Live map</a><a class="btn ghost" href="/evo/phone">My phone</a></div>
+  <h3>The live map and your phone</h3>
+  <ul>
+    <li><a class="in" href="/evo/map">The live map</a> shows every road of the Eifel, the fuel stations, the speed cameras and the drivers on the road right now, refreshed every 3 seconds. You are only on it when you switch <b>Show me on the live map</b> on in the app, and only with your public career name.</li>
+    <li><a class="in" href="/evo/phone">My phone</a> is for a second screen or your real phone: sign in with Steam and see where you are, your job and next stop, your wallet, licence points, fuel and how much of the map you have driven.</li>
+  </ul>
+  <h3>Jobs</h3>
+  <p>Every day there is a job board: deliveries from village to village, taxi fares (by day and by night) and convoys you drive together. Every pickup and stop is on a road players drive on the server. Take a job in the app (F7), drive to the pickup, then to each stop, and stop there for a moment. The app shows the way, the time left and, for a taxi, where your passengers wait.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Job</th><th class="n">Pay</th><th>Good to know</th></tr></thead>
+    <tbody>
+      <tr><td><b>Delivery</b></td><td class="n">&euro;90/km + &euro;60 a stop</td><td class="x">1 to 3 stops. Finish within 70&nbsp;% of the time and you get 10&nbsp;% more.</td></tr>
+      <tr><td><b>Taxi</b></td><td class="n">&euro;110/km</td><td class="x">Night fares (20:00&ndash;06:00) pay 30&nbsp;% more. Your passenger waits up to 10 minutes and gives 1 to 5 stars for a smooth ride: from &minus;20&nbsp;% to a 25&nbsp;% tip.</td></tr>
+      <tr><td><b>Convoy</b></td><td class="n">+20&nbsp;%</td><td class="x">The same job for up to 3 drivers with a group code; pays the bonus when at least 2 of you finish within 15 minutes.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Shift chain</b>: start the next job within 15 minutes of your last drop and it pays 5&nbsp;% more, up to 25&nbsp;%.</li>
+    <li>Up to <b>10 paid jobs</b> a day. A job stays valid for today and tomorrow.</li>
+    <li>Keep the app connected while you drive a job: the website keeps its own count of the kilometres it saw, and a job pays only when it saw at least half the route.</li>
+    <li>Jobs are checked: a route driven impossibly fast, or a jump across the map, does not pay.</li>
+  </ul>
+  <h3>Fuel</h3>
+  <p>With roleplay on, the game&rsquo;s own tank counts. Refuel at a petrol station in the game as usual: the app sees the fuel go up and your career pays <b>&euro;1.89 a litre</b>. Short of money? The rest becomes debt, paid from your next earnings. Changing car is never charged. Run dry and the car stops: a job then runs out of time.</p>
+  <h3>Speed cameras</h3>
+  <p>The app watches the <b>fixed cameras</b> on the roads players drive, mostly where a village starts. It marks them on the minimap and warns you 300&nbsp;m ahead (further at speed) with the limit, like <b>CAMERA 50 &middot; 280 m</b>. On three long main-road stretches there is an <b>average speed check</b>. There is a 5&nbsp;km/h tolerance, so honest drivers are never fined.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Too fast by</th><th class="n">Fine</th><th class="n">Points</th><th>Wanted</th></tr></thead>
+    <tbody>
+      <tr><td>up to 10 km/h</td><td class="n">&euro;40</td><td class="n">0</td><td class="x">&ndash;</td></tr>
+      <tr><td>11 to 20 km/h</td><td class="n">&euro;90</td><td class="n">1</td><td class="x">&ndash;</td></tr>
+      <tr><td>21 to 30 km/h</td><td class="n">&euro;180</td><td class="n">1</td><td class="x">&ndash;</td></tr>
+      <tr><td>31 to 40 km/h</td><td class="n">&euro;320</td><td class="n">2</td><td class="x">1 star</td></tr>
+      <tr><td>41 km/h or more</td><td class="n">&euro;550</td><td class="n">3</td><td class="x">2 stars</td></tr>
+    </tbody>
+  </table></div>
+  <p>A fine takes what is in your wallet; anything left over becomes a <b>debt</b> that comes off your next earnings. A wanted star fades after 10 minutes, and 3 fines within 15 minutes add a star (up to 3).</p>
+<!-- police2 -->
+  <p data-p62="policew" hidden>The first flash of each session is only a warning: see <a class="in" href="#police">warnings</a>.</p>
+<!-- police2 -->
+  <h3>Your licence</h3>
+<!-- progression 2.0 -->
+  <p data-p62="e" hidden>Your licence has <b>12 points</b>. Fines and busts take points off; every clean day gives one back. At 0 points your licence is suspended: jobs and police duty stay open, but the licence part of the realism bonus is off until 5 clean driving days or the driving course (&euro;600, Adenau).</p>
+  <p data-p62-pre="e">Your licence has <b>12 points</b>. Fines and busts take points off; every clean day gives one back. At 0 your licence is <b>suspended</b>: no jobs and no police duty until you pass the <b>driving course</b> (a short loop through a village at 50&nbsp;km/h, &euro;600), which gives 6 points back.</p>
+<!-- progression 2.0 -->
+  <h3>Police</h3>
+<!-- progression 2.0 -->
+  <p data-p62="e" hidden>Anyone with a career can go on police duty, as long as you are not wanted yourself. Wanted stars fade after 10 minutes each. Officers show in <b>blue</b> on the map and see who is wanted. To bust a wanted driver, get them to stop: they must stand still (10&nbsp;km/h or less) for 5 seconds with you within 40&nbsp;m behind them or within 15&nbsp;m. Then press <b>Bust</b> in the app.</p>
+  <p data-p62-pre="e">With <b>300 XP</b>, a valid licence and no wanted stars you can go on duty in the app. Officers show in <b>blue</b> on the map and see who is wanted. To bust a wanted driver, get them to stop: they must stand still (10&nbsp;km/h or less) for 5 seconds with you within 40&nbsp;m behind them or within 15&nbsp;m. Then press <b>Bust</b> in the app.</p>
+<!-- progression 2.0 -->
+  <ul>
+    <li>The bust fine is &euro;300, &euro;700 or &euro;1,200 for 1, 2 or 3 stars; the officer gets half of it.</li>
+    <li>Up to 10 busts a day, and at most 2 a day on the same driver.</li>
+    <li>The server checks both cars&rsquo; live positions, so a bust only counts when it really happened on the road.</li>
+  </ul>
+  <h3>The map you have driven</h3>
+  <p>The Eifel is cut into squares of 50&nbsp;m. Every road square you drive through counts once, for good: up to <b>1,500 new squares a day</b> (about 75&nbsp;km of new road), the rest counts when you drive it another day. Reach a share of the open map and you get a one-time reward and a title:</p>
+  <ol class="ranks">
+    <li><b>Wanderer</b><span>10&nbsp;% &middot; &euro;500</span></li>
+    <li><b>Regular</b><span>25&nbsp;% &middot; &euro;1,500</span></li>
+    <li><b>Pathfinder</b><span>50&nbsp;% &middot; &euro;4,000</span></li>
+    <li><b>Road Scholar</b><span>75&nbsp;% &middot; &euro;8,000</span></li>
+    <li><b>Eifel Atlas</b><span>90&nbsp;% &middot; &euro;15,000</span></li>
+  </ol>
+<!-- progression 2.0 -->
+  <p class="note" data-p62="scenes" hidden>With the scenes, the 25&nbsp;% tier is called <b>Roamer</b> (it clashed with the rank Ring Regular).</p>
+<!-- progression 2.0 -->
+  <p>The <a class="in" href="/leaderboards#evo">career board</a> lists the drivers who have driven the most of the map and the top job earners of the week.</p>
+  <div class="why">
+    <p><b>Why do I have to switch the map on?</b> Your position is yours. Without <b>Show me on the live map</b> nobody sees where you are; the server still counts your jobs and map squares.</p>
+    <p><b>Why a daily job cap?</b> So a long evening of jobs pays well, but never more than racing, contracts and the story together.</p>
+  </div>
+  <p class="note">Road, village, fuel station and camera positions come from OpenStreetMap. Map data &copy; <a class="in" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, available under the <a class="in" href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer">Open Database License (ODbL)</a>.</p>
+</section>
+
+<!-- police2 -->
+<section id="police" data-p62="police" hidden>
+  <h2>Police: warnings, fake plates and the impound<small>roleplay, with the ChilledDVS app</small></h2>
+  <div data-p62="policew" hidden>
+    <h3>Speed camera warnings</h3>
+    <p>The first speed camera flash of each session is a warning: no fine, no points, no star. A session starts when you join the server. Up to 3 warnings a day. After that, every flash is a fine as before.</p>
+  </div>
+  <div data-p62="plates" hidden>
+    <h3>Fake plates and the impound</h3>
+    <p>Fake plates are a risk you choose. Fit one to a car you own (&euro;2,500) and speed cameras cannot read it in that car while the app shares your drive. You get no realism bonus while it is fitted. Police players can check your plate when they stop you. If it is fake, your car goes to the impound and the plate is gone. You pay the bust fine, and the officer gets the usual share. Get the car back any time in F7 &gt; Garage for the release fee (20&nbsp;% of the car&rsquo;s price, at least &euro;500). Cars are never lost for good.</p>
+    <p><b>On duty:</b> Stop next to a driver to check their plate. A fake plate: their car goes to the impound and you get the bust share. The button is <b>Check plate</b> on the police page of the app.</p>
+  </div>
+</section>
+<!-- police2 -->
+
+<section id="fair">
+  <h2>Limits and fair play<small>why there are caps</small></h2>
+  <p>The career should reward driving well and driving often, not finding the one short road and lapping it all night. So a few things have daily limits:</p>
+  <ul>
+    <li>A route pays its finish 5 times a day, personal bests 6 times a day, and a taken record once a day.</li>
+    <li>Races pay for 10 races a day, and only when at least 2 drivers finish.</li>
+    <li>Drag duels pay 5 wins a day, and only when both drivers send their own drag token.</li>
+    <li>Bets: one at a time, 10 offers a day, 3 of them to the same driver.</li>
+    <li>Backing a driver: 3 open backs at a time and 10 a day, never on yourself.</li>
+  </ul>
+  <div class="why">
+    <p><b>Why caps?</b> Without them, the fastest way to get rich would be to repeat the shortest route for hours. With them, five different routes beat one route five times over, and a driver with one evening a week can still keep up.</p>
+    <p><b>Why 2 finishers?</b> So nobody can win a &ldquo;race&rdquo; alone, or against a friend who parks on the grid.</p>
+    <p><b>Why the drag token?</b> So paid duels are always between two real careers, and nobody can race under your name.</p>
+    <p><b>Why only races that start later?</b> A bet, a back and a club race only count a race that starts after them, so nobody can bet on a race they already know the end of.</p>
+  </div>
+  <p>Everything is worked out from the server log by the website, the same way for every driver. If something looks wrong, tell us on Discord.</p>
+</section>
+
+<section id="faq">
+  <h2>Questions<small>the ones we get most</small></h2>
+  <details class="faq"><summary>Do I need to install anything?</summary><div>
+    <p>For the career itself, no. Join the Eifel server and drive: the server log is all it needs. For <a class="in" href="#roleplay">roleplay</a> (jobs, fuel, cameras, police, the map you have driven) and for drag duels you need the free <a class="in" href="#drag">ChilledDVS app</a>; it also shows your career on screen.</p>
+<!-- cars -->
+    <p data-p62="e" hidden>The app is needed for roleplay and for the realism bonus: it tells the server which car you drive.</p>
+<!-- cars -->
+  </div></details>
+  <details class="faq"><summary>Is it really free?</summary><div>
+    <p>Yes. There is no real money anywhere: you cannot buy career money and you cannot cash it out. Everything is earned by driving.</p>
+  </div></details>
+<!-- cars -->
+  <details class="faq" data-p62="e" hidden><summary>Does it matter which car I drive?</summary><div>
+    <p>Every car is free to drive. With the drift &amp; drag app running (roleplay on), the server links the car you drive: a car you own or rented today earns the realism bonus; any other car is borrowed and earns standard pay. Without the app every car counts as borrowed.</p>
+  </div></details>
+  <details class="faq" data-p62-pre="e"><summary>Why does it not matter which car I drive?</summary><div>
+<!-- cars -->
+    <p>Your app knows the car you drive, but the career does not use it yet: your garage is still a collection on your page (the board only shows how many cars you have), and in the game every car stays free to drive and pays the same, whatever you own. Linking the cars you drive to your garage comes with the next update (6.2). Until then, drive what you like.</p>
+  </div></details>
+  <details class="faq"><summary>Is there a fuel, damage or repair bill?</summary><div>
+    <p><b>Fuel: yes, with roleplay.</b> The ChilledDVS app sees your tank, and filling up at a fuel station in the game costs &euro;1.89 a litre from your career wallet (see <a class="in" href="#roleplay">Roleplay</a>). Without the app nothing is charged.</p>
+    <p><b>Damage and repairs: no.</b> AC EVO servers do not run add-ons, so the career cannot see damage or change anything in the game: nothing to repair.</p>
+  </div></details>
+  <details class="faq"><summary>How do I sign in?</summary><div>
+    <p>On <a class="in" href="/evo/me">My EVO Career</a>, click <b>Sign in through Steam</b>. You log in on Steam&rsquo;s own page, and Steam only tells us your Steam ID: no password, no e-mail, nothing else. The same login works for My SDC. Sign out at the top of your page.</p>
+  </div></details>
+  <details class="faq"><summary>Who can see what? (privacy)</summary><div>
+    <p>The career board shows your <b>in-game name</b> and your career numbers: rank, money, XP, routes, races, badges and title, and how many cars you have. It also lists recent pay and who did today&rsquo;s contracts, by in-game name. While backing is open it shows how much money is on a driver, never who backed them. The story chapters, medal times, weekly challenges, sponsor deals and club races show your chapter, medals, sponsor and the challenges and club races you did, the same way, and the crews list shows the crew you are in. Your <b>Steam ID is never shown publicly</b>, not on the board, not in the app. Your own page, with your wallet, history, garage, number plate and drag token, is only for you when you are signed in.</p>
+  </div></details>
+  <details class="faq"><summary>My pay did not show up</summary><div>
+    <ul>
+      <li>Give it two minutes: the website reads the server log once a minute.</li>
+      <li>Check that you were on <b>ChilledDvs - Nords Free Roam (Eifel)</b>: the other EVO servers have no career.</li>
+      <li>Check the <a class="in" href="#fair">daily limits</a>: a route pays its finish 5 times a day.</li>
+      <li>A race pays only when at least 2 drivers finish it.</li>
+      <li>Drag duels pay only when both apps send a drag token that fits the driver&rsquo;s name.</li>
+    </ul>
+  </div></details>
+  <details class="faq"><summary>My bet race (or club race) did not count</summary><div>
+    <p>Only a race whose lobby opened <b>after</b> the bet was accepted (or after your club entry) counts. If the lobby was already open, the race does not decide anything and the bet or entry stays open: open a new race lobby together and race again. Your page names the race that did not count. No race in time: the stakes or the fee come back.</p>
+  </div></details>
+  <details class="faq"><summary>What is &ldquo;Time Attack #2815&rdquo;?</summary><div>
+    <p>A route we have not matched to its name yet: EVO&rsquo;s log only gives a number. <a class="in" href="#server">Here is how to find it</a>.</p>
+  </div></details>
+  <details class="faq"><summary>Can I lose money?</summary><div>
+<!-- cars -->
+    <p data-p62="e" hidden>Only by spending it (cars, day passes, titles, a plate, roleplay costs), by losing a race bet you agreed to, or by backing a driver who did not win. Nothing is ever taken for the car you drive: a day pass is only bought when you click Rent. Your XP never goes down.</p>
+    <p data-p62-pre="e">Only by spending it, by losing a race bet you agreed to, or by backing a driver who did not win. Nothing else in the career takes money from your wallet. Your XP never goes down.</p>
+<!-- cars -->
+<!-- challenges 2.0 -->
+    <p data-p62="c2player" hidden>Prizes and stakes you put up on challenges go to the winner; a prize nobody wins comes back to you.</p>
+<!-- challenges 2.0 -->
+    <p>With <a class="in" href="#roleplay">roleplay</a> (the ChilledDVS app), fuel, the driving course, speed camera fines and police busts cost money too.</p>
+  </div></details>
+<!-- cars -->
+  <details class="faq" data-p62="e" hidden><summary>Is a day pass charged automatically?</summary><div>
+    <p>No. A day pass is only bought when you click <b>Rent</b> in F7 &gt; Garage or on your page, and confirm. Nothing is ever taken for the car you drive.</p>
+  </div></details>
+  <details class="faq" data-p62="e" hidden><summary>My HUD says CAR NOT RECOGNISED</summary><div>
+    <p>Some game names differ from the dealer&rsquo;s. We add them within a day, and the bonus is then added to your pays in that car since the start.</p>
+  </div></details>
+  <details class="faq" data-p62="e" hidden><summary>Can my crew share cars?</summary><div>
+    <p>Not yet: crew members cannot share cars.</p>
+  </div></details>
+<!-- cars -->
+<!-- progression 2.0 -->
+  <details class="faq" data-p62="e" hidden><summary>Why did I get no realism bonus?</summary><div>
+    <p>The bonus has three parts, +5&nbsp;% each: <b>your car</b> (a car you own, your free starter car or one you rented today), a <b>valid licence</b> (at least 1 point) and <b>no fines</b> (20&nbsp;km of driving since the count last restarted). In a borrowed car there is no bonus at all. It needs the drift &amp; drag app with roleplay on (&ldquo;Realism rules&rdquo; on in app 6.2), it comes as its own line up to about 12 minutes after the pay, and it stops at &euro;1,000 and 30 XP a day. Your page shows today&rsquo;s parts under <a class="in" href="/evo/me#realism">Realism</a>.</p>
+  </div></details>
+  <details class="faq" data-p62="e" hidden><summary>Why is my realism bonus a separate line?</summary><div>
+    <p>It is decided once the app&rsquo;s data for that drive has arrived, up to about 12 minutes after the pay. Then it is written once and never changes.</p>
+  </div></details>
+  <details class="faq" data-p62="e" hidden><summary>Do I lose anything without a licence?</summary><div>
+    <p>No. Jobs and police duty stay open; you get standard pay without the licence part.</p>
+  </div></details>
+  <details class="faq" data-p62="e" hidden><summary>I drive a borrowed car. What do I get?</summary><div>
+    <p>Standard pay, the same as before. Take your free starter car, rent the car for the day or buy one, and the realism bonus starts.</p>
+  </div></details>
+<!-- progression 2.0 -->
+<!-- police2 -->
+  <details class="faq" data-p62="e" hidden><summary>Can I lose my car?</summary><div>
+    <p data-p62-pre="plates">No. A car you own stays in your garage until you sell it, and a rented car is yours until midnight.</p>
+    <p data-p62="plates" hidden>Never for good. A car goes to the impound only when the police catch your own fake plate on it. Get it back any time in F7 &gt; Garage or on your page for the release fee (20&nbsp;% of the car&rsquo;s price, at least &euro;500). An impounded car does not count for sponsor deals.</p>
+  </div></details>
+<!-- police2 -->
+<!-- packs (D6) -->
+  <details class="faq"><summary>Can I buy engine, aero or suspension packs?</summary><div>
+    <p>Not from us: EVO does not let a server change a car. On the Nords, EVO&rsquo;s own variants are free for everyone in EVO&rsquo;s car list: real versions like the Dallara Stradale Track or the BMW M2 CS Racing 450, and Kunos&rsquo; own builds like the Supra MKIV Drift. EVO&rsquo;s setup menu tunes the rest. See <a class="in" href="#packs">car variants</a>.</p>
+  </div></details>
+  <details class="faq"><summary>Do packs change my car?</summary><div>
+    <p>No. We do not sell packs, and nothing we do changes a car: EVO gives a server no way to change a car&rsquo;s engine, aero or suspension. Each variant is one fixed car, free for everyone in EVO&rsquo;s car list. See <a class="in" href="#packs">car variants</a>.</p>
+  </div></details>
+<!-- packs (D6) -->
+</section>
+
+</main>
+<footer><div class="wrap"><span>ChilledDVS &middot; EVO Career &middot; free online career on the Eifel free roam server</span><span><a href="/evo/me">My EVO Career</a> &middot; <a href="/leaderboards#evo">Career board</a> &middot; <a href="/">Front door</a> &middot; <a href="https://discord.gg/qbJjDrnttW" target="_blank" rel="noopener noreferrer">Discord</a></span></div></footer>
+<!-- cars -->
+<script>
+/* 2026-12-20 (6.2): shows the 6.2 lines of this guide part by part, as each part opens, from the public career board
+   (the career board's own answer, no sign-in). Serves every part's data-p62 lines (F12 has no HTML marker for the
+   shared block). Flags: e = the 6.2 economy start (C2, crews 2.0, scenes or police2 seen live); c2, c2gen, c2com,
+   c2player, c2events = career.challenges and its parts; crews, crewroles, crewact, crewrep = career.crews.rules.v2;
+   scenes = career.progress (P2 step B); policew, plates = career.police2 {warning, plates} (only once the board
+   exports it). No answer, an error or no script: every data-p62 line stays hidden and the 6.1 text stays. */
+(function(){
+  'use strict';
+  function o(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:null;}
+  function flags(c){
+    var ch=o(c.challenges),pa=o(ch&&ch.parts)||{},cr=o(c.crews),ru=o(cr&&cr.rules),v=o(ru&&ru.v2)||{},po=o(c.police2)||{},on=v.on===true;
+    var f={c2:!!ch,c2gen:!!ch&&pa.generated===true,c2com:!!ch&&(pa.community===true||pa.emergent===true),c2player:!!ch&&pa.player===true,
+      c2events:!!ch&&pa.events===true,crews:on,crewroles:on&&v.roles===true,crewact:on&&v.activities===true,crewrep:on&&v.rep===true,
+      scenes:!!o(c.progress),policew:po.warning===true,plates:po.plates===true};
+    f.police=f.policew||f.plates;
+    f.e=f.c2||f.crews||f.scenes||f.police;
+    return f;
+  }
+  function show(f){
+    var list=document.querySelectorAll('[data-p62],[data-p62-pre]'),i,el,k;
+    for(i=0;i<list.length;i++){
+      el=list[i];
+      k=el.getAttribute('data-p62');if(k)el.hidden=f[k]!==true;
+      k=el.getAttribute('data-p62-pre');if(k)el.hidden=f[k]===true;
+    }
+    var id=(location.hash||'').slice(1),t=id&&/^[a-z0-9-]{1,30}$/.test(id)?document.getElementById(id):null;
+    if(t&&!t.hidden&&t.scrollIntoView)t.scrollIntoView();     // a link like /evo/guide#cars lands once its chapter shows
+  }
+  if(!window.fetch||!document.querySelectorAll)return;
+  fetch('/api/evo-leaderboard?server=nords',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;})
+    .then(function(d){var c=d&&o(d.career);if(c)show(flags(c));}).catch(function(){});
+})();
+</script>
+<!-- cars -->
+</body>
+</html>

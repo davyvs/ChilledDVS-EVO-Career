@@ -1,0 +1,23 @@
+{
+ "_note": "2026-12-20 (6.2) B4 fixture: the position answer's me.real (8.4), computed by the box from me.progress.realism and me.car (own car, rules on). Omitted when progress or realism is off, before start, without a career or without me.car.",
+ "real": {
+  "pct": 15,
+  "parts": [
+   "car",
+   "licence",
+   "clean"
+  ],
+  "full": false,
+  "rules": true
+ },
+ "real_rules_off": {
+  "pct": 15,
+  "parts": [
+   "car",
+   "licence",
+   "clean"
+  ],
+  "full": false,
+  "rules": false
+ }
+}

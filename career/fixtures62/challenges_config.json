@@ -1,0 +1,39 @@
+{
+ "_note": "challenges config examples (C2 10.3 with the 6.2 switch rule: a part key holds a bool switch or a block of numbers; a block may carry its switch as \"on\").",
+ "deploy": {
+  "enabled": false,
+  "start": "",
+  "salt": "<salt>"
+ },
+ "config_step": {
+  "enabled": true,
+  "start": "2027-01-06 20:00:00",
+  "salt": "<salt>"
+ },
+ "step_c": {
+  "from": "2027-01-07 20:00:00",
+  "generated": true
+ },
+ "step_d": {
+  "from": "2027-01-11 00:00:00",
+  "community": true,
+  "emergent": true
+ },
+ "step_e": {
+  "from": "2027-01-18 20:00:00",
+  "player": true
+ },
+ "step_f": {
+  "from": "2027-01-21 20:00:00",
+  "events": true
+ },
+ "emergency_stop": {
+  "from": "2027-01-12 09:00:00",
+  "generated": false,
+  "emergent": false,
+  "player": false,
+  "community": false,
+  "events": false,
+  "money": false
+ }
+}

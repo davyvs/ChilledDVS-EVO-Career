@@ -1,0 +1,642 @@
+{
+ "_note": "2026-12-20 (6.2) B4 fixture, written by the module itself from progress_entries.json + progress_config.json (test_evo_progress builds the same scenario). Placeholders only: <SID_A>/<SID_B>/<SID_C>, driver_a/b/c. car_use pieces carry the six P2 fields (km, duty, rules, sq, sil, unc); rp_job carries villages and tb; prog_show and a drift entry (rp_drift).",
+ "now": "2027-01-14 12:00:00",
+ "entries": [
+  {
+   "type": "car_use",
+   "sid": "<SID_A>",
+   "ts": "2027-01-03 20:16:00",
+   "pieces": [
+    {
+     "car": "BMW M4 GT3 Evo",
+     "from": 1799002200.0,
+     "to": 1799003645.0,
+     "mv": 1445,
+     "id": "",
+     "km": 31.4,
+     "duty": 0,
+     "rules": true,
+     "sq": [
+      "3:-1",
+      "3:0"
+     ],
+     "sil": 0,
+     "unc": []
+    }
+   ]
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-03 20:14:05",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 251300,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-03 20:15:40",
+   "kind": "TIMEATTACK",
+   "aid": 7,
+   "ms": 187200,
+   "_pay": 120,
+   "_xp": 5,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "car_use",
+   "sid": "<SID_A>",
+   "ts": "2027-01-03 20:26:00",
+   "pieces": [
+    {
+     "car": "BMW M4 GT3 Evo",
+     "from": 1799003645.0,
+     "to": 1799004300.0,
+     "mv": 655,
+     "id": "",
+     "km": 12.3,
+     "duty": 0,
+     "rules": true,
+     "sq": [
+      "3:0"
+     ],
+     "sil": 0,
+     "unc": []
+    }
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 10:00:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:000",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799571600.0,
+   "t_start": 1799571000.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 0,
+   "villages": [
+    "Adenau",
+    "Nürburg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 10:15:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:001",
+   "pay": 300,
+   "kind": "taxi",
+   "t_end": 1799572500.0,
+   "t_start": 1799571900.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 50,
+   "villages": [
+    "Kelberg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 10:30:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:002",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799573400.0,
+   "t_start": 1799572800.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 0,
+   "villages": [
+    "Mayen",
+    "Adenau"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 10:45:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:003",
+   "pay": 300,
+   "kind": "taxi",
+   "t_end": 1799574300.0,
+   "t_start": 1799573700.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 50,
+   "villages": [
+    "Adenau",
+    "Nürburg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 11:00:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:004",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799575200.0,
+   "t_start": 1799574600.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 0,
+   "villages": [
+    "Kelberg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 11:15:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:005",
+   "pay": 300,
+   "kind": "taxi",
+   "t_end": 1799576100.0,
+   "t_start": 1799575500.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 50,
+   "villages": [
+    "Mayen",
+    "Adenau"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 11:30:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:006",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799577000.0,
+   "t_start": 1799576400.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 0,
+   "villages": [
+    "Adenau",
+    "Nürburg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 11:45:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:007",
+   "pay": 300,
+   "kind": "taxi",
+   "t_end": 1799577900.0,
+   "t_start": 1799577300.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 50,
+   "villages": [
+    "Kelberg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 12:00:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:008",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799578800.0,
+   "t_start": 1799578200.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 0,
+   "villages": [
+    "Mayen",
+    "Adenau"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 12:15:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:009",
+   "pay": 300,
+   "kind": "taxi",
+   "t_end": 1799579700.0,
+   "t_start": 1799579100.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 50,
+   "villages": [
+    "Adenau",
+    "Nürburg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 12:30:00",
+   "job_id": "j<SID_A>2027-01-10 10:00:0010",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799580600.0,
+   "t_start": 1799580000.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 0,
+   "villages": [
+    "Kelberg"
+   ]
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-05 10:00:00",
+   "job_id": "j<SID_A>2027-01-05 10:00:000",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799139600.0,
+   "t_start": 1799139000.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 0
+  },
+  {
+   "type": "rp_job",
+   "sid": "<SID_A>",
+   "ts": "2027-01-05 10:15:00",
+   "job_id": "j<SID_A>2027-01-05 10:00:001",
+   "pay": 300,
+   "kind": "delivery",
+   "t_end": 1799140500.0,
+   "t_start": 1799139900.0,
+   "route_km": 10,
+   "seen_km": 11,
+   "tb": 50
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 20:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 251290,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-11 20:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 251289,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-12 20:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 251288,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-13 20:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 251287,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 20:30:00",
+   "kind": "TIMEATTACK",
+   "aid": 13,
+   "ms": 251300,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Kesselchen Sprint"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 20:40:00",
+   "kind": "TIMEATTACK",
+   "aid": 14,
+   "ms": 200000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Hohe Acht Climb"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-11 20:40:00",
+   "kind": "TIMEATTACK",
+   "aid": 14,
+   "ms": 199000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Hohe Acht Climb"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-12 20:40:00",
+   "kind": "TIMEATTACK",
+   "aid": 14,
+   "ms": 198000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Hohe Acht Climb"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_A>",
+   "ts": "2027-01-13 20:40:00",
+   "kind": "TIMEATTACK",
+   "aid": 14,
+   "ms": 197000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Hohe Acht Climb"
+  },
+  {
+   "type": "car_use",
+   "sid": "<SID_A>",
+   "ts": "2027-01-10 19:31:00",
+   "pieces": [
+    {
+     "car": "BMW M4 GT3 Evo",
+     "from": 1799604000.0,
+     "to": 1799605800.0,
+     "mv": 1800,
+     "id": "",
+     "km": 16.0,
+     "duty": 0,
+     "rules": true,
+     "sq": [
+      "3:-1",
+      "4:-1"
+     ],
+     "sil": 0,
+     "unc": []
+    }
+   ]
+  },
+  {
+   "type": "car_use",
+   "sid": "<SID_A>",
+   "ts": "2027-01-11 19:31:00",
+   "pieces": [
+    {
+     "car": "BMW M4 GT3 Evo",
+     "from": 1799690400.0,
+     "to": 1799692200.0,
+     "mv": 1800,
+     "id": "",
+     "km": 16.0,
+     "duty": 0,
+     "rules": true,
+     "sq": [
+      "3:-1",
+      "4:-1"
+     ],
+     "sil": 0,
+     "unc": []
+    }
+   ]
+  },
+  {
+   "type": "car_use",
+   "sid": "<SID_A>",
+   "ts": "2027-01-12 19:31:00",
+   "pieces": [
+    {
+     "car": "BMW M4 GT3 Evo",
+     "from": 1799776800.0,
+     "to": 1799778600.0,
+     "mv": 1800,
+     "id": "",
+     "km": 16.0,
+     "duty": 0,
+     "rules": true,
+     "sq": [
+      "3:-1",
+      "4:-1"
+     ],
+     "sil": 0,
+     "unc": []
+    }
+   ]
+  },
+  {
+   "type": "car_use",
+   "sid": "<SID_A>",
+   "ts": "2027-01-13 19:31:00",
+   "pieces": [
+    {
+     "car": "BMW M4 GT3 Evo",
+     "from": 1799863200.0,
+     "to": 1799865000.0,
+     "mv": 1800,
+     "id": "",
+     "km": 22.0,
+     "duty": 0,
+     "rules": true,
+     "sq": [
+      "3:-1",
+      "4:-1"
+     ],
+     "sil": 0,
+     "unc": []
+    }
+   ]
+  },
+  {
+   "type": "prog_show",
+   "sig": "web|prog_show|<SID>|2027-01-13 22:00:03|1",
+   "ts": "2027-01-13 22:00:03",
+   "seq": 0,
+   "sid": "<SID_A>",
+   "t": 1799874003.0,
+   "scenes": [
+    "ta",
+    "jobs",
+    "clean"
+   ],
+   "clean_public": true,
+   "via": "app"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_B>",
+   "ts": "2027-01-05 12:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 505,
+   "ms": 251300,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_B>",
+   "ts": "2027-01-06 12:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 506,
+   "ms": 251300,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_B>",
+   "ts": "2027-01-07 12:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 507,
+   "ms": 251300,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_B>",
+   "ts": "2027-01-10 21:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 260000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_B>",
+   "ts": "2027-01-11 21:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 260000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_B>",
+   "ts": "2027-01-12 21:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 260000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "run",
+   "sid": "<SID_B>",
+   "ts": "2027-01-13 21:00:00",
+   "kind": "TIMEATTACK",
+   "aid": 12,
+   "ms": 260000,
+   "_pay": 550,
+   "_xp": 15,
+   "route": "Adenau Bergab"
+  },
+  {
+   "type": "drag",
+   "sid": "<SID_B>",
+   "ts": "2027-01-10 20:00:00",
+   "vs": [
+    "driver_c"
+   ],
+   "vs_sid": [
+    "<SID_C>"
+   ],
+   "seen": "2027-01-10 20:00:00"
+  },
+  {
+   "type": "drag",
+   "sid": "<SID_B>",
+   "ts": "2027-01-11 20:00:00",
+   "vs": [
+    "driver_c"
+   ],
+   "vs_sid": [
+    "<SID_C>"
+   ],
+   "seen": "2027-01-11 20:00:00"
+  },
+  {
+   "type": "drag",
+   "sid": "<SID_B>",
+   "ts": "2027-01-12 20:00:00",
+   "vs": [
+    "driver_c"
+   ],
+   "vs_sid": [
+    "<SID_C>"
+   ],
+   "seen": "2027-01-12 20:00:00"
+  },
+  {
+   "type": "rp_fine",
+   "sig": "web|rp_fine|<SID>|2027-01-12 19:00:00|1",
+   "sid": "<SID_B>",
+   "ts": "2027-01-12 19:00:00",
+   "ref": "box|17|1799776780",
+   "points": 2,
+   "money": 150,
+   "cam_id": 4
+  },
+  {
+   "type": "rp_fine",
+   "sig": "web|rp_fine|<SID>|2027-01-13 18:00:00|1",
+   "sid": "<SID_C>",
+   "ts": "2027-01-13 18:00:00",
+   "ref": "box|17|1799859590",
+   "points": 12,
+   "money": 900,
+   "cam_id": 2
+  },
+  {
+   "type": "drift",
+   "sig": "web|rp_drift|<SID>|2027-01-12 22:00:00|1",
+   "ts": "2027-01-12 22:00:00",
+   "seq": 0,
+   "sid": "<SID_C>",
+   "t": 1799787600.0,
+   "runs": [
+    {
+     "t0": 1799787000.0,
+     "t1": 1799787031.0,
+     "score": 18420,
+     "ang": 47,
+     "slip": 41,
+     "vmax": 112,
+     "sq": "3:-1"
+    }
+   ],
+   "ref": "box|18|1799787540",
+   "via": "site"
+  }
+ ]
+}

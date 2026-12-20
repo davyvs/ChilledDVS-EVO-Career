@@ -1,0 +1,257 @@
+{
+ "_note": "2026-12-20 (6.2) B4 fixture: the shop doc's progress_rules (8.4) after step B.",
+ "progress_rules": {
+  "start": "2027-01-02 18:00:00",
+  "start_t": 1798909200,
+  "realism": {
+   "parts": [
+    {
+     "id": "car",
+     "label": "Your car",
+     "pct": 5
+    },
+    {
+     "id": "licence",
+     "label": "Valid licence",
+     "pct": 5
+    },
+    {
+     "id": "clean",
+     "label": "No fines",
+     "pct": 5
+    }
+   ],
+   "car_gate": true,
+   "max_pct": 20,
+   "max_money_day": 1000,
+   "max_xp_day": 30,
+   "clean_km": 20
+  },
+  "scenes": [
+   {
+    "id": "ta",
+    "name": "Time attack",
+    "dim": "skill",
+    "levels": [
+     {
+      "name": "Apex Hunter",
+      "needs": "3 routes and 1 route with a medal or 3 routes and 3 personal bests"
+     },
+     {
+      "name": "Pace Setter",
+      "needs": "5 routes with a medal and 2 routes with silver or gold or 3 routes 3 times in a day within 1 % and 1 route with silver or gold"
+     },
+     {
+      "name": "Benchmark",
+      "needs": "3 routes with gold or 5 route records taken or 2 records held at once"
+     }
+    ]
+   },
+   {
+    "id": "racing",
+    "name": "Racing",
+    "dim": "skill",
+    "levels": [
+     {
+      "name": "Contender",
+      "needs": "2 counted race finishes"
+     },
+     {
+      "name": "Front Runner",
+      "needs": "10 counted race finishes and 3 different drivers beaten or 7 days with a counted race"
+     },
+     {
+      "name": "Headliner",
+      "needs": "25 counted race finishes and 5 race wins and 5 different drivers beaten or 40 counted race finishes and 15 days with a counted race"
+     }
+    ]
+   },
+   {
+    "id": "drag",
+    "name": "Drag",
+    "dim": "skill",
+    "levels": [
+     {
+      "name": "Green Light",
+      "needs": "3 verified drag duels"
+     },
+     {
+      "name": "Bracket Racer",
+      "needs": "10 drag wins and 3 different drag opponents or 7 days with a drag win"
+     },
+     {
+      "name": "Top Fuel",
+      "needs": "30 drag wins and 5 different drag opponents or 20 days with a drag win"
+     }
+    ]
+   },
+   {
+    "id": "clean",
+    "name": "Clean driving",
+    "dim": "skill",
+    "levels": [
+     {
+      "name": "Steady Hands",
+      "needs": "50 clean km"
+     },
+     {
+      "name": "Smooth Operator",
+      "needs": "250 clean km and 10 clean jobs or 250 clean km and 10 days with 5 clean km"
+     },
+     {
+      "name": "Model Driver",
+      "needs": "1000 clean km and 20 days with 5 clean km"
+     }
+    ]
+   },
+   {
+    "id": "jobs",
+    "name": "Jobs & navigation",
+    "dim": "skill",
+    "levels": [
+     {
+      "name": "Courier",
+      "needs": "10 paid jobs"
+     },
+     {
+      "name": "Route Pro",
+      "needs": "50 paid jobs and 2 job kinds and 15 different villages"
+     },
+     {
+      "name": "Dispatcher",
+      "needs": "150 paid jobs and 30 different villages and 20 jobs on time and 20 efficient jobs"
+     }
+    ]
+   },
+   {
+    "id": "police",
+    "name": "Police",
+    "dim": "skill",
+    "levels": [
+     {
+      "name": "Cadet",
+      "needs": "1 bust or 60 duty minutes on the move"
+     },
+     {
+      "name": "Pursuit Unit",
+      "needs": "10 busts and 3 different drivers busted or 7 days with a bust"
+     },
+     {
+      "name": "Watch Commander",
+      "needs": "30 busts and 5 different drivers busted and 5 busts on 2+ stars or 20 days with a bust"
+     }
+    ]
+   },
+   {
+    "id": "meets",
+    "name": "Meets & organizing",
+    "dim": "social",
+    "levels": [
+     {
+      "name": "Meet Goer",
+      "needs": "3 held events attended and 2 different organisers"
+     }
+    ]
+   },
+   {
+    "id": "explore",
+    "name": "Exploration",
+    "dim": "legacy",
+    "levels": [
+     {
+      "name": "Wanderer",
+      "needs": "10 % of the map"
+     },
+     {
+      "name": "Pathfinder",
+      "needs": "50 % of the map"
+     },
+     {
+      "name": "Eifel Atlas",
+      "needs": "90 % of the map"
+     }
+    ]
+   },
+   {
+    "id": "cars",
+    "name": "Cars & collecting",
+    "dim": "legacy",
+    "levels": [
+     {
+      "name": "Enthusiast",
+      "needs": "5 car models driven 5 km or 2 cars owned at once"
+     },
+     {
+      "name": "Connoisseur",
+      "needs": "15 car models driven 5 km and 4 car classes driven or 3 car classes owned at once"
+     },
+     {
+      "name": "Curator",
+      "needs": "35 car models driven 5 km and 5 car classes driven or 5 car classes owned and 10 cars owned at once"
+     }
+    ]
+   }
+  ],
+  "xp": {
+   "bust": 10,
+   "cells": 5,
+   "cells_day": 30,
+   "cells_per": 50,
+   "clean": 5,
+   "clean_day": 20,
+   "clean_per_km": 20,
+   "convoy": 5,
+   "drift_day": 40,
+   "drift_run": 2,
+   "emergent": 0,
+   "event": 10,
+   "event_guest": 15,
+   "event_host": 20,
+   "job": 10
+  },
+  "drift": {
+   "shadow": true,
+   "min_secs": 5,
+   "max_secs": 600,
+   "max_runs_per_day": 120
+  },
+  "warnings": 0
+ },
+ "progress_rules_step_a": {
+  "start": "2027-01-02 18:00:00",
+  "start_t": 1798909200,
+  "realism": {
+   "parts": [
+    {
+     "id": "car",
+     "label": "Your car",
+     "pct": 5
+    },
+    {
+     "id": "licence",
+     "label": "Valid licence",
+     "pct": 5
+    },
+    {
+     "id": "clean",
+     "label": "No fines",
+     "pct": 5
+    }
+   ],
+   "car_gate": true,
+   "max_pct": 20,
+   "max_money_day": 1000,
+   "max_xp_day": 30,
+   "clean_km": 20
+  },
+  "scenes": [],
+  "xp": {},
+  "drift": {
+   "shadow": true,
+   "min_secs": 5,
+   "max_secs": 600,
+   "max_runs_per_day": 120
+  },
+  "warnings": 0
+ }
+}

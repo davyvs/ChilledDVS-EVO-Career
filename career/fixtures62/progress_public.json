@@ -1,0 +1,233 @@
+{
+ "_note": "2026-12-20 (6.2) B4 fixture: career_board.json keys of P2 step B: driver rows with scenes (<= 3 {s, l}; Clean only opted in) and the progress block (8.4). No realism, no wealth, no Steam ID.",
+ "drivers": [
+  {
+   "driver": "driver_a",
+   "money": 9621,
+   "xp": 293,
+   "scenes": [
+    {
+     "s": "ta",
+     "l": 1
+    },
+    {
+     "s": "jobs",
+     "l": 1
+    },
+    {
+     "s": "clean",
+     "l": 1
+    }
+   ]
+  },
+  {
+   "driver": "driver_b",
+   "money": 4600,
+   "xp": 120,
+   "scenes": [
+    {
+     "s": "drag",
+     "l": 1
+    }
+   ]
+  },
+  {
+   "driver": "driver_c",
+   "money": 0,
+   "xp": 0,
+   "scenes": [
+    {
+     "s": "drag",
+     "l": 1
+    }
+   ]
+  }
+ ],
+ "progress": {
+  "v": 1,
+  "start": "2027-01-02",
+  "scenes": [
+   {
+    "id": "ta",
+    "name": "Time attack",
+    "dim": "skill",
+    "levels": [
+     "Apex Hunter",
+     "Pace Setter",
+     "Benchmark"
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ],
+    "rows": [
+     {
+      "driver": "driver_a",
+      "level": 1,
+      "since": "2027-01-11"
+     }
+    ]
+   },
+   {
+    "id": "racing",
+    "name": "Racing",
+    "dim": "skill",
+    "levels": [
+     "Contender",
+     "Front Runner",
+     "Headliner"
+    ],
+    "n": [
+     0,
+     0,
+     0
+    ],
+    "rows": []
+   },
+   {
+    "id": "drag",
+    "name": "Drag",
+    "dim": "skill",
+    "levels": [
+     "Green Light",
+     "Bracket Racer",
+     "Top Fuel"
+    ],
+    "n": [
+     2,
+     0,
+     0
+    ],
+    "rows": [
+     {
+      "driver": "driver_b",
+      "level": 1,
+      "since": "2027-01-12"
+     },
+     {
+      "driver": "driver_c",
+      "level": 1,
+      "since": "2027-01-12"
+     }
+    ]
+   },
+   {
+    "id": "clean",
+    "name": "Clean driving",
+    "dim": "skill",
+    "levels": [
+     "Steady Hands",
+     "Smooth Operator",
+     "Model Driver"
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ],
+    "rows": [
+     {
+      "driver": "driver_a",
+      "level": 1,
+      "since": "2027-01-10"
+     }
+    ]
+   },
+   {
+    "id": "jobs",
+    "name": "Jobs & navigation",
+    "dim": "skill",
+    "levels": [
+     "Courier",
+     "Route Pro",
+     "Dispatcher"
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ],
+    "rows": [
+     {
+      "driver": "driver_a",
+      "level": 1,
+      "since": "2027-01-10"
+     }
+    ]
+   },
+   {
+    "id": "police",
+    "name": "Police",
+    "dim": "skill",
+    "levels": [
+     "Cadet",
+     "Pursuit Unit",
+     "Watch Commander"
+    ],
+    "n": [
+     0,
+     0,
+     0
+    ],
+    "rows": []
+   },
+   {
+    "id": "meets",
+    "name": "Meets & organizing",
+    "dim": "social",
+    "levels": [
+     "Meet Goer"
+    ],
+    "n": [
+     0
+    ],
+    "rows": []
+   },
+   {
+    "id": "explore",
+    "name": "Exploration",
+    "dim": "legacy",
+    "levels": [
+     "Wanderer",
+     "Pathfinder",
+     "Eifel Atlas"
+    ],
+    "n": [
+     0,
+     0,
+     0
+    ],
+    "rows": []
+   },
+   {
+    "id": "cars",
+    "name": "Cars & collecting",
+    "dim": "legacy",
+    "levels": [
+     "Enthusiast",
+     "Connoisseur",
+     "Curator"
+    ],
+    "n": [
+     0,
+     0,
+     0
+    ],
+    "rows": []
+   }
+  ],
+  "legends": [
+   {
+    "route": "Adenau Bergab",
+    "driver": "driver_a",
+    "n": 5
+   },
+   {
+    "route": "Hohe Acht Climb",
+    "driver": "driver_a",
+    "n": 4
+   }
+  ]
+ }
+}

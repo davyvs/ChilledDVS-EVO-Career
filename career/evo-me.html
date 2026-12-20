@@ -1,0 +1,1948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="robots" content="noindex">
+<title>My EVO Career - ChilledDVS</title>
+<meta name="description" content="Your own ChilledDVS EVO Career: wallet, rank, garage, titles, number plate and race bets for the AC EVO Eifel free roam server.">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--dim:#77746d;--line:#2c2c31;--amber:#ffb000;--red:#ff2d4d;--lcd:#2dff8a;--lcdbg:#04120a;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--amber);color:#0b0b0d}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1100px;margin:auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px}
+.top a{text-decoration:none}
+.back{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.back:hover,.top nav a:hover{color:var(--amber)}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:20px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top nav a{white-space:nowrap}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+.kick{font:700 12px var(--mono);letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+.hero{padding-top:44px}
+.hero h1{font-size:clamp(40px,8vw,96px);line-height:.9;margin-top:10px;overflow-wrap:anywhere}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.rank{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--amber);color:#0b0b0d;padding:5px 10px;border-radius:3px}
+.title{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);padding:4px 10px;border-radius:3px}
+.plate{display:inline-flex;align-items:stretch;border-radius:5px;overflow:hidden;background:#f2c400;color:#111;box-shadow:inset 0 0 0 2px #111,0 3px 0 #000;font:700 22px/1 var(--mono);letter-spacing:.08em}
+.plate i{font-style:normal;background:#1d3c9a;color:#ffd84d;font-size:10px;padding:6px 5px;display:flex;align-items:flex-end}
+.plate span{padding:7px 12px 6px}
+.lede{max-width:680px;margin:16px 0 0;color:#cfccc4;font-size:18px}
+.lcds{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.lcd{border-radius:6px;padding:12px 14px 10px;background:var(--lcdbg);box-shadow:inset 0 0 0 1px #0d3a22,inset 0 0 26px rgba(45,255,138,.07),0 4px 0 #000;min-width:0}
+.lcd b{display:block;font:700 clamp(20px,2.8vw,32px)/1.1 var(--mono);color:var(--lcd);text-shadow:0 0 10px rgba(45,255,138,.55);overflow-wrap:anywhere}
+.lcd span{font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6f9a80}
+.bar{margin-top:18px;height:12px;border-radius:6px;background:#1b1b1f;box-shadow:inset 0 0 0 1px #2c2c31;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b37b00,var(--amber))}
+.barlbl{font:400 12px var(--mono);color:var(--muted);margin-top:6px}
+section{padding-top:48px}
+section h2{font-size:30px}
+section h2 small{font:400 12px var(--mono);letter-spacing:.08em;text-transform:none;color:var(--muted);margin-left:10px}
+.note{font:400 13px/1.6 var(--mono);color:var(--muted);margin:8px 0 0;max-width:760px}
+.card{background:#141417;border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.item{background:#18181c;border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.item b{font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.item small{font:400 11px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.item .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.price{font:700 15px var(--mono);color:var(--amber)}
+.tag{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#0b0b0d;background:var(--lcd);padding:2px 6px;border-radius:3px}
+.btn{border:0;border-radius:4px;padding:7px 14px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--amber);color:#0b0b0d;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px #45454b}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.big{font-size:15px;padding:12px 22px}
+.cls{margin-top:22px;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cls b{color:var(--amber)}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.form input,.form select{background:#0e0e10;border:1px solid #45454b;border-radius:4px;padding:8px 10px;min-width:0}
+.form input.plate-in{font:700 18px var(--mono);letter-spacing:.1em;text-transform:uppercase;width:160px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th{font:700 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #1f1f23;vertical-align:top}
+td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+td.t{font:400 12px var(--mono);color:var(--muted);white-space:nowrap}
+.plus{color:var(--lcd)}.minus{color:var(--red)}
+.st{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:#2c2c31}
+.st.done,.st.won,.st.active{background:var(--lcd);color:#0b0b0d}.st.failed,.st.lost{background:var(--red);color:#fff}.st.queued,.st.sent,.st.offered{background:var(--amber);color:#0b0b0d}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:#1b1b1f;border:1px solid var(--amber);border-radius:6px;padding:12px 16px;
+  font:400 14px var(--mono);box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:50;display:none}
+#toast.bad{border-color:var(--red)}
+.empty{font:400 13px var(--mono);color:var(--muted);margin-top:10px}
+/* 2026-12-16: daily contracts, achievements, drag token */
+.m0{margin:0}
+.item .row2{flex-wrap:wrap}
+.item .row2 .price,.item .row2 .note{white-space:nowrap}
+.item .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.item.ok{border-color:#1d5a37;background:#0f1813}
+.item.lock{opacity:.6}
+.ktag{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid #6b4f14;padding:1px 6px;border-radius:3px}
+.bar.sm{height:8px;margin-top:2px}
+.bar.sm.ok i{background:linear-gradient(90deg,#14a85a,var(--lcd))}
+.bdgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bdg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;max-width:100%;border:1px solid var(--amber);border-radius:3px;padding:4px 10px;
+  font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);overflow-wrap:anywhere}
+.bdg small{font-weight:400;letter-spacing:.04em;color:var(--muted)}
+h3.sub{font-size:18px;margin-top:22px}
+details.more{margin-top:18px}
+details.more>summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);padding:6px 0}
+details.achg{border-top:1px solid var(--line)}   /* 6.1 (2026-12-20): All achievements, one line per badge group */
+details.achg>summary{cursor:pointer;padding:8px 2px;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+details.achg>summary small{margin-left:10px;font:400 12px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.grid.cmp{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:4px 0 12px}
+.grid.cmp .item{padding:9px 10px;gap:4px}
+.grid.cmp .item b{font-size:15px}
+summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tok{flex:1 1 260px;font:400 13px var(--mono);letter-spacing:.02em}
+/* 2026-12-16 part 4: weekly challenges, story chapters, medal times, club races, sponsor deals, guide links */
+.jump{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:18px}
+.jump a{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1px solid #45454b;border-radius:3px;padding:4px 9px}
+.jump a:hover{color:var(--amber);border-color:var(--amber)}
+.guide{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.md{display:inline-block;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#0b0b0d;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.md.b{background:#c8814a}.md.s{background:#c9ccd1}.md.g{background:var(--amber)}.md.n{background:#2c2c31;color:var(--muted)}
+.mt{font:400 11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+td.nx{font:400 12px/1.5 var(--mono);color:var(--muted)}
+.item.story{margin-top:14px;padding:16px;border-color:#6b4f14;background:linear-gradient(160deg,#1c1810,#141417 70%)}
+.item.story h3{font-size:26px;line-height:1.1;overflow-wrap:anywhere}
+.txt{font-style:italic;color:#cfccc4;margin:0;max-width:720px}
+.goals{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:16px;line-height:1.3}
+.goals .ck{width:18px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 1px #45454b;display:grid;place-items:center;font:700 12px/1 var(--mono);color:#0b0b0d}
+.goals li.ok .ck{background:var(--lcd);box-shadow:none}
+.goals li.ok>span:nth-child(2){color:var(--muted)}
+.goals .gp{font:400 12px var(--mono);color:var(--muted);white-space:nowrap}
+.goals li.ok .gp{color:var(--lcd)}
+.goals .bar{grid-column:2/4}
+.sph{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.spm{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;font:700 12px var(--mono);letter-spacing:.02em;color:#0b0b0d;background:hsl(var(--h,40),80%,58%)}
+.spb{display:inline-flex;align-items:center;gap:8px;max-width:100%;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid #45454b;border-radius:3px;padding:2px 10px 2px 3px;overflow-wrap:anywhere}
+.spb .spm{width:22px;height:22px;font-size:9px}
+.okt{color:var(--lcd);font-weight:700}.badt{color:var(--amber);font-weight:700}
+.item p b{font:inherit;font-weight:700;color:var(--fg)}   /* a bold word inside a card's note, not the card title size */
+.st.paid{background:var(--lcd);color:#0b0b0d}
+.vch{border:1px dashed var(--amber);border-radius:6px;padding:10px 14px;margin-top:14px;max-width:760px}
+.price s{color:var(--dim);font-weight:400;margin-right:6px}
+/* 2026-12-17 crews: rules editor rows, member table, finder cards */
+.form select.crs{flex:1 1 160px;max-width:100%;min-width:0}
+.form input.crn{width:96px}
+.form input.crtag{width:90px;text-transform:uppercase}
+.form .crno{font:700 12px var(--mono);color:var(--muted);min-width:18px}
+.form select:disabled,.form input:disabled{opacity:.45}
+.btn.wrap{white-space:normal;text-align:left;line-height:1.35}
+.item .row2 .note.why{white-space:normal;flex:1 1 140px}
+.goals li .mt{display:block}
+h3.sub small{font:400 12px var(--mono);letter-spacing:.08em;text-transform:none;color:var(--muted);margin-left:10px}
+/* 2026-12-17 (R22): the bet-offer banner, the drag token box */
+.offer{display:block;margin:0 0 18px;padding:12px 16px;border:1px solid var(--amber);border-left-width:6px;border-radius:6px;background:#1c1810;text-decoration:none;max-width:760px}
+.offer b{color:var(--amber)}
+.offer span{display:block;font:400 13px/1.5 var(--mono);color:var(--muted);margin-top:4px}
+.offer:hover,.offer:focus-visible{background:#241d10}
+.warnt{color:var(--amber)}
+footer{margin-top:70px;padding:22px 0 34px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.06em;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+footer a{color:var(--amber)}
+@media(max-width:820px){.lcds{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.wrap{padding:0 16px}.top nav{gap:10px;letter-spacing:.06em}.brand{font-size:16px;letter-spacing:.06em}.back span{display:none}
+  .lcds{grid-template-columns:1fr 1fr}.hide-s{display:none}table{font-size:14px}td,th{padding:6px 4px}
+  section h2 small{display:block;margin:4px 0 0;line-height:1.4}}
+@media(max-width:400px){.top .wrap{gap:10px}.brand{font-size:14px}}
+@media(max-width:520px){.top nav a.nb{display:none}}   /* the back arrow goes to the career board too */
+</style>
+<!-- cars -->
+<style>
+/* 2026-12-20 (6.2): the 6.2 banner, tab bars and button rows (every 6.2 part uses them; F12 has no HTML marker for
+   shared code, so they sit in the first 6.2 block), the "Driving now" strip */
+.b62{margin:16px 0 0;padding:10px 14px;border:1px solid var(--amber);border-left-width:6px;border-radius:6px;background:#1c1810;max-width:760px;font-size:16px}
+.b62 p+p{margin-top:6px}
+.tabs62{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tabs62 .btn[aria-pressed="true"]{background:var(--amber);color:#0b0b0d;box-shadow:none}
+.tab62{margin-top:8px}
+.tab62 .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #1f1f23}
+.btns62{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.form label{display:inline-flex;align-items:center;gap:6px;font:400 13px var(--mono);color:var(--muted)}
+.drive62{border-color:#1d5a37}
+.drive62 .btns62{margin-top:10px}
+</style>
+<!-- cars -->
+<!-- progression 2.0 -->
+<style>
+/* 2026-12-20 (6.2): the Realism card (step A); the profile and scenes (step B) */
+table.real62 td.n{color:var(--lcd)}
+table.real62 tr.off62 td,table.real62 tr.off62 td.n{color:var(--dim)}
+table.prof62 th{width:200px;vertical-align:top}
+</style>
+<!-- progression 2.0 -->
+<!-- crews 2.0 -->
+<style>
+/* 2026-12-20 (6.2) crews2 E6: the crew editor; crew texts are drawn as text that wraps and keeps its direction */
+.card textarea{display:block;width:100%;margin-top:8px;background:#0e0e10;border:1px solid #45454b;border-radius:4px;padding:8px 10px;font:400 14px/1.5 var(--mono);color:inherit;resize:vertical}
+.tab62 td,.tab62 .note,.tab62 b,.tab62 textarea{overflow-wrap:anywhere;unicode-bidi:isolate}
+.hd62{display:flex;align-items:center;gap:12px}
+.emb62{display:inline-block;vertical-align:middle;line-height:0}
+.prev62{display:flex;align-items:flex-end;gap:14px;margin:14px 0 0}
+</style>
+<script src="/evo-crew-emblem-v1.js" defer></script>
+<!-- crews 2.0 -->
+<!-- challenges 2.0 -->
+<style>
+/* 2026-12-20 (6.2) C2 10.9: the Challenges section */
+#challenges .item .note{overflow-wrap:anywhere}
+</style>
+<!-- challenges 2.0 -->
+<!-- police2 -->
+<style>
+/* 2026-12-20 (6.2): plate checks in the roleplay box; the impound rows (car and date left, the release button right) */
+ul.pl62{list-style:none;margin:8px 0 0;padding:0;font:400 13px/1.6 var(--mono)}
+.imp62 .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0}
+</style>
+<!-- police2 -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/leaderboards#evo">&larr; <span>Race control</span></a>
+  <a class="brand" href="/evo/me">Chilled<b>DVS</b> &middot; EVO Career</a>
+  <nav aria-label="Page" id="nav"><a class="nb" href="/leaderboards#evo">Career board</a><a href="/evo/guide">Guide</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap" id="app"><section class="hero"><p class="kick">EVO Career</p><h1>Loading&hellip;</h1></section></main>
+<div id="toast" role="status"></div>
+<footer><div class="wrap"><span>ChilledDVS &middot; EVO Career &middot; free online career on the Eifel free roam server</span><span><a href="/evo/guide">How it works</a> &middot; <a href="/leaderboards#evo">Career board</a> &middot; <a href="/">Front door</a> &middot; <a href="https://discord.gg/qbJjDrnttW" target="_blank" rel="noopener noreferrer">Discord &nearr;</a></span></div></footer>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),toast=document.getElementById('toast'),nav=document.getElementById('nav');
+var D=null,busy=false,watch=null,watchUntil=0,toastT=null,skew=0;
+var TITLE=document.title,seenOffers=null,tokShown=false;      // 2026-12-17 (R22)
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cash(n){return '€'+Math.round(n||0).toLocaleString('en-US');}
+function num(n){return Math.round(n||0).toLocaleString('en-US');}
+function laptime(ms){ms=Math.round(ms||0);var m=Math.floor(ms/60000),s=((ms%60000)/1000).toFixed(3);return m+':'+(s<10?'0':'')+s;}
+function clock(ms){return laptime(ms).replace(/\.000$/,'');}   // contract targets are whole seconds: 1:52
+function when(t){return esc(String(t||'').slice(5,16).replace('T',' '));}
+function hm(t){return esc(String(t||'').slice(11,16));}
+function plural(n,one,many){return num(n)+' '+(n===1?one:(many||one+'s'));}
+function say(msg,bad){toast.textContent=msg;toast.className=bad?'bad':'';toast.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){toast.style.display='none';},bad?7000:5000);}
+
+/* 2026-12-16: the export's times are the career server's local time ("YYYY-MM-DD HH:MM:SS"). Its UTC offset follows
+   from the contracts day (date + the epoch of the midnight that ends it), the server clock from the Date header. */
+function nowS(){return (Date.now()+skew)/1000;}
+function srvOff(){
+  var k=D&&D.me&&D.me.contracts,p;
+  if(!k||typeof k!=='object'||!k.ends_epoch||!/^\d{4}-\d{2}-\d{2}$/.test(String(k.date||'')))return null;
+  p=k.date.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2]+1)/1000-k.ends_epoch;
+}
+function epochOf(ts){
+  var off=srvOff(),m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(String(ts||''));
+  return off===null||!m?null:Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])/1000-off;
+}
+function left(s){var mn=Math.max(1,Math.ceil(s/60));return mn>=60?Math.floor(mn/60)+' h '+(mn%60)+' min':mn+' min';}
+
+function load(){
+  return fetch('/api/evo-me',{credentials:'same-origin',cache:'no-store'}).then(function(r){
+    var dh=Date.parse(r.headers.get('Date')||'');if(dh)skew=dh-Date.now();
+    return r.json().catch(function(){return {};}).then(function(j){j._status=r.status;return j;});
+  }).then(function(j){D=j;draw();return j;}).catch(function(){D={_status:0};draw();});
+}
+
+function signedOut(){
+  nav.innerHTML='<a class="nb" href="/leaderboards#evo">Career board</a><a href="/evo/guide">Guide</a>';
+  app.innerHTML='<section class="hero"><p class="kick">EVO Career &middot; Eifel free roam</p><h1>Your <b style="color:var(--amber)">career</b></h1>'+
+    '<p class="lede">Drive the free-roam routes and races on our AC EVO Nordschleife server and you earn money and XP, no download needed. '+
+    'Sign in with Steam to see your wallet and spend it: a garage, titles, your own number plate and race bets against other drivers.</p>'+
+    '<p style="margin-top:26px"><a class="btn big" href="/evo/login">Sign in through Steam</a></p>'+
+    '<p class="note">Steam only tells us your Steam ID: no password, no e-mail, nothing else. The same login works for <a href="/sdc/me">My SDC</a>.</p><p class="note"><a class="guide" href="/evo/guide">How the EVO Career works &rarr;</a></p></section>';
+}
+
+// -- 6.2 shared --
+/* 2026-12-20 (6.2): helpers for the 6.2 blocks below. Every 6.2 block hides itself (it returns '' or the 6.1 html)
+   while its key is missing, so the page works before and after each switch step and, with every part off, draws
+   exactly what 6.1 draws. H62: the button kinds a 6.2 block handles (a handler that returns false hands the click
+   back to the 6.1 code); A62: steps after each draw; TAB62: the open tab of each tab bar; G62: garage hooks;
+   LZ62: public answers (the career board's open challenges and crews, a crew's page), fetched only when a tab needs
+   them and at most once a minute. */
+var H62={},A62=[],TAB62={},G62={},LZ62={};
+function obj62(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:null;}
+function arr62(v){return Array.isArray(v)?v:[];}
+function tx62(k,fb){var t=D&&D.shop&&obj62(D.shop.texts);return t&&typeof t[k]==='string'&&t[k]?t[k]:(fb||'');}
+function fill62(t,o){return String(t||'').replace(/\{(\w+)\}/g,function(a,k){return o&&o[k]!=null?String(o[k]):a;});}
+function ep62(t){if(typeof t==='number')return t;var x=String(t||'');return epochOf(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$/.test(x)?x+':00':x);}   // epoch or local "YYYY-MM-DD HH:MM[:SS]"
+function at62(parts,id){for(var i=0;i<parts.length;i++){if(parts[i][0]===id)return i;}return -1;}
+function ins62(parts,before,e){if(!e[2])return;var i=at62(parts,before);if(i<0)parts.push(e);else parts.splice(i,0,e);}
+function put62(parts,id,fn){var i=at62(parts,id);if(i>=0&&parts[i][2])parts[i][2]=fn(parts[i][2]);}
+function sec62(html,extra){return extra?String(html).replace(/<\/section>$/,function(){return extra+'</section>';}):html;}
+function dis62(){return busy?' disabled':'';}
+var K62={},KID62=/^(ct|cp|cf|rk|sh|pf|cl|mk|ev|lv)_/;   // ticks and texts of the 6.2 forms survive the minute redraw like the 6.1 fields
+function keep62(){K62={};app.querySelectorAll('textarea[id],input[type="checkbox"][id]').forEach(function(x){if(KID62.test(x.id))K62[x.id]=x.type==='checkbox'?x.checked:x.value;});}
+function back62(){Object.keys(K62).forEach(function(k){var x=document.getElementById(k);if(!x)return;if(x.type==='checkbox')x.checked=K62[k];else if(K62[k]!==''&&x.value!==K62[k])x.value=K62[k];
+  var o=x.getAttribute('data-cnt62')&&document.getElementById(x.getAttribute('data-cnt62'));if(o)o.textContent=x.value.length+' / '+x.getAttribute('maxlength');});}
+var DAYS62=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON62=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function day62(ts){var x=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(ts||''));if(!x)return '';return DAYS62[new Date(Date.UTC(+x[1],+x[2]-1,+x[3])).getUTCDay()]+' '+(+x[3])+' '+MON62[+x[2]-1];}
+function tabs62(key,list){   // list: [[id, label], ...]; the first one is open until the driver picks another
+  var cur=TAB62[key];if(!list.some(function(t){return t[0]===cur;}))cur=TAB62[key]=list[0][0];
+  return '<div class="tabs62" role="group" aria-label="Sections">'+list.map(function(t){
+    return '<button type="button" class="btn ghost" data-act="tab62" data-tab62="'+key+':'+t[0]+'" aria-pressed="'+(t[0]===cur)+'">'+esc(t[1])+'</button>';}).join('')+'</div>';
+}
+H62.tab62=function(b){var v=String(b.getAttribute('data-tab62')||'').split(':');TAB62[v[0]]=v[1];draw();return true;};
+function lazy62(url,go){   // go: true (default) = refresh after a minute, 'once' = fetch one time only, false = cache only
+  var z=LZ62[url]||(LZ62[url]={doc:null,at:0,busy:false});
+  if(go!==false&&!z.busy&&(go==='once'?!z.at:Date.now()-z.at>=60000)){z.busy=true;
+    fetch(url,{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;})
+    .then(function(j){if(obj62(j))z.doc=j;},function(){}).then(function(){z.busy=false;z.at=Date.now();draw();});}
+  return z;
+}
+function pub62(go){var z=lazy62('/api/evo-leaderboard?server=nords',go);return z.doc?obj62(z.doc.career):null;}   // the career board's answer
+function tried62(){var z=LZ62['/api/evo-leaderboard?server=nords'];return !!(z&&z.at);}
+function banner62(s){   // the one 6.2 banner: from the config step (the start is known) until 7 days after the start
+  var rr=obj62(s.rent_rules),pr=obj62(s.progress_rules),now=nowS(),h='';
+  if(rr&&rr.start_t&&now<rr.start_t+7*86400){var st=String(rr.start||'');
+    h+='<p class="m0">'+esc(fill62(tx62('banner','From {date} {time}: own it or rent it. Every car stays free to drive; cars you own or rent for the day earn +{pct} % on driving pay. How it works'),
+      {date:day62(st),time:st.slice(11,16),pct:rr.bonus_pct||5})).replace(/ ?How it works\.?$/,'')+' <a class="guide" href="/evo/guide#cars">How it works &rarr;</a></p>';}
+  if(pr&&pr.start_t&&now<pr.start_t)
+    h+='<p class="m0">From '+esc(day62(pr.start))+': the realism bonus. Every activity stays open, in any car. In a car you own or rented, driving realistically pays up to +15 %. '+
+       '<a class="guide" href="/evo/guide#progress">How it works &rarr;</a></p>';
+  return h?'<div class="b62">'+h+'</div>':'';
+}
+app.addEventListener('change',function(e){var t=e.target;if(t&&t.hasAttribute&&t.hasAttribute('data-r62'))draw();});
+app.addEventListener('input',function(e){var t=e.target,o;
+  if(t&&t.hasAttribute&&t.hasAttribute('data-cnt62')&&(o=document.getElementById(t.getAttribute('data-cnt62'))))o.textContent=t.value.length+' / '+t.getAttribute('maxlength');});
+// -- 6.2 shared --
+// -- cars --
+/* 2026-12-20 (6.2) CARS 3.7: own, rent or borrow. While the shop doc has rent_rules the garage shows the
+   "Driving now" strip (car_live), today's day passes, the paid drives per car and Rent buttons (from the start on);
+   the car confirms use the shop's texts. Without rent_rules the 6.1 garage and confirms stay as they were. */
+function rr62(){var s=D&&D.shop;return s?obj62(s.rent_rules):null;}
+function rentOn62(){var r=rr62();return !!(r&&r.start_t&&nowS()>=r.start_t);}
+function carRow62(s,id){return arr62(s.cars).filter(function(c){return c&&c.id===id;})[0]||null;}
+function rentOf62(s,c){if(c&&typeof c.rent==='number')return c.rent;var k=arr62(s.classes).filter(function(x){return x&&c&&x.id===c['class'];})[0];return k&&typeof k.rent==='number'?k.rent:null;}
+function passes62(m){var now=nowS();return arr62(obj62(m.rent)&&m.rent.passes).filter(function(p){return p&&p.car&&(!p.until||p.until>now);});}
+function pass62(m,id){return passes62(m).filter(function(p){return p.car===id;})[0]||null;}
+function drive62(m,s){   // "Driving now", from the app's last position (car_live)
+  var c=obj62(D.car_live),st=c&&c.state;if(!c||!c.name||['own','starter','rented','borrowed','unknown'].indexOf(st)<0)return '';   // "off": the car link is not on
+  var bits=st==='own'||st==='starter'?'yours':st==='rented'?'rented until midnight':st==='borrowed'?'borrowed: standard pay':'not recognised: standard pay',b='';
+  if((st==='own'||st==='starter'||st==='rented')&&c.pct)bits+=' &middot; realism bonus +'+num(c.pct)+' %';
+  if(st==='borrowed'&&c.id){
+    if(c.starter_free&&!m.starter_claimed)b+='<button class="btn" type="button" data-act="starter_car" data-car="'+esc(c.id)+'"'+dis62()+'>Take it as your free starter</button>';
+    if(rentOn62()&&typeof c.rent==='number')b+='<button class="btn" type="button" data-act="rent_car" data-car="'+esc(c.id)+'" data-price="'+c.rent+'"'+(busy||m.money<c.rent?' disabled':'')+'>Rent today '+cash(c.rent)+'</button>';
+    if(typeof c.price==='number')b+=buyBtn('buy_car','car',c.id,c.price,m.money,'Buy '+cash(c.price));
+  }
+  return '<div class="card drive62"><p class="m0"><b>Driving now:</b> '+esc(c.name)+' &middot; '+bits+'</p>'+(b?'<div class="row2 btns62">'+b+'</div>':'')+
+    (st==='unknown'?'<p class="note m0">Some game names differ from the dealer&rsquo;s. We add them within a day.</p>':'')+'</div>';
+}
+function garage62(m,s){
+  var r=rr62(),pl=typeof plOn62==='function'&&plOn62(m);
+  if(!r&&!pl)return garageHtml(m,s);                  // the 6.1 garage, byte for byte
+  var cars=arr62(s.cars),g=arr62(m.garage),own={},live=rentOn62(),sb=Math.round((s.sell_back||0)*100),ps=r?passes62(m):[];
+  g.forEach(function(x){if(x&&x.id)own[x.id]=x;});
+  var h='<section id="garage"><h2>Garage<small>'+num(g.length)+(g.length===1?' car':' cars')+'</small></h2><p class="note">'+
+    (r?esc(tx62('garage_note','Your car is linked while the app runs with roleplay on. Cars you own (your free starter too) or rent for the day earn the realism bonus; any other car is borrowed: free to drive, standard pay.')):
+      'Your garage is your collection on chilleddvs.com and on the career board. In the game every car stays free to drive.')+'</p>';
+  if(r)h+=drive62(m,s);
+  if(ps.length)h+='<p class="note">Day passes today: '+ps.map(function(p){return '<b>'+esc(p.name||carName(p.car))+'</b> until midnight ('+cash(p.price)+')';}).join(' &middot; ')+'</p>';
+  if(G62.top)h+=G62.top(m,s);
+  if(!m.starter_claimed){
+    var st=cars.filter(function(c){return c['class']===s.starter_class;});
+    h+='<div class="card"><h3 style="font-size:18px">Pick your free starter car</h3><p class="note">'+
+       (r?esc(tx62('starter_note','Your one free starter car: yours for good, earns the realism bonus, cannot be sold.')):'One free car from the '+esc(clsName(s,s.starter_class)||'Street')+' class. It stays yours for good and cannot be sold.')+'</p>'+
+       '<div class="form"><select id="starter" aria-label="Starter car">'+st.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join('')+'</select>'+
+       '<button class="btn" data-act="starter_car"'+dis62()+'>Take it</button></div></div>';
+  }
+  if(g.length){
+    h+='<div class="grid">'+g.map(function(x){
+      var refund=Math.floor((x.paid||0)*(s.sell_back||0));
+      return '<div class="item"><small>'+esc(clsName(s,x['class']))+'</small><b>'+esc(x.name)+'</b>'+(x.starter?'<span><span class="tag">Starter</span></span>':'')+
+        (typeof x.finishes==='number'&&x.finishes>0?'<p class="note m0">'+plural(x.finishes,'paid drive')+' in it</p>':'')+(G62.row?G62.row(m,s,x):'')+
+        '<div class="row2"><span class="note" style="margin:0">'+(x.starter?'free':'paid '+cash(x.paid))+'</span>'+
+        (x.starter?'':'<button class="btn ghost" data-act="sell_car" data-car="'+esc(x.id)+'" data-refund="'+refund+'"'+dis62()+'>Sell '+cash(refund)+'</button>')+'</div></div>';
+    }).join('')+'</div>';
+  } else h+='<p class="empty">No cars yet.</p>';
+  var v=obj62(m.chapters)?m.chapters.voucher:null,vok=!!(v&&v.state==='ready'&&v.pct>0),vcls={};
+  if(vok)arr62(v.classes).forEach(function(c){vcls[c]=1;});
+  h+='<h3 style="font-size:22px;margin-top:34px">Dealer</h3>'+(r?'':'<p class="note">Selling a car gives back '+sb+'% of what you paid.</p>');
+  if(vok)h+='<div class="vch"><b>Club voucher: '+num(v.pct)+'% off</b><p class="note m0">Your next '+esc(classList(s,v.classes))+' car costs '+num(v.pct)+'% less. It is used once, by the first car of those classes you buy.</p></div>';
+  else if(v&&v.state==='used')h+='<p class="note">Club voucher used on the '+esc(v.car)+' ('+cash(v.saved)+' saved).</p>';
+  arr62(s.classes).forEach(function(k){
+    var list=cars.filter(function(c){return c['class']===k.id;}),off=vok&&vcls[k.id];
+    if(!list.length)return;
+    h+='<p class="cls"><b>'+esc(k.name)+'</b> &middot; '+cash(k.price)+(live&&typeof k.rent==='number'?' &middot; day pass '+cash(k.rent):'')+(off?' &middot; '+cash(k.price-Math.floor(k.price*v.pct/100))+' with your voucher':'')+'</p><div class="grid">'+list.map(function(c){
+      var vp=off?c.price-Math.floor(c.price*v.pct/100):c.price,rent=rentOf62(s,c),p=pass62(m,c.id),imp=G62.imp?G62.imp(m,c.id):null,
+          cr=p&&!own[c.id]&&!imp?Math.min(p.price||0,vp):0,b;   // no pass credit on an impounded model: it is released, not bought
+      if(own[c.id])b='<span class="tag">Owned</span>';
+      else if(imp)b='<span class="tag">In the impound</span>';
+      else b=buyBtn('buy_car','car',c.id,vp-cr,m.money,'',off?c.price:0)+(p?'<span class="tag">Rented until midnight</span>':
+        (live&&rent!=null?'<button class="btn ghost" type="button" data-act="rent_car" data-car="'+esc(c.id)+'" data-price="'+rent+'"'+(busy||m.money<rent?' disabled':'')+'>Rent today</button>':''));
+      return '<div class="item"><b>'+esc(c.name)+'</b>'+(live&&rent!=null&&!own[c.id]&&!p&&!imp?'<p class="note m0">'+esc(fill62(tx62('dealer_line','€{price} · or rent today €{rent}'),{price:num(vp),rent:num(rent)}))+'</p>':'')+
+        '<div class="row2 btns62"><span class="price">'+(off?'<s>'+cash(c.price)+'</s>':'')+cash(vp-cr)+'</span>'+b+'</div></div>';
+    }).join('')+'</div>';
+  });
+  if(r)h+='<p class="note">'+esc(fill62(tx62('dealer_foot','A day pass costs 1 % of the price and lasts until midnight (a drive you start before midnight counts to its finish). Sell back for {sell_back} % of what you paid. One free starter car per driver ({starter_class} class).'),
+    {sell_back:sb,starter_class:clsName(s,s.starter_class)||'Street'}))+'</p>';
+  return h+'</section>';
+}
+H62.rent_car=function(b,m){
+  var id=b.getAttribute('data-car'),pr=+b.getAttribute('data-price')||0,c=carRow62(D.shop||{},id)||{},r=rr62()||{},cs=obj62(m.car_stats),pb;
+  var ask='Rent the '+carName(id)+' until midnight for '+cash(pr)+'?\n\n'+fill62(tx62('rent_note','Earns the realism bonus (+{pct} %) on driving pay in the {name} until midnight. Not refunded. The app (roleplay on) has to see your car.'),{pct:r.bonus_pct||5,name:carName(id)});
+  if(!obj62(D.car_live)&&!(cs&&obj62(cs.last)&&cs.last.car))ask+='\n\nWe have not seen your car from the app yet: the bonus only counts while the app (roleplay on) shows your car.';
+  if(typeof payback62==='function'&&(pb=payback62(m,c['class'])))ask+='\n\n'+pb;
+  send('rent_car',{car:id},ask);return true;
+};
+H62.buy_car=function(b,m){
+  if(!rr62())return false;
+  var id=b.getAttribute('data-car'),pr=+b.getAttribute('data-price')||0,lp=+b.getAttribute('data-list')||0,s=D.shop||{},p=pass62(m,id);
+  send('buy_car',{car:id},'Buy the '+carName(id)+' for '+cash(pr)+(lp?' with your club voucher (list price '+cash(lp)+')':'')+'?\n\n'+
+    fill62(tx62('buy_note','Yours for good: every drive in it earns the realism bonus. Sells back for {sell_back} % ({back}).'),{sell_back:Math.round((s.sell_back||0)*100),back:cash(Math.floor(pr*(s.sell_back||0)))})+
+    (p?' '+fill62(tx62('buy_note_credit','Today\'s day pass (€{rent}) is taken off the price.'),{rent:num(p.price)}):''));
+  return true;
+};
+H62.sell_car=function(b){
+  if(!rr62())return false;
+  var id=b.getAttribute('data-car');
+  send('sell_car',{car:id},'Sell the '+carName(id)+' for '+cash(+b.getAttribute('data-refund'))+'?\n\n'+fill62(tx62('sell_note','After selling, the {name} is borrowed (standard pay) unless you rent it. Buying it back costs the full price.'),{name:carName(id)}));
+  return true;
+};
+H62.starter_car=function(b){
+  var id=b.getAttribute('data-car'),sel;
+  if(!id){if(!rr62()||!(sel=document.getElementById('starter')))return false;id=sel.value;}
+  send('starter_car',{car:id},fill62(tx62('starter_confirm','Take the {name} as your free starter car? It is yours for good, earns the realism bonus whenever you drive it, and cannot be sold. You can only pick one.'),{name:carName(id)}));
+  return true;
+};
+// -- cars --
+// -- progression 2.0 --
+/* 2026-12-20 (6.2) P2 5.7 and 12.1, step A: the Realism card (me.progress.realism) and the rent confirm's payback
+   line. Information only: a part that is off says when it comes back, never "missed" or "lost". */
+function real62(m){
+  var pg=obj62(m.progress),p=pg&&obj62(pg.realism);if(!p)return '';
+  var c=obj62(D.car_live),t=obj62(p.today)||{};
+  var rows=arr62(p.parts).map(function(x){
+    if(!obj62(x))return '';
+    var txt=String(x.text||''),on=x.on;
+    if(x.id==='car'&&c&&c.name&&c.state==='borrowed'){on=false;txt=c.name+' is borrowed: standard pay.'+(typeof c.rent==='number'?' Rent it today for '+cash(c.rent)+' (F7 > Garage)':'');}
+    else if(x.id==='car'&&c&&c.name&&/^(own|starter|rented)$/.test(c.state||'')){on=true;if(!txt)txt=c.name+' · '+(c.state==='rented'?'rented today':'yours');}
+    return '<tr'+(on===false?' class="off62"':'')+'><td>'+esc(x.label||x.id)+'</td><td class="n">+'+num(x.pct)+' %</td><td>'+esc(txt||x.how||'')+'</td></tr>';
+  }).join('');
+  return '<section id="realism"><h2>Realism bonus<small>+'+num(p.now_pct)+' % now</small></h2><table class="real62"><tbody>'+rows+'</tbody></table>'+
+    '<p class="note">Today +'+cash(t.money)+' &middot; +'+num(t.xp)+' XP'+(t.complete?' &middot; complete for today':'')+'</p>'+
+    '<p class="note m0">The % is extra pay on top of what you earn driving. It never costs you anything: without it you get normal pay.</p>'+
+    '<p class="note m0">It needs a car you own or rented, and the app with &ldquo;Realism rules&rdquo; on. <a class="guide" href="/evo/guide#progress">How the realism bonus works &rarr;</a></p></section>';
+}
+function payback62(m,cls){
+  var pg=obj62(m.progress),p=pg&&obj62(pg.realism),pb=p&&obj62(p.payback);
+  if(!pb||typeof pb[cls]!=='number')return '';
+  return 'Pays back after about '+cash(pb[cls])+' of driving pay today'+(p.avg_day>0?' (your average day: '+cash(p.avg_day)+')':'');
+}
+// -- progression 2.0 --
+// -- crews 2.0 --
+/* 2026-12-20 (6.2) crews2 E6: the crew editor in tabs under the 1.0 crew box (me.crew.mine.v2), my crew settings
+   (me.crew.pref) and the emblem, drawn by /evo-crew-emblem-v1.js when it has loaded. One Save is one action; the
+   buttons wait while an action is open (the box queue takes one at a time). The Activities tab, check-in and Rep
+   belong to the later crew parts (lane 2) and show only while their data is there. */
+var RANKS62=['trial','member','recruiter','officer','leader','founder'],RNAME62=['Trial','Member','Recruiter','Officer','Leader','Founder'];
+var SHAPES62=['shield','round','hex','diamond','square','banner','crest','burst'],GLYPHS62=['arrow','bolt','compass','crown','flag','flame','gauge','gear','mountain','piston','road','speed','star','trophy','wheel','wrench'];
+var PAL62=['amber','red','orange','gold','lime','green','teal','cyan','blue','violet','magenta','pink','white','silver','graphite','black'];
+var SPECS62=[['street','Street racing'],['drift','Drift'],['touge','Touge'],['motorsport','Motorsport'],['meets','Car culture & meets'],['tuning','Tuning & builds'],['cruise','Exploration & cruising']];
+var LANGS62=['en','de','nl','fr','it','es','pt','pl','cs','sk','hu','ro','sv','da','no','fi','tr','ru','uk','el','ja','zh','ko'];
+var TIER62=['','Known','Respected','Renowned','Elite','Legendary'];
+var REP62=[['ev','Events held'],['pr','Guests welcomed'],['pt','Members taking part'],['ch','Challenges completed'],['cp','Results against other crews'],['co','Events with other crews']];
+function can62(v,r){return arr62(v.can).indexOf(r)>=0;}
+function v2rules62(){   // crews.rules.v2: from the shop doc, else from the career board's answer when it was loaded
+  var r=obj62(crewRulesOf().v2),p=pub62(false),c=p&&obj62(p.crews);return r||(c&&obj62(c.rules)&&obj62(c.rules.v2))||{};}
+function crewDoc62(id,go){var z=lazy62('/api/evo-crew?id='+encodeURIComponent(id),go);return z.doc&&obj62(z.doc.crew)?z.doc:null;}   // {crew, page}
+function crewPub62(id,go){var d=crewDoc62(id,go);return d?d.crew:null;}
+function emb62(look,tag,size,id){return '<span class="emb62"'+(id?' id="'+id+'"':'')+' data-look="'+esc(JSON.stringify(look||{}))+'" data-tag="'+esc(tag||'')+'" data-size="'+(size||48)+'"></span>';}
+function opt62(list,cur){return list.map(function(o){var v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return '<option value="'+esc(v)+'"'+(String(v)===String(cur)?' selected':'')+'>'+esc(l)+'</option>';}).join('');}
+function crew62(m,s){
+  var c=obj62(m.crew);if(!c)return '';
+  var x=obj62(c.mine),v=x&&obj62(x.v2),pf=obj62(c.pref);
+  if(!v)return pf?'<h3 class="sub">My crew settings</h3>'+pref62(pf):'';
+  var tl=[['hub','Hub']];
+  if(can62(v,'profile'))tl.push(['look','Identity']);
+  if(can62(v,'profile')||can62(v,'notice'))tl.push(['texts','Texts']);
+  if(can62(v,'profile'))tl.push(['prof','Profile']);
+  tl.push(['members','Members']);
+  if(obj62(v.cfg))tl.push(['ranks','Ranks']);
+  if(typeof acts62==='function'&&(arr62(v.acts).length||v2rules62().activities===true))tl.push(['acts','Activities']);   // lane 2
+  tl.push(['mine','My settings'],['leave','Leave']);
+  var h='<h3 class="sub">'+esc(x.name)+' &middot; '+esc(v.title||RNAME62[v.rank]||'')+'</h3>'+
+    arr62(v.warn).map(function(w){return w&&w.text?'<p class="note warnt">'+esc(w.text)+'</p>':'';}).join('')+tabs62('crew',tl),cur=TAB62.crew;   // dormancy notices above every tab
+  if((cur==='look'||cur==='texts'||cur==='prof')&&!crewDoc62(x.id)){   // these edit the crew's public look and texts: wait for
+    var z=LZ62['/api/evo-crew?id='+encodeURIComponent(x.id)];          // them, so a redraw never puts empty values over saved ones
+    return h+'<div class="tab62"><p class="empty">'+(z&&z.at?'Your crew page did not load; this page tries again in a minute.':'Loading your crew&hellip;')+'</p></div>';
+  }
+  return h+'<div class="tab62">'+(cur==='look'?look62(x,v):cur==='texts'?texts62(x,v):cur==='prof'?cprof62(x,v):cur==='members'?mem62(m,x,v):
+    cur==='ranks'?ranks62(v):cur==='acts'?acts62(m,s,x,v):cur==='mine'?pref62(pf||{}):cur==='leave'?leave62(m,x,v):hub62(m,s,x,v))+'</div>';
+}
+function hub62(m,s,x,v){
+  var pr=crewPub62(x.id,'once'),pv=pr&&obj62(pr.v2),h='<div class="card"><div class="hd62">'+(pv&&pv.emblem?emb62(pv.emblem,x.tag,48):'')+'<div><b>'+esc(x.name)+'</b>'+(x.tag?' <span class="tag">['+esc(x.tag)+']</span>':'')+
+    '<p class="note m0">You: '+esc(v.title||RNAME62[v.rank]||'')+(pv&&pv.tier?' &middot; '+esc(TIER62[pv.tier]||''):'')+'</p></div></div>';
+  if(v.notice)h+='<p class="note"><b>Notice:</b> '+esc(v.notice)+'</p>';
+  if(typeof next62==='function')h+=next62(m,v);
+  var rp=obj62(v.rep);
+  if(rp&&v2rules62().rep===true)h+='<p class="note">Crew Rep '+num(rp.rep)+(rp.tier?' &middot; '+esc(TIER62[rp.tier]||''):'')+(rp.to_next?' &middot; '+num(rp.to_next)+' to '+esc(TIER62[rp.next_tier]||'the next tier'):'')+'</p>'+
+    '<div class="grid cmp">'+REP62.map(function(p){var n=(obj62(rp.parts)||{})[p[0]]||0;return '<div class="item"><small>'+p[1]+'</small><b>'+num(n)+'</b><div class="bar sm"><i style="width:'+Math.max(0,Math.min(100,n))+'%"></i></div></div>';}).join('')+'</div>';
+  return h+'<p class="note"><a class="guide" href="/evo/crew?id='+esc(x.id)+'">Your crew page &rarr;</a></p></div>';
+}
+function look62(x,v){
+  var pr=crewPub62(x.id),e=(pr&&obj62(pr.v2)&&obj62(pr.v2.emblem))||{shape:'shield',glyph:'bolt',c1:0,c2:12};
+  var h='<div class="card"><p class="note m0">Your emblem: a shape, a symbol and two colours. It shows on the board, the map and your crew page.</p>'+
+    '<div class="form"><label>Shape <select id="cl_shape" data-r62>'+opt62(SHAPES62,e.shape)+'</select></label><label>Symbol <select id="cl_glyph" data-r62>'+opt62(GLYPHS62,e.glyph)+'</select></label>'+
+    '<label>Colour 1 <select id="cl_c1" data-r62>'+opt62(PAL62.map(function(n,i){return [i,n];}),e.c1)+'</select></label><label>Colour 2 <select id="cl_c2" data-r62>'+opt62(PAL62.map(function(n,i){return [i,n];}),e.c2)+'</select></label></div>'+
+    '<p class="prev62">'+emb62(e,x.tag,120,'cl_p1')+emb62(e,x.tag,48,'cl_p2')+emb62(e,'',24,'cl_p3')+'</p>'+
+    '<div class="row2"><span class="note m0">Two colours that are too close cannot be saved.</span><button class="btn" type="button" data-act="crew_look"'+dis62()+'>Save emblem</button></div></div>';
+  if(v.rank===5)h+='<div class="card"><p class="note m0">Rename your crew (Founder only). The old name stays yours for 30 days.</p><div class="form"><input id="cl_name" maxlength="24" placeholder="Crew name" aria-label="Crew name" value="'+esc(x.name)+'">'+
+    '<input id="cl_tag" class="crtag" maxlength="4" placeholder="TAG" aria-label="Crew tag" value="'+esc(x.tag||'')+'"><button class="btn ghost" type="button" data-act="crew_rename"'+dis62()+'>Rename</button></div></div>';
+  return h;
+}
+function embs62(){   // the live emblem preview follows the picker; then every placeholder becomes an SVG
+  var f=function(id){var e=document.getElementById(id);return e?e.value:null;};
+  if(f('cl_shape')!==null){var look=JSON.stringify({shape:f('cl_shape'),glyph:f('cl_glyph'),c1:+f('cl_c1'),c2:+f('cl_c2')});
+    ['cl_p1','cl_p2','cl_p3'].forEach(function(id){var p=document.getElementById(id);if(p)p.setAttribute('data-look',look);});
+    var ok=typeof window.crewEmblemData==='function'?window.crewEmblemData().pairs:null,b=app.querySelector('button[data-act="crew_look"]');
+    if(ok&&b&&!ok.some(function(q){return q[0]===+f('cl_c1')&&q[1]===+f('cl_c2');}))b.disabled=true;}
+  if(typeof window.crewEmblemSVG!=='function')return;
+  app.querySelectorAll('span.emb62').forEach(function(x){try{var l=JSON.parse(x.getAttribute('data-look')||'{}');x.textContent='';
+    x.appendChild(window.crewEmblemSVG(l,x.getAttribute('data-tag')||'',+x.getAttribute('data-size')||48));}catch(e){}});
+}
+A62.push(embs62);
+if(window.addEventListener)window.addEventListener('load',embs62);   // the emblem script is deferred: draw them once it has run
+var HC62='';   // /evo/me#crew=<id> (the Join button of a crew's page): once, the crew section with that crew's button in view and focused
+A62.push(function(){
+  var h=String(window.location&&window.location.hash||''),x=/^#crew=([0-9a-f]{10})$/.exec(h),sec=x&&HC62!==h?document.getElementById('crew'):null;
+  if(!sec)return;
+  HC62=h;
+  var b=app.querySelector('button[data-act="crew_join"][data-crew="'+x[1]+'"]'),d=b&&b.closest?b.closest('details'):null;
+  if(d)d.open=true;
+  if(sec.scrollIntoView)sec.scrollIntoView();
+  if(b){try{b.focus({preventScroll:true});}catch(e){b.focus();}}
+});
+function texts62(x,v){
+  var cd=crewDoc62(x.id)||{},pv=obj62(cd.crew)&&obj62(cd.crew.v2)||{},pg=obj62(cd.page)||{},lim=obj62(v.limits)||{},fs=[];
+  if(can62(v,'profile'))fs.push(['desc','Description','what your crew is about',280,pv.desc||''],['rules','House rules','how you drive together',600,typeof pg.rules==='string'?pg.rules:'']);
+  if(can62(v,'notice'))fs.push(['notice','Notice','for members only, like the next meet',200,v.notice||'']);
+  return (typeof lim.texts_left==='number'?'<p class="note">'+plural(lim.texts_left,'text change')+' left today.</p>':'')+fs.map(function(f){
+    return '<div class="card"><label for="ct_'+f[0]+'"><b>'+f[1]+'</b> <span class="note">'+f[2]+'</span></label><textarea id="ct_'+f[0]+'" maxlength="'+f[3]+'" rows="3" data-cnt62="ct_'+f[0]+'_n">'+esc(f[4])+'</textarea>'+
+      '<div class="row2"><span class="note m0" id="ct_'+f[0]+'_n">'+String(f[4]).length+' / '+f[3]+'</span><button class="btn" type="button" data-act="crew_text" data-field="'+f[0]+'"'+dis62()+'>Save</button></div></div>';
+  }).join('');
+}
+function cprof62(x,v){
+  var pr=crewPub62(x.id),pv=pr&&obj62(pr.v2)||{},sp=arr62(pv.specs),lg=arr62(pv.langs);
+  return '<div class="card"><p class="note m0">What your crew is into (up to 3), its focus, languages and tone. Drivers looking for a crew filter by these.</p><div class="form">'+
+    SPECS62.map(function(o){return '<label><input type="checkbox" id="cp_'+o[0]+'"'+(sp.indexOf(o[0])>=0?' checked':'')+'> '+esc(o[1])+'</label>';}).join('')+'</div>'+
+    '<div class="form"><input id="cp_focus" maxlength="24" placeholder="Focus, like 90s JDM" aria-label="Focus" value="'+esc(pv.focus||'')+'">'+
+    [0,1,2].map(function(i){return '<select id="cp_l'+i+'" aria-label="Language '+(i+1)+'"><option value="">&ndash;</option>'+opt62(LANGS62,lg[i]||'')+'</select>';}).join('')+
+    '<select id="cp_tone" aria-label="Tone">'+opt62([['','no tone'],['casual','casual'],['competitive','competitive'],['newcomers','newcomers welcome']],pv.tone||'')+'</select>'+
+    '<button class="btn" type="button" data-act="crew_profile"'+dis62()+'>Save</button></div></div>';
+}
+function mem62(m,x,v){
+  var me=String(m.driver||''),h='<table><thead><tr><th>Driver</th><th>Rank</th><th></th></tr></thead><tbody>';
+  arr62(x.members).forEach(function(y){
+    if(!y||!y.driver)return;var rk=typeof y.rank==='number'?y.rank:(y.leader?5:1),act='';
+    if(y.driver!==me&&rk<v.rank){
+      if(can62(v,'promote'))act+='<select id="cr_r_'+esc(y.driver)+'" aria-label="Rank of '+esc(y.driver)+'">'+opt62(RANKS62.slice(0,Math.min(v.rank,5)).map(function(r,i){return [r,RNAME62[i]];}),RANKS62[rk])+'</select>'+
+        '<button class="btn ghost" type="button" data-act="crew_role" data-to="'+esc(y.driver)+'"'+dis62()+'>Set rank</button>';
+      if(can62(v,'kick'))act+='<button class="btn ghost" type="button" data-act="crew_kick" data-to="'+esc(y.driver)+'" data-name="'+esc(x.name)+'"'+dis62()+'>Remove</button>';
+    }
+    h+='<tr><td>'+esc(y.driver)+(y.away?' <span class="note">away</span>':'')+(y.trial_until?' <span class="note">trial until '+when(y.trial_until)+'</span>':'')+'</td><td>'+esc(y.title||RNAME62[rk]||'')+'</td><td class="btns62">'+act+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  var ap=arr62(v.applying).filter(function(a){return a&&a.name&&(a.state||'pending')==='pending';});
+  if(ap.length)h+='<h3 class="sub">Applications</h3>'+ap.map(function(a){return '<div class="row2"><span>'+esc(a.name)+(a.note?' &middot; <span class="note">'+esc(a.note)+'</span>':'')+'</span><span class="btns62">'+
+    '<button class="btn" type="button" data-act="crew_review" data-to="'+esc(a.name)+'" data-ok="1"'+dis62()+'>Accept</button><button class="btn ghost" type="button" data-act="crew_review" data-to="'+esc(a.name)+'" data-ok="0"'+dis62()+'>Decline</button></span></div>';}).join('');
+  var iv=arr62(v.invited);
+  if(iv.length)h+='<p class="note">Invited: '+iv.map(function(a){return esc(a.name)+' (until '+when(a.until)+')';}).join(', ')+'</p>';
+  return h;
+}
+function ranks62(v){
+  var c=obj62(v.cfg)||{},t=obj62(c.titles)||{},ed=v.rank===5,d=ed?'':' disabled';
+  return '<div class="card"><p class="note m0">'+(ed?'Titles for each rank (Trial stays Trial), who may put events on the calendar and who may accept applications.':'Only the Founder changes these.')+'</p><div class="form">'+
+    ['founder','leader','officer','recruiter','member'].map(function(k,i){return '<input id="rk_'+k+'" maxlength="16" placeholder="'+RNAME62[5-i]+'" aria-label="Title for '+RNAME62[5-i]+'" value="'+esc(t[k]||'')+'"'+d+'>';}).join('')+'</div><div class="form">'+
+    '<label><input type="checkbox" id="rk_me"'+(c.members_events?' checked':'')+d+'> Members may add events</label><label><input type="checkbox" id="rk_rr"'+(c.recruiters_review?' checked':'')+d+'> Recruiters may accept applications</label>'+
+    '<label>Trial <select id="rk_td"'+d+'>'+opt62([[0,'none'],[3,'3 days'],[7,'7 days'],[14,'14 days']],c.trial_days)+'</select></label><label><input type="checkbox" id="rk_ta"'+(c.trial_auto?' checked':'')+d+'> Trial ends by itself</label>'+
+    '<label>Stakes won <select id="rk_ps"'+d+'>'+opt62([['split','split equally'],['top','all to the best scorer']],c.prize_share)+'</select></label>'+(ed?'<button class="btn" type="button" data-act="crew_setup"'+dis62()+'>Save</button>':'')+'</div></div>';
+}
+function pref62(p){
+  return '<div class="card"><div class="form"><label><input type="checkbox" id="cf_named"'+(p.named?' checked':'')+'> Show my name in my crew&rsquo;s public results</label>'+
+    '<label><input type="checkbox" id="cf_scout"'+(p.scout?' checked':'')+'> List me as looking for a crew</label>'+
+    '<label>Crew invites <select id="cf_inv">'+opt62([['all','from any crew'],['none','from nobody']],p.invites||'all')+'</select></label>'+
+    '<button class="btn" type="button" data-act="crew_pref"'+dis62()+'>Save</button></div>'+(arr62(p.block).length?'<p class="note m0">'+plural(p.block.length,'crew')+' blocked.</p>':'')+'</div>';
+}
+function succ62(m){   // crews2 B6: the next Founder = the highest rank, then the longest-serving, then by name
+  var x=obj62(m.crew)&&obj62(m.crew.mine),me=String(m.driver||'');if(!x)return '';
+  var o=arr62(x.members).filter(function(y){return y&&y.driver&&String(y.driver)!==me;}),rk=function(y){return typeof y.rank==='number'?y.rank:(y.leader?5:1);};
+  o.sort(function(a,b){var d=rk(b)-rk(a),sa=String(a.since||''),sb=String(b.since||''),na=String(a.driver),nb=String(b.driver);
+    return d||(sa<sb?-1:sa>sb?1:(na<nb?-1:na>nb?1:0));});
+  return o.length?String(o[0].driver):'';
+}
+function leave62(m,x,v){
+  var me=String(m.driver||''),last=arr62(x.members).filter(function(y){return y&&y.driver;}).length<=1,nx=v.rank===5&&!last?succ62(m):'';
+  // crews2 B5: the hand-over goes to a member past Trial who joined at least 3 days ago
+  var cut=nowS()-3*86400,to=arr62(x.members).filter(function(y){var t=ep62(y&&y.since);return y&&y.driver&&String(y.driver)!==me&&typeof y.rank==='number'&&y.rank>=1&&t&&t<=cut;}).map(function(y){return y.driver;});
+  var h='<div class="card"><p class="note m0">'+(last?'You are its last driver: leaving closes the crew and its name is free again.':'Leaving is free; to come back you join like any other driver.'+(nx?' '+esc(nx)+' becomes Founder after you.':''))+'</p><div class="form">'+
+    '<button class="btn red" type="button" data-act="crew_leave" data-name="'+esc(x.name)+'" data-last="'+(last?1:0)+'"'+dis62()+'>Leave '+esc(x.name)+'</button></div></div>';
+  if(v.rank===5&&to.length)h+='<div class="card"><p class="note m0">Hand the crew over: the new Founder decides everything, you become a Leader. At most once a week; members past Trial who joined at least 3 days ago.</p><div class="form"><select id="lv_lead" aria-label="New Founder">'+opt62(to,'')+'</select>'+
+    '<button class="btn ghost" type="button" data-act="crew_lead" data-name="'+esc(x.name)+'"'+dis62()+'>Make Founder</button></div></div>';
+  return h;
+}
+function val62(id){var e=document.getElementById(id);return e?e.value:'';}
+function chk62(id){var e=document.getElementById(id);return !!(e&&e.checked);}
+H62.crew_look=function(){send('crew_look',{shape:val62('cl_shape'),glyph:val62('cl_glyph'),c1:+val62('cl_c1'),c2:+val62('cl_c2')});return true;};
+H62.crew_rename=function(){var n=val62('cl_name').replace(/\s+/g,' ').trim(),t=val62('cl_tag').replace(/\s+/g,'').toUpperCase();
+  if(!n){say('Type a name for your crew',true);return true;}
+  send('crew_rename',{name:n,tag:t},'Rename your crew to '+n+(t?' ['+t+']':'')+'? The old name stays yours for 30 days.');return true;};
+H62.crew_text=function(b){var f=b.getAttribute('data-field');send('crew_text',{field:f,text:val62('ct_'+f)});return true;};
+H62.crew_profile=function(){
+  var sp=SPECS62.filter(function(o){return chk62('cp_'+o[0]);}).map(function(o){return o[0];});
+  if(sp.length>3){say('Pick up to 3 things your crew is into',true);return true;}
+  var lg=[0,1,2].map(function(i){return val62('cp_l'+i);}).filter(function(l,i,a){return l&&a.indexOf(l)===i;});
+  send('crew_profile',{specs:sp,focus:val62('cp_focus').trim(),langs:lg,tone:val62('cp_tone')});return true;};
+H62.crew_role=function(b){var to=b.getAttribute('data-to'),r=val62('cr_r_'+to);
+  send('crew_role',{to:to,role:r},'Make '+to+' '+(RNAME62[RANKS62.indexOf(r)]||r)+'?');return true;};
+H62.crew_review=function(b){var to=b.getAttribute('data-to'),ok=b.getAttribute('data-ok')==='1';
+  send('crew_review',{to:to,ok:ok},ok?'Accept '+to+'? They join as Trial.':'Decline '+to+'?');return true;};
+H62.crew_setup=function(){var t={};['founder','leader','officer','recruiter','member'].forEach(function(k){var x=val62('rk_'+k).trim();if(x)t[k]=x;});
+  send('crew_setup',{titles:t,members_events:chk62('rk_me'),recruiters_review:chk62('rk_rr'),trial_days:+val62('rk_td')||0,trial_auto:chk62('rk_ta'),prize_share:val62('rk_ps')||'split'});return true;};
+H62.crew_pref=function(){var p=obj62((D.me||{}).crew)&&obj62(D.me.crew.pref)||{};
+  send('crew_pref',{named:chk62('cf_named'),invites:val62('cf_inv')||'all',scout:chk62('cf_scout'),block:arr62(p.block)});return true;};
+H62.crew_leave=function(b,m){   // the Leave button of the crew box and of the Leave tab once crews 2.0 is on: the successor follows rank
+  var x=obj62(m.crew)&&obj62(m.crew.mine),v=x&&obj62(x.v2);if(!v)return false;
+  var n=b.getAttribute('data-name'),last=b.getAttribute('data-last')==='1',nx=v.rank===5&&!last?succ62(m):'';
+  send('crew_leave',nx?{successor:nx}:{},'Leave '+n+'? '+(last?'You are its last driver: the crew closes and its name is free again.':
+    (nx?nx+' becomes Founder.':'To come back later you join like any other driver.')));return true;};
+H62.crew_lead=function(b){var to=val62('lv_lead');if(!to)return true;
+  send('crew_lead',{to:to},to+' becomes Founder. You become Leader and cannot undo this yourself.');return true;};
+/* lane 2 (crew activities): the activity list with Going, Not going and Check in, and the shared event form */
+function win62(a){var t=+a.t||ep62(a.start);return t?[t,t+60*(+a.mins||0)]:null;}
+function rsvp62(id,w,me,ck){   // Going / Not going before the window; Check in from 15 minutes before the start to the end
+  var now=nowS(),b='';
+  if(w&&now>w[1])return '';
+  if(w&&now>=w[0]-900)b=ck?'<span class="tag">Checked in</span>':'<button class="btn" type="button" data-act="ch_rsvp" data-ch="'+esc(id)+'" data-going="1"'+dis62()+'>Check in</button>';
+  else b=me==='going'?'<span class="tag">Going</span><button class="btn ghost" type="button" data-act="ch_rsvp" data-ch="'+esc(id)+'" data-going="0"'+dis62()+'>Not going</button>':
+    '<button class="btn ghost" type="button" data-act="ch_rsvp" data-ch="'+esc(id)+'" data-going="1"'+dis62()+'>Going</button>';
+  return '<span class="btns62">'+b+'</span>';
+}
+function next62(m,v){var a=arr62(v.acts).filter(function(a){return a&&(a.state==='upcoming'||a.state==='live');})[0];
+  return a?'<div class="row2"><span><b>Next:</b> '+esc(a.title||a.fmt)+' &middot; '+when(a.start)+'</span>'+rsvp62(a.id,win62(a),a.me,a.checkin)+'</div>':'';}
+function acts62(m,s,x,v){
+  var h=arr62(v.acts).map(function(a){if(!a||!a.id)return '';
+    var done=a.state==='held'||a.state==='not_held'||a.state==='cancelled';
+    return '<div class="row2"><span><b>'+esc(a.title||a.fmt)+'</b> <span class="note">'+esc(a.fmt)+' &middot; '+when(a.start)+' &middot; '+(done?esc(String(a.state).replace('_',' '))+(a.att?' &middot; '+num(a.att)+' came':''):num(a.going||0)+' going')+'</span></span>'+
+      (done?'':rsvp62(a.id,win62(a),a.me,a.checkin))+'</span></div>';}).join('');
+  return (h||'<p class="empty">No activities yet.</p>')+(can62(v,'events')&&v2rules62().activities===true&&typeof evForm62==='function'?'<h3 class="sub">Put one on the calendar</h3>'+evForm62(m,s,'crew'):'');
+}
+// -- crews 2.0 --
+// -- challenges 2.0 --
+/* 2026-12-20 (6.2) C2 10.9: the Challenges section (Now, Open, Make, Mine, History, Picks) from me.challenges. Open and
+   the route list come from the public career doc; the server log decides every result. The crew event form here is
+   the one crews2's Activities tab shows too. Check in = ch_rsvp {going: true} from 15 minutes before the start. */
+var CATS62=[['individual','Individual'],['social','Social'],['crew','Crew'],['economic','Economic'],['community','Community']];
+function catName62(k){var c=CATS62.filter(function(x){return x[0]===k;})[0];return c?c[1]:(k||'');}
+function chs62(m,s){
+  var c=obj62(m.challenges);if(!c)return '';
+  var tl=[['now','Now'],['open','Open']];
+  if(mk62(m))tl.push(['make','Make']);   // lane 2: player challenges, or the crew event form
+  tl.push(['mine','Mine'],['hist','History'],['picks','Picks']);
+  var h='<section id="challenges"><h2>Challenges<small>today, this week, records and your own</small></h2>'+
+    '<p class="note">Three contracts and two picks for you every day, the weekly goal, record bounties and challenges drivers make. Money comes from the server&rsquo;s capped pay or from what players put up; the server log decides. '+
+    '<a class="guide" href="/evo/guide#challenges">How challenges work &rarr;</a></p>'+tabs62('ch',tl),cur=TAB62.ch;
+  h+='<div class="tab62">'+(cur==='open'?chOpen62(m,c):cur==='make'?chMake62(m,s,c):cur==='mine'?chMine62(m,c):cur==='hist'?chHist62(c):cur==='picks'?chPicks62(m,c):chNow62(c))+'</div>';
+  return h+'</section>';
+}
+function chNow62(c){
+  var h='',el=obj62(c.eligible),nx=arr62(c.next),td=obj62(c.today),rd=td&&obj62(td.rotd),pk=arr62(c.picks),tg=obj62(c.together);
+  if(nx.length)h+='<div class="card"><p class="m0"><b>Next:</b> '+esc(nx[0].label||'')+(nx[0].text?' &middot; '+esc(nx[0].text):'')+'</p>'+
+    nx.slice(1,4).map(function(x){return '<p class="note m0">'+esc(x.label||'')+(x.text?' &middot; '+esc(x.text):'')+'</p>';}).join('')+'</div>';
+  if(rd&&rd.pos)h+='<p class="note">Route of the Day: P'+num(rd.pos)+' of '+num(rd.of)+' &middot; '+laptime(rd.ms)+(rd.gap_ms?' &middot; '+(rd.gap_ms/1000).toFixed(1)+' s behind the driver above':'')+'</p>';
+  if(pk.length)h+='<h3 class="sub">For you</h3><div class="grid">'+pk.map(function(p){return '<div class="item'+(p.done?' ok':'')+'"><small>'+esc(catName62(p.cat))+'</small><b>'+esc(p.title)+'</b>'+
+    (p.pays?'<p class="note m0">Pays: '+esc(p.pays)+'</p>':'')+(p.done?'<span><span class="tag">Done</span></span>':'')+'</div>';}).join('')+'</div>';
+  if(tg)h+='<p class="note">Together, this week&rsquo;s goal for the whole server: you '+num(tg.mine)+'/'+num(tg.min)+(tg.paid?' &middot; paid':'')+'</p>';
+  if(el&&el.money===false&&el.why)h+='<p class="note">'+esc(el.why)+'</p>';
+  return h||'<p class="empty">Nothing for you right now. Drive a route or a race and look again.</p>';
+}
+function chOpen62(m,c){
+  var pub=pub62(),pc=pub&&obj62(pub.challenges),seen={},mine={},el=obj62(c.eligible),ok=!el||el.money!==false;
+  if(!pc)return '<p class="empty">'+(tried62()?'No open challenges right now.':'Loading the open challenges&hellip;')+'</p>';
+  arr62(c.mine).forEach(function(r){if(r&&r.id)mine[r.id]=1;});
+  var rows=arr62(pc.open).concat(arr62(pc.list)).filter(function(r){if(!r||!r.id||seen[r.id])return false;seen[r.id]=1;return true;}).slice(0,20),fund=false;
+  if(!rows.length)return '<p class="empty">No open challenges right now.</p>';
+  var h='<div class="grid">'+rows.map(function(r){
+    var rw=obj62(r.reward)||{},chip=[],b='';
+    if(rw.minted)chip.push('bounty '+cash(rw.minted));if(rw.pot)chip.push('pot '+cash(rw.pot));if(rw.prize)chip.push('prize '+cash(rw.prize));
+    if(mine[r.id])b='<span class="tag">Yours</span>';
+    else if(r.owner==='player'&&/^(route|time|count)$/.test(r.fmt||''))b='<button class="btn" type="button" data-act="ch_enter" data-ch="'+esc(r.id)+'" data-name="'+esc(r.title)+'" data-ro="'+(ok?0:1)+'"'+dis62()+'>'+(ok?'Enter':'Enter (result only)')+'</button>';
+    if(/^em_/.test(r.id)&&r.fmt==='bounty'){fund=true;b+='<button class="btn ghost" type="button" data-act="ch_fund" data-ch="'+esc(r.id)+'" data-name="'+esc(r.title)+'"'+dis62()+'>Add to the pot</button>';}
+    return '<div class="item"><small>'+esc(r.route||catName62(r.cat))+'</small><b>'+esc(r.title)+'</b><p class="note m0">'+(r.by?'by '+esc(r.by)+' &middot; ':'')+(r.ends?'ends '+when(r.ends)+' &middot; ':'')+
+      plural(r.entrants||0,'entrant')+(r.tried?' &middot; '+num(r.tried)+' tried':'')+'</p>'+(chip.length?'<p class="note m0">'+chip.join(' &middot; ')+'</p>':'')+(b?'<div class="row2 btns62">'+b+'</div>':'')+'</div>';
+  }).join('')+'</div>';
+  return (fund?'<div class="form"><label>Pot top-up <select id="chfund">'+opt62([[500,'€500'],[1000,'€1,000'],[2500,'€2,500'],[5000,'€5,000']],1000)+'</select></label></div>':'')+h;
+}
+function chMine62(m,c){
+  var h='',lab={cancel:'Cancel',leave:'Leave',accept:'Accept',decline:'Decline',fund:'Add to the pot',checkin:'Check in'};
+  arr62(c.invites).forEach(function(r){if(!r||!r.id)return;
+    h+='<div class="row2"><span><b>'+esc(r.title||'A challenge for you')+'</b>'+(r.by?' <span class="note">from '+esc(r.by)+'</span>':'')+(r.stake?' <span class="note">stake '+cash(r.stake)+'</span>':'')+'</span><span class="btns62">'+
+      '<button class="btn" type="button" data-act="ch_accept" data-ch="'+esc(r.id)+'" data-name="'+esc(r.title||'')+'" data-stake="'+(+r.stake||0)+'"'+dis62()+'>Accept</button><button class="btn ghost" type="button" data-act="ch_decline" data-ch="'+esc(r.id)+'" data-name="'+esc(r.title||'')+'"'+dis62()+'>Decline</button></span></div>';});
+  arr62(c.mine).forEach(function(r){if(!r||!r.id)return;var me=obj62(r.me)||{};
+    h+='<div class="row2"><span><b>'+esc(r.title||r.fmt)+'</b> <span class="note">'+esc(r.role||'')+(me.tries?' &middot; '+plural(me.tries,'try','tries'):'')+(me.best_ms?' &middot; best '+laptime(me.best_ms):'')+(me.place?' &middot; P'+num(me.place):'')+'</span></span><span class="btns62">'+
+      arr62(r.can).filter(function(k){return lab[k]&&k!=='checkin';}).map(function(k){return '<button class="btn ghost" type="button" data-act="ch_'+k+'" data-ch="'+esc(r.id)+'" data-name="'+esc(r.title||'')+'"'+dis62()+'>'+lab[k]+'</button>';}).join('')+
+      (arr62(r.can).indexOf('checkin')>=0?'<button class="btn" type="button" data-act="ch_rsvp" data-ch="'+esc(r.id)+'" data-going="1"'+dis62()+'>Check in</button>':'')+'</span></div>';});
+  arr62(c.going).forEach(function(g){if(!g||!g.id)return;var a=ep62(g.start),z=ep62(g.end);
+    h+='<div class="row2"><span><b>Event</b> <span class="note">'+when(g.start)+' to '+hm(g.end)+'</span></span>'+rsvp62(g.id,a&&z?[a,z]:null,'going',g['in'])+'</div>';});
+  arr62(c.crew_events).forEach(function(e){if(!e||!e.id)return;
+    h+='<div class="row2"><span><b>'+esc(e.fmt==='vs'?'Crew match vs '+(e.vs||''):(e.title||e.fmt))+'</b> <span class="note">'+(e.route?esc(e.route)+' &middot; ':'')+when(e.start)+(e.stake?' &middot; stake '+cash(e.stake):'')+
+      (arr62(e.roster).length?' &middot; '+e.roster.map(esc).join(', '):'')+' &middot; '+esc(e.state||'')+'</span></span></div>';});
+  arr62(c.personal).forEach(function(r){if(r)h+='<p class="note">'+esc(r.title||r.text||'')+'</p>';});
+  return h||'<p class="empty">Nothing yet: enter one under Open, or make your own.</p>';
+}
+function chHist62(c){
+  var h=arr62(c.history).map(function(r){return r?'<tr><td>'+esc(r.title)+'</td><td>'+esc(r.state||'')+(r.laurel?' &middot; '+esc(r.laurel):'')+'</td><td class="n">'+(r.money?cash(r.money):'')+'</td><td class="t hide-s">'+when(r.at)+'</td></tr>':'';}).join('');
+  var out=h?'<table><thead><tr><th>Challenge</th><th>Result</th><th class="n">Money</th><th class="hide-s">When</th></tr></thead><tbody>'+h+'</tbody></table>':'<p class="empty">No results yet.</p>';
+  var la=arr62(c.laurels),rv=arr62(c.rivals),inf=obj62(c.influence);
+  if(la.length)out+='<p class="note">Laurels: '+la.map(function(l){return esc(l.kind)+(l.route?' &middot; '+esc(l.route):'');}).join(', ')+'</p>';
+  if(rv.length)out+='<p class="note">Rivals: '+rv.map(function(r){return esc(r.driver)+' ('+num(r.w)+'-'+num(r.l)+')';}).join(', ')+'</p>';
+  if(inf&&(inf.played||inf.tried_mine))out+='<p class="note">'+plural(inf.played||0,'driver')+' played your challenges.</p>';
+  return out;
+}
+function chPicks62(m,c){
+  var p=obj62(c.prefs)||{},like=arr62(p.like),hide=arr62(p.hide);
+  return '<div class="card"><p class="note m0">Tell us what you like; your picks follow it from the next day. At least 2 kinds always stay visible.</p><div class="form">'+
+    [0,1,2].map(function(i){return '<label>Like '+(i+1)+' <select id="pf_l'+i+'"><option value="">&ndash;</option>'+opt62(CATS62,like[i]||'')+'</select></label>';}).join('')+'</div><div class="form">'+
+    CATS62.map(function(k){return '<label><input type="checkbox" id="pf_h_'+k[0]+'"'+(hide.indexOf(k[0])>=0?' checked':'')+'> hide '+k[1]+'</label>';}).join('')+'</div><div class="form">'+
+    '<label>Length <select id="pf_len">'+opt62([['short','short'],['any','any']],p.len||'any')+'</select></label>'+
+    '<label><input type="checkbox" id="pf_riv"'+(p.rivals!==false?' checked':'')+'> Rivals</label><label><input type="checkbox" id="pf_pub"'+(p['public']!==false?' checked':'')+'> My name on public rows</label>'+
+    '<label>Invites and duels <select id="pf_inv">'+opt62([['anyone','from anyone'],['crew','from my crew'],['rivals','from my rivals'],['off','off']],p.invites||'anyone')+'</select></label>'+
+    '<button class="btn" type="button" data-act="ch_prefs"'+dis62()+'>Save</button></div>'+(p.from?'<p class="note m0">These count from '+esc(p.from)+'.</p>':'')+'</div>';
+}
+function routes62(m){   // the routes this driver finished, with their keys from the crew rules (routes somebody has a time on)
+  var pub=pub62(false),cr=pub&&obj62(pub.crews),best={},rk=arr62(crewRulesOf().routes);arr62(m.routes_done).forEach(function(r){if(r&&r.name)best[r.name]=r.ms;});
+  return (rk.length?rk:arr62(cr&&obj62(cr.rules)&&cr.rules.routes)).filter(function(r){return r&&r.key&&best[r.name]!=null;}).map(function(r){return {key:r.key,name:r.name,ms:best[r.name]};})
+    .sort(function(a,b){return a.name<b.name?-1:a.name>b.name?1:0;});
+}
+function mk62(m){   // [player challenges open, the crew event form open] or null: the public parts and crews2's activities say
+  var pub=pub62('once'),pc=pub&&obj62(pub.challenges),pa=pc&&obj62(pc.parts),x=obj62(m.crew),v=x&&obj62(x.mine)&&obj62(x.mine.v2);
+  var pl=!!(pa&&pa.player===true),cf=!!(v&&can62(v,'events')&&v2rules62().activities===true);
+  return pl||cf?[pl,cf]:null;
+}
+function chMake62(m,s,c){
+  var ok=mk62(m)||[false,false],lim=obj62(c.limits)||{},rs=routes62(m),x=obj62(m.crew),crew=ok[1]?'<h3 class="sub">For my crew</h3>'+evForm62(m,s,'crew'):'';
+  if(!ok[0])return crew||'<p class="empty">Player challenges are not open yet.</p>';
+  var f=val62('mk_fmt')||'time',h='<div class="card"><p class="note m0">'+(typeof lim.make_left_week==='number'?plural(lim.make_left_week,'challenge')+' left to make this week. ':'')+
+    'Pick a route you have driven; the server log decides. Racing for money? <a class="guide" href="#bets">Offer a race bet</a>.</p>';
+  if(!rs.length)return h+'<p class="empty">Finish a route first: you can only make challenges on routes you have driven.</p></div>'+crew;
+  h+='<div class="form"><label>What <select id="mk_fmt" data-r62>'+opt62([['time','a time'],['route','a finish'],['count','a count'],['duel','a time duel']],f)+'</select></label>'+
+    '<label>Route <select id="mk_route" data-r62>'+opt62(rs.map(function(r){return [r.key,r.name+' (your best '+laptime(r.ms)+')'];}),'')+'</select></label>';
+  if(f==='time'){var rb=rs.filter(function(r){return r.key===val62('mk_route');})[0]||rs[0];
+    h+='<label>Time <input id="mk_target" size="8" aria-label="Target time" placeholder="'+laptime(Math.ceil(rb.ms/100)*100).slice(0,-2)+'"></label>';}
+  if(f==='count')h+='<label>Finishes <select id="mk_count">'+opt62([2,3,4,5],3)+'</select></label>';
+  h+='<label>When <select id="mk_when">'+opt62([['120','next 2 hours'],['tonight','tonight 20-23'],['1440','1 day'],['4320','3 days'],['10080','7 days']],'1440')+'</select></label>';
+  if(f==='duel')h+='<label>Driver <input id="mk_to" list="drv" maxlength="40" aria-label="Driver to duel"></label><label>Stake <select id="mk_stake">'+opt62([[0,'none'],[500,'€500'],[1000,'€1,000'],[2500,'€2,500']],0)+'</select></label>';
+  else{h+='<label>Who <select id="mk_who" data-r62>'+opt62([['public','everyone']].concat(x&&obj62(x.mine)?[['crew','my crew']]:[]).concat([['invite','invited drivers']]),'public')+'</select></label>';
+    if(val62('mk_who')==='invite')h+='<label>Names <input id="mk_inv" maxlength="200" placeholder="up to 5, with commas" aria-label="Invited drivers"></label>';
+    h+='<label>Prize <select id="mk_prize">'+opt62([[0,'none'],[500,'€500'],[1000,'€1,000'],[2500,'€2,500'],[5000,'€5,000']],0)+'</select></label>'+
+      (f==='time'?'<label>Winner <select id="mk_mode">'+opt62([['first','the first to make it'],['best','the fastest']],'first')+'</select></label>':'')+
+      '<label>Attempts <select id="mk_att">'+opt62([[0,'all'],[1,'1'],[3,'3']],0)+'</select></label>';}
+  h+='<label>Title <input id="mk_title" maxlength="40" placeholder="optional" aria-label="Title"></label><button class="btn" type="button" data-act="ch_make"'+dis62()+'>Make it</button></div>';
+  if(f==='duel')h+='<p class="note m0">Drivers on an app older than 6.2 accept on the website; the offer stays open up to 24 hours.</p>';
+  return h+'</div>'+crew;
+}
+function when62(k){   // [start epoch, minutes] for the Make form's "When"
+  var now=Math.ceil((nowS()+120)/60)*60;
+  if(k!=='tonight')return [now,+k||1440];
+  var d=obj62((D.me||{}).contracts),a=d&&ep62(d.date+' 20:00:00'),z=a&&a+3*3600;
+  if(!a||now>z-1800)return null;
+  return [Math.max(a,now),Math.round((z-Math.max(a,now))/60)];
+}
+function ms62(t){var x=/^(\d{1,2}):(\d{2})(?:\.(\d))?$/.exec(String(t||'').trim());return x?(+x[1]*60+ +x[2])*1000+(x[3]?+x[3]*100:0):0;}
+H62.ch_make=function(b,m){
+  var f=val62('mk_fmt')||'time',w=when62(val62('mk_when')),route=val62('mk_route'),p={fmt:f,route:route},rn=(routes62(m).filter(function(r){return r.key===route;})[0]||{}).name||route,money=0,who;
+  if(!w){say('Tonight does not fit any more: pick another time',true);return true;}
+  p.start=w[0];p.mins=w[1];
+  if(f==='time'){var tg=ms62(val62('mk_target')),rb=routes62(m).filter(function(r){return r.key===route;})[0],lo=rb?Math.ceil(rb.ms/100)*100:0;
+    if(!tg){say('Type a time like 4:20.0',true);return true;}
+    if(tg<lo){say('Pick a time no faster than your own best ('+laptime(lo).slice(0,-2)+')',true);return true;}
+    p.target=tg;}
+  if(f==='count')p.count=+val62('mk_count')||3;
+  if(f==='duel'){p.kind='time';p.to=val62('mk_to').trim();p.stake=+val62('mk_stake')||0;money=p.stake;if(!p.to){say('Type the name of the driver you want to duel',true);return true;}who=p.to+' only';}
+  else{p.scope=val62('mk_who')||'public';p.prize=+val62('mk_prize')||0;money=p.prize;p.attempts=+val62('mk_att')||0;
+    if(f==='time')p.mode=val62('mk_mode')||'first';
+    if(p.scope==='invite'){p.invite=val62('mk_inv').split(',').map(function(n){return n.trim();}).filter(Boolean).slice(0,5);if(!p.invite.length){say('Type up to 5 names',true);return true;}}
+    who=p.scope==='crew'?'your crew':p.scope==='invite'?p.invite.join(', '):'everyone';}
+  var t=val62('mk_title').trim();if(t)p.title=t;
+  send('ch_create',p,'Make '+(t?'"'+t+'"':'this challenge')+' on '+rn+'?\n\n'+(money?(f==='duel'?'Stake held now '+cash(money)+' · both of you must drive, or both get it back':'Prize held now '+cash(money))+'\nWallet after '+cash((m.money||0)-money)+'\n':'')+
+    'Ends '+new Date((w[0]+w[1]*60)*1000).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})+'\nWho can enter: '+who+'\nDecided by the server log\nUnclaimed money comes back to you');
+  return true;
+};
+var EVF62=[['meet','meet'],['drift','drift session'],['cruise','cruise'],['race','race'],['record','record'],['counter','crew challenge'],['goal','crew goal'],['vs','match against a crew']];
+var MET62=[['finishes','route finishes'],['routes','different routes'],['pbs','personal bests'],['race_finishes','race finishes'],['wins','race wins'],['drag_wins','drag wins'],['jobs','jobs'],['deliveries','deliveries'],['taxi_rides','taxi rides'],['convoys','convoys'],['cells','map squares']];
+function evForm62(m,s,scope){   // the one crew event form (C2 7.2), on Challenges > Make and Crew > Activities; the engine decides
+  var f=val62('ev_fmt')||'meet',sc=val62('ev_scope')||scope,k=val62('ev_kind')||'time',pt=f==='meet'||f==='drift'||f==='cruise';
+  var rt=f==='race'||f==='record'||(f==='vs'&&(k==='time'||k==='race')),cnt=f==='counter'||f==='goal'||(f==='vs'&&k==='counter'),sm=/^(finishes|routes|pbs|race_finishes|wins)$/.test(val62('ev_metric')||'finishes');
+  var pub=pub62(sc==='crews'||f==='vs'),crews=arr62(pub&&obj62(pub.crews)&&pub.crews.list).filter(function(c){return c&&c.id&&c.id!==((obj62((m.crew||{}).mine)||{}).id);});
+  var mon=function(id,l){return '<label>'+l+' <select id="'+id+'">'+opt62([[0,'none'],[500,'€500'],[1000,'€1,000'],[2500,'€2,500']],0)+'</select></label>';};
+  var h='<div class="card"><div class="form"><label>What <select id="ev_fmt" data-r62>'+opt62(EVF62,f)+'</select></label>'+
+    (f==='vs'?'':'<label>For <select id="ev_scope" data-r62>'+opt62([['crew','my crew'],['open','everyone'],['crews','invited crews']],sc)+'</select></label>');
+  if(sc==='crews'||f==='vs')h+=[0,1,2].slice(0,f==='vs'?1:3).map(function(i){return '<label>Crew <select id="ev_c'+i+'"><option value="">&ndash;</option>'+opt62(crews.map(function(c){return [c.id,c.name+(c.tag?' ['+c.tag+']':'')];}),'')+'</select></label>';}).join('');
+  if(f==='vs')h+='<label>Decided by <select id="ev_kind" data-r62>'+opt62([['time','best times'],['race','a race'],['counter','a count']],k)+'</select></label><label>Drivers a side <select id="ev_n">'+opt62([2,3,4],2)+'</select></label>';
+  if(rt)h+='<label>Route <select id="ev_route">'+opt62(routes62(m).map(function(r){return [r.key,r.name];}),'')+'</select></label>';
+  if(cnt)h+='<label>Count <select id="ev_metric" data-r62>'+opt62(MET62,'finishes')+'</select></label><label>Per driver <input id="ev_ph" size="4" value="3" aria-label="Per driver"></label>';
+  if(f==='record')h+='<label>Attempts <select id="ev_att">'+opt62([[0,'all'],[1,'1'],[3,'3']],0)+'</select></label>';
+  h+='<label>Starts <input id="ev_start" type="datetime-local" aria-label="Start"></label>'+
+    (f==='record'||f==='counter'||f==='goal'?'<label>Days <select id="ev_days">'+opt62([1,2,3,5,7,14],3)+'</select></label>':
+      '<label>Minutes <select id="ev_mins">'+opt62(f==='vs'?[30,60,120,240,1440]:[15,30,45,60,90,120],60)+'</select></label>')+
+    '<label>Title <input id="ev_title" maxlength="40" aria-label="Event title"></label>';
+  if(f==='race'||f==='record'||(f==='counter'&&sm))h+=mon('ev_prize','Prize');           // money only where the server log decides (C2 7.2)
+  if(f==='vs'&&(k==='race'||k==='time'||(k==='counter'&&sm)))h+=mon('ev_stake','Stake a side');
+  h+='<input type="hidden" id="ev_x"><input type="hidden" id="ev_z"><input type="hidden" id="ev_wps"></div>';
+  if(pt)h+='<p class="note m0">Place: '+(val62(f==='cruise'?'ev_wps':'ev_x')?'picked':'not picked yet')+' &middot; <a class="guide" href="/evo/map#pick='+f+'" target="_blank" rel="noopener">Pick it on the map</a> '+
+    '<button class="btn ghost" type="button" data-act="ev_pick">Use the point I picked</button> '+(sc==='open'?'This point will be public from 60 minutes before the start.':sc==='crews'?'This point will be visible to the invited crews.':'')+'</p>';
+  return h+'<p class="note m0">Starts at least an hour from now and within 14 days. Place, start and length cannot change afterwards.</p>'+
+    '<div class="form"><input id="ev_desc" maxlength="200" placeholder="A line about it (optional)" aria-label="Description"><button class="btn" type="button" data-act="ev_make"'+dis62()+'>Put it on the calendar</button></div></div>';
+}
+var PK62=0;
+function pick62(){try{var p=JSON.parse(window.localStorage.getItem('evo_pick')||'null');
+  if(p&&!Array.isArray(p)&&Array.isArray(p.wps))return {list:p.wps.map(function(q){return Array.isArray(q)?{x:q[0],z:q[1]}:q;}),at:p.at};
+  if(Array.isArray(p))return {list:p,at:0};
+  return p&&isFinite(p.x)&&isFinite(p.z)?{list:[p],at:p.at}:null;}catch(e){return null;}}
+function usePick62(quiet){   // the live map's place picker writes evo_pick ({x, z, at}, or the cruise points)
+  var p=pick62(),set=function(id,v){var e=document.getElementById(id);if(e)e.value=v;},l=p&&p.list.filter(function(q){return q&&isFinite(q.x)&&isFinite(q.z);});
+  if(!l||!l.length){if(!quiet)say('Pick a point on the live map first (it opens in a new tab)',true);return false;}
+  PK62=p.at||PK62;
+  set('ev_x',Math.round(l[0].x));set('ev_z',Math.round(l[0].z));
+  set('ev_wps',l.length>1?JSON.stringify(l.slice(0,8).map(function(q){return [Math.round(q.x),Math.round(q.z)];})):'');
+  draw();return true;
+}
+H62.ev_pick=function(){usePick62(false);return true;};
+if(window.addEventListener)window.addEventListener('focus',function(){var p;if(document.getElementById('ev_fmt')&&(p=pick62())&&p.at&&p.at!==PK62)usePick62(true);});   // back from the map tab
+H62.ev_make=function(b,m){
+  var f=val62('ev_fmt')||'meet',sc=val62('ev_scope')||'crew',st=Date.parse(val62('ev_start')||''),p={fmt:f,scope:sc},money=0;
+  if(!st){say('Pick when it starts',true);return true;}
+  p.start=Math.round(st/1000);
+  if(/^(record|counter|goal)$/.test(f))p.days=+val62('ev_days')||3;else p.mins=+val62('ev_mins')||60;
+  if(f==='cruise'){try{p.wps=JSON.parse(val62('ev_wps')||'[]');}catch(e){p.wps=[];}if(p.wps.length<2){say('Pick 2 to 8 points on the map for a cruise',true);return true;}}
+  else if(f==='meet'||f==='drift'){if(val62('ev_x')===''){say('Pick the place on the map first',true);return true;}p.x=+val62('ev_x');p.z=+val62('ev_z');}
+  if(document.getElementById('ev_route'))p.route=val62('ev_route');
+  if(document.getElementById('ev_metric')){p.metric=val62('ev_metric');p.per_head=parseInt(val62('ev_ph'),10)||0;}
+  if(f==='record')p.attempts=+val62('ev_att')||0;
+  if(f==='vs'){p.kind=val62('ev_kind')||'time';p.n=+val62('ev_n')||2;p.vs=val62('ev_c0');p.stake=+val62('ev_stake')||0;money=p.stake;if(!p.vs){say('Pick the other crew',true);return true;}p.scope='crews';p.crews=[p.vs];}
+  else if(sc==='crews'){p.crews=[0,1,2].map(function(i){return val62('ev_c'+i);}).filter(function(x,i,a){return x&&a.indexOf(x)===i;});if(!p.crews.length){say('Pick up to 3 crews',true);return true;}}
+  if(document.getElementById('ev_prize')){p.prize=+val62('ev_prize')||0;money=p.prize;}
+  var t=val62('ev_title').trim(),d=val62('ev_desc').trim();if(t)p.title=t;if(d)p.desc=d;
+  send('ch_create',p,'Put '+(t?'"'+t+'"':'this '+((EVF62.filter(function(x){return x[0]===f;})[0]||[])[1]||f))+' on the calendar for '+new Date(st).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'?'+
+    (money?'\n\n'+(f==='vs'?'Stake':'Prize')+' held now '+cash(money)+'\nWallet after '+cash((m.money||0)-money):'')+'\n\nPlace, start and length cannot change afterwards: cancel and make a new one instead.');
+  return true;
+};
+H62.ch_rsvp=function(b){send('ch_rsvp',{ch:b.getAttribute('data-ch'),going:b.getAttribute('data-going')==='1'});return true;};   // free and undoable: no confirm
+H62.ch_enter=function(b){var n=b.getAttribute('data-name')||'this challenge';
+  send('ch_enter',{ch:b.getAttribute('data-ch')},'Enter "'+n+'"? Your runs count from now; you can leave before your first counted run.'+(b.getAttribute('data-ro')==='1'?' You get the result and the mark; money comes from your 3rd day with a finished route or race.':''));return true;};
+H62.ch_leave=function(b){send('ch_leave',{ch:b.getAttribute('data-ch')},'Leave "'+(b.getAttribute('data-name')||'this challenge')+'"?');return true;};
+H62.ch_cancel=function(b){send('ch_cancel',{ch:b.getAttribute('data-ch')},'Cancel "'+(b.getAttribute('data-name')||'this challenge')+'"? A prize or stake held for it comes back to you.');return true;};
+H62.ch_accept=function(b){var st=+b.getAttribute('data-stake')||0;
+  send('ch_accept',{ch:b.getAttribute('data-ch')},'Accept "'+(b.getAttribute('data-name')||'this challenge')+'"?'+(st?' Your stake of '+cash(st)+' is held now: both of you must drive, or both get it back.':''));return true;};
+H62.ch_decline=function(b){send('ch_decline',{ch:b.getAttribute('data-ch')},'Decline "'+(b.getAttribute('data-name')||'this challenge')+'"?');return true;};
+H62.ch_fund=function(b){var a=+val62('chfund')||1000;
+  send('ch_fund',{ch:b.getAttribute('data-ch'),amount:a},'Add '+cash(a)+' to the pot of "'+(b.getAttribute('data-name')||'this bounty')+'"? It is held: it goes to the driver who takes the bounty, or comes back to you.');return true;};
+H62.ch_prefs=function(){
+  var like=[0,1,2].map(function(i){return val62('pf_l'+i);}).filter(function(x,i,a){return x&&a.indexOf(x)===i;}),hide=CATS62.filter(function(k){return chk62('pf_h_'+k[0]);}).map(function(k){return k[0];});
+  if(hide.length>3){say('Hide up to 3 kinds: at least 2 stay visible',true);return true;}
+  var p=obj62(obj62((D.me||{}).challenges)&&D.me.challenges.prefs)||{};
+  send('ch_prefs',{like:like,hide:hide,len:val62('pf_len')||'any',fav:arr62(p.fav),rivals:chk62('pf_riv'),'public':chk62('pf_pub'),invites:val62('pf_inv')||'anyone'});return true;};
+// -- challenges 2.0 --
+// -- progression 2.0 --
+/* 2026-12-20 (6.2) P2 2.3 and 12.1, step B: the five-line profile, the scenes and the showcase picker (prog_show),
+   with a preview of the public card. Shown only once me.progress carries scenes (step B). No zeros: an empty line
+   says "Try: ..." with the nearest first level. */
+function prof62(m,s){
+  var p=obj62(m.progress),sc=p&&obj62(p.scenes),dm=p&&obj62(p.dims);if(!sc&&!dm)return '';
+  sc=sc||{};
+  var rules=arr62(obj62(s.progress_rules)&&s.progress_rules.scenes),sname=function(id){var r=rules.filter(function(x){return x&&x.id===id;})[0];return r&&r.name?r.name:id;};
+  var tries=arr62(p['try']).slice(),tr=function(){var t=tries.shift();return t&&t.text?'<span class="note">Try: '+esc(t.text)+'</span>':'';};
+  var j=function(a){return a.filter(Boolean).join(' &middot; ');},x=obj62(m.crew),cm=x&&obj62(x.mine),cv=cm&&obj62(cm.v2),got=Object.keys(sc);
+  var h='<section id="profile"><h2>Profile<small>five sides of your career</small></h2>';
+  if(dm){
+    var id=obj62(dm.identity)||{},ec=obj62(dm.economic)||{},so=obj62(dm.social)||{},lg=obj62(dm.legacy)||{},sk=obj62(dm.skill)||{},pv=cm&&crewPub62(cm.id,false),ks=Object.keys(sk);
+    var who=j([id.title?esc(id.title):'',id.plate?'plate '+esc(id.plate):''].concat(arr62(id.showcase).map(function(k){return sc[k]&&sc[k].name?esc(sc[k].name):'';})).concat([m.sponsor?esc(m.sponsor):'']));
+    var own=j([ec.wallet>0?cash(ec.wallet):'',ec.cars>0?plural(ec.cars,'car')+(arr62(ec.classes).length?' ('+ec.classes.map(function(k){return esc(clsName(s,k));}).join(', ')+')':''):'',
+      ec.passes_30>0?plural(ec.passes_30,'day pass','day passes')+' this month':'']);
+    var withw=j([cm?esc((cm.tag?'['+cm.tag+'] ':'')+(cv&&cv.title?cv.title:cm.name)):'',pv&&obj62(pv.v2)&&pv.v2.tier?esc(TIER62[pv.v2.tier]||''):'',
+      so.events_30>0?plural(so.events_30,'event')+' this month':'',so.meets?esc(so.meets):'']);
+    var can=j(ks.slice(0,3).map(function(k){return esc(sname(k))+' '+esc(sk[k]);}))+(ks.length>3?' &middot; +'+num(ks.length-3)+' more':'');
+    var leave=j([lg.records>0?plural(lg.records,'record')+(lg.records_peak>lg.records?' (peak '+num(lg.records_peak)+')':''):'',lg.golds>0?plural(lg.golds,'gold'):'',
+      lg.map_pct>=1?num(Math.floor(lg.map_pct))+' % of the Eifel':'',lg.chapters>0?plural(lg.chapters,'story chapter'):'',lg.hosted>0?plural(lg.hosted,'event')+' hosted':'',
+      arr62(lg.legend).length?'Local Legend of '+lg.legend.map(esc).join(', '):'']);
+    var row=function(k,v,o){var t=v||tr();return t?'<tr><th>'+k+'</th><td>'+t+(o&&v?' <span class="note">only you see this</span>':'')+'</td></tr>':'';};
+    h+='<table class="prof62"><tbody>'+row('Who you are',who)+row('What you own',own,1)+row('Who you drive with',withw)+row('What you can do',can)+row('What you leave',leave)+'</tbody></table>';
+  }
+  if(obj62(p.next)&&p.next.text)h+='<p class="note"><b>Next:</b> '+esc(p.next.text)+'</p>';
+  if(obj62(p.scenes)){
+    var not=rules.filter(function(r){return r&&r.id&&!sc[r.id];}).map(function(r){return esc(r.name||r.id);});
+    h+='<h3 class="sub">Scenes</h3>'+(got.length?'<div class="grid">'+got.map(function(k){
+      var o=obj62(sc[k])||{},nx=obj62(o.next),set=nx&&arr62(nx.sets)[0];
+      return '<div class="item ok"><small>'+esc(sname(k))+'</small><b>'+esc(o.name||'')+' &middot; level '+num(o.level)+'</b>'+(o.since?'<p class="note m0">since '+esc(o.since)+'</p>':'')+
+        (set?'<p class="note m0">'+esc(nx.name||'')+': '+set.map(function(g){return num(g.have)+'/'+num(g.need)+' '+esc(g.text);}).join(', ')+'</p>':'')+
+        (arr62(o.opens).length?'<p class="note m0">Opens: '+o.opens.map(esc).join(', ')+'</p>':'')+'</div>';}).join('')+'</div>':'')+
+      (not.length?'<p class="note">'+(got.length?'Not started yet: ':'Every scene is open to you: ')+not.join(', ')+'.</p>':'');
+  }
+  var show=obj62(p.show);
+  if(show&&got.length){
+    var on=arr62(show.scenes);
+    h+='<h3 class="sub">Your public card</h3><div class="card"><p class="note m0">Pick up to 3 scenes for the career board. Wealth, realism and rivals are never shown; Clean only if you allow it.</p><div class="form">'+
+      got.map(function(k){return '<label><input type="checkbox" id="sh_'+esc(k)+'"'+(on.indexOf(k)>=0?' checked':'')+'> '+esc(sname(k))+'</label>';}).join('')+
+      (sc.clean?'<label><input type="checkbox" id="sh_clean_public"'+(show.clean_public?' checked':'')+'> Show my Clean level</label>':'')+
+      '<button class="btn" type="button" data-act="prog_show"'+dis62()+'>Save</button></div>'+
+      '<p class="note m0">Your card now: <b>'+esc(m.driver)+'</b>'+(m.title?' &middot; '+esc(m.title):'')+(m.plate?' &middot; '+esc(m.plate):'')+(cm&&cm.tag?' &middot; ['+esc(cm.tag)+']':'')+
+      on.filter(function(k){return sc[k]&&(k!=='clean'||show.clean_public);}).slice(0,3).map(function(k){return ' <span class="tag">'+esc(sc[k].name)+'</span>';}).join('')+
+      (m.records>0?' &middot; '+plural(m.records,'record'):'')+(dm&&arr62((obj62(dm.legacy)||{}).legend).length?' &middot; Local Legend of '+dm.legacy.legend.map(esc).join(', '):'')+'</p></div>';
+  }
+  return h+'</section>';
+}
+H62.prog_show=function(){
+  var sc=obj62((D.me||{}).progress)&&obj62(D.me.progress.scenes)||{},ids=Object.keys(sc).filter(function(id){return chk62('sh_'+id);});
+  if(ids.length>3){say('Pick up to 3 scenes',true);return true;}
+  var cp=document.getElementById('sh_clean_public')?chk62('sh_clean_public'):!!(obj62(D.me.progress.show)||{}).clean_public;
+  send('prog_show',{scenes:ids,clean_public:cp});return true;};
+// -- progression 2.0 --
+// -- police2 --
+/* 2026-12-20 (6.2) INTEGRATION_62 2.10 and 4.6: camera warnings and the plate log in the roleplay box (lane 1, W);
+   fake plates and the impound in the garage (lane 2, F/P/I) while the shop doc says plates are on. Every police2 row is
+   private; the texts are 4.6's. */
+function po62(){var s=D&&D.shop;return s?obj62(s.police2):null;}
+function plOn62(m){var p=po62();return !!(p&&p.plates&&obj62(m.plates));}
+function fee62(id){var p=po62()||{},c=carRow62(D.shop||{},id)||{};return Math.max(p.release_min||500,Math.floor((c.price||0)*(p.release_pct||20)/100));}
+function imp62(m){return arr62(obj62(m.plates)&&m.plates.impounded).filter(function(i){return i&&i.car;});}
+G62.imp=function(m,id){return plOn62(m)?imp62(m).filter(function(i){return i.car===id;})[0]||null:null;};
+G62.top=function(m){
+  if(!obj62(m.plates))return '';
+  var im=imp62(m);if(!im.length)return '';
+  return '<div class="card imp62"><h3 style="font-size:18px">In the impound</h3>'+im.map(function(i){
+    return '<div class="row2"><span><b>'+esc(i.name||carName(i.car))+'</b> <span class="note">since '+when(i.at)+'</span></span><button class="btn" type="button" data-act="impound_release" data-car="'+esc(i.car)+'" data-fee="'+(+i.fee||0)+'" data-name="'+esc(i.name||carName(i.car))+'"'+
+      (busy||(D.me||{}).money<(+i.fee||0)?' disabled':'')+'>Release &middot; '+cash(i.fee)+'</button></div>';}).join('')+'<p class="note m0">An impounded car does not count for sponsor deals. Cars are never lost for good.</p></div>';
+};
+G62.row=function(m,s,x){
+  if(!plOn62(m))return '';
+  var fk=obj62(m.plates.fake),p=po62()||{},pr=p.price||2500;
+  if(fk&&fk.car===x.id)return '<p class="m0"><span class="tag">Fake plate</span> <button class="btn ghost" type="button" data-act="fake_plate" data-car="'+esc(x.id)+'" data-on="0"'+dis62()+'>Remove fake plate</button></p>';
+  return '<p class="m0"><button class="btn ghost" type="button" data-act="fake_plate" data-car="'+esc(x.id)+'" data-on="1"'+(busy||fk||m.money<pr?' disabled':'')+
+    (fk?' title="you already have a fake plate on the '+esc(fk.name||carName(fk.car))+'"':'')+'>Fit fake plate &middot; '+cash(pr)+'</button></p>';
+};
+H62.fake_plate=function(b,m){
+  var id=b.getAttribute('data-car'),on=b.getAttribute('data-on')==='1',pr=(po62()||{}).price||2500,nm=carName(id);
+  if(!on){send('fake_plate',{car:id,on:false},'Remove the fake plate? It is destroyed. No refund.');return true;}
+  send('fake_plate',{car:id,on:true},'Fit a fake plate to the '+nm+'?\n\nPrice '+cash(pr)+'\nWallet now '+cash(m.money)+'\nWallet after '+cash((m.money||0)-pr)+'\n\n'+
+    'In this car, speed cameras cannot read your plate while the app shares your drive: no camera fines. No realism bonus while it is fitted. Police can check your plate when they stop you. '+
+    'If the plate is fake, the car goes to the impound until you pay the release fee ('+cash(fee62(id))+'), and the plate is gone. An impounded car does not count for sponsor deals.');
+  return true;
+};
+H62.impound_release=function(b){var id=b.getAttribute('data-car'),nm=b.getAttribute('data-name')||carName(id);
+  send('impound_release',{car:id},'Release the '+nm+' for '+cash(+b.getAttribute('data-fee')||0)+'?\n\nPay the impound fee and get the '+nm+' back in your garage.');return true;};
+function caught62(m,x){   // the target's row (4.6): the fine and points of the row (else of the rules); the fee stored with the car while it is impounded
+  var name=x.car,p=po62()||{},i=imp62(m).filter(function(r){return r&&r.name===name;})[0],
+      fine=typeof x.fine==='number'?x.fine:p.fine,pts=typeof x.points==='number'?x.points:p.points;
+  return 'Plate check: fake plate on the '+name+'. Car impounded'+(fine?', fine '+cash(fine)+(pts?', '+plural(pts,'licence point'):''):'')+'.'+
+    (i&&i.fee?' Get it back in F7 > Garage for '+cash(i.fee)+'.':'')+' An impounded car does not count for sponsor deals.';
+}
+function rp62(m){
+  var r=obj62(m.roleplay||m.rp);if(!r)return '';
+  var f=obj62(r.fines),b=[],h='',pl=arr62(obj62(r.police)&&r.police.plates);
+  if(f&&f.warned>0)b.push(plural(f.warned,'camera warning')+' (no fine)');
+  if(f&&f.plated>0)b.push(plural(f.plated,'camera flash','camera flashes')+' your fake plate hid');
+  if(b.length)h+='<p class="note">'+b.join(' &middot; ')+'. <a class="guide" href="/evo/guide#police">Warnings and plates &rarr;</a></p>';
+  if(pl.length)h+='<h3 class="sub">Plate checks</h3><ul class="pl62">'+pl.slice(0,10).map(function(x){   // 4.6 texts; "Your share" only when the row carries it (else it is only the pay row)
+    var t=x.role==='removed'?'fake plate removed: '+x.car:x.role==='officer'?(x.caught?'Plate check: '+x.driver+'\u2019s plate was fake. Car impounded.'+
+      (typeof x.share==='number'&&x.share>0?' Your share: '+cash(x.share)+'.':''):'Plate check: '+x.driver+'\u2019s plate is real.'):
+      (x.caught?caught62(m,x):'The police checked your plate: all fine.');
+    return '<li><span class="note">'+when(x.at)+'</span> '+esc(t)+'</li>';}).join('')+'</ul>';
+  return h;
+}
+// -- police2 --
+
+function draw(){
+  if(!D)return;
+  if(D._status===401||D.signed_in===false){signedOut();return;}
+  nav.innerHTML='<a class="nb" href="/leaderboards#evo">Career board</a><a href="/evo/guide">Guide</a><a href="/evo/logout">Sign out</a>';
+  if(D._status!==200){
+    app.innerHTML='<section class="hero"><p class="kick">EVO Career</p><h1>One moment</h1><p class="lede">'+
+      (D.error==='not ready'?'You are signed in. Your career data is still being prepared; this page retries in a minute.':'The career is temporarily unavailable; this page retries in a minute.')+'</p></section>';
+    return;
+  }
+  if(!D.known){
+    app.innerHTML='<section class="hero"><p class="kick">EVO Career</p><h1>No career yet</h1>'+
+      '<p class="lede">There is no career on this Steam account yet. Join <b>ChilledDvs - Nords Free Roam (Eifel)</b> in AC EVO, finish any free-roam route '+
+      '(Time Attack, sprint or race) and come back here a minute later.</p><p class="note"><a class="guide" href="/evo/guide">How the EVO Career works &rarr;</a></p>'+actionsHtml()+'</section>';
+    return;
+  }
+  var m=D.me,s=D.shop||{},h='';
+  var pct=100,offers=offersFor(m);
+  if(m.next_xp){pct=Math.max(2,Math.min(100,Math.round(100*(m.xp-(m.rank_xp||0))/Math.max(1,m.next_xp-(m.rank_xp||0)))));}
+  h+='<section class="hero">'+offerBanner(offers)+'<p class="kick">EVO Career &middot; P'+esc(m.pos||'-')+' on the career board</p><h1>'+esc(m.driver)+'</h1><div class="badges"><span class="rank">'+esc(m.rank)+'</span>'+
+     (m.title?'<span class="title">'+esc(m.title)+'</span>':'')+(m.plate?'<span class="plate" aria-label="Number plate"><i>EVO</i><span>'+esc(m.plate)+'</span></span>':'')+
+     (m.sponsor?'<span class="spb" title="Your sponsor">'+spMark(m.sponsor)+esc(m.sponsor)+'</span>':'')+'</div>'+
+     '<div class="lcds"><div class="lcd"><b>'+cash(m.money)+'</b><span>Wallet</span></div><div class="lcd"><b>'+num(m.xp)+'</b><span>XP</span></div>'+
+     '<div class="lcd"><b>'+num(m.routes)+'/'+num(s.routes_total||17)+'</b><span>Routes done</span></div><div class="lcd"><b>'+num(m.wins)+'/'+num(m.races)+'</b><span>Race wins</span></div>'+
+     '<div class="lcd"><b>'+num(m.drag_wins)+'</b><span>Drag wins</span></div></div>'+
+     '<div class="bar" role="img" aria-label="Rank progress '+pct+' percent"><i style="width:'+pct+'%"></i></div>'+
+     '<p class="barlbl">'+(m.next_rank?num(m.next_xp-m.xp)+' XP to '+esc(m.next_rank):'Top rank reached')+' &middot; '+num(m.finishes)+' finishes &middot; '+num(m.pbs)+' personal bests &middot; '+num(m.records)+' route records'+
+     ((s.achievements||[]).length&&typeof m.badges==='number'?' &middot; '+plural(m.badges,'badge'):'')+heroBits(m)+'</p>';
+  // 2026-12-16 part 4: every section in page order; the jump links list the ones this driver has
+  var parts=[['contracts','Contracts',contractsHtml(m)],['weekly','Weekly',weeklyHtml(m)],['story','Story',storyHtml(m,s)],['medals','Medals',medalsHtml(m)],
+    ['club','Club races',clubHtml(m,s)],['sponsor','Sponsor',sponsorHtml(m,s)],['crew','Crew',crewHtml(m,s)],['achievements','Badges',achHtml(m,s)],['garage','Garage',garageHtml(m,s)],
+    ['titles','Titles',titlesHtml(m,s)],['plate','',plateHtml(m,s)],['bets','Bets',betsHtml(m,s)],['backs','Back a driver',backsHtml(m,s)],['pay','Pay',historyHtml(m)],['routes','',routesHtml(m)],['dragapp','',tokenHtml()],
+    ['roleplay','Roleplay',rpHtml(m)]];   // 2026-12-19 EVO Roleplay: only when the export has a roleplay block (switched on)
+  // -- 6.2 shared --
+  h+=banner62(s);keep62();   // 2026-12-20 (6.2): each 6.2 block below adds or swaps a section only while its key is there
+  ['data-tab62','data-ch','data-to','data-field'].forEach(function(a){if(FOCUS_ATTRS.indexOf(a)<0)FOCUS_ATTRS.push(a);});
+  // -- 6.2 shared --
+  // -- cars --
+  put62(parts,'garage',function(){return garage62(m,s);});
+  if(rentOn62())put62(parts,'sponsor',function(x){return x.replace('The server log does not show which car you drive, so a car term checks your garage.','A car term checks your garage: a car you own counts, a rented one does not.')
+    .split('<span class="badt">not in your garage</span>').join('<span class="badt">no such car in the garage'+esc(tx62('sponsor_rental',' (a rental does not count)'))+'</span>');});
+  // -- cars --
+  // -- progression 2.0 --
+  ins62(parts,'garage',['realism','Realism',real62(m)]);
+  // -- progression 2.0 --
+  // -- crews 2.0 --
+  put62(parts,'crew',function(x){var c=obj62(m.crew)&&obj62(m.crew.mine),nx=c&&obj62(c.v2)?succ62(m):'';   // the 6.1 box's lead line follows rank
+    if(nx)x=x.split('Leave and the lead goes to the member who joined first.').join('Leave and '+esc(nx)+' becomes Founder.');return sec62(x,crew62(m,s));});
+  // -- crews 2.0 --
+  // -- challenges 2.0 --
+  ins62(parts,'weekly',['challenges','Challenges',chs62(m,s)]);
+  // -- challenges 2.0 --
+  // -- progression 2.0 --
+  ins62(parts,'contracts',['profile','Profile',prof62(m,s)]);
+  // -- progression 2.0 --
+  // -- police2 --
+  put62(parts,'roleplay',function(x){return sec62(x,rp62(m));});
+  // -- police2 --
+  h+='<nav class="jump" aria-label="On this page">'+parts.filter(function(x){return x[1]&&x[2];}).map(function(x){return '<a href="#'+x[0]+'">'+x[1]+'</a>';}).join('')+'</nav>'+
+     actionsHtml()+'</section>';
+  h+=parts.map(function(x){return x[2];}).join('')+'<datalist id="drv"></datalist>';   // 5.2: bet + back forms share it
+  // a redraw (every minute, after an action) keeps what the driver opened or typed, and (2026-12-17, EVO-07) where the
+  // keyboard focus was: the same button / link / field gets it back instead of the page dropping it to the top
+  var keep={},fk=focusKey(document.activeElement);
+  app.querySelectorAll('details[id]').forEach(function(x){keep[x.id]=x.open;});
+  app.querySelectorAll('input[id],select[id]').forEach(function(x){if(x.id!=='dragtok')keep[x.id+':v']=x.value;});
+  app.innerHTML=h;
+  Object.keys(keep).forEach(function(k){
+    if(k.slice(-2)===':v'){var f=document.getElementById(k.slice(0,-2));if(f&&keep[k]!==''&&f.value!==keep[k])f.value=keep[k];}
+    else{var d=document.getElementById(k);if(d&&d.tagName==='DETAILS')d.open=keep[k];}
+  });
+  crewSync();   // 2026-12-17: the crew rules editor follows the values kept above
+  // -- 6.2 shared --
+  back62();A62.forEach(function(f){try{f();}catch(e){}});
+  // -- 6.2 shared --
+  var back=focusFind(fk);
+  if(back&&back!==document.activeElement){try{back.focus({preventScroll:true});}catch(e){back.focus();}}
+  offerNews(offers);
+  var dl=document.getElementById('drv');
+  if(dl){dl.innerHTML=(D.drivers||[]).filter(function(n){return n!==m.driver;}).map(function(n){return '<option value="'+esc(n)+'">';}).join('');}
+}
+
+/* 2026-12-17 (R22, EVO-07): what the focused element is, so the same one gets the focus back after a redraw */
+var FOCUS_ATTRS=['data-bet','data-car','data-title','data-sponsor','data-level','data-entry'];
+function focusKey(el){
+  if(!el||el===app||!app.contains(el)||!el.getAttribute)return null;
+  if(el.id)return '#'+el.id;
+  if(el.tagName==='SUMMARY'&&el.parentNode&&el.parentNode.id)return 's:'+el.parentNode.id;
+  var a=el.getAttribute('data-act');
+  if(a){return 'b:'+a+FOCUS_ATTRS.map(function(n){var v=el.getAttribute(n);return v?'|'+n+'='+v:'';}).join('');}
+  if(el.tagName==='A'&&el.getAttribute('href'))return 'a:'+el.getAttribute('href');
+  return null;
+}
+function focusFind(k){
+  if(!k)return null;
+  if(k.charAt(0)==='#')return document.getElementById(k.slice(1));
+  if(k.slice(0,2)==='s:'){var d=document.getElementById(k.slice(2));return d&&d.querySelector?d.querySelector('summary'):null;}
+  var all=app.querySelectorAll(k.slice(0,2)==='a:'?'a[href]':'[data-act]');
+  for(var i=0;i<all.length;i++){if(focusKey(all[i])===k)return all[i];}
+  return null;
+}
+
+/* 2026-12-17 (R22, EVO-09): a bet offer made TO this driver runs out after 30 minutes, so it goes on top of the page,
+   in the tab title, and (when it came in while the page was open) in the status line screen readers read out */
+function offersFor(m){
+  return (m&&m.bets||[]).filter(function(x){return x&&x.role==='to'&&betState(x)==='offered';});
+}
+function offerBanner(rows){
+  if(!rows.length)return '';
+  var x=rows[0],e=epochOf(x.expires);
+  return '<a class="offer" href="#bets"><b>Bet offer from '+esc(x.other)+': '+cash(x.stake)+'</b>'+(rows.length>1?' and '+plural(rows.length-1,'more offer')+' ':'')+
+    ' &middot; answer by '+hm(x.expires)+(e!==null?' ('+left(e-nowS())+' left)':'')+' &rarr;'+
+    '<span>Accept first, then open a <b>new</b> race lobby together: a race whose lobby was already open does not count.</span></a>';
+}
+function offerNews(rows){
+  document.title=(rows.length?'('+rows.length+') ':'')+TITLE;
+  var ids={},fresh=[];
+  rows.forEach(function(x){ids[x.id]=1;if(seenOffers&&!seenOffers[x.id])fresh.push(x);});
+  if(fresh.length)say('New bet offer from '+fresh[0].other+': '+cash(fresh[0].stake)+'. Answer it under Race bets by '+String(fresh[0].expires||'').slice(11,16)+'.');
+  seenOffers=ids;
+}
+
+/* 2026-12-16: today's daily contracts with this driver's progress and pay (evo_private.json "contracts") */
+function contractsHtml(m){
+  var k=m.contracts;
+  if(!k||typeof k!=='object'||!(k.items||[]).length)return '';
+  var rest=k.ends_epoch?k.ends_epoch-nowS():null,old=rest!==null&&rest<=0;
+  var h='<section id="contracts"><h2>'+(old?'Contracts':'Today&rsquo;s contracts')+'<small>'+
+    (old?'these were '+esc(k.date)+'&rsquo;s: new ones are on their way':'the same for every driver &middot; '+(rest===null?'new at midnight':'new in '+left(rest)))+'</small></h2>'+
+    '<p class="note">'+num(k.done_today)+' of '+num(k.items.length)+' done today &middot; '+cash(k.earned_today)+' earned with them today &middot; '+plural(k.total,'contract')+' done in all. '+
+    'Drive them on the Eifel server: the pay lands in your wallet a minute after the server log shows it.</p><div class="grid">';
+  h+=k.items.map(function(x){
+    var info='',bar='',done=!!x.done;
+    if(x.type==='beat_time'){
+      info='Target '+esc(clock(x.target_ms))+' &middot; your best today '+(x.best_today_ms?esc(laptime(x.best_today_ms)):'&ndash;')+(x.my_best_ms?' &middot; all time '+esc(laptime(x.my_best_ms)):'');
+    }else if(x.type==='finish_route'){
+      info=x.my_best_ms?'Your best there: '+esc(laptime(x.my_best_ms)):'You have not finished this route yet.';
+    }else if(x.type==='routes_count'){
+      var g=Math.max(1,x.goal||x.count||1),p=Math.max(0,Math.min(g,x.progress||0));
+      info=num(p)+' of '+num(g)+' different routes today';
+      bar='<div class="bar sm'+(done?' ok':'')+'" role="img" aria-label="'+num(p)+' of '+num(g)+' routes"><i style="width:'+Math.max(2,Math.round(100*p/g))+'%"></i></div>';
+    }else if(x.type==='race_win'){
+      info='Races with other players today: '+num(x.races_today);
+    }else if(x.type==='drag_win'){
+      info='Any duel you win in the drift &amp; drag app counts.';
+    }
+    return '<div class="item'+(done?' ok':'')+'"><div class="hd"><span class="ktag">'+esc(x.tag||x.type)+'</span>'+
+      (done?'<span class="tag">Done '+hm(x.at)+'</span>':'<span class="note m0">open</span>')+'</div>'+
+      '<b>'+esc(x.title)+'</b>'+(info?'<p class="note m0">'+info+'</p>':'')+bar+
+      '<div class="row2"><span class="price">+'+cash(x.money)+(x.xp?' &middot; +'+num(x.xp)+' XP':'')+'</span>'+
+      '<span class="note m0">'+(x.done_by?'done by '+plural(x.done_by,'driver'):'nobody yet')+'</span></div></div>';
+  }).join('');
+  return h+'</div></section>';
+}
+
+/* 2026-12-16: achievements: earned badges, the next ones with progress, and the whole list (shop.achievements is
+   the catalogue in display order; a hidden one has no name there until this driver earned it).
+   6.1 (2026-12-20): the whole list is long now (110 badges): one collapsible line per group with how many you have,
+   compact cards inside. */
+function achHtml(m,s){
+  var cat=s.achievements||[],mine={},rows=[];
+  if(!cat.length)return '';
+  (m.achievements||[]).forEach(function(r){if(r&&r.id)mine[r.id]=r;});
+  cat.forEach(function(a){var r=mine[a.id]||{};
+    rows.push({group:a.group,money:a.money,xp:a.xp,hidden:!!a.hidden,target:a.target,unit:a.unit,
+               name:r.name||a.name,desc:r.desc||a.desc,earned:r.earned||null,progress:r.progress});});
+  var got=rows.filter(function(a){return a.earned;}).sort(function(a,b){return a.earned<b.earned?1:(a.earned>b.earned?-1:0);});
+  var next=rows.map(function(a,i){return {a:a,i:i,r:a.target>0?Math.min(1,(a.progress||0)/a.target):0};})
+    .filter(function(x){return !x.a.earned&&!x.a.hidden&&x.a.target>0;})
+    .sort(function(x,y){return y.r-x.r||x.i-y.i;}).slice(0,3).map(function(x){return x.a;});
+  var bonus=got.reduce(function(t,a){return t+(a.money||0);},0);
+  function card(a){
+    var pay='<span class="price">+'+cash(a.money)+(a.xp?' &middot; +'+num(a.xp)+' XP':'')+'</span>';
+    if(a.hidden&&!a.earned){
+      return '<div class="item lock"><small>'+esc(a.group)+' &middot; hidden</small><b>Hidden achievement</b><p class="note m0">It shows itself when you earn it.</p><div class="row2">'+pay+'</div></div>';
+    }
+    var t=a.target||0,p=Math.max(0,Math.min(t,a.progress||0)),pct=t?Math.max(2,Math.round(100*p/t)):0;
+    return '<div class="item'+(a.earned?' ok':'')+'"><small>'+esc(a.group)+'</small><b>'+esc(a.name)+'</b>'+(a.desc?'<p class="note m0">'+esc(a.desc)+'</p>':'')+
+      (a.earned||!t?'':'<div class="bar sm" role="img" aria-label="'+num(p)+' of '+num(t)+' '+esc(a.unit)+'"><i style="width:'+pct+'%"></i></div>'+
+        '<p class="note m0">'+num(p)+' / '+num(t)+' '+esc(a.unit)+'</p>')+
+      '<div class="row2">'+pay+(a.earned?'<span class="tag">Earned '+esc(String(a.earned).slice(5,10))+'</span>':'')+'</div></div>';
+  }
+  var h='<section id="achievements"><h2>Achievements<small>'+num(got.length)+' of '+num(rows.length)+' earned'+(bonus?' &middot; '+cash(bonus)+' in bonuses':'')+'</small></h2>'+
+    '<p class="note">One-time bonuses: each comes with a badge and pays into your wallet the moment you earn it. Your badge count shows next to your name on the career board.</p>';
+  h+=got.length?'<div class="bdgs">'+got.map(function(a){
+      return '<span class="bdg" title="'+esc(a.desc)+'">'+esc(a.name)+'<small>'+esc(String(a.earned).slice(0,10))+'</small></span>';
+    }).join('')+'</div>':'<p class="empty">No badges yet.</p>';
+  if(next.length)h+='<h3 class="sub">Next up</h3><div class="grid">'+next.map(card).join('')+'</div>';
+  var groups=[],by={};
+  rows.forEach(function(a){var g=String(a.group||'Other');if(!by[g]){by[g]=[];groups.push(g);}by[g].push(a);});
+  /* 2026-12-20 (6.1, round-2 review): an id per group: the minute's redraw keeps details[id], so an open group stays open */
+  var all=groups.map(function(g){var l=by[g],n=l.filter(function(a){return a.earned;}).length;
+    return '<details class="achg" id="achg-'+g.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'"><summary>'+esc(g)+'<small>'+num(n)+' of '+num(l.length)+'</small></summary><div class="grid cmp">'+l.map(card).join('')+'</div></details>';
+  }).join('');
+  return h+'<details class="more" id="achall"><summary>All '+num(rows.length)+' achievements</summary>'+all+'</details></section>';
+}
+
+/* 2026-12-16 (web-security-1): the drag token the drift & drag app sends with every drag duel; own page only.
+   /api/evo-me sends it only once the site's drag-token switch is on (server.py _EVO_DRAG_VERIFIED_PAY): no token, no box */
+/* 2026-12-17 (R22, EVO-06 / WB-06): say plainly what the token can do; hidden (dots) until "Show", so a stream or a
+   screenshot of the open box does not leak it; "Make a new token" only when /api/evo-me says where (R23 on the site) */
+function maskTok(t){t=String(t||'');return t.length>8?t.slice(0,4)+'…'+t.slice(-4):'';}
+function resetUrl(){var u=D&&D.drag_token_reset;return typeof u==='string'&&/^\/api\/[a-z0-9\/-]+$/.test(u)?u:'';}
+function tokenHtml(){
+  if(!D.drag_token)return '';
+  var reset=resetUrl();
+  return '<section id="dragapp"><h2>Drift &amp; drag app<small>token '+esc(D.drag_token_masked||maskTok(D.drag_token))+'</small></h2>'+
+    '<p class="note">A drag duel pays into your career only when both drivers&rsquo; apps send their own drag token. The app (6.0 and later) signs in by itself: in the game press <b>F7 &rarr; Settings &rarr; Sign in with Steam</b> and type the check code it shows on the page that opens. Older apps: paste this token into config.json as <b>&quot;drag_token&quot;</b>.</p>'+
+    '<p class="note"><b class="warnt">Keep it secret, like a password.</b> With it, anyone can race drag duels under your name, and with the app&rsquo;s in-game career menu (app 5.0 and later) '+
+    'they can also spend your career money: buy and sell cars, bet and enter races. Do not show it on stream or in a screenshot, and never share your config.json. '+
+    (reset?'If it ever got out, make a new one here (up to 3 a day): the old one stops working at once, in every app that has it.':'There is no button to make a new one yet: if it ever got out, tell us on Discord.')+'</p>'+
+    '<details class="more" id="tokbox"><summary>Show my drag token</summary><div class="form">'+
+    '<input class="tok" id="dragtok" type="'+(tokShown?'text':'password')+'" readonly value="'+esc(D.drag_token)+'" aria-label="Your drag token" spellcheck="false" autocomplete="off">'+
+    '<button class="btn ghost" type="button" data-act="show_token" aria-pressed="'+(tokShown?'true':'false')+'">'+(tokShown?'Hide':'Show')+'</button>'+
+    '<button class="btn ghost" type="button" data-act="copy_token">Copy</button></div>'+
+    (reset?'<div class="form"><button class="btn red" type="button" data-act="token_reset"'+(busy?' disabled':'')+'>Make a new token</button>'+
+      '<span class="note m0">Then sign in again in your app: F7 &rarr; Settings &rarr; Sign in with Steam (older apps: the new token in config.json and a restart).</span></div>':'')+
+    '</details></section>';
+}
+function copyToken(){
+  var f=document.getElementById('dragtok');
+  if(!f)return;
+  var ok=function(){say('Drag token copied: older apps take it in config.json as "drag_token" (6.0 and later sign in with Steam).');},
+      no=function(){f.type='text';f.focus();f.select();say('Copy did not work here: the token is selected, press Ctrl+C.',true);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(f.value).then(ok,no);}
+  else{no();}
+}
+function resetToken(){
+  var u=resetUrl();
+  if(!u||busy)return;
+  if(!window.confirm('Make a new drag token? Your old one stops working at once, in every app that has it: drag duels and the in-game '+
+    'menu work again after you sign in again in your app (F7 > Settings > Sign in with Steam; older apps: the new token in config.json and a restart).'))return;
+  busy=true;draw();
+  fetch(u,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-SDC-Action':'1'},body:'{}'})
+  .then(function(r){return r.json().catch(function(){return {ok:false};});})
+  .then(function(j){
+    busy=false;
+    if(j&&j.ok&&typeof j.drag_token==='string'){
+      D.drag_token=j.drag_token;D.drag_token_masked=typeof j.drag_token_masked==='string'?j.drag_token_masked:'';tokShown=false;draw();
+      var d=document.getElementById('tokbox');if(d)d.open=true;
+      say('New drag token made: the old one no longer works. Sign in again in your app (F7 > Settings > Sign in with Steam); older apps: put it in config.json as "drag_token" and restart.');
+    }else{draw();say((j&&j.error)||'That did not work, try again later',true);}
+  }).catch(function(){busy=false;draw();say('No connection, try again',true);});
+}
+
+/* ---- 2026-12-16 part 4: weekly challenges, story chapters, medal times, club races, sponsor deals. Each section shows only
+   when the own-page export has its key (every feature has its own switch in career_config.json, all off until approved). ---- */
+function heroBits(m){
+  var b='',k=m.chapters,c=m.medals&&typeof m.medals==='object'?m.medals.counts:null;
+  if(k&&typeof k==='object'&&k.total)b+=' &middot; '+(k.current?'story chapter '+num(k.current)+' of '+num(k.total):'story done');
+  if(c&&(c.gold||c.silver||c.bronze))b+=' &middot; '+num(c.gold)+' gold, '+num(c.silver)+' silver, '+num(c.bronze)+' bronze';
+  return b;
+}
+function classList(s,ids){var n=(ids||[]).map(function(id){return clsName(s,id);});return n.length>1?n.slice(0,-1).join(', ')+' or '+n[n.length-1]:(n[0]||'');}
+function barHtml(p,g,ok,label){
+  return '<div class="bar sm'+(ok?' ok':'')+'" role="img" aria-label="'+label+'"><i style="width:'+Math.max(2,Math.round(100*Math.min(p,g)/Math.max(1,g)))+'%"></i></div>';
+}
+
+/* this week's challenges (players[..].weekly): the same for every driver, Monday 00:00 to Sunday midnight */
+function weekLeft(s){return s>=172800?Math.floor(s/86400)+' days':left(s);}
+function wkName(l){var x=/W(\d{1,2})$/.exec(String(l||''));return x?'week '+(+x[1]):esc(l);}
+var WK_INFO={routes_week:'Each different free-roam route counts once, however often you drive it.',
+  days_week:'A day counts with any finished route or any race on the Eifel server.',
+  improve_week:'Only times faster than your best from before Monday count; a route new to you does not.',
+  contracts_week:'Every daily contract you complete this week counts.',
+  race_wins_week:'A win counts once per rival: beat different drivers.',
+  drag_wins_week:'A win counts once per rival: beat different drivers in the drift &amp; drag app.',
+  medal_week:'Every new medal counts: a straight gold on a new route counts as three.'};
+function weeklyHtml(m){
+  var k=m.weekly;
+  if(!k||typeof k!=='object'||!(k.items||[]).length)return '';
+  var rest=k.ends_epoch?k.ends_epoch-nowS():null,old=rest!==null&&rest<=0;
+  var h='<section id="weekly"><h2>'+(old?'Weekly challenges':'This week&rsquo;s challenges')+'<small>'+
+    (old?wkName(k.label)+' is over: new ones are on their way':'the same for every driver &middot; '+wkName(k.label)+' &middot; '+(rest===null?'new on Monday':'new in '+weekLeft(rest)))+'</small></h2>'+
+    '<p class="note">'+num(k.done_week)+' of '+num(k.items.length)+' done this week &middot; '+cash(k.earned_week)+' earned with them &middot; '+plural(k.total||0,'weekly challenge')+' done in all. '+
+    'Bigger goals than the daily contracts: everything you drive from Monday 00:00 to Sunday midnight counts, and the pay lands as soon as you reach one.</p><div class="grid">';
+  h+=k.items.map(function(x){
+    var g=Math.max(1,x.goal||x.count||1),p=Math.max(0,Math.min(g,x.progress||0)),done=!!x.done,info=WK_INFO[x.type]||'';
+    if(x.type==='route_week'){
+      info='Target '+esc(clock(x.target_ms))+' &middot; your best this week '+(x.best_week_ms?esc(laptime(x.best_week_ms)):'&ndash;')+(x.my_best_ms?' &middot; all time '+esc(laptime(x.my_best_ms)):'');
+    }
+    return '<div class="item'+(done?' ok':'')+'"><div class="hd"><span class="ktag">'+esc(x.tag||x.type)+'</span>'+
+      (done?'<span class="tag">Done '+when(x.at)+'</span>':'<span class="note m0">'+num(p)+' / '+num(g)+'</span>')+'</div>'+
+      '<b>'+esc(x.title)+'</b>'+(info?'<p class="note m0">'+info+'</p>':'')+(g>1?barHtml(p,g,done,num(p)+' of '+num(g)):'')+
+      '<div class="row2"><span class="price">+'+cash(x.money)+(x.xp?' &middot; +'+num(x.xp)+' XP':'')+'</span>'+
+      '<span class="note m0">'+(x.done_by?'done by '+plural(x.done_by,'driver'):'nobody yet')+'</span></div></div>';
+  }).join('');
+  return h+'</div></section>';
+}
+
+/* the story (players[..].chapters): the chapter you are on with its goals, the finished ones as chips, every chapter in a
+   fold-out. A goal is a career total, so one you already met in a later chapter counts the moment you get there. */
+function goalsHtml(goals,state){
+  return '<ul class="goals">'+(goals||[]).map(function(g){
+    var t=Math.max(1,g.target||1),p=Math.max(0,Math.min(t,g.progress||0)),ok=!!g.done;
+    return '<li'+(ok?' class="ok"':'')+'><span class="ck" aria-hidden="true">'+(ok?'&#10003;':'')+'</span><span>'+esc(g.text)+'</span>'+
+      '<span class="gp">'+(ok?(state==='locked'?'already done':'done'):num(p)+' / '+num(t))+'</span>'+
+      (ok||t<2||state!=='current'?'':barHtml(p,t,false,num(p)+' of '+num(t)))+'</li>';
+  }).join('')+'</ul>';
+}
+function storyHtml(m,s){
+  var k=m.chapters;
+  if(!k||typeof k!=='object'||!(k.items||[]).length)return '';
+  var items=k.items.filter(function(x){return x&&typeof x==='object';}),v=k.voucher&&typeof k.voucher==='object'?k.voucher:null,
+      cur=items.filter(function(x){return x.state==='current';})[0],done=items.filter(function(x){return x.state==='done';});
+  function pay(x){return '<span class="price">+'+cash(x.money)+(x.xp?' &middot; +'+num(x.xp)+' XP':'')+'</span>';}
+  function perk(x){
+    var t=[];
+    if(x.title)t.push('the title <b>'+esc(x.title)+'</b>');
+    if(v&&v.chapter===x.id)t.push('a club voucher: '+num(v.pct)+'% off one '+esc(classList(s,v.classes))+' car');
+    return t.length?'<p class="note m0">Also unlocks '+t.join(' and ')+'.</p>':'';
+  }
+  var h='<section id="story"><h2>Story<small>'+(cur?'chapter '+num(cur.n)+' of '+num(k.total):'all '+num(k.total)+' chapters done')+'</small></h2>'+
+    '<p class="note">The chapters go in order and each one pays once. Every goal is a career total, so anything you already did counts the moment you reach that chapter.</p>';
+  if(cur){
+    var gd=(cur.goals||[]).filter(function(g){return g&&g.done;}).length;
+    h+='<div class="item story"><div class="hd"><span class="ktag">Chapter '+num(cur.n)+' of '+num(k.total)+'</span><span class="note m0">'+num(gd)+' of '+num((cur.goals||[]).length)+' goals done</span></div>'+
+      '<h3>'+esc(cur.name)+'</h3>'+(cur.text?'<p class="txt">'+esc(cur.text)+'</p>':'')+goalsHtml(cur.goals,'current')+
+      '<div class="row2">'+pay(cur)+'<span class="note m0">paid the moment the last goal is done</span></div>'+perk(cur)+'</div>';
+  }else{
+    h+='<p class="empty">You finished the whole story. New chapters show up here when they are added.</p>';
+  }
+  if(done.length)h+='<div class="bdgs">'+done.map(function(x){return '<span class="bdg">'+num(x.n)+' &middot; '+esc(x.name)+'<small>'+esc(String(x.at||'').slice(0,10))+'</small></span>';}).join('')+'</div>';
+  h+='<details class="more" id="storyall"><summary>All '+num(items.length)+' chapters</summary><div class="grid">'+items.map(function(x){
+    var tag=x.state==='done'?'<span class="tag">Done '+esc(String(x.at||'').slice(5,10))+'</span>':(x.state==='current'?'<span class="ktag">Now</span>':'<span class="note m0">locked</span>');
+    return '<div class="item'+(x.state==='done'?' ok':(x.state==='locked'?' lock':''))+'"><div class="hd"><small>Chapter '+num(x.n)+'</small>'+tag+'</div><b>'+esc(x.name)+'</b>'+
+      goalsHtml(x.goals,x.state)+'<div class="row2">'+pay(x)+'</div>'+perk(x)+'</div>';
+  }).join('')+'</div></details>';
+  return h+'</section>';
+}
+
+/* medal times per route (players[..].medals): today's bronze / silver / gold, my medal and what the next one needs */
+var MD={bronze:'b',silver:'s',gold:'g'};
+function medalTag(t){return t&&MD[t]?'<span class="md '+MD[t]+'">'+esc(t)+'</span>':'<span class="md n">none yet</span>';}
+function mt(ms){ms=Math.round(ms||0);return ms%1000?laptime(ms):clock(ms);}
+// 2026-12-19 EVO Roleplay: a short summary + the links to the live map and the phone page. Every field is optional:
+// no roleplay block in the export (roleplay switched off) = no section, no jump link.
+function rpHtml(m){
+  var r=m.roleplay||m.rp;
+  if(!r||typeof r!=='object')return '';
+  function g(o,k){return k.split('.').reduce(function(a,x){return a&&typeof a==='object'?a[x]:undefined;},o);}
+  var bits=[],mp=g(r,'map.pct'),pts=g(r,'licence.points'),jt=g(r,'jobs.total'),ws=g(r,'wanted_stars');
+  if(typeof mp==='number')bits.push(esc(mp<10?mp.toFixed(1):Math.round(mp))+'% of the map driven'+(g(r,'map.title')?' ('+esc(g(r,'map.title'))+')':''));
+  if(g(r,'licence.suspended'))bits.push('licence suspended');else if(typeof pts==='number')bits.push(num(pts)+' licence points');
+  if(typeof jt==='number')bits.push(plural(jt,'job')+' done');
+  if(typeof ws==='number'&&ws>0)bits.push(num(ws)+' wanted star'+(ws===1?'':'s'));
+  if(typeof r.debt==='number'&&r.debt>0)bits.push(cash(r.debt)+' debt');
+  return '<section id="roleplay"><h2>Roleplay<small>'+(bits.join(' &middot; ')||'jobs, fuel, cameras, licence, police')+'</small></h2>'+
+    '<p class="note">Jobs, fuel, speed cameras, your licence and police duty run through the ChilledDVS drift &amp; drag app. Follow it on your phone or see who is on the road. '+
+    '<a class="guide" href="/evo/guide#roleplay">How roleplay works &rarr;</a></p>'+
+    '<p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" style="text-decoration:none" href="/evo/phone">My phone</a><a class="btn ghost" style="text-decoration:none" href="/evo/map">Live map</a></p></section>';
+}
+function medalsHtml(m){
+  var k=m.medals;
+  if(!k||typeof k!=='object'||!Array.isArray(k.routes))return '';
+  var c=k.counts||{},pay=k.pay||{},rows=k.routes.filter(function(r){return r&&typeof r==='object';});
+  function pp(t){return cash((pay[t]||{}).money);}
+  var h='<section id="medals"><h2>Medal times<small>'+num(c.gold)+' gold &middot; '+num(c.silver)+' silver &middot; '+num(c.bronze)+' bronze &middot; '+cash(k.earned)+' earned</small></h2>'+
+    '<p class="note">Beat a route&rsquo;s medal time on the Eifel server and the medal is yours for good. Each medal pays once per route: bronze '+pp('bronze')+', silver '+pp('silver')+', gold '+pp('gold')+
+    ', and a straight gold pays all three. The times are fixed for the whole day. A route without set times gets automatic times from its record once enough different drivers have finished it.</p>';
+  if(!rows.length)return h+'<p class="empty">No medal routes for you yet: finish a Time Attack, sprint or race route first.</p></section>';
+  return h+'<table><thead><tr><th>Route</th><th class="n hide-s">Your best</th><th>Medal</th><th>Next</th></tr></thead><tbody>'+rows.map(function(r){
+    var nx,times=r.gold_ms?'<br><span class="mt">bronze '+esc(mt(r.bronze_ms))+' &middot; silver '+esc(mt(r.silver_ms))+' &middot; gold '+esc(mt(r.gold_ms))+(r.src==='auto'?' &middot; automatic':'')+'</span>':'';
+    if(!r.gold_ms)nx=r.needs>0?'medal times once '+plural(r.needs,'more driver')+' finish'+(r.needs===1?'es':'')+' it':(r.needs===0?'automatic times from tomorrow':'no medal times yet');
+    else if(!r.next)nx='all three: done';
+    else if(r.my_best_ms==null)nx=esc(r.next)+' in '+esc(mt(r.next_ms))+' &middot; not driven yet';
+    else if(r.gap_ms>0)nx=esc(r.next)+' '+esc(mt(r.next_ms))+' &middot; '+(r.gap_ms/1000).toFixed(3)+' s to go';
+    else nx=esc(r.next)+' '+esc(mt(r.next_ms))+' &middot; your best came before these times: one more run like it earns it';
+    return '<tr><td>'+esc(r.route)+times+'</td><td class="n hide-s">'+(r.my_best_ms?esc(laptime(r.my_best_ms)):'&ndash;')+'</td><td>'+medalTag(r.tier)+'</td><td class="nx">'+nx+'</td></tr>';
+  }).join('')+'</tbody></table></section>';
+}
+
+/* club races: the public club block (shop.club: levels, who waits, last results; hidden drivers left out by the site) and
+   my own entries (players[..].club). An open entry whose deadline has passed is over even when the export still says
+   open (the career refunds it at its next update): no Take-back button for it, and it does not hide the levels. */
+function clubLive(x){
+  if(!x||x.state!=='open')return false;
+  var e=epochOf(x.expires);
+  return !(e!==null&&nowS()>e+1);
+}
+var CLUB_RES={won:'won',paid:'paid',lost:'lost',dnf:'did not finish',refunded:'fee back'};
+function clubHtml(m,s){
+  var k=s.club,me=m.club&&typeof m.club==='object'?m.club:{};
+  if(!k||typeof k!=='object')return '';
+  var lv=Array.isArray(k.levels)?k.levels.filter(function(x){return x&&x.id;}):[],fb=k.finish_bonus||{},t=me.today||{},open=clubLive(me.open)?me.open:null;
+  var h='<section id="club"><h2>Club races<small>'+(k.enabled?'pay in &middot; race &middot; split the pot':'closed for now')+
+    (me.races?' &middot; '+plural(me.races,'club race')+', '+num(me.wins)+' won':'')+'</small></h2>'+
+    '<p class="note">Pick a level and pay its entry fee. The next race on the Eifel server that you and at least one other driver who entered at the same level <b>start</b> together decides it. '+
+    'Only a race that starts after your entry counts, so enter <b>before</b> anyone opens the race lobby. All fees of that level go into the pot and are paid out by finishing place '+
+    'among the entered drivers (drivers who did not enter do not count). Not finishing loses your fee. No such race within '+num(k.window_minutes)+' minutes, or none of you finished: fee back.'+
+    (fb.money?' When '+num(fb.min_finishers)+' or more entered drivers finish, each of them also gets a '+cash(fb.money)+(fb.xp?' + '+num(fb.xp)+' XP':'')+' finish bonus (up to '+num(fb.paid_per_day)+' a day).':'')+'</p>';
+  if(open){
+    var L=lv.filter(function(x){return x.id===open.level;})[0]||{entered:[]};
+    var others=(L.entered||[]).filter(function(x){return x&&x.driver&&x.driver!==m.driver;}).map(function(x){return esc(x.driver);});
+    var e=epochOf(open.expires),pot=(+open.fee||0)*(others.length+1);
+    h+='<div class="grid"><div class="item ok"><div class="hd"><span class="ktag">'+esc(open.name)+' &middot; '+cash(open.fee)+'</span><span class="tag">Entered '+hm(open.entered)+'</span></div>'+
+      '<b>You are entered</b>'+(open.missed&&typeof open.missed==='object'?'<p class="note m0 warnt">The race at '+hm(open.missed.at)+' did not count for this entry: its lobby was already open when you entered.</p>':'')+
+      '<p class="note m0">Races that start after '+esc(String(open.entered||'').slice(11,19))+' count. '+
+      (others.length?'Also entered: '+others.join(', ')+'. Pot when you all start: '+cash(pot)+'.':'Nobody else has entered at '+esc(open.name)+' yet: ask the drivers on the server.')+'</p>'+
+      '<div class="row2"><span class="note m0">until '+hm(open.expires)+(e!==null?' ('+left(e-nowS())+' left)':'')+'</span>'+
+      (open.can_leave?'<button class="btn ghost" type="button" data-act="club_leave" data-entry="'+esc(open.id)+'" data-name="'+esc(open.name)+'" data-fee="'+(+open.fee||0)+'"'+(busy?' disabled':'')+'>Take it back</button>'
+        :'<span class="note m0" title="Others entered at this level: it stays until a race decides it or the time runs out">locked in</span>')+'</div></div></div>';
+  }else if(k.enabled){
+    var full=t.entries_max&&t.entries>=t.entries_max;
+    h+='<div class="grid">'+lv.map(function(x){
+      var names=(x.entered||[]).filter(function(y){return y&&y.driver;}).map(function(y){return esc(y.driver);}),poor=m.money<x.fee;
+      return '<div class="item"><small>Level</small><b>'+esc(x.name)+'</b><p class="note m0">'+(names.length?names.join(', ')+(names.length===1?' is':' are')+' waiting: pot '+cash((+x.fee||0)*(names.length+1))+' with you':'nobody entered yet')+'</p>'+
+        '<div class="row2"><span class="price">'+cash(x.fee)+'</span><button class="btn" type="button" data-act="club_enter" data-level="'+esc(x.id)+'" data-name="'+esc(x.name)+'" data-fee="'+(+x.fee||0)+'"'+
+        (busy||full||poor?' disabled':'')+(poor?' title="Not enough money yet"':(full?' title="Daily limit reached"':''))+'>Enter</button></div></div>';
+    }).join('')+'</div>'+(t.entries_max?'<p class="note">Today: '+num(t.entries)+' of '+num(t.entries_max)+' entries'+(t.bonus_max?' &middot; finish bonus '+num(t.bonus)+' of '+num(t.bonus_max):'')+'.</p>':'');
+  }
+  var sp=Array.isArray(k.split)?k.split:[];
+  if(sp.length){
+    h+='<details class="more" id="clubsplit"><summary>How the pot is split</summary><table><thead><tr><th>Entered drivers who start</th><th>Pot paid to place 1, 2, 3, &hellip;</th></tr></thead><tbody>'+
+      sp.map(function(r,i){return '<tr><td>'+num(r.field)+(i===sp.length-1?' or more':'')+'</td><td>'+(r.shares||[]).map(function(x){return num(x)+'%';}).join(' &middot; ')+'</td></tr>';}).join('')+
+      '</tbody></table><p class="note">When fewer drivers finish than places are paid, the shares of the places nobody reached are shared out over the finishers in the same proportions.'+
+      (k.house_pct?' With '+num(k.house_min_finishers)+' or more entered finishers the house adds '+num(k.house_pct)+'% to the pot (at most '+cash(k.house_max)+').':'')+'</p></details>';
+  }
+  var rows=(me.entries||[]).filter(function(x){return x&&x.state!=='open';});
+  if(rows.length){
+    h+='<table><thead><tr><th>Club race</th><th>Result</th><th class="n">Paid</th><th class="hide-s">When</th></tr></thead><tbody>'+rows.map(function(x){
+      var res=x.state==='left'||x.state==='expired'?'refunded':x.result,lbl=x.state==='left'?'taken back':(x.state==='expired'?'no race in time':CLUB_RES[res]||res);
+      var place=x.state==='done'&&res!=='refunded'&&res!=='dnf'&&x.pos?'P'+num(x.pos)+' of '+num(x.of)+' &middot; ':'';
+      var paid=(x.payout||0)+(x.bonus||0),net=paid-(res==='refunded'?0:(x.fee||0));
+      return '<tr><td>'+esc(x.name)+' &middot; '+cash(x.fee)+(x.race?'<br><span class="note">'+esc(x.race)+'</span>':'')+
+        (x.missed&&typeof x.missed==='object'&&x.state==='expired'?'<br><span class="note">The race at '+hm(x.missed.at)+' was too late for this entry: its lobby was already open.</span>':'')+'</td>'+
+        '<td>'+place+'<span class="st '+esc(res)+'">'+esc(lbl)+'</span></td>'+
+        '<td class="n '+(net>0?'plus':(net<0?'minus':''))+'">'+(res==='refunded'?'fee back':(paid?'+'+cash(paid):'&ndash;'))+'</td><td class="t hide-s">'+when(x.ended||x.entered)+'</td></tr>';
+    }).join('')+'</tbody></table>';
+  }
+  return h+'</section>';
+}
+
+/* sponsor deals: my deal with this week's terms (players[..].sponsorship) and the catalogue (shop.sponsors, shop.sponsor_rules).
+   A sponsor "logo" is the name's initials on a round chip, its colour made from the name (no images, no other hosts). */
+function spMark(name){
+  var n=String(name||'?'),hue=0,i;
+  for(i=0;i<n.length;i++)hue=(hue*31+n.charCodeAt(i))%360;
+  var ini=n.split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();
+  return '<span class="spm" style="--h:'+hue+'" aria-hidden="true">'+esc(ini)+'</span>';
+}
+var SP_END={quit:'you ended it',dropped:'they ended it',withdrawn:'the sponsor left',switched:'replaced'};
+function sponsorHtml(m,s){
+  var sp=m.sponsorship,cat=(s.sponsors||[]).filter(function(x){return x&&x.id;}),r=s.sponsor_rules||{};
+  if(!sp||typeof sp!=='object'||!cat.length)return '';
+  var offers={},d=sp.deal&&typeof sp.deal==='object'?sp.deal:null,byId={};
+  cat.forEach(function(x){byId[x.id]=x;});
+  (sp.offers||[]).forEach(function(o){if(o&&o.id)offers[o.id]=o;});
+  var h='<section id="sponsor"><h2>Sponsor<small>'+(d?'you drive for '+esc(d.name):'one deal at a time &middot; '+plural(sp.signs_left||0,'signing')+' left this week')+'</small></h2>';
+  if(!sp.open)return h+'<p class="note">Sponsor deals open on '+esc(r.start||'')+'.</p></section>';
+  if(d){
+    var c=byId[d.id]||{};
+    h+='<div class="item'+(d.ok?' ok':'')+'" style="margin-top:14px"><div class="hd"><span class="sph">'+spMark(d.name)+'<b>'+esc(d.name)+'</b></span>'+
+      (d.ok?'<span class="tag">Terms met</span>':'<span class="note m0">'+(d.first_week?'first week: never counts as a miss':(d.misses?plural(d.misses,'missed week')+' in a row':'not met yet this week'))+'</span>')+'</div>'+
+      (c.tagline?'<p class="note m0">'+esc(c.tagline)+'</p>':'');
+    h+=(d.terms||[]).map(function(t){
+      var g=Math.max(1,t.need||1),hv=Math.max(0,t.have||0),lbl;
+      if(t.term==='max_dnf')lbl=num(hv)+' race DNF'+(hv===1?'':'s')+' this week';
+      else if(t.term==='garage')lbl=t.ok?'in your garage':'not in your garage';
+      else lbl=num(Math.min(hv,g))+' of '+num(g);
+      return '<p class="note m0">'+esc(t.text)+' &middot; <span class="'+(t.ok?'okt':'badt')+'">'+lbl+'</span></p>'+
+        (t.term==='max_dnf'||t.term==='garage'?'':barHtml(hv,g,t.ok,lbl));
+    }).join('');
+    h+='<div class="row2"><span class="price">'+cash(d.next_bonus)+(d.next_xp?' &middot; +'+num(d.next_xp)+' XP':'')+'</span><span class="note m0">Sunday 23:59 if every term holds'+
+      (d.loyalty_pct?' &middot; +'+num(d.loyalty_pct)+'% loyalty':'')+'</span></div>'+
+      ((d.per||[]).length?'<p class="note m0">On top: '+d.per.map(esc).join(' &middot; ')+(r.event_cap_per_day?' (up to '+cash(r.event_cap_per_day)+' a day)':'')+'</p>':'')+
+      '<p class="note m0">With them since '+when(d.since)+' &middot; '+plural(d.weeks_paid||0,'week')+' paid &middot; '+cash(d.earned)+' earned.</p>'+
+      '<div class="row2"><span></span><button class="btn ghost" type="button" data-act="sponsor_quit" data-sponsor="'+esc(d.id)+'" data-name="'+esc(d.name)+'"'+(busy?' disabled':'')+'>End deal</button></div></div>';
+  }
+  var list=cat.filter(function(x){return !d||x.id!==d.id;});
+  if(list.length){
+    h+=(d?'<details class="more" id="spmore"><summary>Other sponsors</summary>':
+      '<p class="note">Sign one sponsor. Meet its weekly terms and it pays a bonus every Sunday night, plus a little extra on some of your pay. '+
+      'Miss the terms '+plural(r.miss_weeks_to_drop||2,'week')+' in a row and it ends the deal; nothing is ever taken from your wallet, and your first week never counts as a miss. '+
+      'The server log does not show which car you drive, so a car term checks your garage.</p>')+'<div class="grid">';
+    h+=list.map(function(x){
+      var o=offers[x.id]||{},why=o.why||(sp.signs_left>0?'':'no signings left this week: try again on Monday'),can=!!o.ok&&sp.signs_left>0&&!busy;
+      return '<div class="item'+(o.ok&&sp.signs_left>0?'':' lock')+'"><div class="hd"><span class="sph">'+spMark(x.name)+'<b>'+esc(x.name)+'</b></span></div>'+
+        (x.tagline?'<p class="note m0">'+esc(x.tagline)+'</p>':'')+
+        '<p class="note m0"><b>Every week:</b> '+(x.terms||[]).map(esc).join(', ')+'</p>'+
+        ((x.requires||[]).length?'<p class="note m0"><b>Signs:</b> '+x.requires.map(esc).join(', ')+'</p>':'')+
+        ((x.per||[]).length?'<p class="note m0">'+x.per.map(esc).join(' &middot; ')+'</p>':'')+
+        '<div class="row2"><span class="price">'+cash(x.weekly_money)+' a week'+(x.weekly_xp?' &middot; +'+num(x.weekly_xp)+' XP':'')+'</span>'+
+        '<button class="btn" type="button" data-act="sponsor_sign" data-sponsor="'+esc(x.id)+'" data-name="'+esc(x.name)+'"'+(can?'':' disabled')+(why?' title="'+esc(why)+'"':'')+'>Sign</button></div>'+
+        (why&&!can?'<p class="note m0">'+esc(why)+'</p>':'')+'</div>';
+    }).join('');
+    h+='</div>'+(d?'</details>':'');
+  }
+  if((sp.past||[]).length){
+    h+='<p class="note">Earlier deals: '+sp.past.slice(0,5).map(function(x){
+      return esc(x.name)+' ('+esc(String(x.from||'').slice(0,10))+' &ndash; '+esc(String(x.to||'').slice(0,10))+', '+esc(SP_END[x.end]||x.end||'')+', '+cash(x.earned)+')';
+    }).join(' &middot; ')+'</p>';
+  }
+  return h+'</section>';
+}
+
+/* ---- 2026-12-17: crews (players[..].crew = {mine, application, invites, finder}; shop.crews = the rules). The section shows
+   only when the own-page export has "crew" (crews switched on in career_config.json). The server answers every crew
+   action with a plain sentence, shown as-is like every other action's answer. ---- */
+var CREW_MODE={open:'Open: anyone joins at once while there is room.',invite:'Invite only: only drivers the leader invites can join.',
+  test:'Test: drivers who pass the requirements join by themselves.'};
+function crewRulesOf(){return (D&&D.shop&&D.shop.crews&&typeof D.shop.crews==='object')?D.shop.crews:{};}
+function crewMode(x){   // plain text: esc() it
+  var n=(x.reqs||[]).length,t=CREW_MODE[x.mode]||CREW_MODE.open;
+  if(x.mode==='test'&&n>1)t+=x.gate==='any'?' Passing any one of the '+n+' is enough.':' A driver must pass all '+n+'.';
+  return t;
+}
+function crewTag(x){return '<span class="ktag">'+(x.tag?'['+esc(x.tag)+']':'Crew')+'</span>';}
+function crewUnit(r,code){   // "stat:<total>:<n>" -> the unit of that total (rank counts XP)
+  var id=String(code||'').split(':')[1]||'',u=(r.stats||[]).filter(function(s){return s&&s.id===id;})[0];
+  return u?u.unit:(id==='rank'?'XP':id);
+}
+function crewReq(q){   // a requirement as the crew shows it; a time test with the benchmark to beat right now
+  var t=esc(q.text);
+  if(q.type==='time')t+=q.bench?' &middot; to beat now: <b>'+esc(q.bench)+'</b>':' &middot; no member has a time there yet: any finish passes';
+  return t;
+}
+function crewProg(reqs,gate){   // the requirements with this driver's own progress (have / need, my best vs the benchmark)
+  var r=crewRulesOf(),n=reqs.length,met=reqs.filter(function(q){return q.ok===true;}).length;
+  var h='<p class="note m0">'+(n>1?(gate==='any'?'Pass any one of these':'Pass all of these'):'Pass this')+': '+num(met)+' of '+num(n)+' met.</p><ul class="goals">';
+  return h+reqs.map(function(q){
+    var ok=q.ok===true,d;
+    if(q.type==='time')d=(q.have?'your best '+esc(q.have):'you have no time there yet')+(q.bench?' &middot; needed: faster than '+esc(q.bench):' &middot; needed: any finish (no member has a time there yet)');
+    else d='you have '+num(q.have)+' &middot; needed: '+num(q.need)+' '+esc(crewUnit(r,q.code));
+    return '<li'+(ok?' class="ok"':'')+'><span class="ck" aria-hidden="true">'+(ok?'&#10003;':'')+'</span><span>'+esc(q.text)+'<span class="mt">'+d+'</span></span>'+
+      '<span class="gp">'+(ok?'met':'not met')+'</span>'+(q.type==='stat'&&!ok&&q.need>1?barHtml(Math.max(0,q.have||0),q.need,false,num(q.have)+' of '+num(q.need)):'')+'</li>';
+  }).join('')+'</ul>';
+}
+function crewUntil(t){var e=epochOf(t);return 'until '+when(t)+(e!==null&&e>nowS()?' ('+weekLeft(e-nowS())+' left)':'');}
+
+function crewHtml(m,s){
+  var c=m.crew;
+  if(!c||typeof c!=='object')return '';
+  var r=s.crews&&typeof s.crews==='object'?s.crews:{},x=c.mine&&typeof c.mine==='object'?c.mine:null,mx=r.max_members||8;
+  var mem=x?(x.members||[]).filter(function(y){return y&&y.driver;}):[],size=x?(x.size||mem.length):0;
+  var h='<section id="crew"><h2>Crew<small>'+(x?esc(x.name)+(x.tag?' ['+esc(x.tag)+']':'')+' &middot; '+num(size)+' of '+num(x.max||mx)+' drivers':'drive together &middot; up to '+num(mx)+' drivers per crew')+'</small></h2>'+
+    '<p class="note">A crew is a group of up to '+num(mx)+' drivers with its own name and tag; the tag shows next to your name on the career board. One crew per driver. '+
+    'The leader picks who can join: anyone, invited drivers only, or drivers who pass a test. Everything here also works in the game: F7 in the drift &amp; drag app (5.2 and later). '+
+    '<a class="guide" href="/evo/guide#crews">How crews work &rarr;</a></p>';
+  if(x)h+=crewMineHtml(m,x,r,mem,size)+(x.lead?crewLeadHtml(m,x,r,mem):'');
+  h+=crewInvitesHtml(c,x);
+  if(!x)h+=crewAppHtml(c,r);
+  h+=crewFinderHtml(c,x);
+  if(!x)h+=crewFoundHtml(m,r);
+  return h+'</section>';
+}
+
+/* my crew: name, tag, leader, mode and requirements (with the benchmark), members with XP, Leave (and Remove for the leader) */
+function crewMineHtml(m,x,r,mem,size){
+  var next=mem.filter(function(y){return y.driver!==m.driver;}).sort(function(a,b){return String(a.since)<String(b.since)?-1:(String(a.since)>String(b.since)?1:0);})[0];
+  var h='<div class="item story"><div class="hd">'+crewTag(x)+'<span class="note m0">'+num(size)+' of '+num(x.max||r.max_members||8)+' drivers'+
+    (x.founded?' &middot; founded '+esc(String(x.founded).slice(0,10)):'')+'</span></div><h3>'+esc(x.name)+'</h3>'+
+    '<p class="note m0">'+(x.lead?'You lead this crew.':(x.leader?'Leader: <b>'+esc(x.leader)+'</b>.':''))+' '+esc(crewMode(x))+'</p>';
+  if(x.mode==='test'&&(x.reqs||[]).length){
+    h+=x.reqs.map(function(q,i){return '<p class="note m0">'+num(i+1)+'. '+crewReq(q)+'</p>';}).join('')+
+      '<p class="note m0">A time test compares with the slowest member&rsquo;s best on that route, so it moves when members join or leave.</p>';
+  }
+  h+='<table><thead><tr><th>Driver</th><th class="n">XP</th><th class="hide-s">In since</th>'+(x.lead?'<th></th>':'')+'</tr></thead><tbody>'+mem.map(function(y){
+    var you=y.driver===m.driver;
+    return '<tr><td>'+esc(y.driver)+(y.leader?' <span class="tag">Leader</span>':'')+(you?' <span class="note">you</span>':'')+'</td><td class="n">'+num(y.xp)+'</td><td class="t hide-s">'+when(y.since)+'</td>'+
+      (x.lead?'<td>'+(you?'':'<button class="btn ghost" type="button" data-act="crew_kick" data-to="'+esc(y.driver)+'" data-name="'+esc(x.name)+'"'+(busy?' disabled':'')+'>Remove</button>')+'</td>':'')+'</tr>';
+  }).join('')+'</tbody></table>';
+  return h+'<div class="row2"><span class="note m0 why">'+(mem.length<=1?'You are its only driver: leaving closes the crew.':(x.lead?'Leave and the lead goes to the member who joined first.':''))+'</span>'+
+    '<button class="btn ghost" type="button" data-act="crew_leave" data-name="'+esc(x.name)+'" data-next="'+esc(next?next.driver:'')+'" data-last="'+(mem.length<=1?1:0)+'" data-lead="'+(x.lead?1:0)+'"'+(busy?' disabled':'')+'>Leave crew</button></div></div>';
+}
+
+/* leader only: the rules editor, invite a driver, open invites and applicants */
+function crewLeadHtml(m,x,r,mem){
+  var routes=(r.routes||[]).filter(function(t){return t&&t.key;}),stats=(r.stats||[]).filter(function(t){return t&&t.id;}),
+      nmax=Math.max(1,Math.min(5,r.max_requirements||3)),reqs=x.reqs||[],i,h;
+  function opt(v,label,sel,extra){return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+(extra||'')+'>'+esc(label)+'</option>';}
+  h='<h3 class="sub">Rules<small>leader only</small></h3><p class="note">Pick who can join. A test has up to '+plural(nmax,'requirement')+', each a time test '+
+    '(beat the slowest member&rsquo;s best on a route; only routes where somebody has a time can be picked) or a total (rank counts XP). Requirements only count in test mode.</p>'+
+    '<div class="form"><select id="crmode" aria-label="Who can join">'+opt('open','Open: anyone joins',x.mode)+opt('invite','Invite only',x.mode)+opt('test','Test: pass to join',x.mode)+'</select>'+
+    '<select id="crgate" aria-label="All or any requirement">'+opt('all','Pass all requirements',x.gate||'all')+opt('any','Pass any one requirement',x.gate||'all')+'</select></div>';
+  for(i=0;i<nmax;i++){
+    var code=String((reqs[i]||{}).code||''),st=/^stat:([a-z_]+):(\d+)$/.exec(code),sel=st?'stat:'+st[1]:(/^time:/.test(code)?code:''),
+        ro=routes.map(function(t){return opt('time:'+t.key,t.name||t.key,sel);}).join('');
+    if(/^time:/.test(sel)&&!routes.some(function(t){return 'time:'+t.key===sel;}))ro=opt(sel,(reqs[i]||{}).route||sel.slice(5),sel)+ro;   // a saved route no longer in the list
+    h+='<div class="form"><span class="crno">'+(i+1)+'.</span><select id="crq'+i+'" class="crs" data-crq="'+i+'" aria-label="Requirement '+(i+1)+'">'+opt('',i?'no requirement':'pick a requirement',sel)+
+      (ro?'<optgroup label="Time test: beat the slowest member on">'+ro+'</optgroup>':'')+
+      '<optgroup label="Total: reach">'+stats.map(function(t){return opt('stat:'+t.id,t.id==='rank'?'XP (rank)':t.unit,sel,' data-unit="'+esc(t.unit)+'"');}).join('')+'</optgroup></select>'+
+      '<input id="crn'+i+'" class="crn" type="number" inputmode="numeric" min="1" max="9999999" step="1" value="'+(st?esc(st[2]):'')+'" aria-label="Number for requirement '+(i+1)+'"></div>';
+  }
+  h+='<div class="form"><button class="btn" type="button" data-act="crew_rules"'+(busy?' disabled':'')+'>Save rules</button></div>';
+  var names={};mem.forEach(function(y){names[y.driver]=1;});names[m.driver]=1;
+  var inv=(x.invited||[]).filter(function(y){return y&&y.driver;}),ap=(x.applying||[]).filter(function(y){return y&&y.driver;});
+  h+='<h3 class="sub">Invite a driver<small>leader only</small></h3><p class="note">An invite lasts '+num(r.invite_hours||48)+' hours and works in every mode: the driver skips the test. '+
+    'A driver you removed can only come back with an invite.</p><div class="form"><input id="crinv" list="crdrv" maxlength="40" autocomplete="off" placeholder="Driver name" aria-label="Driver to invite">'+
+    '<datalist id="crdrv">'+(D.drivers||[]).filter(function(n){return !names[n];}).map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist>'+
+    '<button class="btn" type="button" data-act="crew_invite"'+(busy?' disabled':'')+'>Invite</button></div>';
+  h+=inv.length?'<table><thead><tr><th>Invited</th><th>Invite runs out</th></tr></thead><tbody>'+inv.map(function(y){return '<tr><td>'+esc(y.driver)+'</td><td class="t">'+crewUntil(y.until)+'</td></tr>';}).join('')+'</tbody></table>'
+    :'<p class="empty">No open invites.</p>';
+  h+=ap.length?'<table><thead><tr><th>Applying</th><th class="hide-s">Since</th><th>Runs out</th></tr></thead><tbody>'+ap.map(function(y){
+      return '<tr><td>'+esc(y.driver)+'</td><td class="t hide-s">'+when(y.since)+'</td><td class="t">'+crewUntil(y.until)+'</td></tr>';}).join('')+'</tbody></table>'+
+      '<p class="note">Applicants join by themselves the moment they pass and there is a free place (oldest application first). There is nothing to approve.</p>'
+    :'<p class="empty">Nobody is applying right now.</p>';
+  return h;
+}
+
+/* invites to me: Join = crew_join with that crew's id (an invite skips the test); ignoring one lets it run out */
+function crewInvitesHtml(c,x){
+  var inv=(c.invites||[]).filter(function(v){return v&&v.crew&&v.name;});
+  if(!inv.length)return '';
+  return '<h3 class="sub">Invites for you</h3>'+(x?'<p class="note">You are in '+esc(x.name)+': leave it first to accept an invite.</p>':'')+'<div class="grid">'+inv.map(function(v){
+    return '<div class="item ok"><div class="hd">'+crewTag(v)+'<span class="note m0">'+crewUntil(v.until)+'</span></div><b>'+esc(v.name)+'</b>'+
+      '<p class="note m0">'+(v.from?'From '+esc(v.from)+'. ':'')+'An invite skips the test. Ignore it and it runs out.</p><div class="row2"><span></span>'+
+      (x?'<span class="note m0">leave your crew first</span>':'<button class="btn" type="button" data-act="crew_join" data-crew="'+esc(v.crew)+'" data-name="'+esc(v.name)+'" data-how="invite"'+(busy?' disabled':'')+'>Join</button>')+
+      '</div></div>';
+  }).join('')+'</div>';
+}
+
+/* my application (pending, or for a day after it ended) with my progress on each requirement */
+var CREW_APP={pending:['waiting','queued'],joined:['joined','done'],withdrawn:['withdrawn',''],expired:['ran out',''],closed:['closed','']};
+function crewAppHtml(c,r){
+  var a=c.application;
+  if(!a||typeof a!=='object'||!a.name)return '';
+  var st=CREW_APP[a.state]?a.state:'closed',pend=st==='pending';
+  var h='<h3 class="sub">Your application</h3><div class="item'+(pend?'':' lock')+'"><div class="hd"><span class="ktag">Application</span><span class="st '+CREW_APP[st][1]+'">'+CREW_APP[st][0]+'</span></div><b>'+esc(a.name)+'</b>';
+  if(pend)h+='<p class="note m0">You join by yourself the moment a run (or anything else in your career) makes you pass'+(a.full?'. The crew is full right now: you join when a place frees up, oldest application first':' and there is a free place')+
+    '. Sent '+when(a.since)+', '+crewUntil(a.until)+'.</p>';
+  else h+='<p class="note m0">'+({joined:'You passed and joined.',withdrawn:'You withdrew it.',expired:'It ran out after '+plural(r.apply_days||7,'day')+'.',
+    closed:'It was closed: the crew went invite-only, or it closed.'})[st]+(a.ended?' ('+when(a.ended)+')':'')+'</p>';
+  if((a.reqs||[]).length)h+=crewProg(a.reqs,a.gate);
+  if(pend)h+='<div class="row2"><span></span><button class="btn ghost" type="button" data-act="crew_withdraw" data-crew="'+esc(a.crew)+'" data-name="'+esc(a.name)+'"'+(busy?' disabled':'')+'>Withdraw</button></div>';
+  return h+'</div>';
+}
+
+/* the crew finder: every other crew with a button by "can" (join / apply), or the reason there is none */
+function crewFinderHtml(c,x){
+  var fl=(c.finder||[]).filter(function(f){return f&&f.id&&f.name;}),a=c.application&&c.application.state==='pending'?c.application:null;
+  var cards=fl.map(function(f){
+    var tst=f.mode==='test'&&(f.reqs||[]).length,btn='',why='',old=a&&a.crew!==f.id?a.name:'';
+    if(x)why='Leave '+esc(x.name)+' first to join another crew.';
+    else if(a&&a.crew===f.id){btn='<span class="tag">Applied</span>';why='See your application above.';}
+    else if(f.can==='join'){btn='<button class="btn" type="button" data-act="crew_join" data-crew="'+esc(f.id)+'" data-name="'+esc(f.name)+'" data-how="'+(f.invited?'invite':'join')+'" data-old="'+esc(old)+'"'+(busy?' disabled':'')+'>Join</button>';
+      why=f.invited?'You are invited: no test for you.':(tst?'You pass: you join at once.':'');}
+    else if(f.can==='apply'){btn='<button class="btn wrap" type="button" data-act="crew_join" data-crew="'+esc(f.id)+'" data-name="'+esc(f.name)+'" data-how="apply" data-old="'+esc(old)+'"'+(busy?' disabled':'')+'>Apply (join by yourself once you pass)</button>';
+      why=f.size>=f.max?'Full right now: you join when a place frees up.':'You do not pass yet.';}
+    else if(f.can==='full')why='Full: '+num(f.size)+' of '+num(f.max)+' drivers.';
+    else why='Invite only'+(f.leader?': ask '+esc(f.leader)+' for an invite':'')+'.';
+    return '<div class="item"><div class="hd">'+crewTag(f)+'<span class="note m0">'+num(f.size)+' of '+num(f.max)+' drivers</span></div><b>'+esc(f.name)+'</b>'+
+      (f.leader?'<p class="note m0">Leader: '+esc(f.leader)+'</p>':'')+'<p class="note m0">'+esc(crewMode(f))+'</p>'+
+      (tst?(f.reqs.some(function(q){return 'ok' in q;})?crewProg(f.reqs,f.gate):f.reqs.map(function(q){return '<p class="note m0">'+crewReq(q)+'</p>';}).join('')):'')+
+      '<div class="row2"><span class="note m0 why">'+why+'</span>'+btn+'</div></div>';
+  });
+  var h='<h3 class="sub">Find a crew</h3>';
+  if(!cards.length)return h+'<p class="empty">'+(x?'No other crews yet.':'No crews yet: found the first one below.')+'</p>';
+  if(x)return '<details class="more" id="crewfind"><summary>Other crews ('+num(cards.length)+')</summary><p class="note">You are in '+esc(x.name)+': leave it first to join another crew.</p><div class="grid">'+cards.join('')+'</div></details>';
+  return h+'<div class="grid">'+cards.join('')+'</div>';
+}
+
+/* found a crew: name + optional tag (the career checks the name rules and answers in plain words) */
+function crewFoundHtml(m,r){
+  var fee=r.create_fee||0,poor=fee>0&&m.money<fee;
+  return '<h3 class="sub">Found a crew</h3><p class="note">You lead it and pick who can join; it starts open. A name is 3 to 24 letters, digits, spaces or &#39; &amp; . ! -, '+
+    'a tag up to 4 letters or digits. '+(fee?'Founding costs '+cash(fee)+'.':'Founding is free.')+'</p>'+
+    '<div class="form"><input id="crname" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Crew name" aria-label="Crew name">'+
+    '<input id="crtag" class="crtag" maxlength="4" autocomplete="off" spellcheck="false" placeholder="TAG" aria-label="Crew tag (optional)">'+
+    '<button class="btn" type="button" data-act="crew_create" data-fee="'+fee+'"'+(busy||poor?' disabled':'')+(poor?' title="Not enough money yet"':'')+'>Found crew</button></div>';
+}
+
+/* the rules editor: a number only counts for a total; gate and requirements only count in test mode */
+function crewSync(){
+  var md=document.getElementById('crmode'),test=!md||md.value==='test',g=document.getElementById('crgate');
+  if(g)g.disabled=!test;
+  app.querySelectorAll('select[data-crq]').forEach(function(s){
+    var n=document.getElementById('crn'+s.getAttribute('data-crq')),o=s.options[s.selectedIndex],st=/^stat:/.test(s.value);
+    s.disabled=!test;
+    if(n){n.disabled=!test||!st;n.placeholder=st?((o&&o.getAttribute('data-unit'))||'number'):'';}
+  });
+}
+function crewRulesAsk(){
+  var mode=document.getElementById('crmode').value,gate=document.getElementById('crgate').value,reqs=[],i,s,n;
+  if(mode==='test'){
+    for(i=0;(s=document.getElementById('crq'+i));i++){
+      if(!s.value)continue;
+      if(s.value.indexOf('stat:')===0){
+        n=parseInt(document.getElementById('crn'+i).value,10);
+        if(!(n>=1&&n<=9999999)){say('Type a number for requirement '+(i+1),true);return null;}
+        reqs.push(s.value+':'+n);
+      }else reqs.push(s.value);
+    }
+  }
+  var x=((D.me||{}).crew||{}).mine||{},ap=(x.applying||[]).length,
+      words={open:'open: anyone joins at once',invite:'invite only',test:'a test with '+plural(reqs.length,'requirement')+(reqs.length>1?(gate==='any'?' (pass any one)':' (pass all)'):'')};
+  return {params:{mode:mode,gate:gate,reqs:reqs},ask:'Save the rules: '+(words[mode]||mode)+'?'+(mode==='invite'&&ap?' Going invite-only closes the '+plural(ap,'open application')+'.':'')};
+}
+
+function actionsHtml(){
+  var a=(D.actions||[]).slice(0,4);
+  if(!a.length)return '';
+  return '<div class="card"><h3 style="font-size:16px">Your last actions</h3><table><tbody>'+a.map(function(x){
+    return '<tr><td><span class="st '+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+esc(nice(x.label))+'</td><td>'+esc(x.result||(x.status==='queued'||x.status==='sent'?'checking…':''))+'</td></tr>';
+  }).join('')+'</tbody></table></div>';
+}
+
+function nice(label){   // the box only knows ids: show car and title names
+  var s=D&&D.shop||{},names={};
+  (s.cars||[]).forEach(function(c){names[c.id]=c.name;});(s.titles||[]).forEach(function(t){names[t.id]=t.name;});
+  (s.story_titles||[]).forEach(function(t){names[t.id]=t.name;});(s.sponsors||[]).forEach(function(x){names[x.id]=x.name;});
+  ((s.club||{}).levels||[]).forEach(function(l){names[l.id]=l.name;});   // 2026-12-16 part 4
+  return String(label||'').replace(/[a-z0-9_]+$/,function(id){return names[id]||id;});
+}
+
+function buyBtn(act,key,val,price,money,label,list){   // list: the price before the club voucher (part 4)
+  var dis=busy||money<price;
+  return '<button class="btn" data-act="'+act+'" data-'+key+'="'+esc(val)+'" data-price="'+price+'"'+(list?' data-list="'+list+'"':'')+(dis?' disabled':'')+' title="'+(money<price?'Not enough money yet':'')+'">'+(label||'Buy')+'</button>';
+}
+
+function garageHtml(m,s){
+  var cars=s.cars||[],own={},h='<section id="garage"><h2>Garage<small>'+num((m.garage||[]).length)+((m.garage||[]).length===1?' car':' cars')+'</small></h2>'+
+    '<p class="note">Your garage is your collection on chilleddvs.com and on the career board. In the game every car stays free to drive.</p>';
+  (m.garage||[]).forEach(function(g){own[g.id]=g;});
+  if(!m.starter_claimed){
+    var st=cars.filter(function(c){return c['class']===s.starter_class;});
+    h+='<div class="card"><h3 style="font-size:18px">Pick your free starter car</h3><p class="note">One free car from the '+esc(((s.classes||[]).filter(function(c){return c.id===s.starter_class;})[0]||{}).name||'Street')+' class. It stays yours for good and cannot be sold.</p>'+
+       '<div class="form"><select id="starter" aria-label="Starter car">'+st.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join('')+'</select>'+
+       '<button class="btn" data-act="starter_car"'+(busy?' disabled':'')+'>Take it</button></div></div>';
+  }
+  if((m.garage||[]).length){
+    h+='<div class="grid">'+m.garage.map(function(g){
+      var refund=Math.floor((g.paid||0)*(s.sell_back||0));
+      return '<div class="item"><small>'+esc(clsName(s,g['class']))+'</small><b>'+esc(g.name)+'</b>'+(g.starter?'<span><span class="tag">Starter</span></span>':'')+
+        '<div class="row2"><span class="note" style="margin:0">'+(g.starter?'free':'paid '+cash(g.paid))+'</span>'+
+        (g.starter?'':'<button class="btn ghost" data-act="sell_car" data-car="'+esc(g.id)+'" data-refund="'+refund+'"'+(busy?' disabled':'')+'>Sell '+cash(refund)+'</button>')+'</div></div>';
+    }).join('')+'</div>';
+  } else {
+    h+='<p class="empty">No cars yet.</p>';
+  }
+  // 2026-12-16 part 4: the club voucher from the story; the career applies it by itself to the first car it fits
+  var v=m.chapters&&typeof m.chapters==='object'?m.chapters.voucher:null,vok=!!(v&&v.state==='ready'&&v.pct>0),vcls={};
+  if(vok)(v.classes||[]).forEach(function(c){vcls[c]=1;});
+  h+='<h3 style="font-size:22px;margin-top:34px">Dealer</h3><p class="note">Selling a car gives back '+Math.round((s.sell_back||0)*100)+'% of what you paid.</p>';
+  if(vok)h+='<div class="vch"><b>Club voucher: '+num(v.pct)+'% off</b><p class="note m0">Your next '+esc(classList(s,v.classes))+' car costs '+num(v.pct)+'% less. It is used once, by the first car of those classes you buy.</p></div>';
+  else if(v&&v.state==='used')h+='<p class="note">Club voucher used on the '+esc(v.car)+' ('+cash(v.saved)+' saved).</p>';
+  (s.classes||[]).forEach(function(k){
+    var list=cars.filter(function(c){return c['class']===k.id;}),off=vok&&vcls[k.id];
+    if(!list.length)return;
+    h+='<p class="cls"><b>'+esc(k.name)+'</b> &middot; '+cash(k.price)+(off?' &middot; '+cash(k.price-Math.floor(k.price*v.pct/100))+' with your voucher':'')+'</p><div class="grid">'+list.map(function(c){
+      var vp=off?c.price-Math.floor(c.price*v.pct/100):c.price;
+      return '<div class="item"><b>'+esc(c.name)+'</b><div class="row2"><span class="price">'+(off?'<s>'+cash(c.price)+'</s>':'')+cash(vp)+'</span>'+
+        (own[c.id]?'<span class="tag">Owned</span>':buyBtn('buy_car','car',c.id,vp,m.money,'',off?c.price:0))+'</div></div>';
+    }).join('')+'</div>';
+  });
+  return h+'</section>';
+}
+function clsName(s,id){var k=(s.classes||[]).filter(function(c){return c.id===id;})[0];return k?k.name:id;}
+
+function titlesHtml(m,s){
+  var owned={};(m.titles||[]).forEach(function(t){owned[t]=1;});
+  var h='<section id="titles"><h2>Titles<small>just for show: a tag after your name on the career board</small></h2><p class="note">Pure show-off, like &ldquo;Night Owl&rdquo; after your name. A title changes nothing else in the game.</p><div class="grid">';
+  h+=(s.titles||[]).map(function(t){
+    var btn;
+    if(owned[t.id]){btn=(m.title_id===t.id?'<span class="tag">Shown</span>':'<button class="btn ghost" data-act="set_title" data-title="'+esc(t.id)+'"'+(busy?' disabled':'')+'>Show</button>');}
+    else{btn=buyBtn('buy_title','title',t.id,t.price,m.money);}
+    return '<div class="item"><b>'+esc(t.name)+'</b><div class="row2"><span class="price">'+(owned[t.id]?'Owned':cash(t.price))+'</span>'+btn+'</div></div>';
+  }).join('')+'</div>';
+  // 2026-12-16 part 4: titles from the story (shop.story_titles): earned, never sold
+  var stt=(s.story_titles||[]).filter(function(t){return t&&t.id;});
+  if(stt.length){
+    h+='<h3 class="sub">Story titles</h3><p class="note">Earned by finishing a story chapter, never sold.</p><div class="grid">'+stt.map(function(t){
+      var btn=owned[t.id]?(m.title_id===t.id?'<span class="tag">Shown</span>':'<button class="btn ghost" data-act="set_title" data-title="'+esc(t.id)+'"'+(busy?' disabled':'')+'>Show</button>')
+        :'<span class="note m0">chapter '+num(t.chapter)+': '+esc(t.chapter_name)+'</span>';
+      return '<div class="item'+(owned[t.id]?'':' lock')+'"><b>'+esc(t.name)+'</b><div class="row2"><span class="price">'+(owned[t.id]?'Earned':'Story')+'</span>'+btn+'</div></div>';
+    }).join('')+'</div>';
+  }
+  if(m.title_id)h+='<p style="margin-top:12px"><button class="btn ghost" data-act="set_title" data-title=""'+(busy?' disabled':'')+'>Hide my title</button></p>';
+  return h+'</section>';
+}
+
+function plateHtml(m,s){
+  return '<section id="plate"><h2>Number plate</h2><p class="note">Up to 8 letters, digits, spaces or dashes. Shown on this page and next to your name on the career board. A new plate costs '+cash(s.plate_price)+'.</p>'+
+    '<div class="form">'+(m.plate?'<span class="plate"><i>EVO</i><span>'+esc(m.plate)+'</span></span>':'')+
+    '<input class="plate-in" id="platein" maxlength="8" autocomplete="off" spellcheck="false" aria-label="Plate text" placeholder="DVS 001">'+
+    buyBtn('plate','x','',s.plate_price,m.money,'Make plate')+'</div></section>';
+}
+
+/* 2026-12-16: an open bet whose deadline has passed is over even when the export still says offered/active
+   (the career times it out at its next update): no Accept/Cancel for it, and it does not block a new offer */
+function betState(x){
+  if(x.state!=='offered'&&x.state!=='active')return x.state;
+  var e=epochOf(x.expires);
+  return e!==null&&nowS()>e+1?(x.state==='offered'?'expired':'refunded'):x.state;
+}
+function betsHtml(m,s){
+  var b=s.bet||{},rows=m.bets||[];
+  // only an accepted bet or an own offer still waiting blocks a new offer; an offer made TO this driver does not
+  var mine=rows.some(function(x){var st=betState(x);return st==='active'||(st==='offered'&&x.role==='from');});
+  var h='<section id="bets"><h2>Race bets</h2><p class="note">Offer a stake to another driver. When they accept, the next race between the two of you on the Eifel server '+
+    'whose lobby opens <b>after</b> the accept decides: the winner gets both stakes. A race lobby that was already open when the bet was accepted does not count, so accept first, then open a new lobby together. A driver who does not finish loses; if neither finishes, both get their stake back. An offer runs out after '+num(b.offer_minutes)+
+    ' minutes and an accepted bet needs a race within '+num(b.race_window_minutes)+' minutes, or both stakes go back. One offer out or one accepted bet at a time'+
+    (b.offers_per_day?'; at most '+plural(b.offers_per_day,'offer')+' a day'+(b.offers_per_pair_per_day?', '+num(b.offers_per_pair_per_day)+' of them to the same driver':''):'')+'.</p>';
+  if(!mine){
+    h+='<div class="form"><input id="betto" list="drv" maxlength="40" autocomplete="off" placeholder="Driver name" aria-label="Driver to bet against">'+
+      '<input id="betstake" type="number" inputmode="numeric" min="'+(b.min||0)+'" max="'+(b.max||0)+'" step="100" value="'+(b.min||500)+'" aria-label="Stake" style="width:120px">'+
+      '<button class="btn" data-act="bet_offer"'+(busy||m.money<(b.min||0)?' disabled':'')+'>Offer bet</button><span class="note" style="margin:0">'+cash(b.min)+' to '+cash(b.max)+'</span></div>';
+  }
+  if(rows.length){
+    h+='<table><thead><tr><th>Bet</th><th>Stake</th><th>State</th><th class="hide-s">When</th><th></th></tr></thead><tbody>'+rows.map(function(x){
+      var who=x.role==='from'?'You vs '+esc(x.other):esc(x.other)+' vs you',btn='',st=betState(x),state=x.result||st,live=st==='offered'||st==='active';
+      if(st==='offered'&&x.role==='to'){btn='<button class="btn" data-act="bet_accept" data-bet="'+esc(x.id)+'" data-stake="'+x.stake+'"'+(busy||mine||m.money<x.stake?' disabled':'')+
+        (mine?' title="Finish or cancel your own open bet first"':'')+'>Accept</button> <button class="btn ghost" data-act="bet_decline" data-bet="'+esc(x.id)+'"'+(busy?' disabled':'')+'>Decline</button>';}
+      if(st==='offered'&&x.role==='from'){btn='<button class="btn ghost" data-act="bet_cancel" data-bet="'+esc(x.id)+'"'+(busy?' disabled':'')+'>Cancel</button>';}
+      var e=live?epochOf(x.expires):null,t=live?'until '+when(x.expires)+(e!==null?' ('+left(e-nowS())+' left)':''):when(x.ended||(st!==x.state?x.expires:x.offered));
+      var miss=x.missed&&typeof x.missed==='object'&&(st==='active'||(st==='refunded'&&!x.race))?'<br><span class="note warnt">The race at '+hm(x.missed.at)+
+        ' did not count: its lobby was already open at the accept. Open a new lobby together.</span>':'';      // 2026-12-17 (R22/R24, EVO-02)
+      return '<tr><td>'+who+(x.race?'<br><span class="note">'+esc(x.race)+'</span>':'')+miss+'</td><td class="n">'+cash(x.stake)+'</td><td><span class="st '+esc(state)+'">'+esc(state)+'</span></td><td class="t hide-s">'+t+'</td><td>'+btn+'</td></tr>';
+    }).join('')+'</tbody></table>';
+  }
+  return h+'</section>';
+}
+
+/* 2026-12-17 (release 5.2, the owner: "Pool"): back another driver's next race; every back one race decides is one pot */
+function backWhy(x){
+  if(x.result==='won')return 'won '+cash(x.payout)+' of the '+cash(x.pool)+' pot';
+  if(x.result==='lost')return 'lost'+(x.winner?': '+esc(x.winner)+' won':'');
+  return x.why?esc(x.why)+', stake back':'stake back';
+}
+function backsHtml(m,s){
+  var k=s.backs&&typeof s.backs==='object'?s.backs:null,r=k&&k.rules||{},mine=m.backs&&typeof m.backs==='object'?m.backs:{};
+  var rows=(mine.mine||[]).filter(function(x){return x&&x.on;}),on=r.enabled===true;
+  if(!on&&!rows.length)return '';
+  var full=(mine.open||0)>=(r.open_max||3),done=(mine.today||0)>=(r.per_day||10),poor=m.money<(r.min||0);
+  var h='<section id="backs"><h2>Back a driver<small>'+(on?'pick who wins &middot; share the pot':'closed for now')+'</small></h2>'+
+    '<p class="note">Put money on <b>another</b> driver. Their next race on the Eifel server that starts <b>after</b> your back decides it (within '+
+    plural(r.window_minutes||60,'minute')+', or you get it back). Everything backed on one race is one pot: the drivers who backed the winner share all of it, '+
+    'by how much they put in. Nobody on the winner, everybody on the winner, or a race that does not count: every stake goes back. '+
+    'If you race in it yourself, your stake goes back. A back cannot be taken back. '+cash(r.min)+' to '+cash(r.max)+', '+num(r.open_max||3)+' open at once, '+
+    plural(r.per_day||10,'back')+' a day. <a class="guide" href="/evo/guide#backs">How backing works &rarr;</a></p>';
+  if(on){
+    var why=busy?'':full?'You have '+num(r.open_max||3)+' backs open: wait until a race decides one':done?'That is '+plural(r.per_day||10,'back')+' today: back again tomorrow':poor?'Not enough money yet':'';
+    h+='<div class="form"><input id="backto" list="drv" maxlength="40" autocomplete="off" placeholder="Driver name" aria-label="Driver to back">'+
+      '<input id="backstake" type="number" inputmode="numeric" min="'+(r.min||0)+'" max="'+(r.max||0)+'" step="100" value="'+(r.min||500)+'" aria-label="Stake" style="width:120px">'+
+      '<button class="btn" type="button" data-act="back"'+(busy||why?' disabled':'')+(why?' title="'+esc(why)+'"':'')+'>Back</button>'+
+      (why&&!busy?'<span class="note warnt" style="margin:0">'+esc(why)+'</span>':'')+'</div>';
+  }
+  var pots=(k&&k.open||[]).filter(function(x){return x&&x.driver;});
+  if(pots.length){
+    h+='<h3 class="sub">Money on drivers right now</h3><table><thead><tr><th>Driver</th><th class="n">Backed</th><th class="n hide-s">Backers</th><th class="hide-s">Open until</th></tr></thead><tbody>'+
+      pots.map(function(x){return '<tr><td>'+esc(x.driver)+'</td><td class="n">'+cash(x.total)+'</td><td class="n hide-s">'+num(x.backers)+'</td><td class="t hide-s">'+when(x.until)+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  if(rows.length){
+    h+='<h3 class="sub">Your backs</h3><table><thead><tr><th>On</th><th class="n">Stake</th><th>Result</th><th class="hide-s">When</th></tr></thead><tbody>'+rows.map(function(x){
+      var live=x.state==='open',e=live?epochOf(x.expires):null,st=live?'open':(x.result||'done');
+      var t=live?'until '+when(x.expires)+(e!==null&&e>nowS()?' ('+left(e-nowS())+' left)':''):when(x.ended||x.placed);
+      var miss=live&&x.missed&&typeof x.missed==='object'?'<br><span class="note warnt">The race at '+hm(x.missed.at)+' did not count: it started before your back.</span>':'';
+      return '<tr><td>'+esc(x.on)+(x.race?'<br><span class="note">'+esc(x.race)+'</span>':'')+miss+'</td><td class="n">'+cash(x.stake)+'</td>'+
+        '<td><span class="st '+esc(st==='refunded'?'done':st==='open'?'offered':st)+'">'+esc(st)+'</span>'+(live?'':'<br><span class="note">'+backWhy(x)+'</span>')+'</td><td class="t hide-s">'+t+'</td></tr>';
+    }).join('')+'</tbody></table>';
+  }
+  var res=(k&&k.results||[]).filter(function(x){return x&&x.at;});
+  if(res.length){
+    h+='<details class="more" id="backpots"><summary>Last pots</summary><table><thead><tr><th>Race</th><th>Winner</th><th class="n">Pot</th><th class="hide-s">Backers</th></tr></thead><tbody>'+
+      res.map(function(x){return '<tr><td>'+esc(x.route)+'<br><span class="note">'+when(x.at)+'</span></td><td>'+esc(x.winner||'-')+'</td><td class="n">'+cash(x.pool)+'</td>'+
+        '<td class="hide-s">'+num(x.backers)+(x.paid?' &middot; '+num(x.winners)+' paid':' &middot; '+esc(x.why||'stakes back'))+'</td></tr>';}).join('')+'</tbody></table></details>';
+  }
+  return h+'</section>';
+}
+
+function historyHtml(m){
+  var rows=m.history||[];
+  var h='<section id="pay"><h2>Your pay<small>last '+rows.length+'</small></h2>';
+  if(!rows.length)return h+'<p class="empty">Nothing yet.</p></section>';
+  return h+'<table><thead><tr><th class="hide-s">When</th><th>What</th><th class="n">Money</th><th class="n hide-s">XP</th></tr></thead><tbody>'+rows.map(function(r){
+    var c=r.money>0?'plus':(r.money<0?'minus':'');
+    return '<tr><td class="t hide-s">'+when(r.at)+'</td><td>'+esc(r.what)+(r.route?' <span class="note">'+esc(r.route)+'</span>':'')+'</td><td class="n '+c+'">'+(r.money>0?'+':'')+(r.money?cash(r.money).replace('€-','-€'):'')+'</td><td class="n hide-s">'+(r.xp?'+'+num(r.xp):'')+'</td></tr>';
+  }).join('')+'</tbody></table></section>';
+}
+
+/* route names "where known": EVO logs only a number per route, so one we have not named yet reads "Time Attack #2815"
+   (its type and the last 4 digits of that number, made by evo_career.route_name) */
+var UNNAMED=/^(Time Attack|Sprint|Drift|Checkpoint|Race) #\d{1,4}$/;
+function routesHtml(m){
+  var rows=m.routes_done||[],un=rows.filter(function(r){return UNNAMED.test(String(r.name||''));}).length;
+  var h='<section id="routes"><h2>Routes<small>'+rows.length+' done</small></h2>';
+  if(!rows.length)return h+'<p class="empty">No routes yet.</p></section>';
+  if(un)h+='<p class="note">EVO&rsquo;s server log names no routes, only numbers. A route without a name here shows its type and the last 4 digits of its number until we have matched it to its name.</p>';
+  return h+'<table><thead><tr><th>Route</th><th class="n">Your best</th><th class="hide-s">Set</th></tr></thead><tbody>'+rows.map(function(r){
+    return '<tr><td>'+esc(r.name)+(UNNAMED.test(String(r.name||''))?' <span class="note">name not known yet</span>':'')+'</td><td class="n">'+laptime(r.ms)+'</td><td class="t hide-s">'+when(r.at)+'</td></tr>';
+  }).join('')+'</tbody></table></section>';
+}
+
+function send(action,params,ask){
+  if(busy)return;
+  if(ask&&!window.confirm(ask))return;
+  busy=true;draw();
+  fetch('/api/evo-action',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-SDC-Action':'1'},body:JSON.stringify({action:action,params:params})})
+  .then(function(r){return r.json().catch(function(){return {ok:false,error:'unavailable'};});})
+  .then(function(j){
+    if(!j.ok){busy=false;say(j.error||'That did not work',true);draw();return;}
+    say('Sent. The career checks it within a few seconds…');
+    follow(j.item&&j.item.id);
+  }).catch(function(){busy=false;say('No connection, try again',true);draw();});
+}
+
+function follow(id){
+  clearTimeout(watch);watchUntil=Date.now()+90000;
+  (function tick(){
+    load().then(function(){
+      var it=(D&&D.actions||[]).filter(function(x){return x.id===id;})[0];
+      if(it&&(it.status==='done'||it.status==='failed')){
+        busy=false;say((it.status==='done'?'Done: ':'Not done: ')+(it.result||it.label),it.status!=='done');
+        setTimeout(function(){load();},4000);draw();return;
+      }
+      if(Date.now()<watchUntil){watch=setTimeout(tick,3000);}
+      else{busy=false;say('Still waiting for the career server; the result will show under Your last actions.',true);draw();}
+    });
+  })();
+}
+
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');
+  if(!b||b.disabled)return;
+  var act=b.getAttribute('data-act'),m=D&&D.me||{};
+  // -- 6.2 shared --
+  if(H62[act]&&H62[act](b,m)!==false)return;
+  // -- 6.2 shared --
+  if(act==='copy_token'){copyToken();return;}
+  if(act==='show_token'){tokShown=!tokShown;var f=document.getElementById('dragtok');if(f)f.type=tokShown?'text':'password';
+    b.setAttribute('aria-pressed',tokShown?'true':'false');b.textContent=tokShown?'Hide':'Show';return;}
+  if(act==='token_reset'){resetToken();return;}
+  if(act==='starter_car'){var sel=document.getElementById('starter');send(act,{car:sel.value},'Take the '+sel.options[sel.selectedIndex].text+' as your free starter car? You can only pick one.');}
+  else if(act==='buy_car'){var c=b.getAttribute('data-car'),lp=+b.getAttribute('data-list')||0;
+    send(act,{car:c},'Buy the '+carName(c)+' for '+cash(+b.getAttribute('data-price'))+(lp?' with your club voucher (list price '+cash(lp)+')':'')+'?');}
+  else if(act==='sell_car'){var c2=b.getAttribute('data-car');send(act,{car:c2},'Sell the '+carName(c2)+' for '+cash(+b.getAttribute('data-refund'))+'?');}
+  else if(act==='buy_title'){send(act,{title:b.getAttribute('data-title')},'Buy this title for '+cash(+b.getAttribute('data-price'))+'?');}
+  else if(act==='set_title'){send(act,{title:b.getAttribute('data-title')});}
+  else if(act==='plate'){var t=(document.getElementById('platein').value||'').trim().toUpperCase();
+    if(!/^[A-Z0-9][A-Z0-9 \-]{0,7}$/.test(t)){say('A plate is 1 to 8 letters, digits, spaces or dashes',true);return;}
+    send(act,{text:t},'Make the plate '+t+' for '+cash(+b.getAttribute('data-price'))+'?');}
+  else if(act==='bet_offer'){var to=(document.getElementById('betto').value||'').trim(),st=parseInt(document.getElementById('betstake').value,10);
+    if(!to){say('Type the name of the driver you want to race',true);return;}
+    send(act,{to:to,stake:st},'Offer '+to+' a race bet of '+cash(st)+'? Your stake is held until the bet ends. Once they accept, open a new race lobby together: a lobby that was already open does not count.');}
+  else if(act==='bet_accept'){send(act,{bet:b.getAttribute('data-bet')},'Accept this bet? '+cash(+b.getAttribute('data-stake'))+' of yours is held until your next race against each other. '+
+    'Open a new race lobby after the accept: a lobby that is already open does not count.');}
+  else if(act==='bet_decline'||act==='bet_cancel'){send(act,{bet:b.getAttribute('data-bet')});}
+  else if(act==='back'){var bt=(document.getElementById('backto').value||'').trim(),bs=parseInt(document.getElementById('backstake').value,10);   // 5.2 backs
+    if(!bt){say('Type the name of the driver you want to back',true);return;}
+    if(bt.toLowerCase()===String(m.driver||'').toLowerCase()){say('You cannot back yourself: offer a bet to the driver you race instead',true);return;}
+    send(act,{to:bt,stake:bs},'Put '+cash(bs)+' on '+bt+' to win their next race? It counts for a race that starts after this, within '+
+      plural(((D.shop||{}).backs||{}).rules&&D.shop.backs.rules.window_minutes||60,'minute')+'. You cannot take it back; if no race happens in time you get it back.');}
+  /* 2026-12-16 part 4 */
+  else if(act==='sponsor_sign'){var sl=(m.sponsorship||{}).signs_left||0;
+    send(act,{sponsor:b.getAttribute('data-sponsor')},'Sign with '+b.getAttribute('data-name')+'? One deal runs at a time; you have '+plural(sl,'signing')+' left this week.');}
+  else if(act==='sponsor_quit'){send(act,{sponsor:b.getAttribute('data-sponsor')},'End your deal with '+b.getAttribute('data-name')+'? This week’s sponsor bonus is lost.');}
+  else if(act==='club_enter'){send(act,{level:b.getAttribute('data-level')},'Enter the '+b.getAttribute('data-name')+' club race for '+cash(+b.getAttribute('data-fee'))+
+    '? The fee is held until a race decides it, or comes back when no race happens in time.');}
+  else if(act==='club_leave'){send(act,{entry:b.getAttribute('data-entry')},'Take your '+b.getAttribute('data-name')+' entry back? You get '+cash(+b.getAttribute('data-fee'))+' back.');}
+  /* 2026-12-17 crews */
+  else if(act==='crew_create'){var cn=(document.getElementById('crname').value||'').replace(/\s+/g,' ').trim(),ct=(document.getElementById('crtag').value||'').replace(/\s+/g,'').toUpperCase(),cf=+b.getAttribute('data-fee')||0;
+    if(!cn){say('Type a name for your crew',true);return;}
+    send(act,{name:cn,tag:ct},'Found the crew '+cn+(ct?' ['+ct+']':'')+'? You lead it and it starts open: anyone can join until you change the rules.'+(cf?' It costs '+cash(cf)+'.':''));}
+  else if(act==='crew_join'){var how=b.getAttribute('data-how'),cnm=b.getAttribute('data-name'),old=b.getAttribute('data-old')||'',ad=crewRulesOf().apply_days||7;
+    send(act,{crew:b.getAttribute('data-crew')},how==='apply'?'Apply to '+cnm+'? You join by yourself the moment you pass and there is a free place. The application waits up to '+plural(ad,'day')+'.'+
+      (old?' Your application to '+old+' is withdrawn.':''):'Join '+cnm+'?'+(how==='invite'?' Your invite skips the test.':'')+(old?' Your application to '+old+' ends.':''));}
+  else if(act==='crew_withdraw'){send(act,{crew:b.getAttribute('data-crew')},'Withdraw your application to '+b.getAttribute('data-name')+'?');}
+  else if(act==='crew_leave'){var ln=b.getAttribute('data-name'),nx=b.getAttribute('data-next')||'';
+    send(act,{},'Leave '+ln+'? '+(b.getAttribute('data-last')==='1'?'You are its last driver: the crew closes and its name is free again.':
+      (b.getAttribute('data-lead')==='1'?'You lead it: the lead goes to '+(nx?nx+', ':'')+'the member who joined first.':'To come back later you join like any other driver.')));}
+  else if(act==='crew_kick'){var kt=b.getAttribute('data-to');send(act,{to:kt},'Remove '+kt+' from '+b.getAttribute('data-name')+'? They can only come back with an invite.');}
+  else if(act==='crew_invite'){var iv=(document.getElementById('crinv').value||'').trim();
+    if(!iv){say('Type the name of the driver you want to invite',true);return;}
+    send(act,{to:iv});}
+  else if(act==='crew_rules'){var ra=crewRulesAsk();if(ra)send(act,ra.params,ra.ask);}
+});
+app.addEventListener('change',function(e){var t=e.target;if(t&&(t.id==='crmode'||(t.hasAttribute&&t.hasAttribute('data-crq'))))crewSync();});   // 2026-12-17 crews
+function carName(id){var c=((D.shop||{}).cars||[]).filter(function(x){return x.id===id;})[0]||((D.me||{}).garage||[]).filter(function(x){return x.id===id;})[0];return c?c.name:id;}
+
+load();
+setInterval(function(){
+  var f=document.activeElement;                       // not while the driver is typing in a field of this page
+  if(!busy&&document.visibilityState==='visible'&&!(f&&app.contains(f)&&/^(INPUT|SELECT)$/.test(f.tagName)))load();
+},60000);
+})();
+</script>
+</body>
+</html>

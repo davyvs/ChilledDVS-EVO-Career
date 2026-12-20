@@ -1,0 +1,744 @@
+{
+ "_note": "EVO 0.10 dedicated server cars.json (110 presets, 77 models) -> career dealer, 2026-12-20. id = server-log car id; id_seen false = not in any of our logs yet (provisional, 6.1 learns the real one).",
+ "cars": [
+  {
+   "id": "ks_abarth_695_biposto",
+   "name": "Abarth 695 Biposto",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 10.22
+  },
+  {
+   "id": "ks_alfa_romeo_75_turbo_evo",
+   "name": "Alfa Romeo 75 Turbo Evoluzione",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 8.16
+  },
+  {
+   "id": "ks_alfa_romeo_giulia_gta_sprint",
+   "name": "Alfa Romeo Giulia Sprint GTA",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 7.72
+  },
+  {
+   "id": "ks_alfa_romeo_junior",
+   "name": "Alfa Romeo Junior",
+   "class": "street",
+   "variants": [
+    "Elettrica 280 CV Veloce"
+   ],
+   "pi": 10.49
+  },
+  {
+   "id": "ks_alpine_a290_b",
+   "name": "Alpine A290 Beta",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 9.69
+  },
+  {
+   "id": "ks_bmw_m3_e30_evo_iii",
+   "name": "BMW M3 E30 Sport Evo (Evolution III)",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 9.44
+  },
+  {
+   "id": "ks_datsun_240z_fairlady",
+   "name": "Datsun 240Z (S30)",
+   "class": "street",
+   "variants": [
+    "Standard",
+    "Tuned"
+   ],
+   "pi": 8.18
+  },
+  {
+   "id": "ks_ford_escort_rs_cosworth",
+   "name": "Ford Escort RS Cosworth",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 8.46
+  },
+  {
+   "id": "ks_honda_s2000_ap1",
+   "name": "Honda S2000 AP1",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 9.26
+  },
+  {
+   "id": "ks_hyundai_i30_n_hb",
+   "name": "Hyundai i30 N Hatchback",
+   "class": "street",
+   "variants": [
+    "Performance",
+    "Performance N Limited"
+   ],
+   "pi": 9.45
+  },
+  {
+   "id": "ks_lancia_delta_hf_integrale_evo_2",
+   "name": "Lancia Delta HF integrale Evoluzione II",
+   "class": "street",
+   "variants": [
+    "Standard",
+    "Evo 3 \"Violet\""
+   ],
+   "pi": 9.29,
+   "id_seen": false
+  },
+  {
+   "id": "ks_mazda_mx5_na",
+   "name": "Mazda MX-5 NA",
+   "class": "street",
+   "variants": [
+    "Standard",
+    "RS Limited"
+   ],
+   "pi": 9.53,
+   "id_seen": false
+  },
+  {
+   "id": "ks_mazda_rx7_fd",
+   "name": "Mazda RX-7 FD Spirit R",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 9.78
+  },
+  {
+   "id": "ks_mercedes_190e_evo_ii",
+   "name": "Mercedes-Benz 190E 2.5-16 Evo II",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 9.77
+  },
+  {
+   "id": "ks_mini_jcs_1990",
+   "name": "Mini John Cooper S",
+   "class": "street",
+   "variants": [
+    "Standard",
+    "Tune"
+   ],
+   "pi": 10.98
+  },
+  {
+   "id": "ks_morgan_super_3",
+   "name": "Morgan Super 3",
+   "class": "street",
+   "variants": [
+    "Standard",
+    "Special"
+   ],
+   "pi": 7.32,
+   "id_seen": false
+  },
+  {
+   "id": "ks_renault_5_gt_turbo",
+   "name": "Renault 5 GT Turbo",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 8.67
+  },
+  {
+   "id": "ks_toyota_gr86",
+   "name": "Toyota GR86",
+   "class": "street",
+   "variants": [
+    "Standard",
+    "Trueno Edition",
+    "Hakone Edition"
+   ],
+   "pi": 9.21
+  },
+  {
+   "id": "ks_toyota_ae86_sprinter_trueno",
+   "name": "Toyota Sprinter Trueno 1600GT-Apex (AE86)",
+   "class": "street",
+   "variants": [
+    "Zenki",
+    "Kouki",
+    "Kouki Black Limited",
+    "Anime Tribute"
+   ],
+   "pi": 9.82
+  },
+  {
+   "id": "ks_volkswagen_golf_gti_mk8",
+   "name": "Volkswagen Golf 8 GTI",
+   "class": "street",
+   "variants": [
+    "Clubsport"
+   ],
+   "pi": 10.6
+  },
+  {
+   "id": "ks_volkswagen_golf_r_mk8",
+   "name": "Volkswagen Golf 8 R",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 9.79
+  },
+  {
+   "id": "ks_volkswagen_golf_gti_mk1",
+   "name": "Volkswagen Golf GTI Mk1",
+   "class": "street",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 7.63
+  },
+  {
+   "id": "ks_alfa_romeo_giulia_gtam",
+   "name": "Alfa Romeo Giulia GTAm",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 11.53
+  },
+  {
+   "id": "ks_alpine_a110_s",
+   "name": "Alpine A110 S",
+   "class": "sports",
+   "variants": [
+    "Aero Package"
+   ],
+   "pi": 11.95
+  },
+  {
+   "id": "ks_audi_rs_3_sportback",
+   "name": "Audi RS 3 Sportback",
+   "class": "sports",
+   "variants": [
+    "Sportback"
+   ],
+   "pi": 11.19
+  },
+  {
+   "id": "ks_audi_rs_6_avant",
+   "name": "Audi RS 6 Avant",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 11.43
+  },
+  {
+   "id": "ks_audi_sport_quattro",
+   "name": "Audi Sport quattro",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 10.82
+  },
+  {
+   "id": "ks_bmw_m2_coupe",
+   "name": "BMW M2 Coupe",
+   "class": "sports",
+   "variants": [
+    "Standard",
+    "Performance"
+   ],
+   "pi": 11.23
+  },
+  {
+   "id": "ks_bmw_m2_cs_racing",
+   "name": "BMW M2 CS Racing",
+   "class": "sports",
+   "variants": [
+    "350",
+    "450"
+   ],
+   "pi": 12.16
+  },
+  {
+   "id": "ks_bmw_m3_e46_csl",
+   "name": "BMW M3 E46 CSL",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 10.09
+  },
+  {
+   "id": "ks_bmw_m4_csl",
+   "name": "BMW M4 CSL",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 11.37
+  },
+  {
+   "id": "ks_bmw_m8_competition",
+   "name": "BMW M8 Competition",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 11.24
+  },
+  {
+   "id": "ks_caterham_485_csr",
+   "name": "Caterham 485 CSR",
+   "class": "sports",
+   "variants": [
+    "Road",
+    "Track",
+    "Final Edition"
+   ],
+   "pi": 10.3
+  },
+  {
+   "id": "ks_caterham_academy",
+   "name": "Caterham Academy",
+   "class": "sports",
+   "variants": [
+    "Academy"
+   ],
+   "pi": 8.23
+  },
+  {
+   "id": "ks_chevrolet_camaro_zl1",
+   "name": "Chevrolet Camaro ZL1",
+   "class": "sports",
+   "variants": [
+    "Standard",
+    "1LE"
+   ],
+   "pi": 11.29
+  },
+  {
+   "id": "ks_honda_nsx_r",
+   "name": "Honda NSX-R 92R",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 10.02
+  },
+  {
+   "id": "ks_lotus_emira",
+   "name": "Lotus Emira",
+   "class": "sports",
+   "variants": [
+    "Touring",
+    "Sports"
+   ],
+   "pi": 12.98,
+   "id_seen": false
+  },
+  {
+   "id": "ks_lotus_exige_v6_cup",
+   "name": "Lotus Exige V6 Cup",
+   "class": "sports",
+   "variants": [
+    "Standard",
+    "Lotus Motorsport"
+   ],
+   "pi": 13.39
+  },
+  {
+   "id": "ks_mazda_mx5_nd_cup",
+   "name": "Mazda MX-5 ND Cup",
+   "class": "sports",
+   "variants": [
+    "Global Cup ND1",
+    "Global Cup ND2"
+   ],
+   "pi": 10.95
+  },
+  {
+   "id": "ks_mercedes_amg_a45_s",
+   "name": "Mercedes-AMG A45 S 4MATIC+",
+   "class": "sports",
+   "variants": [
+    "Aero Pack"
+   ],
+   "pi": 11.14,
+   "id_seen": false
+  },
+  {
+   "id": "ks_mercedes_amg_g63",
+   "name": "Mercedes-AMG G 63",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 7.71,
+   "id_seen": false
+  },
+  {
+   "id": "ks_mercedes_amg_gt_63",
+   "name": "Mercedes-AMG GT 63",
+   "class": "sports",
+   "variants": [
+    "Standard",
+    "Aerodynamic"
+   ],
+   "pi": 11.53,
+   "id_seen": false
+  },
+  {
+   "id": "ks_peugeot_205_t16",
+   "name": "Peugeot 205 T16",
+   "class": "sports",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 9.99,
+   "id_seen": false
+  },
+  {
+   "id": "ks_porsche_718_cayman_gt4_rs",
+   "name": "Porsche 718 Cayman GT4 RS",
+   "class": "sports",
+   "variants": [
+    "Standard",
+    "Weissach"
+   ],
+   "pi": 12.4
+  },
+  {
+   "id": "ks_porsche_964_turbo_3_6",
+   "name": "Porsche 911 Turbo 3.6 (964)",
+   "class": "sports",
+   "variants": [
+    "Standard",
+    "X88"
+   ],
+   "pi": 11.85
+  },
+  {
+   "id": "ks_toyota_supra_mkiv",
+   "name": "Toyota Supra MKIV",
+   "class": "sports",
+   "variants": [
+    "Standard",
+    "Drift"
+   ],
+   "pi": 12.8
+  },
+  {
+   "id": "ks_audi_r8_v10_performance",
+   "name": "Audi R8 V10 performance quattro",
+   "class": "super",
+   "variants": [
+    "Coupe quattro"
+   ],
+   "pi": 13.16
+  },
+  {
+   "id": "ks_dallara_stradale_coupe",
+   "name": "Dallara Stradale",
+   "class": "super",
+   "variants": [
+    "Coupe",
+    "Spider",
+    "Track"
+   ],
+   "pi": 20.79
+  },
+  {
+   "id": "ks_ferrari_288_gto",
+   "name": "Ferrari 288 GTO",
+   "class": "super",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 11.05,
+   "id_seen": false
+  },
+  {
+   "id": "ks_ferrari_296_gtb",
+   "name": "Ferrari 296 GTB",
+   "class": "super",
+   "variants": [
+    "Standard",
+    "Assetto Fiorano"
+   ],
+   "pi": 14.32,
+   "id_seen": false
+  },
+  {
+   "id": "ks_ferrari_daytona_sp3",
+   "name": "Ferrari Daytona SP3",
+   "class": "super",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 15.5
+  },
+  {
+   "id": "ks_ferrari_purosangue",
+   "name": "Ferrari Purosangue",
+   "class": "super",
+   "variants": [
+    "Standard",
+    "Design"
+   ],
+   "pi": 11.87,
+   "id_seen": false
+  },
+  {
+   "id": "ks_lamborghini_countach",
+   "name": "Lamborghini Countach LP5000 QV",
+   "class": "super",
+   "variants": [
+    "LP5000 QV"
+   ],
+   "pi": 9.39
+  },
+  {
+   "id": "ks_lamborghini_huracan_sto",
+   "name": "Lamborghini Huracán STO",
+   "class": "super",
+   "variants": [
+    "Road",
+    "Trackday"
+   ],
+   "pi": 14.55
+  },
+  {
+   "id": "ks_lamborghini_temerario",
+   "name": "Lamborghini Temerario",
+   "class": "super",
+   "variants": [
+    "Standard",
+    "Alleggerita"
+   ],
+   "pi": 15.58,
+   "id_seen": false
+  },
+  {
+   "id": "ks_porsche_992_gt3_rs",
+   "name": "Porsche 911 GT3 RS (992)",
+   "class": "super",
+   "variants": [
+    "Clubsport",
+    "Weissach"
+   ],
+   "pi": 16.22
+  },
+  {
+   "id": "ks_audi_r8_lms_gt2",
+   "name": "Audi R8 LMS GT2",
+   "class": "race",
+   "variants": [
+    "GT2"
+   ],
+   "pi": 17.7
+  },
+  {
+   "id": "ks_audi_r8_lms_gt3_evo_2",
+   "name": "Audi R8 LMS GT3 Evo II",
+   "class": "race",
+   "variants": [
+    "GT3"
+   ],
+   "pi": 19.22
+  },
+  {
+   "id": "ks_audi_r8_lms_gt4_evo",
+   "name": "Audi R8 LMS GT4 Evo",
+   "class": "race",
+   "variants": [
+    "GT4"
+   ],
+   "pi": 14.62
+  },
+  {
+   "id": "ks_bmw_m4_gt3",
+   "name": "BMW M4 GT3 Evo",
+   "class": "race",
+   "variants": [
+    "GT3"
+   ],
+   "pi": 19.61
+  },
+  {
+   "id": "ks_ferrari_296_gt3",
+   "name": "Ferrari 296 GT3",
+   "class": "race",
+   "variants": [
+    "GT3"
+   ],
+   "pi": 20.89
+  },
+  {
+   "id": "ks_ferrari_488_challenge_evo",
+   "name": "Ferrari 488 Challenge Evo",
+   "class": "race",
+   "variants": [
+    "Ferrari Challenge"
+   ],
+   "pi": 18.96,
+   "id_seen": false
+  },
+  {
+   "id": "ks_ferrari_f40_lm",
+   "name": "Ferrari F40 LM",
+   "class": "race",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 18.89
+  },
+  {
+   "id": "ks_ford_mustang_gt3",
+   "name": "Ford Mustang GT3",
+   "class": "race",
+   "variants": [
+    "GT3"
+   ],
+   "pi": 18.2
+  },
+  {
+   "id": "ks_ktm_x_bow_gt2",
+   "name": "KTM X-Bow GT2",
+   "class": "race",
+   "variants": [
+    "GT2"
+   ],
+   "pi": 18.11
+  },
+  {
+   "id": "ks_ktm_x_bow_gt4",
+   "name": "KTM X-Bow GT4",
+   "class": "race",
+   "variants": [
+    "GT4"
+   ],
+   "pi": 18.0
+  },
+  {
+   "id": "ks_lamborghini_huracan_st_evo2",
+   "name": "Lamborghini Huracán ST EVO2",
+   "class": "race",
+   "variants": [
+    "Super Trofeo"
+   ],
+   "pi": 17.31
+  },
+  {
+   "id": "ks_maserati_mc20_gt2",
+   "name": "Maserati GT2",
+   "class": "race",
+   "variants": [
+    "GT2"
+   ],
+   "pi": 16.55
+  },
+  {
+   "id": "ks_mercedes_amg_gt2",
+   "name": "Mercedes-AMG GT2",
+   "class": "race",
+   "variants": [
+    "GT2"
+   ],
+   "pi": 16.87
+  },
+  {
+   "id": "ks_porsche_718_cayman_gt4_cs_mr",
+   "name": "Porsche 718 Cayman GT4 Clubsport",
+   "class": "race",
+   "variants": [
+    "GT4"
+   ],
+   "pi": 15.42
+  },
+  {
+   "id": "ks_porsche_991ii_gt2_rs_clubsport_evo",
+   "name": "Porsche 911 GT2 RS Clubsport Evo (991II)",
+   "class": "race",
+   "variants": [
+    "GT2"
+   ],
+   "pi": 17.1
+  },
+  {
+   "id": "ks_porsche_992_gt3_cup",
+   "name": "Porsche 911 GT3 Cup (992)",
+   "class": "race",
+   "variants": [
+    "ABS TC",
+    "ABS",
+    "No ABS No TC"
+   ],
+   "pi": 16.01
+  },
+  {
+   "id": "ks_porsche_992_gt3_r_rennsport",
+   "name": "Porsche 911 GT3 R Rennsport (992)",
+   "class": "race",
+   "variants": [
+    "GT3",
+    "Unrestricted"
+   ],
+   "pi": 19.07
+  },
+  {
+   "id": "ks_porsche_935",
+   "name": "Porsche 935",
+   "class": "race",
+   "variants": [
+    "GT2"
+   ],
+   "pi": 16.78
+  },
+  {
+   "id": "ks_dallara_exp",
+   "name": "Dallara EXP",
+   "class": "formula",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 22.03
+  },
+  {
+   "id": "ks_ferrari_f2004",
+   "name": "Ferrari F2004",
+   "class": "formula",
+   "variants": [
+    "Standard"
+   ],
+   "pi": 41.37
+  },
+  {
+   "id": "ks_ferrari_sf_25",
+   "name": "Ferrari SF-25",
+   "class": "formula",
+   "variants": [
+    "F1 2025"
+   ],
+   "pi": 42.97
+  }
+ ]
+}

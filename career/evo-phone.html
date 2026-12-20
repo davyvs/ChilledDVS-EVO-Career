@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="robots" content="noindex">
+<title>My EVO Phone - ChilledDVS</title>
+<meta name="description" content="Your EVO roleplay phone: where you are, your job and next stop, wallet, licence, fuel and the map you have driven.">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--dim:#77746d;--line:#2c2c31;--amber:#ffb000;--red:#ff2d4d;--lcd:#2dff8a;--lcdbg:#04120a;--blue:#3d8bff;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--amber);color:#0b0b0d}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:760px;margin:auto;padding:0 18px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px}
+.top a{text-decoration:none}
+.back{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.back:hover,.top nav a:hover{color:var(--amber)}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:18px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top nav a{white-space:nowrap}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+.kick{font:700 12px var(--mono);letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+.hero{padding-top:26px}
+.hero h1{font-size:clamp(34px,9vw,60px);line-height:.95;margin-top:6px;overflow-wrap:anywhere}
+.hero h1 small{display:block;font:400 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:none;color:var(--muted);margin-top:8px}
+.status{display:flex;align-items:center;gap:8px;margin-top:14px;font:400 12px/1.5 var(--mono);color:var(--muted)}
+.status i{width:10px;height:10px;border-radius:50%;background:#45454b;flex:none}
+.status.on i{background:var(--lcd);box-shadow:0 0 8px rgba(45,255,138,.7)}
+.status.off i{background:var(--red)}
+.mapbox{position:relative;margin-top:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0d0e10;height:min(62vw,380px);min-height:240px}
+#mini{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapbox .ctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.mapbox .ctl button{width:36px;height:36px;border-radius:6px;border:1px solid #45454b;background:rgba(17,17,19,.9);font:700 18px/1 var(--mono);cursor:pointer}
+.mapbox .ctl button:hover{border-color:var(--amber);color:var(--amber)}
+.mapbox .speed{position:absolute;left:8px;top:8px;background:rgba(4,18,10,.9);border-radius:6px;padding:4px 10px;box-shadow:inset 0 0 0 1px #0d3a22}
+.mapbox .speed b{font:700 26px/1.1 var(--mono);color:var(--lcd);text-shadow:0 0 8px rgba(45,255,138,.5)}
+.mapbox .speed span{font:400 10px var(--mono);color:#6f9a80;margin-left:4px}
+.mapbox .attr{position:absolute;right:0;bottom:0;font:400 9.5px var(--mono);color:var(--muted);background:rgba(10,10,11,.8);padding:2px 7px;border-top-left-radius:5px}
+.mapbox .attr a{color:var(--fg)}
+.mapbox .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:400 12.5px/1.6 var(--mono);color:var(--muted)}
+.lcds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.lcd{border-radius:6px;padding:10px 12px 8px;background:var(--lcdbg);box-shadow:inset 0 0 0 1px #0d3a22,inset 0 0 26px rgba(45,255,138,.07),0 4px 0 #000;min-width:0}
+.lcd b{display:block;font:700 clamp(18px,5vw,28px)/1.1 var(--mono);color:var(--lcd);text-shadow:0 0 10px rgba(45,255,138,.55);overflow-wrap:anywhere}
+.lcd b.warn{color:var(--amber);text-shadow:0 0 10px rgba(255,176,0,.5)}
+.lcd b.bad{color:var(--red);text-shadow:0 0 10px rgba(255,45,77,.5)}
+.lcd span{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6f9a80}
+.card{background:#141417;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:14px}
+.card h2{font-size:22px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h2 small{font:400 11px var(--mono);letter-spacing:.06em;text-transform:none;color:var(--muted)}
+.card p{margin:8px 0 0;color:#d8d5cd}
+.job{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-top:10px}
+.arrow{width:64px;height:64px;border-radius:50%;background:#18181c;border:1px solid var(--line);display:grid;place-items:center;grid-row:span 2}
+.arrow svg{width:34px;height:34px;transition:transform .5s}
+.job b{font-size:24px;line-height:1.1}
+.job span{font:400 12.5px/1.5 var(--mono);color:var(--muted)}
+.rows{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin-top:10px;font:400 13px/1.5 var(--mono)}
+.rows span{color:var(--muted)}
+.rows b{color:var(--fg);text-align:right;font-weight:700}
+.rows b.a{color:var(--amber)}
+.bar{height:10px;border-radius:5px;background:#1d1d22;overflow:hidden;margin-top:10px;box-shadow:inset 0 0 0 1px #2c2c31}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1f9e57,var(--lcd));width:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:400 12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:#cfccc4}
+.tg{display:inline-block;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:3px;padding:1px 6px;vertical-align:2px}
+.tg.pol{background:var(--blue);color:#fff}.tg.wnt{background:var(--red);color:#fff}.tg.sus{background:var(--red);color:#fff}
+.btn{display:inline-block;border:0;border-radius:4px;padding:10px 18px;font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--amber);color:#0b0b0d;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px #45454b}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.note{font:400 12px/1.6 var(--mono);color:var(--muted);margin:12px 0 0}
+.note a{color:var(--amber)}
+.gate{padding:40px 0 10px}
+.gate h1{font-size:clamp(34px,9vw,56px);line-height:.95}
+.gate p{color:#d8d5cd;max-width:560px}
+footer{margin-top:40px;padding:18px 0 26px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.06em;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+footer a{color:var(--amber)}
+@media(max-width:560px){.lcds{grid-template-columns:1fr 1fr}.wrap{padding:0 12px}.top nav{gap:10px;letter-spacing:.06em}.brand{font-size:16px;letter-spacing:.06em}.back span{display:none}}
+@media(max-width:400px){.top .wrap{gap:10px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/evo/me">&larr; <span>My career</span></a>
+  <a class="brand" href="/evo/phone">Chilled<b>DVS</b> &middot; Phone</a>
+  <nav aria-label="Page"><a href="/evo/map">Live map</a><a href="/evo/guide#roleplay">Guide</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap">
+
+<section class="gate" id="gate" hidden>
+  <p class="kick" id="gateKick">EVO Roleplay</p>
+  <h1 id="gateH">Sign in</h1>
+  <p id="gateP"></p>
+  <div class="btns" id="gateBtns"></div>
+  <p class="note" id="gateNote"></p>
+</section>
+
+<div id="app" hidden>
+  <section class="hero">
+    <p class="kick">EVO Roleplay &middot; my phone</p>
+    <h1 id="name">&nbsp;<small id="rank"></small></h1>
+    <p class="status" id="status" role="status"><i></i><span id="statusTxt">connecting&hellip;</span></p>
+  </section>
+
+  <div class="mapbox">
+    <canvas id="mini" role="img" aria-label="A small map of the roads around your car, with the way to your next stop"></canvas>
+    <div class="speed" id="speed" hidden><b id="kmh">0</b><span>km/h</span></div>
+    <div class="ctl" id="mapCtl"><button type="button" id="mzin" aria-label="Zoom in">+</button><button type="button" id="mzout" aria-label="Zoom out">&minus;</button></div>
+    <div class="none" id="mapNone">Start the ChilledDVS drift &amp; drag app and drive on the Eifel server: your position shows up here.</div>
+    <div class="attr">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
+  </div>
+
+  <div class="lcds">
+    <div class="lcd"><b id="money">&ndash;</b><span>Wallet</span></div>
+    <div class="lcd"><b id="points">&ndash;</b><span>Licence</span></div>
+    <div class="lcd"><b id="fuel">&ndash;</b><span>Fuel</span></div>
+    <div class="lcd"><b id="mappct">&ndash;</b><span>Map driven</span></div>
+  </div>
+
+  <section class="card" id="jobCard">
+    <h2>My job <small id="jobKind"></small></h2>
+    <div class="job" id="jobBox" hidden>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 34 34" id="jobArrow"><path d="M17 2 L29 30 L17 23 L5 30 Z" fill="#ffb000" stroke="#0b0b0d" stroke-width="2"/></svg></div>
+      <b id="jobDist"></b>
+      <span id="jobStage"></span>
+    </div>
+    <p id="jobNone">No job running. Take one from the job board in the app.</p>
+  </section>
+
+  <section class="card" id="todayCard" hidden>
+    <h2>Today <small id="todayNote"></small></h2>
+    <div class="rows" id="todayRows"></div>
+  </section>
+
+  <section class="card" id="mapCard" hidden>
+    <h2>The map I have driven <small id="mapTitle"></small></h2>
+    <div class="bar" aria-hidden="true"><i id="mapBar"></i></div>
+    <p id="mapNext"></p>
+  </section>
+
+  <section class="card" id="licCard" hidden>
+    <h2>Licence and police <small id="licNote"></small></h2>
+    <div class="rows" id="licRows"></div>
+  </section>
+
+  <section class="card" id="carsCard" hidden>
+    <h2>Cars I have driven <small id="carsN"></small></h2>
+    <div class="tags" id="cars"></div>
+  </section>
+
+  <p class="note" id="soonNote" hidden>Your career has no roleplay data yet. Drive on the Eifel server with the ChilledDVS app and your licence, jobs and map show up here.</p>
+  <p class="note">This page refreshes by itself every few seconds. Only you see it. <a href="/evo/guide#roleplay">How roleplay works &rarr;</a></p>
+</div>
+
+</main>
+<footer><div class="wrap"><span>ChilledDVS &middot; EVO Roleplay &middot; my phone</span><span><a href="/evo/me">My EVO Career</a> &middot; <a href="/evo/map">Live map</a> &middot; Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer">ODbL</a></span></div></footer>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function num(v){return typeof v==='number'&&isFinite(v)?v:null;}
+function get(o,path){var a=path.split('.');for(var i=0;i<a.length;i++){if(o==null||typeof o!=='object')return undefined;o=o[a[i]];}return o;}
+function pick(o,paths){for(var i=0;i<paths.length;i++){var v=get(o,paths[i]);if(v!==undefined&&v!==null&&v!=='')return v;}return undefined;}
+function euro(n){n=Math.round(n);return (n<0?'-':'')+'\u20ac'+Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function stars(n){var s='';for(var i=0;i<n;i++)s+='\u2605';return s;}
+var JOBS={delivery:'Delivery',taxi:'Taxi fare',convoy:'Convoy',course:'Driving course'};
+var timer=null,state='wait',last=null,world=null,worldLoading=false,zoom=0.35;
+
+/* ---------- data ---------- */
+function load(){
+  clearTimeout(timer);
+  if(document.hidden){timer=setTimeout(load,4000);return;}
+  fetch('/api/evo-phone',{cache:'no-store',credentials:'same-origin'}).then(function(r){
+    if(r.status===404){gate('off');throw 0;}
+    if(r.status===401){gate('login');throw 0;}
+    return r.json().then(function(j){if(!r.ok){gate('down');throw 0;}return j;});
+  }).then(function(j){
+    if(!j.known||!j.me){gate('unknown');timer=setTimeout(load,30000);return;}
+    show(j);timer=setTimeout(load,4000);
+  }).catch(function(e){
+    if(e!==0)gate('down');
+    if(state!=='login'&&state!=='off')timer=setTimeout(load,state==='down'?15000:30000);
+  });
+}
+function gate(kind){
+  state=kind;$('app').hidden=true;$('gate').hidden=false;
+  var b=$('gateBtns');b.textContent='';$('gateNote').textContent='';
+  if(kind==='login'){
+    $('gateH').textContent='Sign in';
+    $('gateP').textContent='Your phone shows your own position, job, wallet, licence and fuel while you drive. Sign in with the same Steam account you drive with.';
+    var a=el('a','btn','Sign in through Steam');a.href='/evo/login';b.append(a);
+    $('gateNote').textContent='Steam only tells us your Steam ID: no password, no e-mail. After signing in you land on My EVO Career; come back to this page from there.';
+  }else if(kind==='off'){
+    $('gateH').textContent='Switched off';
+    $('gateP').textContent='EVO Roleplay is switched off on the website right now. The guide says how it works; Discord says when it is back.';
+    var g=el('a','btn','Read the guide');g.href='/evo/guide#roleplay';b.append(g);
+  }else if(kind==='unknown'){
+    $('gateH').textContent='No career yet';
+    $('gateP').textContent='We do not have an EVO career for this Steam account yet. Drive a route or a race on the Eifel server and it starts by itself.';
+    var m=el('a','btn','My EVO Career');m.href='/evo/me';b.append(m);
+  }else{
+    $('gateH').textContent='Not reachable';
+    $('gateP').textContent='The career data is not available right now. This page tries again by itself.';
+  }
+}
+function show(j){
+  state='ok';$('gate').hidden=true;$('app').hidden=false;last=j;
+  var me=j.me,rp=(me.roleplay&&typeof me.roleplay==='object')?me.roleplay:{},live=j.live&&typeof j.live==='object'?j.live:null;
+  $('name').firstChild.nodeValue=me.driver||'Driver';
+  var title=pick(rp,['map.title','map_title','title']);
+  $('rank').textContent=[me.rank,title].filter(function(v,i,a){return v&&a.indexOf(v)===i;}).join(' \u00b7 ');
+  // status line
+  var st=$('status'),txt=$('statusTxt');
+  if(live){st.className='status on';txt.textContent='app connected \u00b7 '+(live.car||'on the road')+(live.age_s>3?' \u00b7 '+live.age_s+' s ago':'');
+    if(live.duty)txt.append(' \u00b7 ',el('span','tg pol','On duty'));
+    if(live.wanted_stars>0)txt.append(' \u00b7 ',el('span','tg wnt',stars(live.wanted_stars)+' wanted'));
+    if(live.shown===false)txt.append(' \u00b7 hidden on the live map');}
+  else{st.className='status off';txt.textContent='your app is not sending: start the ChilledDVS app and drive';}
+  // LCDs
+  var debt=num(pick(rp,['debt','money_debt']));
+  $('money').textContent=num(me.money)!==null?euro(me.money):'\u2013';
+  $('money').className=debt>0?'warn':'';
+  var pts=num(pick(rp,['licence.points','license.points','licence_points','points'])),pmax=num(pick(rp,['licence.max','license.max','licence_max']))||12;
+  var sus=!!pick(rp,['licence.suspended','license.suspended','suspended']);
+  $('points').textContent=sus?'0 \u00b7 off':(pts!==null?pts+'/'+pmax:'\u2013');
+  $('points').className=sus?'bad':(pts!==null&&pts<=4?'warn':'');
+  var fuel=live?num(live.fuel_pct):null;
+  $('fuel').textContent=fuel!==null?Math.round(fuel)+'%':'\u2013';
+  $('fuel').className=fuel!==null&&fuel<10?'bad':(fuel!==null&&fuel<25?'warn':'');
+  var mp=num(pick(rp,['map.pct','map_pct','map.percent']));
+  $('mappct').textContent=mp!==null?(mp<10?mp.toFixed(1):Math.round(mp))+'%':'\u2013';
+  // job
+  var job=live&&live.job;
+  if(job&&job.kind){
+    $('jobKind').textContent=JOBS[job.kind]||job.kind;$('jobNone').hidden=true;$('jobBox').hidden=false;
+    $('jobStage').textContent=job.stage?stageText(job.stage):'';
+    if(job.to&&isFinite(job.to[0])&&live){var dx=job.to[0]-live.x,dz=job.to[1]-live.z,d=Math.hypot(dx,dz);
+      $('jobDist').textContent=(d>=1000?(d/1000).toFixed(1)+' km':Math.round(d/10)*10+' m')+' '+compass(dx,dz);
+      var rel=Math.atan2(dz,dx);var deg=(rel*180/Math.PI)+90;$('jobArrow').style.transform='rotate('+deg.toFixed(0)+'deg)';}
+    else{$('jobDist').textContent=job.stage==='pickup'?'Go to the pickup':'On the way';$('jobArrow').style.transform='';}
+  }else{$('jobKind').textContent='';$('jobBox').hidden=true;$('jobNone').hidden=false;}
+  // today
+  var rows=[],jt=num(pick(rp,['jobs.today','jobs_today'])),cap=num(pick(rp,['jobs.cap','jobs.daily_cap','jobs_cap']));
+  if(jt!==null)rows.push(['Jobs today',cap?jt+' of '+cap:String(jt)]);
+  var et=num(pick(rp,['jobs.earned_today','jobs.today_earned','earned_today']));if(et!==null)rows.push(['Earned today',euro(et),1]);
+  var jtot=num(pick(rp,['jobs.total','jobs_total']));if(jtot!==null)rows.push(['Jobs in total',String(jtot)]);
+  var ea=num(pick(rp,['jobs.earned','jobs_earned']));if(ea!==null)rows.push(['Earned with jobs',euro(ea),1]);
+  if(debt>0)rows.push(['Debt (off your next pay)',euro(debt)]);
+  fill('todayRows','todayCard',rows);
+  $('todayNote').textContent=jt!==null&&cap&&jt>=cap?'daily cap reached':'';
+  // map
+  if(mp!==null){$('mapCard').hidden=false;$('mapBar').style.width=Math.max(0,Math.min(100,mp))+'%';
+    $('mapTitle').textContent=title?String(title):'';
+    var nx=pick(rp,['map.next']),cells=num(pick(rp,['map.cells','map_cells']));
+    var t=(cells!==null?cells.toLocaleString('en')+' road squares of 50 m. ':'');
+    if(nx&&typeof nx==='object'&&num(nx.pct)!==null)t+='Next: '+(nx.title||'a new title')+' at '+nx.pct+'%'+(num(nx.pay)!==null?', pays '+euro(nx.pay)+' once':'')+'.';
+    else if(title)t+='Every title reached.';
+    $('mapNext').textContent=t;}
+  else $('mapCard').hidden=true;
+  // licence + police
+  var lr=[];
+  if(pts!==null||sus)lr.push(['Licence points',sus?'suspended: pass the driving course':pts+' of '+pmax]);
+  var ws=num(pick(rp,['wanted_stars','wanted.stars','wanted']));if(ws!==null)lr.push(['Wanted',ws>0?stars(ws):'no']);
+  var fc=num(pick(rp,['fines.count','fines_count'])),ft=num(pick(rp,['fines.total','fines_total']));
+  if(fc!==null||ft!==null)lr.push(['Fines',(fc!==null?fc+' \u00b7 ':'')+(ft!==null?euro(ft):'')]);
+  var bu=num(pick(rp,['busts','police.busts','busts_total']));if(bu!==null)lr.push(['Police busts',String(bu)]);
+  fill('licRows','licCard',lr);
+  $('licNote').textContent=sus?'suspended':'';
+  // cars
+  var cars=pick(rp,['cars','cars_driven']);
+  if(Array.isArray(cars)&&cars.length){$('carsCard').hidden=false;var c=$('cars');c.textContent='';
+    cars.slice(0,60).forEach(function(n){if(typeof n==='string')c.append(el('span','tag',n));});$('carsN').textContent=cars.length+'';}
+  else $('carsCard').hidden=true;
+  $('soonNote').hidden=Object.keys(rp).length>0;
+  // map
+  $('speed').hidden=!live;if(live)$('kmh').textContent=String(Math.round(live.v||0));
+  $('mapNone').hidden=!!live;
+  if(live&&!world&&!worldLoading)loadWorld();
+  draw();
+}
+function fill(rowsId,cardId,rows){
+  var r=$(rowsId);r.textContent='';$(cardId).hidden=!rows.length;
+  rows.forEach(function(x){r.append(el('span',null,x[0]),el('b',x[2]?'a':null,x[1]));});
+}
+function stageText(s){var m=/^drop (\d+) of (\d+)$/.exec(s);if(m)return 'Next: stop '+m[1]+' of '+m[2];
+  if(s==='pickup')return 'Next: the pickup';if(s==='done')return 'Done: the pay is on its way';if(s==='failed')return 'This job failed';return s;}
+function compass(dx,dz){var b=(Math.atan2(dx,-dz)*180/Math.PI+360)%360;return ['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(b/45)%8];}
+
+/* ---------- mini map ---------- */
+var COL={1:'#ff8a3d',2:'#ffb000',3:'#e8c46a',4:'#cfccc4',5:'#a3a098',6:'#77746d',7:'#77746d',8:'#4b4b52',9:'#3c3c42',10:'#ff2d4d'};
+var WID={1:4,2:3.6,3:3,4:2.6,5:2,6:1.7,7:1.7,8:1.3,9:1.1,10:3.6};
+var ORDER=[9,8,7,6,5,4,3,2,1,10];
+function loadWorld(){
+  worldLoading=true;
+  fetch('/evo/world.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(w){
+    var by={};
+    (w.roads||[]).forEach(function(r){var p=r.pts||[];if(p.length<2)return;var a=new Float32Array(p.length*2),b=[1e9,1e9,-1e9,-1e9];
+      for(var i=0;i<p.length;i++){var x=+p[i][0],z=+p[i][1];a[2*i]=x;a[2*i+1]=z;if(x<b[0])b[0]=x;if(x>b[2])b[2]=x;if(z<b[1])b[1]=z;if(z>b[3])b[3]=z;}
+      var c=COL[r.c]?r.c:9;(by[c]=by[c]||[]).push({p:a,b:b});});
+    world={by:by,fuel:(w.fuel||[]).filter(function(f){return isFinite(f.x);}),cams:(w.cameras||[]).filter(function(c){return isFinite(c.x);})};
+    draw();
+  }).catch(function(){worldLoading=false;});
+}
+function draw(){
+  var cv=$('mini'),r=cv.getBoundingClientRect(),W=Math.max(100,Math.round(r.width)),H=Math.max(100,Math.round(r.height)),dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0d0e10';g.fillRect(0,0,W,H);
+  var live=last&&last.live;if(!live)return;
+  var s=zoom,cx=live.x,cz=live.z,x0=cx-W/2/s,x1=cx+W/2/s,z0=cz-H/2/s,z1=cz+H/2/s;
+  function X(x){return (x-cx)*s+W/2;}function Z(z){return (z-cz)*s+H/2;}
+  if(world){
+    var f=Math.max(0.7,Math.min(2.2,Math.sqrt(s/0.12)));g.lineCap='round';g.lineJoin='round';
+    ORDER.forEach(function(c){var list=world.by[c];if(!list)return;if(c===9&&s<0.2)return;if(c===8&&s<0.1)return;
+      g.beginPath();list.forEach(function(o){var b=o.b;if(b[2]<x0||b[0]>x1||b[3]<z0||b[1]>z1)return;var p=o.p;g.moveTo(X(p[0]),Z(p[1]));for(var k=2;k<p.length;k+=2)g.lineTo(X(p[k]),Z(p[k+1]));});
+      g.strokeStyle=COL[c];g.lineWidth=WID[c]*f;if(c===9){g.save();g.setLineDash([3,3]);g.stroke();g.restore();}else g.stroke();});
+    world.cams.forEach(function(c){if(c.x<x0||c.x>x1||c.z<z0||c.z>z1)return;var x=X(c.x),z=Z(c.z);
+      g.fillStyle='#fff';g.strokeStyle='#e0001b';g.lineWidth=2.2;g.beginPath();g.arc(x,z,7.5,0,7);g.fill();g.stroke();
+      g.fillStyle='#111';g.font='700 8px "Space Mono",monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(String(c.limit||''),x,z+0.5);});
+    world.fuel.forEach(function(p){if(p.x<x0||p.x>x1||p.z<z0||p.z>z1)return;var x=X(p.x),z=Z(p.z);
+      g.fillStyle='#2dff8a';g.strokeStyle='#04120a';g.lineWidth=2;g.beginPath();g.rect(x-6,z-6,12,12);g.fill();g.stroke();
+      g.fillStyle='#04120a';g.font='700 9px "Space Mono",monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('F',x,z+0.5);});
+  }
+  var job=live.job;
+  if(job&&job.to&&isFinite(job.to[0])){
+    var tx=X(job.to[0]),tz=Z(job.to[1]),ex=Math.max(14,Math.min(W-14,tx)),ez=Math.max(14,Math.min(H-14,tz));
+    g.save();g.setLineDash([6,5]);g.strokeStyle='rgba(255,176,0,.85)';g.lineWidth=2;g.beginPath();g.moveTo(W/2,H/2);g.lineTo(ex,ez);g.stroke();g.restore();
+    g.fillStyle='#ffb000';g.strokeStyle='#0b0b0d';g.lineWidth=2;g.beginPath();g.arc(ex,ez,8,0,7);g.fill();g.stroke();
+    g.fillStyle='#0b0b0d';g.font='700 10px "Space Mono",monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(job.stage==='pickup'?'P':'D',ex,ez+0.5);
+  }
+  g.save();g.translate(W/2,H/2);
+  var col=live.wanted_stars>0?'#ff2d4d':(live.duty?'#3d8bff':'#ffb000');
+  g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(0,0,18,0,7);g.fill();
+  if(typeof live.h==='number'){g.rotate(live.h);g.fillStyle=col;g.strokeStyle='#0b0b0d';g.lineWidth=2.4;g.beginPath();g.moveTo(13,0);g.lineTo(-8,8);g.lineTo(-3,0);g.lineTo(-8,-8);g.closePath();g.stroke();g.fill();}
+  else{g.fillStyle=col;g.strokeStyle='#0b0b0d';g.lineWidth=2.4;g.beginPath();g.arc(0,0,7,0,7);g.stroke();g.fill();}
+  g.restore();
+}
+$('mzin').addEventListener('click',function(){zoom=Math.min(2.5,zoom*1.6);draw();});
+$('mzout').addEventListener('click',function(){zoom=Math.max(0.04,zoom/1.6);draw();});
+window.addEventListener('resize',function(){clearTimeout(draw.t);draw.t=setTimeout(draw,120);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&(state==='ok'||state==='wait'))load();});
+load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+ "_note": "2026-12-20 (6.2) B4 fixture, written by the module itself from progress_entries.json + progress_config.json (test_evo_progress builds the same scenario). Placeholders only: <SID_A>/<SID_B>/<SID_C>, driver_a/b/c. The step A block (start, the licence-lock row) and the step B row.",
+ "progress": {
+  "enabled": true,
+  "realism": true,
+  "start": "2027-01-02 18:00:00",
+  "changes": [
+   {
+    "from": "2027-01-02 18:00:00",
+    "gates": {
+     "licence_locks": false
+    }
+   },
+   {
+    "from": "2027-01-09 18:00:00",
+    "scenes": true,
+    "profile": true,
+    "xp_sources": true,
+    "loyalty_union": true
+   },
+   {
+    "from": "2027-01-09 18:00:00",
+    "open": {
+     "drift": 0
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "enabled": true,
+  "licence": {
+   "enabled": true
+  }
+ },
+ "rent": {
+  "pct": 1
+ },
+ "race_min_finishers": 2
+}

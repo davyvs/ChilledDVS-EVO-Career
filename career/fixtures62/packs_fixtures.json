@@ -1,0 +1,199 @@
+{
+ "_note": "C-3 packs fixtures (B2, 2026-12-20, 6.2): PHYSICS_PACKS_SPEC Appendix A, copied from release62/packs/fixtures_packs62.json (core only: no cars lists). <SID> = a Steam ID.",
+ "A1_shop_row_closed": {
+  "id": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "class": "sports",
+  "price": 15000,
+  "variants": [
+   {
+    "key": "preset_supramkiv_mech_1",
+    "name": "Standard",
+    "pi": 10.04,
+    "gain": 0.0,
+    "base": true,
+    "pack": false,
+    "tier": "base",
+    "kinds": [],
+    "conf": "high",
+    "label": ""
+   },
+   {
+    "key": "preset_supramkiv_mech_2",
+    "name": "Drift",
+    "pi": 12.8,
+    "gain": 2.76,
+    "base": false,
+    "pack": true,
+    "tier": "major",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "high",
+    "label": "Kunos drift build: engine, steering, suspension"
+   }
+  ]
+ },
+ "A2_shop_packs": {
+  "enabled": false,
+  "start": "",
+  "start_t": null,
+  "sources": [],
+  "build": "0.10.2",
+  "texts": {
+   "ver_count": "{n} variants in EVO"
+  }
+ },
+ "A3_shop_row_open": {
+  "id": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "class": "sports",
+  "price": 15000,
+  "variants": [
+   {
+    "key": "preset_supramkiv_mech_1",
+    "name": "Standard",
+    "pi": 10.04,
+    "gain": 0.0,
+    "base": true,
+    "pack": false,
+    "tier": "base",
+    "kinds": [],
+    "conf": "high",
+    "label": ""
+   },
+   {
+    "key": "preset_supramkiv_mech_2",
+    "name": "Drift",
+    "pi": 12.8,
+    "gain": 2.76,
+    "base": false,
+    "pack": true,
+    "tier": "major",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "high",
+    "label": "Kunos drift build: engine, steering, suspension",
+    "price": 4500,
+    "build": "0.10.2",
+    "proven": true,
+    "start": "2027-01-24 20:00:00"
+   }
+  ]
+ },
+ "A3_shop_packs_open": {
+  "enabled": true,
+  "start": "2027-01-17 20:00:00",
+  "start_t": 1800212400,
+  "sources": [
+   "log"
+  ],
+  "build": "0.10.2",
+  "texts": {}
+ },
+ "A4_included_row": {
+  "key": "preset_ae86_mech_2",
+  "name": "Kouki",
+  "pi": 8.51,
+  "gain": 0.0,
+  "base": false,
+  "pack": false,
+  "tier": "edition",
+  "kinds": [
+   "trim"
+  ],
+  "conf": "high",
+  "label": "Late facelift body; same 4A-GE engine"
+ },
+ "A5_garage_row_open": {
+  "id": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "class": "sports",
+  "price": 15000,
+  "paid": 15000,
+  "starter": false,
+  "packs": [
+   {
+    "key": "preset_supramkiv_mech_2",
+    "name": "Drift",
+    "paid": 4500
+   }
+  ],
+  "included": []
+ },
+ "A6_me_car_open": {
+  "name": "Toyota Supra MKIV",
+  "id": "ks_toyota_supra_mkiv",
+  "cls": "sports",
+  "state": "borrowed",
+  "until": null,
+  "rent": 150,
+  "price": null,
+  "starter_free": false,
+  "pct": 5,
+  "variant": "preset_supramkiv_mech_2",
+  "vname": "Drift",
+  "pack": true,
+  "incl": false,
+  "why": "pack"
+ },
+ "A7_ledger_open": [
+  {
+   "sig": "web|buy_pack|<SID>|2027-01-10 20:15:02|1799608502000000000",
+   "ts": "2027-01-10 20:15:02",
+   "seq": 1799608502000000000,
+   "sid": "<SID>",
+   "t": 1799608502,
+   "type": "buy_pack",
+   "car": "ks_toyota_supra_mkiv",
+   "pack": "preset_supramkiv_mech_2",
+   "name": "Toyota Supra MKIV Drift",
+   "price": 4500,
+   "build": "0.10.2",
+   "ref": "box|12|1799608490",
+   "via": "app"
+  }
+ ],
+ "A8_packs62_head": {
+  "evo_build": "0.10.2",
+  "cars_json_sha256": "782cf8ad9e45067c02043edd949cae2a3f2fd3e6b8947fb6deac3dc70d1e7d59",
+  "labels_sha256": "be9c71bfea055dc707e2e7dc6fecc01cb24cf198292de1f0ec7e5994a85ff012",
+  "bands": {
+   "minor": [
+    0.01,
+    5
+   ],
+   "performance": [
+    0.15,
+    15
+   ],
+   "major": [
+    1.0,
+    30
+   ]
+  }
+ },
+ "A9_labels_row": {
+  "rows": {
+   "preset_supramkiv_mech_2": {
+    "label": "Kunos drift build: engine, steering, suspension",
+    "kinds": [
+     "engine",
+     "suspension"
+    ],
+    "conf": "high"
+   }
+  },
+  "free_parts_pi": {}
+ },
+ "A10_aliases_head": {
+  "_note": "merge into shop.car_names only if P1 shows variant-suffixed app names",
+  "names": {
+   "Toyota Supra MKIV - Drift": "ks_toyota_supra_mkiv",
+   "Toyota Supra MKIV - Standard": "ks_toyota_supra_mkiv"
+  }
+ }
+}

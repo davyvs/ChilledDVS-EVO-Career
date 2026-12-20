@@ -1,0 +1,304 @@
+{
+ "_note": "2026-12-20 (6.2): real output of evo_challenges.py on a scenario world (scratch realfix.py); Steam IDs masked. Book.public(result, now).",
+ "v": 1,
+ "parts": {
+  "generated": true,
+  "emergent": true,
+  "player": true,
+  "community": true,
+  "events": true,
+  "money": true
+ },
+ "rules": {
+  "prize": [
+   500,
+   10000
+  ],
+  "stake": [
+   500,
+   10000
+  ],
+  "window_min": 30,
+  "window_days": 7,
+  "open_max": 2,
+  "make_week": 5,
+  "entries_max": 3,
+  "invite_max": 5,
+  "winners_max": 10,
+  "fund": [
+   500,
+   5000
+  ],
+  "pot_max": 10000,
+  "money_wins_day": 3,
+  "pair_net_7d": 10000,
+  "recv_net_7d": 20000,
+  "money_days": 3,
+  "budget": {
+   "min": 2,
+   "max": 6,
+   "per_online": 5
+  }
+ },
+ "rotd": {
+  "date": "2027-01-05",
+  "route_key": "TIMEATTACK:bbbb",
+  "route": "Wimbach-Adenau",
+  "money": 400,
+  "xp": 50,
+  "point": null,
+  "count": 4,
+  "laurel": true,
+  "board": [
+   {
+    "driver": "alpha",
+    "ms": 258500,
+    "gap_ms": 0
+   },
+   {
+    "driver": "charlie",
+    "ms": 258900,
+    "gap_ms": 400
+   },
+   {
+    "driver": "bravo",
+    "ms": 261000,
+    "gap_ms": 2100
+   },
+   {
+    "driver": "echo",
+    "ms": 262000,
+    "gap_ms": 1000
+   }
+  ],
+  "yesterday": {
+   "route": "",
+   "fastest": ""
+  }
+ },
+ "open": [
+  {
+   "id": "em_1ab83af079",
+   "owner": "system",
+   "cat": "individual",
+   "fmt": "bounty",
+   "title": "Beat 4:18.5",
+   "route_key": "TIMEATTACK:bbbb",
+   "route": "Wimbach",
+   "target_ms": 258500,
+   "count": 0,
+   "by": "alpha",
+   "tag": "",
+   "c1": 0,
+   "c2": 0,
+   "ends": "2027-01-12 09:40",
+   "reward": {
+    "minted": 350,
+    "prize": 0,
+    "pot": 0
+   },
+   "entrants": 0,
+   "tried": 3,
+   "state": "open",
+   "scope": "all",
+   "point": null,
+   "trust": "S"
+  },
+  {
+   "id": "em_42a4b17b30",
+   "owner": "system",
+   "cat": "individual",
+   "fmt": "bounty",
+   "title": "Beat 4:07.0",
+   "route_key": "TIMEATTACK:aaaa",
+   "route": "Adenau Bergab",
+   "target_ms": 247000,
+   "count": 0,
+   "by": "charlie",
+   "tag": "",
+   "c1": 0,
+   "c2": 0,
+   "ends": "2027-01-11 11:00",
+   "reward": {
+    "minted": 250,
+    "prize": 0,
+    "pot": 1000
+   },
+   "entrants": 0,
+   "tried": 1,
+   "state": "open",
+   "scope": "all",
+   "point": [
+    100,
+    -201
+   ],
+   "trust": "S"
+  }
+ ],
+ "list": [
+  {
+   "id": "em_1ab83af079",
+   "owner": "system",
+   "cat": "individual",
+   "fmt": "bounty",
+   "title": "Beat 4:18.5",
+   "route_key": "TIMEATTACK:bbbb",
+   "route": "Wimbach",
+   "target_ms": 258500,
+   "count": 0,
+   "by": "alpha",
+   "tag": "",
+   "c1": 0,
+   "c2": 0,
+   "ends": "2027-01-12 09:40",
+   "reward": {
+    "minted": 350,
+    "prize": 0,
+    "pot": 0
+   },
+   "entrants": 0,
+   "tried": 3,
+   "state": "open",
+   "scope": "all",
+   "point": null,
+   "trust": "S"
+  },
+  {
+   "id": "em_42a4b17b30",
+   "owner": "system",
+   "cat": "individual",
+   "fmt": "bounty",
+   "title": "Beat 4:07.0",
+   "route_key": "TIMEATTACK:aaaa",
+   "route": "Adenau Bergab",
+   "target_ms": 247000,
+   "count": 0,
+   "by": "charlie",
+   "tag": "",
+   "c1": 0,
+   "c2": 0,
+   "ends": "2027-01-11 11:00",
+   "reward": {
+    "minted": 250,
+    "prize": 0,
+    "pot": 1000
+   },
+   "entrants": 0,
+   "tried": 1,
+   "state": "open",
+   "scope": "all",
+   "point": [
+    100,
+    -201
+   ],
+   "trust": "S"
+  }
+ ],
+ "records": [
+  {
+   "route_key": "TIMEATTACK:aaaa",
+   "route": "Adenau Bergab",
+   "holder": "charlie",
+   "ms": 247000,
+   "since": "2027-01-04 11:00",
+   "standing_days": 1,
+   "tried": 1,
+   "bounty": 250,
+   "pot": 1000,
+   "item": "em_42a4b17b30",
+   "legend": "",
+   "point": [
+    100,
+    -201
+   ]
+  },
+  {
+   "route_key": "TIMEATTACK:bbbb",
+   "route": "Wimbach",
+   "holder": "alpha",
+   "ms": 258500,
+   "since": "2027-01-05 09:40",
+   "standing_days": 0,
+   "tried": 3,
+   "bounty": 350,
+   "pot": 0,
+   "item": "em_1ab83af079",
+   "legend": "",
+   "point": null
+  }
+ ],
+ "together": {
+  "week": "2027-W01",
+  "metric": "finishes",
+  "title": "25 route finishes",
+  "target": 25,
+  "total": 7,
+  "drivers": 5,
+  "need": 3,
+  "min": 3,
+  "money": 500,
+  "state": "open",
+  "done_at": ""
+ },
+ "events": [
+  {
+   "id": "355d7b2832",
+   "fmt": "meet",
+   "crew": "c1",
+   "tag": "C1",
+   "c1": 1,
+   "c2": 2,
+   "title": "Sunday meet",
+   "place": "",
+   "start": "2027-01-05 20:00",
+   "mins": 60,
+   "scope": "open",
+   "x": 410,
+   "z": 2210,
+   "r": 100,
+   "wps": [],
+   "going": 1
+  }
+ ],
+ "recent": [
+  {
+   "id": "em_28a9308825",
+   "fmt": "bounty",
+   "title": "Beat 4:19.0",
+   "state": "taken",
+   "who": "alpha",
+   "at": "2027-01-05 09:40",
+   "value": 258500
+  },
+  {
+   "id": "em_5a93e72894",
+   "fmt": "bounty",
+   "title": "Beat 4:20.0",
+   "state": "taken",
+   "who": "charlie",
+   "at": "2027-01-04 11:10",
+   "value": 259000
+  },
+  {
+   "id": "em_1cde4a9bdd",
+   "fmt": "bounty",
+   "title": "Beat 4:10.0",
+   "state": "taken",
+   "who": "charlie",
+   "at": "2027-01-04 11:00",
+   "value": 247000
+  }
+ ],
+ "pioneers": [
+  {
+   "route": "Adenau Bergab",
+   "driver": "alpha",
+   "at": "2026-12-20 10:00"
+  },
+  {
+   "route": "Wimbach",
+   "driver": "alpha",
+   "at": "2026-12-20 10:00"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "_note": "2026-12-20 (6.2) B4 fixture: pay history rows as pay() stores them (8.3). topup = a realism top-up row (private, public=False, src realism); xp = a step B XP row (src scenes). src is never stored in a row.",
+ "topup": {
+  "at": "2027-01-03 20:16:00",
+  "driver": "driver_a",
+  "what": "Realism bonus · 1 pay · car, licence, no fines",
+  "route": "Realism",
+  "money": 83,
+  "xp": 2,
+  "real": {
+   "v": 1,
+   "capped": false,
+   "n": 1,
+   "for": [
+    {
+     "at": "2027-01-03 20:14:05",
+     "what": "finish",
+     "route": "Adenau Bergab",
+     "base": 550,
+     "base_xp": 15,
+     "pm": 150,
+     "money": 83,
+     "xp": 2,
+     "parts": [
+      "car",
+      "licence",
+      "clean"
+     ]
+    }
+   ]
+  }
+ },
+ "topup_all": [
+  {
+   "at": "2027-01-03 20:16:00",
+   "driver": "driver_a",
+   "what": "Realism bonus · 1 pay · car, licence, no fines",
+   "route": "Realism",
+   "money": 83,
+   "xp": 2,
+   "real": {
+    "v": 1,
+    "capped": false,
+    "n": 1,
+    "for": [
+     {
+      "at": "2027-01-03 20:14:05",
+      "what": "finish",
+      "route": "Adenau Bergab",
+      "base": 550,
+      "base_xp": 15,
+      "pm": 150,
+      "money": 83,
+      "xp": 2,
+      "parts": [
+       "car",
+       "licence",
+       "clean"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "at": "2027-01-03 20:26:00",
+   "driver": "driver_a",
+   "what": "Realism bonus · 1 pay · car, licence, no fines",
+   "route": "Realism",
+   "money": 18,
+   "xp": 1,
+   "real": {
+    "v": 1,
+    "capped": false,
+    "n": 1,
+    "for": [
+     {
+      "at": "2027-01-03 20:15:40",
+      "what": "finish",
+      "route": "Adenau Bergab",
+      "base": 120,
+      "base_xp": 5,
+      "pm": 150,
+      "money": 18,
+      "xp": 1,
+      "parts": [
+       "car",
+       "licence",
+       "clean"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "xp": [
+  {
+   "at": "2027-01-10 10:00:00",
+   "driver": "driver_a",
+   "what": "XP for earlier jobs and busts · 2 jobs",
+   "route": "Scenes",
+   "money": 0,
+   "xp": 20
+  },
+  {
+   "at": "2027-01-13 19:31:00",
+   "driver": "driver_a",
+   "what": "Clean driving · 22 km on 2027-01-13",
+   "route": "Scenes",
+   "money": 0,
+   "xp": 5
+  }
+ ]
+}

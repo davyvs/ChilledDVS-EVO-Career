@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+
+# secrets: never commit
+config.json
+evo_app_builtin.py
+*.key
+*.pem
+.env
+
+# live data: never commit
+career/career_ledger.jsonl
+career/career_journal.jsonl
+career/evo_private.json
+career/career_board.json
+career/freeroam_state.json
+*.bak*
+
+# builds
+app/build/
+app/dist/
+*.zip
+*.exe

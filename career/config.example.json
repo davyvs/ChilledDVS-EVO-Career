@@ -1,0 +1,21 @@
+{
+  "relay_url": "https://chilleddvs.com/webhook/drift",
+  "relay_secret": "PUT-THE-SHARED-RELAY-SECRET-HERE",
+  "driver_name": "YourName",
+  "drag_token": "",
+  "invert_angle": false,
+  "overlay": true,
+  "overlay_pos": "+40+40",
+  "career": true,
+  "career_server": "nords",
+  "career_overlay": true,
+  "career_overlay_pos": "+40+290",
+  "career_poll_s": 60,
+  "menu": true,
+  "menu_key": "F7",
+  "roleplay": false,
+  "rp_overlay": true,
+  "rp_minimap": "north",
+  "rp_voice": false,
+  "rp_show_on_map": false
+}

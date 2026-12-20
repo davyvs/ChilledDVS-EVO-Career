@@ -1,0 +1,26 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): cars_unknown.json (home only, private; CARS_RENT 2.4.5). evo_cars.unknown_rows(names, shop): at most 200 rows, most seen first; 'suggest' is the dealer car sharing the most words (its make included, at least 2 words); a tie or no match -> null. A suggestion only, never applied: an admin adds an alias to shop.car_names. 'last' is the latest piece end (epoch).",
+ "cars_unknown": {
+  "updated": "2026-12-28 21:45:00",
+  "names": [
+   {
+    "name": "Some Mod Car GT",
+    "n": 14,
+    "last": 1798490400,
+    "suggest": null
+   },
+   {
+    "name": "Mercedes 190E 2.5-16 Evo II Custom",
+    "n": 3,
+    "last": 1798481520,
+    "suggest": "ks_mercedes_190e_evo_ii"
+   },
+   {
+    "name": "Porsche 911",
+    "n": 2,
+    "last": 1798405200,
+    "suggest": null
+   }
+  ]
+ }
+}

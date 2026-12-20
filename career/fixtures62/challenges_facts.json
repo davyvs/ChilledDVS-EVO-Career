@@ -1,0 +1,64 @@
+{
+ "_note": "2026-12-20 (6.2): real output of evo_challenges.py on a scenario world (scratch realfix.py); Steam IDs masked. person_facts (the 9 C2 8.5 metric ids, K50), money_facts, rivals [(other, score, w, l, last t)], laurels.",
+ "person_facts": {
+  "ch_played_mine": 0,
+  "ch_retaken": 2,
+  "ch_defended": 0,
+  "ch_answered": 0,
+  "ch_together": 0,
+  "ch_day_fastest": 0,
+  "ch_pioneer": 0,
+  "ch_duels_won": 0,
+  "ch_picks": 2
+ },
+ "money_facts": {
+  "minted": 200,
+  "won": 1000,
+  "refunded": 0,
+  "held": 0,
+  "funded_paid": 0
+ },
+ "rivals": [
+  [
+   "<SID>",
+   17,
+   4,
+   3,
+   1799140800.0
+  ],
+  [
+   "<SID>",
+   6,
+   3,
+   0,
+   1799053200.0
+  ]
+ ],
+ "laurels": [
+  {
+   "kind": "retaken",
+   "route": "Wimbach",
+   "at": "2027-01-04 11:10"
+  },
+  {
+   "kind": "retaken",
+   "route": "Adenau Bergab",
+   "at": "2027-01-04 11:00"
+  },
+  {
+   "kind": "rival_beaten",
+   "route": "bravo",
+   "at": "2027-01-04 10:00"
+  },
+  {
+   "kind": "rival_beaten",
+   "route": "bravo",
+   "at": "2027-01-04 09:30"
+  },
+  {
+   "kind": "rival_beaten",
+   "route": "alpha",
+   "at": "2027-01-04 09:30"
+  }
+ ]
+}

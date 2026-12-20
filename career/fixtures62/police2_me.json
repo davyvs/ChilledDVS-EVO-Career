@@ -1,0 +1,112 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): me.plates (present once a police2 row with plates has been on; impounded <= 20) and the roleplay block's new keys (present once any police2 row exists, else the 6.1 bytes): fines.warned, fines.plated, police.plates (the last plate_log rows {at, role, driver, car, caught}, newest first; role officer / target / removed). Every police2 row is private (K51).",
+ "me_plates_fitted": {
+  "fake": {
+   "car": "ks_toyota_supra_mkiv",
+   "name": "Toyota Supra MKIV",
+   "since": "2027-01-10 20:30:00"
+  },
+  "impounded": []
+ },
+ "me_plates_after_catch": {
+  "fake": null,
+  "impounded": [
+   {
+    "car": "ks_toyota_supra_mkiv",
+    "name": "Toyota Supra MKIV",
+    "at": "2027-01-10 21:05:00",
+    "fee": 3000
+   }
+  ]
+ },
+ "rp_fines": {
+  "count": 7,
+  "total": 2400,
+  "voided": 1,
+  "warned": 2,
+  "plated": 1
+ },
+ "rp_police_plates": [
+  {
+   "at": "2027-01-10 21:05:00",
+   "role": "officer",
+   "driver": "Driver B",
+   "car": "Toyota Supra MKIV",
+   "caught": true
+  },
+  {
+   "at": "2027-01-10 20:41:13",
+   "role": "target",
+   "driver": "Officer C",
+   "car": "BMW M4 GT3 Evo",
+   "caught": false
+  },
+  {
+   "at": "2027-01-10 20:20:00",
+   "role": "removed",
+   "driver": "",
+   "car": "Audi RS 3 Sportback",
+   "caught": false
+  }
+ ],
+ "person_state": {
+  "_note": "the engine's person keys (F5): fake, fake_spans (last 20 [car, t_on, t_off or null]), impounded",
+  "fitted": {
+   "fake": {
+    "car": "ks_toyota_supra_mkiv",
+    "name": "Toyota Supra MKIV",
+    "since": "2027-01-10 20:30:00",
+    "price": 2500
+   },
+   "fake_spans": [
+    [
+     "ks_audi_rs_3_sportback",
+     1799608200,
+     1799608800
+    ],
+    [
+     "ks_toyota_supra_mkiv",
+     1799609400,
+     null
+    ]
+   ],
+   "impounded": {}
+  },
+  "after_catch": {
+   "fake": null,
+   "fake_spans": [
+    [
+     "ks_audi_rs_3_sportback",
+     1799608200,
+     1799608800
+    ],
+    [
+     "ks_toyota_supra_mkiv",
+     1799609400,
+     1799611500
+    ]
+   ],
+   "impounded": {
+    "ks_toyota_supra_mkiv": {
+     "paid": 15000,
+     "at": "2027-01-10 21:05:00",
+     "fee": 3000,
+     "name": "Toyota Supra MKIV"
+    }
+   }
+  }
+ },
+ "warn_state": {
+  "_note": "roleplay state warn (F5): per driver",
+  "days": {
+   "2027-01-10": 1
+  },
+  "sess": [
+   1799607482
+  ],
+  "last": [
+   1799608000,
+   1799610730
+  ]
+ }
+}

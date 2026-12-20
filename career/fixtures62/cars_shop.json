@@ -1,0 +1,653 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): the CARS config block, the alias table and the shop doc rent fields (CARS_RENT 2.3, 2.4.1; INTEGRATION_62 2.4, K25, K36). shop_doc_rent is what shop_doc() adds while rent.enabled (any time, so apps can show the start date). car_names = evo_cars.car_map(shop, shop.car_names): {car_key: dealer id}, the 77 dealer names plus the aliases. texts = RENT_TEXTS merged with rent.texts (each override <= 200 chars). start_t is the epoch of start in local time (CET here).",
+ "config": {
+  "rent": {
+   "enabled": true,
+   "start": "2026-12-27 20:00:00",
+   "pct": 1,
+   "grace_s": 60,
+   "gap_s": 120,
+   "piece_s": 600,
+   "min_app": "6.0",
+   "servers": [
+    "nords"
+   ],
+   "texts": {}
+  },
+  "shop_car_names": {
+   "Mercedes 190E 2.5-16 Evo II": "ks_mercedes_190e_evo_ii"
+  }
+ },
+ "shop_cars_77": [
+  {
+   "id": "ks_abarth_695_biposto",
+   "name": "Abarth 695 Biposto",
+   "class": "street"
+  },
+  {
+   "id": "ks_alfa_romeo_75_turbo_evo",
+   "name": "Alfa Romeo 75 Turbo Evoluzione",
+   "class": "street"
+  },
+  {
+   "id": "ks_alfa_romeo_giulia_gta_sprint",
+   "name": "Alfa Romeo Giulia Sprint GTA",
+   "class": "street"
+  },
+  {
+   "id": "ks_alfa_romeo_junior",
+   "name": "Alfa Romeo Junior",
+   "class": "street"
+  },
+  {
+   "id": "ks_alpine_a290_b",
+   "name": "Alpine A290 Beta",
+   "class": "street"
+  },
+  {
+   "id": "ks_bmw_m3_e30_evo_iii",
+   "name": "BMW M3 E30 Sport Evo (Evolution III)",
+   "class": "street"
+  },
+  {
+   "id": "ks_datsun_240z_fairlady",
+   "name": "Datsun 240Z (S30)",
+   "class": "street"
+  },
+  {
+   "id": "ks_ford_escort_rs_cosworth",
+   "name": "Ford Escort RS Cosworth",
+   "class": "street"
+  },
+  {
+   "id": "ks_honda_s2000_ap1",
+   "name": "Honda S2000 AP1",
+   "class": "street"
+  },
+  {
+   "id": "ks_hyundai_i30_n_hb",
+   "name": "Hyundai i30 N Hatchback",
+   "class": "street"
+  },
+  {
+   "id": "ks_lancia_delta_hf_integrale_evo_2",
+   "name": "Lancia Delta HF integrale Evoluzione II",
+   "class": "street"
+  },
+  {
+   "id": "ks_mazda_mx5_na",
+   "name": "Mazda MX-5 NA",
+   "class": "street"
+  },
+  {
+   "id": "ks_mazda_rx7_fd",
+   "name": "Mazda RX-7 FD Spirit R",
+   "class": "street"
+  },
+  {
+   "id": "ks_mercedes_190e_evo_ii",
+   "name": "Mercedes-Benz 190E 2.5-16 Evo II",
+   "class": "street"
+  },
+  {
+   "id": "ks_mini_jcs_1990",
+   "name": "Mini John Cooper S",
+   "class": "street"
+  },
+  {
+   "id": "ks_morgan_super_3",
+   "name": "Morgan Super 3",
+   "class": "street"
+  },
+  {
+   "id": "ks_renault_5_gt_turbo",
+   "name": "Renault 5 GT Turbo",
+   "class": "street"
+  },
+  {
+   "id": "ks_toyota_gr86",
+   "name": "Toyota GR86",
+   "class": "street"
+  },
+  {
+   "id": "ks_toyota_ae86_sprinter_trueno",
+   "name": "Toyota Sprinter Trueno 1600GT-Apex (AE86)",
+   "class": "street"
+  },
+  {
+   "id": "ks_volkswagen_golf_gti_mk8",
+   "name": "Volkswagen Golf 8 GTI",
+   "class": "street"
+  },
+  {
+   "id": "ks_volkswagen_golf_r_mk8",
+   "name": "Volkswagen Golf 8 R",
+   "class": "street"
+  },
+  {
+   "id": "ks_volkswagen_golf_gti_mk1",
+   "name": "Volkswagen Golf GTI Mk1",
+   "class": "street"
+  },
+  {
+   "id": "ks_alfa_romeo_giulia_gtam",
+   "name": "Alfa Romeo Giulia GTAm",
+   "class": "sports"
+  },
+  {
+   "id": "ks_alpine_a110_s",
+   "name": "Alpine A110 S",
+   "class": "sports"
+  },
+  {
+   "id": "ks_audi_rs_3_sportback",
+   "name": "Audi RS 3 Sportback",
+   "class": "sports"
+  },
+  {
+   "id": "ks_audi_rs_6_avant",
+   "name": "Audi RS 6 Avant",
+   "class": "sports"
+  },
+  {
+   "id": "ks_audi_sport_quattro",
+   "name": "Audi Sport quattro",
+   "class": "sports"
+  },
+  {
+   "id": "ks_bmw_m2_coupe",
+   "name": "BMW M2 Coupe",
+   "class": "sports"
+  },
+  {
+   "id": "ks_bmw_m2_cs_racing",
+   "name": "BMW M2 CS Racing",
+   "class": "sports"
+  },
+  {
+   "id": "ks_bmw_m3_e46_csl",
+   "name": "BMW M3 E46 CSL",
+   "class": "sports"
+  },
+  {
+   "id": "ks_bmw_m4_csl",
+   "name": "BMW M4 CSL",
+   "class": "sports"
+  },
+  {
+   "id": "ks_bmw_m8_competition",
+   "name": "BMW M8 Competition",
+   "class": "sports"
+  },
+  {
+   "id": "ks_caterham_485_csr",
+   "name": "Caterham 485 CSR",
+   "class": "sports"
+  },
+  {
+   "id": "ks_caterham_academy",
+   "name": "Caterham Academy",
+   "class": "sports"
+  },
+  {
+   "id": "ks_chevrolet_camaro_zl1",
+   "name": "Chevrolet Camaro ZL1",
+   "class": "sports"
+  },
+  {
+   "id": "ks_honda_nsx_r",
+   "name": "Honda NSX-R 92R",
+   "class": "sports"
+  },
+  {
+   "id": "ks_lotus_emira",
+   "name": "Lotus Emira",
+   "class": "sports"
+  },
+  {
+   "id": "ks_lotus_exige_v6_cup",
+   "name": "Lotus Exige V6 Cup",
+   "class": "sports"
+  },
+  {
+   "id": "ks_mazda_mx5_nd_cup",
+   "name": "Mazda MX-5 ND Cup",
+   "class": "sports"
+  },
+  {
+   "id": "ks_mercedes_amg_a45_s",
+   "name": "Mercedes-AMG A45 S 4MATIC+",
+   "class": "sports"
+  },
+  {
+   "id": "ks_mercedes_amg_g63",
+   "name": "Mercedes-AMG G 63",
+   "class": "sports"
+  },
+  {
+   "id": "ks_mercedes_amg_gt_63",
+   "name": "Mercedes-AMG GT 63",
+   "class": "sports"
+  },
+  {
+   "id": "ks_peugeot_205_t16",
+   "name": "Peugeot 205 T16",
+   "class": "sports"
+  },
+  {
+   "id": "ks_porsche_718_cayman_gt4_rs",
+   "name": "Porsche 718 Cayman GT4 RS",
+   "class": "sports"
+  },
+  {
+   "id": "ks_porsche_964_turbo_3_6",
+   "name": "Porsche 911 Turbo 3.6 (964)",
+   "class": "sports"
+  },
+  {
+   "id": "ks_toyota_supra_mkiv",
+   "name": "Toyota Supra MKIV",
+   "class": "sports"
+  },
+  {
+   "id": "ks_audi_r8_v10_performance",
+   "name": "Audi R8 V10 performance quattro",
+   "class": "super"
+  },
+  {
+   "id": "ks_dallara_stradale_coupe",
+   "name": "Dallara Stradale",
+   "class": "super"
+  },
+  {
+   "id": "ks_ferrari_288_gto",
+   "name": "Ferrari 288 GTO",
+   "class": "super"
+  },
+  {
+   "id": "ks_ferrari_296_gtb",
+   "name": "Ferrari 296 GTB",
+   "class": "super"
+  },
+  {
+   "id": "ks_ferrari_daytona_sp3",
+   "name": "Ferrari Daytona SP3",
+   "class": "super"
+  },
+  {
+   "id": "ks_ferrari_purosangue",
+   "name": "Ferrari Purosangue",
+   "class": "super"
+  },
+  {
+   "id": "ks_lamborghini_countach",
+   "name": "Lamborghini Countach LP5000 QV",
+   "class": "super"
+  },
+  {
+   "id": "ks_lamborghini_huracan_sto",
+   "name": "Lamborghini Huracán STO",
+   "class": "super"
+  },
+  {
+   "id": "ks_lamborghini_temerario",
+   "name": "Lamborghini Temerario",
+   "class": "super"
+  },
+  {
+   "id": "ks_porsche_992_gt3_rs",
+   "name": "Porsche 911 GT3 RS (992)",
+   "class": "super"
+  },
+  {
+   "id": "ks_audi_r8_lms_gt2",
+   "name": "Audi R8 LMS GT2",
+   "class": "race"
+  },
+  {
+   "id": "ks_audi_r8_lms_gt3_evo_2",
+   "name": "Audi R8 LMS GT3 Evo II",
+   "class": "race"
+  },
+  {
+   "id": "ks_audi_r8_lms_gt4_evo",
+   "name": "Audi R8 LMS GT4 Evo",
+   "class": "race"
+  },
+  {
+   "id": "ks_bmw_m4_gt3",
+   "name": "BMW M4 GT3 Evo",
+   "class": "race"
+  },
+  {
+   "id": "ks_ferrari_296_gt3",
+   "name": "Ferrari 296 GT3",
+   "class": "race"
+  },
+  {
+   "id": "ks_ferrari_488_challenge_evo",
+   "name": "Ferrari 488 Challenge Evo",
+   "class": "race"
+  },
+  {
+   "id": "ks_ferrari_f40_lm",
+   "name": "Ferrari F40 LM",
+   "class": "race"
+  },
+  {
+   "id": "ks_ford_mustang_gt3",
+   "name": "Ford Mustang GT3",
+   "class": "race"
+  },
+  {
+   "id": "ks_ktm_x_bow_gt2",
+   "name": "KTM X-Bow GT2",
+   "class": "race"
+  },
+  {
+   "id": "ks_ktm_x_bow_gt4",
+   "name": "KTM X-Bow GT4",
+   "class": "race"
+  },
+  {
+   "id": "ks_lamborghini_huracan_st_evo2",
+   "name": "Lamborghini Huracán ST EVO2",
+   "class": "race"
+  },
+  {
+   "id": "ks_maserati_mc20_gt2",
+   "name": "Maserati GT2",
+   "class": "race"
+  },
+  {
+   "id": "ks_mercedes_amg_gt2",
+   "name": "Mercedes-AMG GT2",
+   "class": "race"
+  },
+  {
+   "id": "ks_porsche_718_cayman_gt4_cs_mr",
+   "name": "Porsche 718 Cayman GT4 Clubsport",
+   "class": "race"
+  },
+  {
+   "id": "ks_porsche_991ii_gt2_rs_clubsport_evo",
+   "name": "Porsche 911 GT2 RS Clubsport Evo (991II)",
+   "class": "race"
+  },
+  {
+   "id": "ks_porsche_992_gt3_cup",
+   "name": "Porsche 911 GT3 Cup (992)",
+   "class": "race"
+  },
+  {
+   "id": "ks_porsche_992_gt3_r_rennsport",
+   "name": "Porsche 911 GT3 R Rennsport (992)",
+   "class": "race"
+  },
+  {
+   "id": "ks_porsche_935",
+   "name": "Porsche 935",
+   "class": "race"
+  },
+  {
+   "id": "ks_dallara_exp",
+   "name": "Dallara EXP",
+   "class": "formula"
+  },
+  {
+   "id": "ks_ferrari_f2004",
+   "name": "Ferrari F2004",
+   "class": "formula"
+  },
+  {
+   "id": "ks_ferrari_sf_25",
+   "name": "Ferrari SF-25",
+   "class": "formula"
+  }
+ ],
+ "shop_classes": {
+  "street": {
+   "name": "Street",
+   "price": 5000
+  },
+  "sports": {
+   "name": "Sports",
+   "price": 15000
+  },
+  "super": {
+   "name": "Super",
+   "price": 40000
+  },
+  "race": {
+   "name": "Race",
+   "price": 60000
+  },
+  "formula": {
+   "name": "Formula and prototype",
+   "price": 100000
+  }
+ },
+ "shop_doc_rent": {
+  "classes": [
+   {
+    "id": "street",
+    "name": "Street",
+    "price": 5000,
+    "rent": 50
+   },
+   {
+    "id": "sports",
+    "name": "Sports",
+    "price": 15000,
+    "rent": 150
+   },
+   {
+    "id": "super",
+    "name": "Super",
+    "price": 40000,
+    "rent": 400
+   },
+   {
+    "id": "race",
+    "name": "Race",
+    "price": 60000,
+    "rent": 600
+   },
+   {
+    "id": "formula",
+    "name": "Formula and prototype",
+    "price": 100000,
+    "rent": 1000
+   }
+  ],
+  "cars_sample": [
+   {
+    "id": "ks_toyota_ae86_sprinter_trueno",
+    "name": "Toyota Sprinter Trueno 1600GT-Apex (AE86)",
+    "class": "street",
+    "price": 5000,
+    "rent": 50
+   },
+   {
+    "id": "ks_mercedes_190e_evo_ii",
+    "name": "Mercedes-Benz 190E 2.5-16 Evo II",
+    "class": "street",
+    "price": 5000,
+    "rent": 50
+   },
+   {
+    "id": "ks_toyota_supra_mkiv",
+    "name": "Toyota Supra MKIV",
+    "class": "sports",
+    "price": 15000,
+    "rent": 150
+   },
+   {
+    "id": "ks_bmw_m4_gt3",
+    "name": "BMW M4 GT3 Evo",
+    "class": "race",
+    "price": 60000,
+    "rent": 600
+   },
+   {
+    "id": "ks_lamborghini_huracan_sto",
+    "name": "Lamborghini Huracán STO",
+    "class": "super",
+    "price": 40000,
+    "rent": 400
+   },
+   {
+    "id": "ks_ferrari_sf_25",
+    "name": "Ferrari SF-25",
+    "class": "formula",
+    "price": 100000,
+    "rent": 1000
+   }
+  ],
+  "rent_rules": {
+   "start": "2026-12-27 20:00:00",
+   "start_t": 1798398000,
+   "pct": 1,
+   "grace_s": 60,
+   "gap_s": 120,
+   "piece_s": 600,
+   "min_app": "6.0",
+   "servers": [
+    "nords"
+   ],
+   "bonus_pct": 5
+  },
+  "car_names": {
+   "abarth695biposto": "ks_abarth_695_biposto",
+   "alfaromeo75turboevoluzione": "ks_alfa_romeo_75_turbo_evo",
+   "alfaromeogiuliasprintgta": "ks_alfa_romeo_giulia_gta_sprint",
+   "alfaromeogiuliagtam": "ks_alfa_romeo_giulia_gtam",
+   "alfaromeojunior": "ks_alfa_romeo_junior",
+   "alpinea110s": "ks_alpine_a110_s",
+   "alpinea290beta": "ks_alpine_a290_b",
+   "audir8lmsgt2": "ks_audi_r8_lms_gt2",
+   "audir8lmsgt3evoii": "ks_audi_r8_lms_gt3_evo_2",
+   "audir8lmsgt4evo": "ks_audi_r8_lms_gt4_evo",
+   "audir8v10performancequattro": "ks_audi_r8_v10_performance",
+   "audirs3sportback": "ks_audi_rs_3_sportback",
+   "audirs6avant": "ks_audi_rs_6_avant",
+   "audisportquattro": "ks_audi_sport_quattro",
+   "bmwm2coupe": "ks_bmw_m2_coupe",
+   "bmwm2csracing": "ks_bmw_m2_cs_racing",
+   "bmwm3e30sportevoevolutioniii": "ks_bmw_m3_e30_evo_iii",
+   "bmwm3e46csl": "ks_bmw_m3_e46_csl",
+   "bmwm4csl": "ks_bmw_m4_csl",
+   "bmwm4gt3evo": "ks_bmw_m4_gt3",
+   "bmwm8competition": "ks_bmw_m8_competition",
+   "caterham485csr": "ks_caterham_485_csr",
+   "caterhamacademy": "ks_caterham_academy",
+   "chevroletcamarozl1": "ks_chevrolet_camaro_zl1",
+   "dallaraexp": "ks_dallara_exp",
+   "dallarastradale": "ks_dallara_stradale_coupe",
+   "datsun240zs30": "ks_datsun_240z_fairlady",
+   "ferrari288gto": "ks_ferrari_288_gto",
+   "ferrari296gt3": "ks_ferrari_296_gt3",
+   "ferrari296gtb": "ks_ferrari_296_gtb",
+   "ferrari488challengeevo": "ks_ferrari_488_challenge_evo",
+   "ferraridaytonasp3": "ks_ferrari_daytona_sp3",
+   "ferrarif2004": "ks_ferrari_f2004",
+   "ferrarif40lm": "ks_ferrari_f40_lm",
+   "ferraripurosangue": "ks_ferrari_purosangue",
+   "ferrarisf25": "ks_ferrari_sf_25",
+   "fordescortrscosworth": "ks_ford_escort_rs_cosworth",
+   "fordmustanggt3": "ks_ford_mustang_gt3",
+   "hondansxr92r": "ks_honda_nsx_r",
+   "hondas2000ap1": "ks_honda_s2000_ap1",
+   "hyundaii30nhatchback": "ks_hyundai_i30_n_hb",
+   "ktmxbowgt2": "ks_ktm_x_bow_gt2",
+   "ktmxbowgt4": "ks_ktm_x_bow_gt4",
+   "lamborghinicountachlp5000qv": "ks_lamborghini_countach",
+   "lamborghinihuracanstevo2": "ks_lamborghini_huracan_st_evo2",
+   "lamborghinihuracansto": "ks_lamborghini_huracan_sto",
+   "lamborghinitemerario": "ks_lamborghini_temerario",
+   "lanciadeltahfintegraleevoluzioneii": "ks_lancia_delta_hf_integrale_evo_2",
+   "lotusemira": "ks_lotus_emira",
+   "lotusexigev6cup": "ks_lotus_exige_v6_cup",
+   "maseratigt2": "ks_maserati_mc20_gt2",
+   "mazdamx5na": "ks_mazda_mx5_na",
+   "mazdamx5ndcup": "ks_mazda_mx5_nd_cup",
+   "mazdarx7fdspiritr": "ks_mazda_rx7_fd",
+   "mercedesbenz190e2516evoii": "ks_mercedes_190e_evo_ii",
+   "mercedesamga45s4matic": "ks_mercedes_amg_a45_s",
+   "mercedesamgg63": "ks_mercedes_amg_g63",
+   "mercedesamggt2": "ks_mercedes_amg_gt2",
+   "mercedesamggt63": "ks_mercedes_amg_gt_63",
+   "minijohncoopers": "ks_mini_jcs_1990",
+   "morgansuper3": "ks_morgan_super_3",
+   "peugeot205t16": "ks_peugeot_205_t16",
+   "porsche718caymangt4clubsport": "ks_porsche_718_cayman_gt4_cs_mr",
+   "porsche718caymangt4rs": "ks_porsche_718_cayman_gt4_rs",
+   "porsche935": "ks_porsche_935",
+   "porsche911turbo36964": "ks_porsche_964_turbo_3_6",
+   "porsche911gt2rsclubsportevo991ii": "ks_porsche_991ii_gt2_rs_clubsport_evo",
+   "porsche911gt3cup992": "ks_porsche_992_gt3_cup",
+   "porsche911gt3rrennsport992": "ks_porsche_992_gt3_r_rennsport",
+   "porsche911gt3rs992": "ks_porsche_992_gt3_rs",
+   "renault5gtturbo": "ks_renault_5_gt_turbo",
+   "toyotasprintertrueno1600gtapexae86": "ks_toyota_ae86_sprinter_trueno",
+   "toyotagr86": "ks_toyota_gr86",
+   "toyotasupramkiv": "ks_toyota_supra_mkiv",
+   "volkswagengolfgtimk1": "ks_volkswagen_golf_gti_mk1",
+   "volkswagengolf8gti": "ks_volkswagen_golf_gti_mk8",
+   "volkswagengolf8r": "ks_volkswagen_golf_r_mk8",
+   "mercedes190e2516evoii": "ks_mercedes_190e_evo_ii"
+  },
+  "texts": {
+   "pill_own": "YOUR CAR · {name} · REALISM +{total} %",
+   "pill_rented": "RENTED · {name} · REALISM +{total} %",
+   "pill_own_full": "YOUR CAR · {name} · REALISM COMPLETE",
+   "pill_rented_full": "RENTED · {name} · REALISM COMPLETE",
+   "pill_borrowed": "BORROWED · standard pay · rent it for €{rent} today",
+   "pill_borrowed_starter": "BORROWED · standard pay · free starter: F7",
+   "pill_unknown": "CAR NOT RECOGNISED · standard pay",
+   "pill_own_off": "YOUR CAR · {name} · realism rules off",
+   "pill_rented_off": "RENTED · {name} · realism rules off",
+   "pill_borrowed_off": "BORROWED · {name} · realism rules off",
+   "pill_own_plain": "YOUR CAR · {name} · +{pct} %",
+   "pill_own_nopct": "YOUR CAR · {name} · realism bonus",
+   "pill_rented_plain": "RENTED · {name} · +{pct} % until midnight",
+   "toast_borrowed": "Borrowed car: standard pay. Rent the {name} until midnight for €{rent} (F7 > Garage) for the realism bonus, or buy it for €{price}.",
+   "toast_borrowed_starter": "Borrowed car: standard pay. Take it as your free starter car (F7 > Garage) and drive with the realism bonus.",
+   "toast_rented": "Rented: {name} until midnight · +{pct} %",
+   "garage_note": "Your car is linked while the app runs with roleplay on. Cars you own (your free starter too) or rent for the day earn the realism bonus; any other car is borrowed: free to drive, standard pay.",
+   "dealer_line": "€{price} · or rent today €{rent}",
+   "dealer_foot": "A day pass costs 1 % of the price and lasts until midnight (a drive you start before midnight counts to its finish). Sell back for {sell_back} % of what you paid. One free starter car per driver ({starter_class} class).",
+   "rent_note": "Earns the realism bonus (+{pct} %) on driving pay in the {name} until midnight. Not refunded. The app (roleplay on) has to see your car.",
+   "buy_note": "Yours for good: every drive in it earns the realism bonus. Sells back for {sell_back} % ({back}).",
+   "buy_note_credit": "Today's day pass (€{rent}) is taken off the price.",
+   "sell_note": "After selling, the {name} is borrowed (standard pay) unless you rent it. Buying it back costs the full price.",
+   "starter_note": "Your one free starter car: yours for good, earns the realism bonus, cannot be sold.",
+   "settings_rp_off": "With roleplay off the server cannot see your car: every car pays standard (no realism bonus).",
+   "update_note": "Cars are linked from {date}: own or rent a car for +{pct} % pay. Update the app: chilleddvs.com/evo",
+   "banner": "From {date} {time}: own it or rent it. Every car stays free to drive; cars you own or rent for the day earn +{pct} % on driving pay. How it works",
+   "starter_confirm": "Take the {name} as your free starter car? It is yours for good, earns the realism bonus whenever you drive it, and cannot be sold. You can only pick one.",
+   "garage_count": "{n} car(s) in your garage",
+   "dealer_count": "{n} EVO cars in {k} classes · buy or rent",
+   "garage_hint": "Cars you own or rent earn the realism bonus while the app sees you drive them; every other car is free to drive (standard pay).",
+   "shop_hint": "Buy or rent cars, titles and a number plate, bet on a race or back a driver: here (signed in) or on chilleddvs.com/evo/me.",
+   "row_pass": "day pass: {name} (until midnight)",
+   "row_buy_credit": " (today's €{rent} day pass taken off)",
+   "sponsor_rental": " (a rental does not count)"
+  }
+ },
+ "pass_prices": {
+  "street": 50,
+  "sports": 150,
+  "super": 400,
+  "race": 600,
+  "formula": 1000
+ },
+ "class_override_example": {
+  "_note": "shop.classes.race.rent = 450 -> every race car without its own price rents for 450; a car with its own price rents for price * pct // 100",
+  "classes_race": {
+   "name": "Race",
+   "price": 60000,
+   "rent": 450
+  }
+ }
+}

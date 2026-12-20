@@ -1,0 +1,231 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): police2 ledger entries, the rp_plate system item and its answers, rp_fine with the stamps (car from the site's live position <= 30 s old, K54; wc and join_t while a warning row is on at the hit time; plate_car while a plates row is on), and the fine_log rows the fold writes for a warning and a plate void (K46: event void -> warning -> plate void -> money). Amounts in the entry stay as decided at check time; no void or would in the entry.",
+ "rp_plate_params": {
+  "target": "Driver B",
+  "target_pk": "00000000000000000000000000000000",
+  "car": "Toyota Supra MKIV"
+ },
+ "rp_plate_entry_caught": {
+  "ts": "2027-01-10 21:05:00",
+  "seq": 1799611500000000000,
+  "sid": "<SID>",
+  "t": 1799611500,
+  "sig": "web|rp_plate|<SID>|2027-01-10 21:05:00|1799611500000000000",
+  "type": "rp_plate",
+  "target": "<SID_B>",
+  "target_name": "Driver B",
+  "caught": true,
+  "car": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "fine": 1200,
+  "points": 2,
+  "officer_pay": 600,
+  "fee": 3000,
+  "ref": "box|5301|1799611500",
+  "msg": "Plate check: Driver B's plate was fake. Car impounded. Your share: €600.",
+  "via": "site"
+ },
+ "rp_plate_entry_clean": {
+  "ts": "2027-01-10 21:05:00",
+  "seq": 1799611500000000001,
+  "sid": "<SID>",
+  "t": 1799611500,
+  "sig": "web|rp_plate|<SID>|2027-01-10 21:05:00|1799611500000000001",
+  "type": "rp_plate",
+  "target": "<SID_B>",
+  "target_name": "Driver B",
+  "caught": false,
+  "car": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "fine": 0,
+  "points": 0,
+  "officer_pay": 0,
+  "fee": 0,
+  "msg": "Plate check: Driver B's plate is real.",
+  "via": "site"
+ },
+ "answers": {
+  "officer_caught": "Plate check: Driver B's plate was fake. Car impounded. Your share: €600.",
+  "target_caught": "Plate check: fake plate on the Toyota Supra MKIV. Car impounded, fine €1,200, 2 licence points. Get it back in F7 > Garage for €3,000. An impounded car does not count for sponsor deals.",
+  "officer_clean": "Plate check: Driver B's plate is real.",
+  "target_clean": "The police checked your plate: all fine."
+ },
+ "refusals": [
+  "fake plates are not open yet",
+  "this driver is not in roleplay",
+  "you checked 10 plates today",
+  "you checked this driver's plate today already",
+  "this driver's plate was checked 3 times today already",
+  "stop next to the driver first"
+ ],
+ "fake_plate_params_on": {
+  "car": "ks_toyota_supra_mkiv",
+  "on": true
+ },
+ "fake_plate_entry_on": {
+  "sig": "web|fake_plate|<SID_B>|2027-01-10 20:30:00|1799609400000000000",
+  "ts": "2027-01-10 20:30:00",
+  "seq": 1799609400000000000,
+  "sid": "<SID_B>",
+  "t": 1799609400,
+  "type": "fake_plate",
+  "car": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "on": true,
+  "price": 2500,
+  "via": "app"
+ },
+ "fake_plate_entry_off": {
+  "sig": "web|fake_plate|<SID_B>|2027-01-10 20:20:00|1799608800000000000",
+  "ts": "2027-01-10 20:20:00",
+  "seq": 1799608800000000000,
+  "sid": "<SID_B>",
+  "t": 1799608800,
+  "type": "fake_plate",
+  "car": "ks_audi_rs_3_sportback",
+  "name": "Audi RS 3 Sportback",
+  "on": false,
+  "price": 0,
+  "via": "site"
+ },
+ "impound_release_params": {
+  "car": "ks_toyota_supra_mkiv"
+ },
+ "impound_release_entry": {
+  "sig": "web|impound_release|<SID_B>|2027-01-11 18:00:00|1799686800000000000",
+  "ts": "2027-01-11 18:00:00",
+  "seq": 1799686800000000000,
+  "sid": "<SID_B>",
+  "t": 1799686800,
+  "type": "impound_release",
+  "car": "ks_toyota_supra_mkiv",
+  "name": "Toyota Supra MKIV",
+  "fee": 3000,
+  "via": "app"
+ },
+ "history_rows": {
+  "fit": "fake plate fitted: Toyota Supra MKIV",
+  "release": "released the Toyota Supra MKIV from the impound",
+  "refund": "fake plates closed: €2,500 back"
+ },
+ "rp_fine_warning": {
+  "sig": "web|rp_fine|<SID_B>|2027-01-10 20:06:41|1799608001000000000",
+  "ts": "2027-01-10 20:06:41",
+  "seq": 1799608001000000000,
+  "sid": "<SID_B>",
+  "t": 1799608001,
+  "type": "rp_fine",
+  "cam_id": "cam_12",
+  "kind": "fixed",
+  "speed": 87.0,
+  "limit": 70,
+  "over": 17,
+  "money": 300,
+  "points": 0,
+  "wanted": 1,
+  "car": "Audi RS 3 Sportback",
+  "wc": true,
+  "join_t": 1799607482,
+  "plate_car": "",
+  "ref": "box|5290|1799608000",
+  "via": "site"
+ },
+ "rp_fine_plate": {
+  "sig": "web|rp_fine|<SID_B>|2027-01-10 20:52:11|1799610731000000000",
+  "ts": "2027-01-10 20:52:11",
+  "seq": 1799610731000000000,
+  "sid": "<SID_B>",
+  "t": 1799610731,
+  "type": "rp_fine",
+  "cam_id": "cam_12",
+  "kind": "fixed",
+  "speed": 87.0,
+  "limit": 70,
+  "over": 17,
+  "money": 300,
+  "points": 0,
+  "wanted": 1,
+  "car": "Toyota Supra MKIV",
+  "wc": true,
+  "join_t": 1799607482,
+  "plate_car": "ks_toyota_supra_mkiv",
+  "ref": "box|5299|1799610730",
+  "via": "site"
+ },
+ "rp_fine_no_join": {
+  "sig": "web|rp_fine|<SID_B>|2027-01-04 22:10:03|1799097003000000000",
+  "ts": "2027-01-04 22:10:03",
+  "seq": 1799097003000000000,
+  "sid": "<SID_B>",
+  "t": 1799097003,
+  "type": "rp_fine",
+  "cam_id": "cam_12",
+  "kind": "fixed",
+  "speed": 87.0,
+  "limit": 70,
+  "over": 17,
+  "money": 300,
+  "points": 0,
+  "wanted": 1,
+  "car": "",
+  "wc": true,
+  "join_t": null,
+  "via": "site"
+ },
+ "fine_log_warning": {
+  "at": "2027-01-10 20:06:41",
+  "cam": "cam_12",
+  "kind": "fixed",
+  "speed": 87.0,
+  "limit": 70,
+  "money": 0,
+  "points": 0,
+  "debt": 0,
+  "voided": "warning",
+  "would": {
+   "money": 300,
+   "points": 0,
+   "wanted": 1
+  }
+ },
+ "fine_log_plate": {
+  "at": "2027-01-10 20:52:11",
+  "cam": "cam_12",
+  "kind": "fixed",
+  "speed": 87.0,
+  "limit": 70,
+  "money": 0,
+  "points": 0,
+  "debt": 0,
+  "voided": "plate",
+  "would": {
+   "money": 300,
+   "points": 0,
+   "wanted": 1
+  }
+ },
+ "fine_log_texts": {
+  "warning": "Speed camera: 87 km/h where 70 is allowed. Warning, no fine (first flash this session).",
+  "plate": "Speed camera: 87 km/h where 70 is allowed. The camera could not read your plate."
+ },
+ "toasts": {
+  "warning": "WARNING · 87 in a 70 · first flash: no fine this time",
+  "plate": "PLATE NOT READ · 87 in a 70 · no fine"
+ },
+ "plate_log_rows": [
+  {
+   "at": "2027-01-10 21:05:00",
+   "role": "officer",
+   "driver": "Driver B",
+   "car": "Toyota Supra MKIV",
+   "caught": true
+  },
+  {
+   "at": "2027-01-10 21:05:00",
+   "role": "target",
+   "driver": "Officer C",
+   "car": "Toyota Supra MKIV",
+   "caught": true
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): the driver's car blocks (CARS_RENT 2.4.2-2.4.4; INTEGRATION_62 2.4). me.rent and me.car_stats are in evo_private.json while rent.enabled and now >= rent.start; car_stats.last.at is the pay's epoch (evo_cars.mark). me_car is the position answer's me.car for every state (B6 computes it; omitted when rent is off, before start, without a career, without a car name, or for an older app / another server). rent and price are set only when borrowed; starter_free only for a Street car while the driver has no starter. pill shows the HUD text for each state (RENT_TEXTS, P2 5.7). The garage row is the whitelist {id, name, class, price, paid, starter} + finishes (paid finishes and jobs in that car since start).",
+ "me": {
+  "rent": {
+   "passes": [
+    {
+     "car": "ks_toyota_supra_mkiv",
+     "name": "Toyota Supra MKIV",
+     "cls": "sports",
+     "price": 150,
+     "day": "2026-12-28",
+     "until": 1798498800
+    }
+   ]
+  },
+  "car_stats": {
+   "driven": 4,
+   "classes": [
+    "race",
+    "sports",
+    "street"
+   ],
+   "rent_days": 2,
+   "last": {
+    "car": "ks_toyota_supra_mkiv",
+    "name": "Toyota Supra MKIV",
+    "cls": "sports",
+    "state": "rented",
+    "at": 1798488131
+   }
+  },
+  "garage": [
+   {
+    "id": "ks_bmw_m4_gt3",
+    "name": "BMW M4 GT3 Evo",
+    "class": "race",
+    "price": 60000,
+    "paid": 60000,
+    "starter": false,
+    "finishes": 12
+   },
+   {
+    "id": "ks_toyota_ae86_sprinter_trueno",
+    "name": "Toyota Sprinter Trueno 1600GT-Apex (AE86)",
+    "class": "street",
+    "price": 5000,
+    "paid": 0,
+    "starter": true,
+    "finishes": 3
+   }
+  ]
+ },
+ "person_state": {
+  "_note": "the engine's person keys (CARS 3.1) after the rent_car below and a paid finish in the Supra",
+  "rent": {
+   "2026-12-28": {
+    "ks_toyota_supra_mkiv": {
+     "price": 150,
+     "t": 1798485302,
+     "until": 1798498800,
+     "name": "Toyota Supra MKIV",
+     "cls": "sports",
+     "used": false
+    }
+   }
+  },
+  "car_paid": {
+   "ks_toyota_supra_mkiv": 1
+  },
+  "rent_days": [
+   "2026-12-28"
+  ],
+  "car_last": {
+   "car": "ks_toyota_supra_mkiv",
+   "name": "Toyota Supra MKIV",
+   "cls": "sports",
+   "state": "rented",
+   "at": 1798488131
+  }
+ },
+ "me_car": {
+  "own": {
+   "name": "BMW M4 GT3 Evo",
+   "id": "ks_bmw_m4_gt3",
+   "cls": "race",
+   "state": "own",
+   "until": null,
+   "rent": null,
+   "price": null,
+   "starter_free": false,
+   "pct": 5
+  },
+  "starter": {
+   "name": "Toyota Sprinter Trueno 1600GT-Apex (AE86)",
+   "id": "ks_toyota_ae86_sprinter_trueno",
+   "cls": "street",
+   "state": "starter",
+   "until": null,
+   "rent": null,
+   "price": null,
+   "starter_free": false,
+   "pct": 5
+  },
+  "rented": {
+   "name": "Toyota Supra MKIV",
+   "id": "ks_toyota_supra_mkiv",
+   "cls": "sports",
+   "state": "rented",
+   "until": 1798498800,
+   "rent": null,
+   "price": null,
+   "starter_free": false,
+   "pct": 5
+  },
+  "borrowed": {
+   "name": "Lamborghini Huracán STO",
+   "id": "ks_lamborghini_huracan_sto",
+   "cls": "super",
+   "state": "borrowed",
+   "until": null,
+   "rent": 400,
+   "price": 40000,
+   "starter_free": false,
+   "pct": 5
+  },
+  "borrowed_street_no_starter": {
+   "name": "Mercedes-Benz 190E 2.5-16 Evo II",
+   "id": "ks_mercedes_190e_evo_ii",
+   "cls": "street",
+   "state": "borrowed",
+   "until": null,
+   "rent": 50,
+   "price": 5000,
+   "starter_free": true,
+   "pct": 5
+  },
+  "unknown": {
+   "name": "Some Mod Car GT",
+   "id": null,
+   "cls": null,
+   "state": "unknown",
+   "until": null,
+   "rent": null,
+   "price": null,
+   "starter_free": false,
+   "pct": 5
+  }
+ },
+ "pill": {
+  "own": "YOUR CAR · BMW M4 GT3 Evo · REALISM +15 %",
+  "starter": "YOUR CAR · Toyota Sprinter Trueno 1600GT-Apex (AE86) · REALISM +15 %",
+  "rented": "RENTED · Toyota Supra MKIV · REALISM +10 %",
+  "own_full": "YOUR CAR · BMW M4 GT3 Evo · REALISM COMPLETE",
+  "borrowed": "BORROWED · standard pay · rent it for €400 today",
+  "borrowed_street_no_starter": "BORROWED · standard pay · free starter: F7",
+  "unknown": "CAR NOT RECOGNISED · standard pay",
+  "own_rules_off": "YOUR CAR · BMW M4 GT3 Evo · realism rules off"
+ },
+ "features_rent": {
+  "enabled": true,
+  "start_t": 1798398000,
+  "min_app": "6.0"
+ },
+ "car_state_examples": [
+  {
+   "_note": "evo_cars.state(...) for a pay; registered = own, starter or rented",
+   "state": "rented",
+   "registered": true,
+   "car": "ks_toyota_supra_mkiv",
+   "name": "Toyota Supra MKIV",
+   "cls": "sports",
+   "variant": null
+  },
+  {
+   "state": "borrowed",
+   "registered": false,
+   "car": "ks_lamborghini_huracan_sto",
+   "name": "Lamborghini Huracán STO",
+   "cls": "super",
+   "variant": null
+  },
+  {
+   "state": "unknown",
+   "registered": false,
+   "car": null,
+   "name": "",
+   "cls": null,
+   "variant": null
+  },
+  {
+   "state": "off",
+   "registered": false,
+   "car": null,
+   "name": "",
+   "cls": null,
+   "variant": null
+  }
+ ]
+}

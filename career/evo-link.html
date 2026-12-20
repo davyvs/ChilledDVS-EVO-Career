@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Link the EVO app - ChilledDVS</title>
+<meta name="description" content="Sign the ChilledDVS EVO app in with your Steam account: nothing to copy or paste.">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--line:#2c2c31;--amber:#ffb000;--red:#ff2d4d;--lcd:#2dff8a;--lcdbg:#04120a;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px);min-height:100vh}
+a{color:inherit}
+button,.btn{font:700 15px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:#0b0b0d;background:var(--amber);border:0;border-radius:6px;
+  padding:14px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:none;color:var(--fg);box-shadow:inset 0 0 0 1px #45454b}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:640px;margin:auto;padding:0 18px}
+.top{background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:54px}
+.top a{text-decoration:none}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase}
+.brand b{color:var(--amber)}
+.back{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+.kick{font:700 12px var(--mono);letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-top:30px}
+h1{margin:6px 0 0;font-size:clamp(34px,9vw,54px);line-height:.95;text-transform:uppercase;letter-spacing:.02em}
+.card{margin-top:22px;border:1px solid var(--line);border-radius:8px;background:#111113;padding:22px}
+.card p{margin:0 0 14px;color:#c9ced6}
+/* 6.1 (2026-12-20, review LINK-1): the player types the check code the app shows; the page never shows it */
+label.code-l{display:block;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 6px}
+input.code{display:block;width:100%;max-width:300px;margin:0 0 16px;border:0;border-radius:6px;padding:10px 18px;background:var(--lcdbg);
+  box-shadow:inset 0 0 0 1px #0d3a22;font:700 30px/1.1 var(--mono);letter-spacing:.12em;color:var(--lcd);text-transform:uppercase;
+  text-shadow:0 0 10px rgba(45,255,138,.55)}
+input.code::placeholder{color:#1f6b42;text-shadow:none}
+input.code:focus{outline:2px solid var(--amber);outline-offset:2px}
+.who a{color:var(--amber)}
+.card .hint{font:400 13px/1.6 var(--mono);color:var(--muted)}   /* 6.1: .card p no longer wins over these colours */
+.card .warn{font:400 13px/1.6 var(--mono);color:var(--muted)}
+.warn b{color:var(--red)}
+.card .ok{color:var(--lcd)}
+.card .err{color:var(--red);font:400 14px/1.6 var(--mono)}
+ol{margin:0 0 14px;padding-left:22px;color:#c9ced6}
+footer{margin:40px 0 30px;font:400 11px var(--mono);color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Chilled<b>DVS</b></a><a class="back" href="/evo/me">My EVO career</a></div></header>
+<div class="rail"></div>
+<main class="wrap">
+  <div class="kick">EVO app</div>
+  <h1>Link the app</h1>
+
+  <section class="card" id="loading"><p>Checking your Steam sign-in&hellip;</p></section>
+
+  <section class="card" id="nocode" hidden>
+    <p>This page links the ChilledDVS EVO app to your career. Open it from the app itself:</p>
+    <ol><li>Start the app (it finds AC EVO and your name by itself).</li>
+        <li>Press <b>F7</b> &gt; <b>Settings</b> &gt; <b>Sign in with Steam</b>.</li></ol>
+    <p class="warn">The app opens this page with its own code. Nothing to copy or paste.</p>
+  </section>
+
+  <section class="card" id="login" hidden>
+    <p>Step 1 of 2: sign in with the Steam account you play AC EVO with.</p>
+    <a class="btn" id="loginBtn" href="/evo/link/login">Sign in through Steam</a>
+    <p class="warn" style="margin-top:16px">Steam only tells us your public Steam ID. No password ever reaches chilleddvs.com.</p>
+  </section>
+
+  <section class="card" id="confirm" hidden>
+    <p class="who"><span id="who"></span> <a href="/evo/link/logout">Not you? Sign out</a></p>
+    <p>Step 2 of 2: type the check code your app shows on its <b>Sign in with Steam</b> screen (F7 &gt; Settings).</p>
+    <label class="code-l" for="checkIn">Check code (8 characters)</label>
+    <input class="code" id="checkIn" type="text" inputmode="text" maxlength="12" placeholder="XXXX-XXXX" autocomplete="off"
+      autocapitalize="characters" spellcheck="false" aria-describedby="linkWarn">
+    <button id="linkBtn" type="button" disabled>Link this app</button>
+    <p class="warn" id="linkWarn" style="margin-top:16px"><b>Only link YOUR app.</b> Type the code from the app running on your own PC,
+      never one someone sent you. A linked app can spend your career money (bets, the shop, fuel and fines). If someone sent you this link, close the page.</p>
+    <p class="err" id="err" hidden></p>
+  </section>
+
+  <section class="card" id="done" hidden>
+    <p class="ok"><b>Linked.</b></p>
+    <p id="doneMsg">Go back to the game: the app picks it up within a few seconds, signs in and restarts once. You never have to do this again on this PC.</p>
+    <p class="hint" id="doneHint" hidden></p>
+    <a class="btn ghost" href="/evo/me">My EVO career</a>
+  </section>
+</main>
+<footer class="wrap">ChilledDVS EVO app sign-in &middot; the code lives 10 minutes &middot; <a href="/evo/guide">How the career works</a></footer>
+<script>
+(function () {
+  "use strict";
+  var KEY = "evoLinkCode";
+  var RE = /^[0-9a-f]{32}$/;
+  var WRONG = "that is not the code your app shows: only link YOUR app";
+  function show(id) {
+    ["loading", "nocode", "login", "confirm", "done"].forEach(function (s) {
+      document.getElementById(s).hidden = s !== id;
+    });
+  }
+  // the code comes in the # part (never sent to the server in a URL); keep it for the Steam round trip, then hide it
+  var h = (location.hash || "").replace(/^#/, "").replace(/^c=/, "").toLowerCase();
+  var code = "";
+  if (RE.test(h)) {
+    code = h;
+    try { sessionStorage.setItem(KEY, code); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  } else {
+    try { code = sessionStorage.getItem(KEY) || ""; } catch (e) {}
+    if (!RE.test(code)) code = "";
+  }
+  if (!code) { show("nocode"); return; }
+
+  // 6.1 (2026-12-20, review LINK-1): the page never shows the check code. The player types the one THEIR app shows;
+  // the page compares it with the link's code and sends it along, so the server compares it too. The button only
+  // works once the page has been visible for a second and a real pointer or key was used on it (no blind click).
+  var input = document.getElementById("checkIn"), btn = document.getElementById("linkBtn"), err = document.getElementById("err");
+  var shownAt = 0, human = false, busy = false;
+  function norm(v) { return String(v || "").replace(/[\s\-\u2010-\u2015\u2212]/g, "").toLowerCase(); }
+  function ready() { return shownAt > 0 && Date.now() - shownAt >= 1000 && human && /^[0-9a-f]{8}$/.test(norm(input.value)); }
+  function update() { btn.disabled = busy || !ready(); }
+  function seen() {
+    if (document.visibilityState === "visible" && !document.getElementById("confirm").hidden) {
+      if (!shownAt) shownAt = Date.now();
+    } else {
+      shownAt = 0;
+    }
+    update();
+  }
+  function person(e) { if (e && e.isTrusted) { human = true; update(); } }
+  ["pointermove", "pointerdown", "keydown", "touchstart"].forEach(function (t) {
+    document.addEventListener(t, person, {passive: true, capture: true});
+  });
+  document.addEventListener("visibilitychange", seen);
+  input.addEventListener("input", function () { err.hidden = true; update(); });
+  setInterval(seen, 250);
+  function fail(text) { err.textContent = text; err.hidden = false; }
+
+  fetch("/api/evo-me", {credentials: "same-origin", cache: "no-store"}).then(function (r) {
+    if (r.status === 401) { show("login"); return null; }
+    return r.json().catch(function () { return {}; });
+  }).then(function (me) {
+    if (!me) return;
+    // review LINK-2 / merge F1: the driver is in me.me (the /api/evo-me answer), never at its top level
+    var name = me.known && me.me && me.me.driver;
+    document.getElementById("who").textContent = name ? ("Signed in as " + name + ".")
+      : "Signed in with Steam. No EVO career on this account yet: it starts with your first free-roam route, the app keeps working until then.";
+    show("confirm");
+    seen();
+  }).catch(function () { show("login"); });
+
+  // review LINK-3 / LINK-5: after "Link", ask whether the app took it, so the page never says more than it knows
+  var polls = 0, waitedSince = 0;
+  function poll() {
+    polls++;
+    fetch("/api/evo-link/state", {method: "POST", credentials: "same-origin", cache: "no-store",
+      headers: {"Content-Type": "application/json", "X-SDC-Action": "1"}, body: JSON.stringify({code: code})
+    }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+      var st = j && j.state, msg = document.getElementById("doneMsg"), hint = document.getElementById("doneHint");
+      if (st === "taken") {
+        msg.textContent = "Your app picked it up: it signs in and restarts once. You can close this page; you never have to do this again on this PC.";
+        hint.hidden = true;
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
+        return;
+      }
+      if (st === "gone") {
+        msg.textContent = "Your app did not pick it up in time. Press Sign in with Steam in the app again: it opens a new page with a new code.";
+        hint.hidden = true;
+        return;
+      }
+      if (Date.now() - waitedSince > 20000) {
+        hint.textContent = "Your app has not picked it up yet. Is it still open and showing this code? If it says the sign-in ran out, press Sign in with Steam in the app again.";
+        hint.hidden = false;
+      }
+      if (polls < 330) setTimeout(poll, 2000);
+    }).catch(function () { if (polls < 330) setTimeout(poll, 4000); });
+  }
+
+  btn.addEventListener("click", function () {
+    if (!ready() || busy) return;
+    var typed = norm(input.value);
+    if (typed !== code.slice(0, 8)) { fail(WRONG); return; }
+    busy = true; update(); err.hidden = true;
+    fetch("/api/evo-link/confirm", {method: "POST", credentials: "same-origin", cache: "no-store",
+      headers: {"Content-Type": "application/json", "X-SDC-Action": "1"}, body: JSON.stringify({code: code, check: typed})
+    }).then(function (r) {
+      if (r.status === 401) { show("login"); return null; }
+      return r.json().catch(function () { return {}; });
+    }).then(function (j) {
+      busy = false;
+      if (j === null) return;
+      if (j && j.ok) {
+        show("done");
+        waitedSince = Date.now();
+        setTimeout(poll, 1500);
+      } else {
+        fail((j && j.error) || "That did not work: try again from the app.");
+        update();
+      }
+    }).catch(function () {
+      busy = false; fail("chilleddvs.com did not answer: try again."); update();
+    });
+  });
+})();
+</script>
+</body>
+</html>

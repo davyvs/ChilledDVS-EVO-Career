@@ -1,0 +1,62 @@
+{
+ "_note": "2026-12-20 (6.2) B2 fixture (C-3): police2 config rows and the shop doc police2 block (no min_app, K54). rules_doc(s, t, bust_amounts): fine and points are evo_rp.bust_amounts(fine_stars) (3 stars = €1,200 and 2 points with the 6.1 police block). Present while a police2 row exists; settings(c) is None (and the engine 6.1 byte for byte) while police2.changes is empty.",
+ "defaults": {
+  "warning": false,
+  "plates": false,
+  "warn": {
+   "gap_h": 2,
+   "per_day": 3
+  },
+  "plate": {
+   "price": 2500,
+   "fine_stars": 3,
+   "release_pct": 20,
+   "release_min": 500,
+   "checks_per_day": 10,
+   "same_target_per_day": 1,
+   "checked_per_day": 3
+  }
+ },
+ "config": {
+  "police2": {
+   "changes": [
+    {
+     "from": "2027-01-03 20:00:00",
+     "warning": true
+    },
+    {
+     "from": "2027-01-10 20:00:00",
+     "plates": true
+    }
+   ]
+  }
+ },
+ "config_rows_later_off": [
+  {
+   "from": "2027-02-01 20:00:00",
+   "plates": false
+  },
+  {
+   "from": "2027-02-01 20:00:00",
+   "warning": false
+  }
+ ],
+ "shop_doc_police2": {
+  "warning": true,
+  "plates": true,
+  "price": 2500,
+  "release_pct": 20,
+  "release_min": 500,
+  "fine": 1200,
+  "points": 2
+ },
+ "shop_doc_police2_warning_only": {
+  "warning": true,
+  "plates": false,
+  "price": 2500,
+  "release_pct": 20,
+  "release_min": 500,
+  "fine": 1200,
+  "points": 2
+ }
+}

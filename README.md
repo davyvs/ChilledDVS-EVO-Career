@@ -1,0 +1,44 @@
+# ChilledDVS EVO Career
+
+A free online career for **Assetto Corsa EVO** free roam on the Nordschleife (Eifel map).
+Drive, earn money and XP, buy or rent cars, take jobs, race challenges, join a crew, and watch out for speed cameras.
+Made for the ChilledDVS server, now open for anyone to improve.
+
+- Play: join the ChilledDVS EVO server and get the free app at https://chilleddvs.com/evo/guide
+- Your career page: https://chilleddvs.com/evo/me
+
+## How it works
+
+| Part | Files | What it does |
+|---|---|---|
+| Board | `career/freeroam_board.py` | Runs next to the EVO dedicated server. Reads its log (laps, races, joins) and keeps the boards. |
+| Career engine | `career/evo_career.py` with `evo_challenges.py`, `evo_crews.py`, `evo_progress.py`, `evo_rp.py`, `evo_police2.py`, `evo_cars.py`, `evo_world.py` | Turns the journal (from the log) + the ledger (what players did) + the config into money, XP, badges, crews and challenges. Same input, same output. Writes `career_board.json` (public) and `evo_private.json` (per player). |
+| Rules | `career/career_config.json` | All amounts, prices and rules. The salts are `CHANGE-ME` here: set your own. |
+| Relay | `career/evo-relay.py` | Runs every minute: moves player actions from the website queue into the ledger and pushes the exports to the website. |
+| App | `career/evo_drift.py`, `evo_menu2.py` (F7 menu), `evo_rp_app.py` (roleplay), `evo_world.py` | Windows overlay players run next to the game: HUD, drift and drag timing, jobs, police, the F7 career menu. Built with PyInstaller (see `app/`). |
+| Pages | `career/evo-me.html`, `evo-guide.html`, `evo-crew.html`, `evo-map.html`, ... | The player page, the guide and the other pages. The website server that serves them is not in this repo. |
+
+The paths in `app/build_app62.py` point at the ChilledDVS server PC: change them for your own machine.
+
+## Run the tests
+
+```
+cd career
+python -m unittest test_evo_career -q
+```
+
+Run one module at a time. App tests want `EVO_APP_HOME` set to an empty temp folder.
+
+## Not in this repo
+
+- The website server (`server.py`) and the 18 site tests that need it.
+- Secrets: the relay secret, salts, keys and passwords (the examples say `CHANGE-ME`).
+- Real player data: names and Steam IDs in the tests are made up.
+
+## Help wanted
+
+Start with [OPEN_ISSUES.md](OPEN_ISSUES.md), and read [CONTRIBUTING.md](CONTRIBUTING.md) first. Rule one: nobody reads manuals.
+
+## Licence
+
+GPL-3.0: free to use and change. If you share a changed version, share its source too.

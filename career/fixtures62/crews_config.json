@@ -1,0 +1,25 @@
+{
+  "_note": "2026-12-20 (6.2) B3 crews2 fixture: the crews.v2 config block (crews2 F5, plan 2.3). Dated rows only; nested limits/pay/rep_rules merge key by key, lists replace; keys outside changes/mod/_note are ignored. No row with enabled true = 6.1 exports byte for byte. DEFAULTS_V2 lives in evo_crews.py and never changes after release.",
+  "deploy": {"_note": "Crews 2.0 (6.2). Dated rows only: each changes row applies from its local time 'from'. To change anything, add a row; never edit or delete one. No row with enabled true = 6.1 exports byte for byte. mod rows are dated with 'at'.",
+             "changes": [], "mod": {}},
+  "switched_on": {
+    "changes": [
+      {"from": "2027-01-05 20:00:00", "enabled": true, "profile": true},
+      {"from": "2027-01-07 20:00:00", "roles": true},
+      {"from": "2027-01-12 20:00:00", "activities": true, "limits": {"no_event_zones": [[0, 0, 150]]}},
+      {"from": "2027-01-26 20:00:00", "rep": true}
+    ],
+    "mod": {
+      "a1b2c3d4e5": [{"at": "2027-02-01 12:00:00", "hide": ["desc"], "event": ["9a8b7c6d5e"], "close": false}],
+      "b2c3d4e5f6": [{"at": "2027-02-03 09:00:00", "founder": "driver_e"}]
+    }
+  },
+  "steps_62": {"step3": "crews2 a: enabled + profile", "step4": "crews2 b: roles (its from is roles_from)",
+               "step9": "crews2 c: activities, the same from as C2 events", "step11": "crews2 d: rep (step 9 + 14 days)"},
+  "rollback_row": {"from": "2027-02-20 20:00:00", "activities": false},
+  "variants_off": [
+    {"_note": "no crews.v2 key at all"},
+    {"crews": {"v2": {"changes": [], "mod": {}}}},
+    {"crews": {"v2": {"changes": [{"from": "2099-01-01 00:00:00", "enabled": true}], "mod": {}}}}
+  ]
+}

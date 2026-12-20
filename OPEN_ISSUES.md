@@ -1,0 +1,47 @@
+# Open issues
+
+Pick one, say in a GitHub issue that you're on it, and open a pull request.
+
+1. **Player texts are too long and unclear.** The main complaint from players. Make every line pass the 3-second rule in
+   [CONTRIBUTING.md](CONTRIBUTING.md). Where: `evo_menu2.py` (F7 menu), `evo_drift.py` (HUD, pop-ups), `evo_rp_app.py`
+   (roleplay prompts), the reply and notice texts in the engine modules, `evo-me.html`.
+   Example: "+5 % for the car" should be "+5 % more pay in your own car".
+
+2. **Route names.** The EVO server log only has route ids. Names are learned from map teleports (2 samples needed) and
+   matched to the official start and finish villages; some routes stay ambiguous, so they get named by hand in
+   `route_names.json`. Wanted: a name from one sample, or the app reading the activity name from the game.
+
+3. **New sponsor deals are off.** Six 6.2 deals use new rules (`requires.any`, and the terms `drive_days`, `models_week`,
+   `jobs`, `villages`, `squares_week`). The engine drops some of these deals and ignores those fields, so a deal would be
+   open to everyone at the wrong pay. Teach the engine these fields, with tests, before the deals can go on.
+
+4. **The guide hides its police parts.** The guide shows a part once `career.police2` is in `/api/evo-leaderboard`, but
+   police2 only goes into the private shop doc (`shop_doc_ext` in `evo_career.py`). Put `{warning, plates}` in the
+   public export.
+
+5. **Driving course.** It only counts while your licence is under 6 points or suspended. Players don't know that, so
+   they drive it for nothing. The app should say so when you start it.
+
+6. **Wanted stars.** Players think stars never go away. Each star fades 10 minutes after its fine, and a police bust
+   clears them. Show that in the app. Idea: pay off your stars at a police station.
+
+7. **Cruise control.** Players want it (SDC Underground on Assetto Corsa 1 has it). EVO has no mod API; needs research,
+   for example a virtual controller from the app.
+
+8. **Medal texts.** Routes without medal times showed "133.521 s to go". Fixed in `evo_drift.py` (`medal_wait`,
+   `medal_beaten`), not in a released app yet.
+
+9. **The admin routes page returns 503.** The site calls `load_routes`, `assign_route` and `unassign_route`, which the
+   engine does not have. Build them or remove the page.
+
+10. **6.2 went live without its last review round.** Review crews 2.0 (closed-crew page, prize share, heartbeat),
+    challenges 2.0, police 2.0 and progression. Known: the F7 header can show "YOU / YOU", and the dealer footer is too
+    long (219 characters, the limit is 200).
+
+11. **Timing board.** Add a car column. The free-roam board sometimes posts a result twice.
+
+12. **Drag pay fails open.** `drag_pay()` in `evo-relay.py` pays drag wins by driver name when the website answers 404
+    on `/api/drag-verified`. It should pay nothing on a 404.
+
+13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
+    Drift pays no money, but the board can be spammed. Per-player tokens or rate limits would fix it.

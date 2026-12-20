@@ -1,0 +1,464 @@
+{
+ "_note": "made-up drivers; engine output (server.py passes the same keys after its hidden-driver filter)",
+ "career_board.crews": {
+  "rules": {
+   "max_members": 8,
+   "create_fee": 0,
+   "max_requirements": 3,
+   "apply_days": 7,
+   "invite_hours": 48,
+   "stats": [
+    {
+     "id": "routes",
+     "unit": "routes"
+    },
+    {
+     "id": "finishes",
+     "unit": "finishes"
+    },
+    {
+     "id": "pbs",
+     "unit": "personal bests"
+    },
+    {
+     "id": "records",
+     "unit": "records taken"
+    },
+    {
+     "id": "race_finishes",
+     "unit": "races finished"
+    },
+    {
+     "id": "wins",
+     "unit": "wins"
+    },
+    {
+     "id": "drag_wins",
+     "unit": "drag wins"
+    },
+    {
+     "id": "contracts",
+     "unit": "contracts"
+    },
+    {
+     "id": "days",
+     "unit": "days"
+    },
+    {
+     "id": "rank",
+     "unit": "XP"
+    }
+   ],
+   "routes": [
+    {
+     "key": "SPRINT:2222",
+     "name": "Sprint #2222",
+     "kind": "SPRINT"
+    },
+    {
+     "key": "TIMEATTACK:1111",
+     "name": "Time Attack #1111",
+     "kind": "TIMEATTACK"
+    }
+   ]
+  },
+  "list": [
+   {
+    "id": "d0bec8667f",
+    "name": "Night Owls",
+    "tag": "NO",
+    "leader": "Anna",
+    "founded": "2026-12-18 12:06:00",
+    "mode": "test",
+    "gate": "all",
+    "members": [
+     "Anna",
+     "Bert"
+    ],
+    "size": 2,
+    "max": 8,
+    "xp": 60,
+    "reqs": [
+     {
+      "code": "time:TIMEATTACK:1111",
+      "type": "time",
+      "text": "beat the slowest member on Time Attack #1111",
+      "route": "Time Attack #1111",
+      "bench_ms": 120000,
+      "bench": "2:00"
+     },
+     {
+      "code": "stat:rank:700",
+      "type": "stat",
+      "text": "reach Ring Regular (700 XP)"
+     }
+    ]
+   },
+   {
+    "id": "3cba82d18e",
+    "name": "Day Birds",
+    "tag": "DB",
+    "leader": "Dirk",
+    "founded": "2026-12-18 12:11:00",
+    "mode": "invite",
+    "gate": "all",
+    "members": [
+     "Dirk"
+    ],
+    "size": 1,
+    "max": 8,
+    "xp": 35,
+    "reqs": []
+   }
+  ]
+ },
+ "career_board.drivers[0] crew fields": {
+  "driver": "Anna",
+  "crew": "Night Owls",
+  "crew_tag": "NO"
+ },
+ "own page shop.crews": {
+  "max_members": 8,
+  "create_fee": 0,
+  "max_requirements": 3,
+  "apply_days": 7,
+  "invite_hours": 48,
+  "stats": [
+   {
+    "id": "routes",
+    "unit": "routes"
+   },
+   {
+    "id": "finishes",
+    "unit": "finishes"
+   },
+   {
+    "id": "pbs",
+    "unit": "personal bests"
+   },
+   {
+    "id": "records",
+    "unit": "records taken"
+   },
+   {
+    "id": "race_finishes",
+    "unit": "races finished"
+   },
+   {
+    "id": "wins",
+    "unit": "wins"
+   },
+   {
+    "id": "drag_wins",
+    "unit": "drag wins"
+   },
+   {
+    "id": "contracts",
+    "unit": "contracts"
+   },
+   {
+    "id": "days",
+    "unit": "days"
+   },
+   {
+    "id": "rank",
+    "unit": "XP"
+   }
+  ],
+  "routes": [
+   {
+    "key": "SPRINT:2222",
+    "name": "Sprint #2222",
+    "kind": "SPRINT"
+   },
+   {
+    "key": "TIMEATTACK:1111",
+    "name": "Time Attack #1111",
+    "kind": "TIMEATTACK"
+   }
+  ]
+ },
+ "own page me.crew (Anna, leader)": {
+  "mine": {
+   "id": "d0bec8667f",
+   "name": "Night Owls",
+   "tag": "NO",
+   "lead": true,
+   "leader": "Anna",
+   "founded": "2026-12-18 12:06:00",
+   "mode": "test",
+   "gate": "all",
+   "max": 8,
+   "reqs": [
+    {
+     "code": "time:TIMEATTACK:1111",
+     "type": "time",
+     "text": "beat the slowest member on Time Attack #1111",
+     "route": "Time Attack #1111",
+     "bench_ms": 120000,
+     "bench": "2:00"
+    },
+    {
+     "code": "stat:rank:700",
+     "type": "stat",
+     "text": "reach Ring Regular (700 XP)"
+    }
+   ],
+   "members": [
+    {
+     "driver": "Anna",
+     "since": "2026-12-18 12:06:00",
+     "leader": true,
+     "xp": 40
+    },
+    {
+     "driver": "Bert",
+     "since": "2026-12-18 12:07:00",
+     "leader": false,
+     "xp": 20
+    }
+   ],
+   "invited": [
+    {
+     "driver": "Dirk",
+     "until": "2026-12-20 12:10:00"
+    }
+   ],
+   "applying": [
+    {
+     "driver": "Cleo",
+     "since": "2026-12-18 12:09:00",
+     "until": "2026-12-25 12:09:00"
+    }
+   ]
+  },
+  "application": null,
+  "invites": [],
+  "finder": [
+   {
+    "id": "3cba82d18e",
+    "name": "Day Birds",
+    "tag": "DB",
+    "leader": "Dirk",
+    "size": 1,
+    "max": 8,
+    "mode": "invite",
+    "gate": "all",
+    "invited": false,
+    "can": "invite_only",
+    "reqs": []
+   }
+  ]
+ },
+ "own page me.crew (Bert, member)": {
+  "mine": {
+   "id": "d0bec8667f",
+   "name": "Night Owls",
+   "tag": "NO",
+   "lead": false,
+   "leader": "Anna",
+   "founded": "2026-12-18 12:06:00",
+   "mode": "test",
+   "gate": "all",
+   "max": 8,
+   "reqs": [
+    {
+     "code": "time:TIMEATTACK:1111",
+     "type": "time",
+     "text": "beat the slowest member on Time Attack #1111",
+     "route": "Time Attack #1111",
+     "bench_ms": 120000,
+     "bench": "2:00"
+    },
+    {
+     "code": "stat:rank:700",
+     "type": "stat",
+     "text": "reach Ring Regular (700 XP)"
+    }
+   ],
+   "members": [
+    {
+     "driver": "Anna",
+     "since": "2026-12-18 12:06:00",
+     "leader": true,
+     "xp": 40
+    },
+    {
+     "driver": "Bert",
+     "since": "2026-12-18 12:07:00",
+     "leader": false,
+     "xp": 20
+    }
+   ]
+  },
+  "application": null,
+  "invites": [],
+  "finder": [
+   {
+    "id": "3cba82d18e",
+    "name": "Day Birds",
+    "tag": "DB",
+    "leader": "Dirk",
+    "size": 1,
+    "max": 8,
+    "mode": "invite",
+    "gate": "all",
+    "invited": false,
+    "can": "invite_only",
+    "reqs": []
+   }
+  ]
+ },
+ "own page me.crew (Cleo, applying)": {
+  "mine": null,
+  "application": {
+   "crew": "d0bec8667f",
+   "name": "Night Owls",
+   "state": "pending",
+   "since": "2026-12-18 12:09:00",
+   "until": "2026-12-25 12:09:00",
+   "ended": null,
+   "gate": "all",
+   "full": false,
+   "reqs": [
+    {
+     "code": "time:TIMEATTACK:1111",
+     "type": "time",
+     "text": "beat the slowest member on Time Attack #1111",
+     "route": "Time Attack #1111",
+     "bench_ms": 120000,
+     "bench": "2:00",
+     "ok": false,
+     "have_ms": 125000,
+     "have": "2:05"
+    },
+    {
+     "code": "stat:rank:700",
+     "type": "stat",
+     "text": "reach Ring Regular (700 XP)",
+     "ok": false,
+     "have": 20,
+     "need": 700
+    }
+   ]
+  },
+  "invites": [],
+  "finder": [
+   {
+    "id": "d0bec8667f",
+    "name": "Night Owls",
+    "tag": "NO",
+    "leader": "Anna",
+    "size": 2,
+    "max": 8,
+    "mode": "test",
+    "gate": "all",
+    "invited": false,
+    "can": "apply",
+    "reqs": [
+     {
+      "code": "time:TIMEATTACK:1111",
+      "type": "time",
+      "text": "beat the slowest member on Time Attack #1111",
+      "route": "Time Attack #1111",
+      "bench_ms": 120000,
+      "bench": "2:00",
+      "ok": false,
+      "have_ms": 125000,
+      "have": "2:05"
+     },
+     {
+      "code": "stat:rank:700",
+      "type": "stat",
+      "text": "reach Ring Regular (700 XP)",
+      "ok": false,
+      "have": 20,
+      "need": 700
+     }
+    ]
+   },
+   {
+    "id": "3cba82d18e",
+    "name": "Day Birds",
+    "tag": "DB",
+    "leader": "Dirk",
+    "size": 1,
+    "max": 8,
+    "mode": "invite",
+    "gate": "all",
+    "invited": false,
+    "can": "invite_only",
+    "reqs": []
+   }
+  ]
+ },
+ "own page me.crew (Dirk, invited, leads another crew)": {
+  "mine": {
+   "id": "3cba82d18e",
+   "name": "Day Birds",
+   "tag": "DB",
+   "lead": true,
+   "leader": "Dirk",
+   "founded": "2026-12-18 12:11:00",
+   "mode": "invite",
+   "gate": "all",
+   "max": 8,
+   "reqs": [],
+   "members": [
+    {
+     "driver": "Dirk",
+     "since": "2026-12-18 12:11:00",
+     "leader": true,
+     "xp": 35
+    }
+   ],
+   "invited": [],
+   "applying": []
+  },
+  "application": null,
+  "invites": [
+   {
+    "crew": "d0bec8667f",
+    "name": "Night Owls",
+    "tag": "NO",
+    "from": "Anna",
+    "until": "2026-12-20 12:10:00"
+   }
+  ],
+  "finder": [
+   {
+    "id": "d0bec8667f",
+    "name": "Night Owls",
+    "tag": "NO",
+    "leader": "Anna",
+    "size": 2,
+    "max": 8,
+    "mode": "test",
+    "gate": "all",
+    "invited": true,
+    "can": "join",
+    "reqs": [
+     {
+      "code": "time:TIMEATTACK:1111",
+      "type": "time",
+      "text": "beat the slowest member on Time Attack #1111",
+      "route": "Time Attack #1111",
+      "bench_ms": 120000,
+      "bench": "2:00",
+      "ok": true,
+      "have_ms": 90000,
+      "have": "1:30"
+     },
+     {
+      "code": "stat:rank:700",
+      "type": "stat",
+      "text": "reach Ring Regular (700 XP)",
+      "ok": false,
+      "have": 35,
+      "need": 700
+     }
+    ]
+   }
+  ]
+ }
+}
