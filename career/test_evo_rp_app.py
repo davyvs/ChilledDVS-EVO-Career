@@ -1589,7 +1589,7 @@ class MenuTest(unittest.TestCase):
         rp.page._search("Testdorf", mode.ui)
         self.assertEqual(rp.page.found[1], [])
         mode.ui.render()
-        self.assertTrue([t for t in texts() if t.startswith("Only places on roads drivers have driven in EVO")])
+        self.assertTrue([t for t in texts() if t.startswith("Type a village (Adenau)")])
         rp.page._search("", mode.ui)
         self.assertIsNone(rp.page.found)
         mode.go("rp_fuel")

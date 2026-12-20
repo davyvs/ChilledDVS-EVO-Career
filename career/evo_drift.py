@@ -36,7 +36,7 @@ HERE   = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) \
          else os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 STATE  = os.path.join(HERE, "state.json")
-APP_VERSION = "6.2.2"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
+APP_VERSION = "6.2.3"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
                         # one toast queue and the 3-pill HUD bar, F7 > Settings > Share my drive (INTEGRATION_62)
                         # 6.1 (2026-12-20): the HUD bar (design B, top or bottom centre), the drag timer arms on a deliberate launch only (revs)
                         # 6.0 (2026-12-20): EVO Roleplay for everyone + zero config (no config.json); 3.0 (2026-12-14): drag timing + 1v1 drag duels; 4.0 (2026-12-16): EVO Career strip + drag token
@@ -6796,8 +6796,7 @@ class MenuUI:
         routes = md["routes"]
         if not d["private"]:
             return self.notice(x, y + 48, self.CW, 160, "Sign in to see every route",
-                               "Your medal times per route are private. Sign in with Steam (F7 > Settings) to see the "
-                               "medal table here; the counts above are public.", "key", ("How to sign in", lambda: self.mode.go("settings")))
+                               'Sign in with Steam (F7 > Settings) to see your medal times.', "key", ("How to sign in", lambda: self.mode.go("settings")))
         p.text(x + gw, y + 19, f"driven {sum(1 for r in routes if r['best'])} of {len(routes)} routes", self.TEXT, 13, P["muted"], anchor="e")
         items, page, pages = page_slice(routes, 9, nav.page.get("medals", 0))
         nav.page["medals"] = page
@@ -6868,8 +6867,7 @@ class MenuUI:
             p.text(dx + dw - 32, ly + 38, "paid" if got else (f"+{fmt_money(d['currency'], pay)}" if pay else ""), self.TEXT, 12,
                    P["muted"] if got else P["money"], anchor="ne")
             ly += 72
-        p.wrap(dx + 20, ly + 14, "Medal times are the same for everybody. A medal pays once per route; a better medal later pays its "
-               "own amount. Finish the route in EVO and the medal shows here within about two minutes.", self.TEXT, 12.5, P["muted"], dw - 40, 6)
+        p.wrap(dx + 20, ly + 14, 'Beat the time, get the medal. Each medal pays once per route.', self.TEXT, 12.5, P["muted"], dw - 40, 6)
 
     def _pick_route(self, route):
         self.mode.nav.sel["route"] = route
@@ -7088,8 +7086,7 @@ class MenuUI:
             else:
                 p.icon(x + 10, py + 16, "warn", 13, P["warn"])
                 # 6.1 (2026-12-20, DECISIONS D3): the server can see your car; linking it to the garage comes with 6.2
-                p.text(x + 28, py + 16, "Your garage is your collection for now. From 6.2 the server links the car you drive "
-                       "(own, rent or borrowed).", self.TEXT, 12.5, P["muted"], anchor="w", maxw=w - 30)
+                p.text(x + 28, py + 16, 'Your cars. Own, rent or borrow one to drive it in the career.', self.TEXT, 12.5, P["muted"], anchor="w", maxw=w - 30)
             self.act_note(d, py + 42)
         elif t == "dealer":
             classes = d["classes"] or [{"id": c, "name": c.title(), "price": 0} for c in sorted({c["class"] for c in d["cars"]})]
@@ -7307,8 +7304,7 @@ class MenuUI:
             p.wrap(x + 28, py + 6, say62(d["texts"], "garage_note"), self.TEXT, 12, P["muted"], w - 30, 2)
         else:
             p.icon(x + 10, py + 16, "warn", 13, P["warn"])
-            p.text(x + 28, py + 16, "Your garage is your collection for now. From 6.2 the server links the car you drive "
-                   "(own, rent or borrowed).", self.TEXT, 12.5, P["muted"], anchor="w", maxw=w - 30)
+            p.text(x + 28, py + 16, 'Your cars. Own, rent or borrow one to drive it in the career.', self.TEXT, 12.5, P["muted"], anchor="w", maxw=w - 30)
         self.act_note(d, py + 42)
 
     def _dealer62(self, d, top, ok):
@@ -7522,8 +7518,7 @@ class MenuUI:
             if pages > 1:
                 self.pager(x, py, w, "sponsors", page, pages)
             else:
-                p.text(x, py + 6, f"One sponsor at a time; signing is free ({sp['signs_left']} sign{'' if sp['signs_left'] == 1 else 's'} left this week). "
-                       "The bonus pays from the server log.",
+                p.text(x, py + 6, f"One sponsor at a time. Signing is free ({sp['signs_left']} left this week).",
                        self.TEXT, 12.5, P["muted"], maxw=w)
 
     def _bet_to(self, delta):
@@ -7651,11 +7646,8 @@ class MenuUI:
         p.button(fx + 24, top + 182, 40, 32, "-", (lambda: self._back_stake(-500)) if stake > lo else None, "ghost", 13, icon="minus")
         p.text(fx + fw / 2, top + 198, cash(stake), self.COND, 22, P["fg"], anchor="center")
         p.button(fx + fw - 64, top + 182, 40, 32, "+", (lambda: self._back_stake(500)) if stake < hi else None, "ghost", 13, icon="plus")
-        used = p.wrap(fx + 20, top + 236, f"{cash(r['min'])} to {cash(r['max'])}. The first race {sel or 'they'} start"
-                      f"{'s' if sel else ''} after your back, within {r['window_minutes']} minutes, decides it: every stake on "
-                      "a driver of that race is one pool, and the backers of the winner share all of it by stake. Nobody or "
-                      "everybody on the winner, a race that did not count, no race in time or you raced in it yourself: "
-                      "your stake comes back. A lobby that was already open does not count. No cancel.",
+        used = p.wrap(fx + 20, top + 236, f"{cash(r['min'])} to {cash(r['max'])}. Their next race within {r['window_minutes']} min decides. "
+                      "Winner's backers share the pot. No race? You get your money back.",
                       self.TEXT, 12.5, P["muted"], fw - 40, 10)
         why = why_off if not ok else back_block(d, sel, stake)
         by = top + 250 + used
@@ -8337,13 +8329,10 @@ class MenuUI:
             p.text(x + 20, sy, "YOUR CODE", self.HEAD, 11, P["accent"])
             p.text(x + 20, sy + 14, link.check, self.COND, 44, P["fg"])
             sy += 74
-            sy += p.wrap(x + 20, sy, "Type it on chilleddvs.com/evo/link (no dash needed), then press Link this app. The app "
-                         "signs in by itself and restarts once. Did not ask for it? Do not type it anywhere.",
+            sy += p.wrap(x + 20, sy, "Type this code on chilleddvs.com/evo/link. Didn't ask for it? Ignore it.",
                          self.TEXT, 12, P["muted"], cw - 40, 3) + 10
         else:
-            sy += p.wrap(x + 20, sy, "Your browser opens chilleddvs.com: sign in with Steam, type the code this app shows and "
-                         "press Link this app. The app signs in by itself and restarts once. The sign-in stays on this PC; "
-                         "Sign out forgets it.", self.TEXT, 12, P["muted"], cw - 40, 4) + 10
+            sy += p.wrap(x + 20, sy, "Your browser opens: sign in with Steam and type the code. That's it.", self.TEXT, 12, P["muted"], cw - 40, 4) + 10
         sy = self._settings62(d, x, sy, cw)              # 2026-12-20 (6.2, 4.3): replaces 6.1's Roleplay row
         keys = (f"{self.mode.key} opens and closes this menu, also while EVO has focus "
                 f"({'RegisterHotKey' if getattr(self.mode.hotkey, 'mode', '') == 'hotkey' else 'key polling'}); full menu only "
@@ -8526,8 +8515,7 @@ class MenuUI:
             p.button(tx, sy, 240, 40, "Open the page again" if waiting else "Sign in with Steam", lambda: self.mode.sign_in(),
                      "ghost" if waiting else "primary", 13)
             sy += 56
-        p.wrap(tx, sy + 10, "No password and nothing to paste: chilleddvs.com only learns your public Steam ID. The sign-in stays "
-               "on this PC (F7 > Settings > Sign out forgets it).", self.TEXT, 12.5, P["muted"], tw, 3)
+        p.wrap(tx, sy + 10, 'No password. We only see your public Steam ID.', self.TEXT, 12.5, P["muted"], tw, 3)
         p.button(tx, sy + 62, 240, 36, "My page on chilleddvs.com", lambda: self.mode.go("web"), "ghost", 11.5)
 
     # -- confirm box and toast

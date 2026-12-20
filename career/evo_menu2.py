@@ -17,7 +17,7 @@ import math
 import re
 import time
 
-VERSION = "6.2.2"
+VERSION = "6.2.3"
 # for evo_drift to merge (MENU_SCREENS, MENU_ICON / MENU_ICON_TEXT, MENU_NEEDS_SIGNIN). Segoe MDL2 Assets (Windows 10)
 # has no trophy glyph (rendered and checked 2026-12-20): the You icon is its star U+E735 (as evo_drift's MENU_ICON),
 # "Y" without the font.
@@ -997,8 +997,7 @@ def _ch_crew(ui, d, ch, x, y, w):
     rows = _event_rows(d, ch)
     if not rows:
         return ui.notice(x, y, w, 150, "No crew events yet",
-                         "Crew meets, cruises and versus races show here. Make one on chilleddvs.com/evo/me (Crew > "
-                         "Activities): its place picker is on the map there.", "check")
+                         'Crew meets and races show here. Make one at chilleddvs.com/evo/me.', "check")
     _event_list(ui, d, rows, x, y, w, "ch_crew")
 
 
@@ -1292,8 +1291,7 @@ def _crew_rep(ui, d, cr, ch, x, y, w):
     P, p = ui.pal, ui.paint
     rep = cr["rep"]
     if not rep:
-        return ui.notice(x, y, w, 150, "Rep is not counted yet", "Rep comes from events held, presence, points and "
-                         "challenges over the last weeks. It starts once the career switches it on.", "lock")
+        return ui.notice(x, y, w, 150, "Rep is not counted yet", 'Rep grows from events, showing up and challenges.', "lock")
     ui.card(x, y, w, 104, accent=True)
     p.text(x + 20, y + 14, "CREW REP", ui.HEAD, 11, P["muted"])
     p.text(x + 20, y + 34, f"{rep['rep']:,}", ui.COND, 44, P["fg"])
@@ -1316,8 +1314,7 @@ def _crew_find(ui, d, cr, ch, x, y, w):
     P, p = ui.pal, ui.paint
     rows = [f for f in cr["finder"] if f["id"] != cr["id"]]
     if not rows:
-        return ui.notice(x, y, w, 150, "No other crews listed", "Crews that show in the finder appear here. One crew at a "
-                         "time: to join another, leave yours first (Settings).", "check")
+        return ui.notice(x, y, w, 150, "No other crews listed", 'Open crews show here. One crew at a time.', "check")
     pg, pages = _page(ui, "crew_find", len(rows), 6)
     for i, f in enumerate(rows[pg * 6:pg * 6 + 6]):
         ry = y + i * 62
@@ -1438,8 +1435,7 @@ def _you_realism(ui, d, pg, x, y, w):
     p.text(x, y + 4, line, ui.TEXT, 13, P["fg"], maxw=w)
     y += 28
     if not (rules and share):
-        p.wrap(x, y, "Realism rules off: no cameras or fuel, no jobs or police duty, and no realism bonus. Scenes, events "
-               "and the car link still count.", ui.TEXT, 12.5, P["muted"], w, 2)
+        p.wrap(x, y, 'Realism rules off: no cameras, fuel, jobs, police or realism bonus.', ui.TEXT, 12.5, P["muted"], w, 2)
         y += 40
     pb = rl["payback"]
     if rl["avg_day"] and (pb["street"] or pb["sports"]):
@@ -1467,8 +1463,7 @@ def _you_scenes(ui, d, pg, x, y, w):
     P, p = ui.pal, ui.paint
     sc = sorted(pg["scenes"].items(), key=lambda kv: (-kv[1]["level"], kv[0]))
     if not sc:
-        return ui.notice(x, y, w, 150, "No scenes yet", "Scenes grow from what you do: time attack, clean driving, jobs, "
-                         "cars, drag, exploring. Your first level comes with your first runs.", "check")
+        return ui.notice(x, y, w, 150, "No scenes yet", 'Your levels grow from what you do. Just drive.', "check")
     for i, (sid, s) in enumerate(sc[:10]):
         ry = y + i * 54
         ui.card(x, ry, w, 48)

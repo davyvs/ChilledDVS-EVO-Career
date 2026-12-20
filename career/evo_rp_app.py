@@ -70,7 +70,7 @@ import zlib
 import evo_rp as R
 import evo_world as W
 
-RP_VERSION = "6.2.2"
+RP_VERSION = "6.2.3"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -4473,8 +4473,7 @@ class RPMenu:
         else:
             p.text(x + 20, y + 14, "CONVOY CODE", ui.HEAD, 11, P["accent"])
             p.text(x + 20, y + 34, core.group or "none yet", ui.COND, 30, P["fg"] if core.group else P["dim"])
-            p.wrap(x + 170, y + 18, "Convoys pay a bonus when two or three drivers finish the same convoy job with the same "
-                   "code. One makes a code, the others join it.", ui.TEXT, 12, P["muted"], w - 170 - 380, 3)
+            p.wrap(x + 170, y + 18, 'Drive a convoy with 2-3 friends for a bonus. One makes a code, the rest join.', ui.TEXT, 12, P["muted"], w - 170 - 380, 3)
             p.button(x + w - 360, y + 28, 120, 36, "New code", lambda: (core.make_group(), ui.render()), "ghost", 12)
             self._entry(ui, "group", x + w - 230, y + 28, 90, 36, lambda t: (core.join_group(t), ui.render()),
                         filt=lambda t: re.sub(r"[^A-Za-z0-9]", "", t).upper()[:4])
@@ -4587,8 +4586,7 @@ class RPMenu:
         p.text(x + w, y + 4, ATTRIBUTION, ui.TEXT, 11, P["dim"], anchor="ne")
         y += 32
         if not hits:
-            ui.notice(x, y, w, 110, "Nothing found", "Only places on roads drivers have driven in EVO are offered. Try a "
-                      "village name (Adenau), 'fuel' or a kind of place (bakery, hotel).", "globe")
+            ui.notice(x, y, w, 110, "Nothing found", "Type a village (Adenau), 'fuel' or a place (bakery, hotel).", "globe")
             return
         key = "rp_gps"
         per = 6
@@ -4650,8 +4648,7 @@ class RPMenu:
             how = f"at today's real price of the station near you, {where}: {cur_sym(core.currency)}{real[0]:.3f} a litre"
         else:
             how = f"{cur_sym(core.currency)}{price:.2f} a litre"
-        p.wrap(x + 20, y + 168, f"This is the game's own tank. Refuel at any petrol station in EVO: the litres you put in "
-               f"are paid from your career wallet, {how}. Short on money? It becomes debt that your next earnings pay off.",
+        p.wrap(x + 20, y + 168, f"Refuel at any EVO petrol station. Your career wallet pays, {how}.",
                ui.TEXT, 12.5, P["muted"], cw - 40, 5)
         if real:
             p.text(x + 20, y + 280, real[1].get("attribution") or "Fuel prices: Tankerkoenig.de / MTS-K (CC BY 4.0)",
@@ -4668,8 +4665,7 @@ class RPMenu:
         else:
             p.text(rx + 20, y + 52, "The map is still loading" if core.world is None else
                    "None on the roads driven in EVO near you", ui.TEXT, 13, P["muted"], maxw=cw - 40)
-        p.wrap(rx + 20, y + 170, "Stations on the map come from OpenStreetMap; the game's pumps can sit a little "
-               "elsewhere. A refill counts wherever you make it.", ui.TEXT, 12.5, P["muted"], cw - 40, 4)
+        p.wrap(rx + 20, y + 170, 'Map stations are close, not exact. Any refill counts.', ui.TEXT, 12.5, P["muted"], cw - 40, 4)
         y += 312
         rows = list(reversed(core.refuels[-4:]))
         ui.card(x, y, w, 52 + 30 * max(1, len(rows)))
@@ -4764,8 +4760,7 @@ class RPMenu:
         p.text(x + 20, y + 14, "PLATE", ui.COND, 19, P["fg"])
         if fake:
             p.text(x + 110, y + 16, f"Fake plate on the {fake['name']}", ui.TEXT, 13.5, P["warn"], bold=True, maxw=w - 130)
-            p.wrap(x + 20, y + 44, "Speed cameras cannot read it while the app shares your drive; no realism bonus while it "
-                   "is fitted. Police can check your plate when they stop you.", ui.TEXT, 12, P["muted"], w - 40, 2)
+            p.wrap(x + 20, y + 44, "Cameras can't read it. No realism bonus. Police can still check it.", ui.TEXT, 12, P["muted"], w - 40, 2)
         elif imp:
             p.text(x + 110, y + 16, "Your own plates", ui.TEXT, 13.5, P["fg"], maxw=w - 130)
         else:
@@ -4803,9 +4798,7 @@ class RPMenu:
         y += 32
         rows = core.bust_targets()
         if not core.duty.on:
-            ui.notice(x, y, w, 130, "Go on duty first", "On duty the website sends you the wanted drivers near you. Pull up "
-                      f"behind one, wait until they stop (at most {int(_num(pol.get('stop_kmh'), 10))} km/h for "
-                      f"{int(_num(pol.get('stop_secs'), 5))} s, within {int(_num(pol.get('pullover_m'), 40))} m), then Bust.", "warn")
+            ui.notice(x, y, w, 130, "Go on duty first", f"Drive up behind a wanted driver. When they stop ({int(_num(pol.get('pullover_m'), 40))} m), press Bust.", "warn")
             return
         if not rows:
             ui.notice(x, y, w, 110, "Nobody is wanted right now", "Drivers who flash cameras far too fast get wanted stars.", "check")
@@ -4840,9 +4833,7 @@ class RPMenu:
         p.wrap(x, y, PLATE_HINT, ui.TEXT, 12.5, P["muted"], w, 2)
         y += 40
         if not core.duty.on:
-            ui.notice(x, y, w, 130, "Go on duty first", "On duty the website sends you the drivers near you. Pull up next "
-                      f"to one and wait until they stop (at most {int(_num(pol.get('stop_kmh'), 10))} km/h, within "
-                      f"{int(_num(pol.get('pullover_m'), 40))} m): Bust a wanted driver, or check a plate.", "warn")
+            ui.notice(x, y, w, 130, "Go on duty first", f"Drive up to a driver. When they stop ({int(_num(pol.get('pullover_m'), 40))} m): Bust, or check the plate.", "warn")
             return
         bust = {o.get("name"): o for o in core.bust_targets()}
         rows = core.plate_targets()
@@ -5022,8 +5013,7 @@ class RPMenu:
             p.text(rx + 20, ry, label, ui.TEXT, 13, P["muted"])
             p.text(rx + cw - 20, ry, _txt(val, 60), ui.TEXT, 13, P["fg"], anchor="ne", maxw=cw - 180)
             ry += 34
-        p.wrap(rx + 20, ry + 10, "F7 > Settings > Turn roleplay off switches all of this off (the app is then exactly 5.2). "
-               "Settings are saved on this PC (rp_settings.json, in the app's own folder).", ui.TEXT, 12, P["dim"], cw - 40, 3)
+        p.wrap(rx + 20, ry + 10, "Don't want roleplay? F7 > Settings > Turn roleplay off.", ui.TEXT, 12, P["dim"], cw - 40, 3)
         p.text(rx + 20, y + 560, ATTRIBUTION, ui.TEXT, 11, P["dim"], maxw=cw - 40)
 
 

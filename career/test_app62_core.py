@@ -244,8 +244,8 @@ def texts_of(name):
 # ------------------------------------------------------------------------------------------------ version, labels, texts
 class VersionTest(unittest.TestCase):
     def test_the_app_is_6_2_and_the_user_agent_says_so(self):
-        self.assertEqual(ed.APP_VERSION, "6.2.2")
-        self.assertIn("/6.2.2 ", ed.UA)
+        self.assertEqual(ed.APP_VERSION, "6.2.3")
+        self.assertIn("/6.2.3 ", ed.UA)
 
     def test_the_action_labels_are_the_engines_and_6_1_keeps_its_own(self):
         self.assertEqual(ed.ACTION_LABELS, evo_actions.ACTIONS)
@@ -840,7 +840,7 @@ class PagesTest(HomeTest):
         self.assertEqual(texts.count("3 finishes in it"), 3)
         self.assertEqual(texts.count("FIT FAKE PLATE · €2,500"), 3)
         self.joined(texts, texts_of("garage_note"))
-        self.assertFalse(any(t.startswith("Your garage is your collection for now") for t in texts))
+        self.assertFalse(any(t.startswith("Your cars. Own, rent or borrow") for t in texts))
 
     def test_this_car_strip_offers_rent_and_buy_for_a_borrowed_car(self):
         mode = self.mode(me62(money=50000))
@@ -887,7 +887,7 @@ class PagesTest(HomeTest):
         self.assertNotIn("THIS CAR", texts)
         self.assertEqual(texts.count("FIT FAKE PLATE · €2,500"), 3)
         self.assertNotIn("3 finishes in it", texts)
-        self.assertTrue(any(t.startswith("Your garage is your collection for now") for t in texts))
+        self.assertTrue(any(t.startswith("Your cars. Own, rent or borrow") for t in texts))
 
     def test_without_6_2_data_my_cars_and_the_dealer_are_6_1s(self):
         for target in ("garage:cars", "garage:dealer"):
