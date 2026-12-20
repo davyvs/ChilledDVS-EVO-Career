@@ -1297,6 +1297,67 @@ def route_names_map(names=None):
     return out
 
 
+def _route_rows():
+    """route_names.json as rows {id, name, kind} (any of its three shapes)."""
+    doc = _load(os.path.join(_names_dir(), ROUTE_NAMES), None)
+    if isinstance(doc, dict) and isinstance(doc.get("routes"), (list, dict)):
+        doc = doc["routes"]
+    rows = {}
+    if isinstance(doc, list):
+        for r in doc:
+            if isinstance(r, dict):
+                rows[str(r.get("id") or r.get("aid") or "").strip()] = (r.get("name"), str(r.get("kind") or "")[:12])
+    elif isinstance(doc, dict):
+        for k, v in doc.items():
+            rows[str(k).strip()] = (v.get("name"), str(v.get("kind") or "")[:12]) if isinstance(v, dict) else (v, "")
+    names = _clean_names({k: v[0] for k, v in rows.items()})
+    return [{"id": k, "name": names[k], "kind": rows[k][1]} for k in names]
+
+
+def load_routes():
+    """2026-12-20 (issue 9): every named route for the admin page: hand-made, then learned names, as {id, name, kind}."""
+    hand = {r["id"]: r for r in _route_rows()}
+    out = list(hand.values())
+    for k, v in auto_route_names().items():
+        if k not in hand:
+            out.append({"id": k, "name": v, "kind": ""})
+    return sorted(out, key=lambda r: r["name"].casefold())
+
+
+def _save_routes(rows):
+    _save(os.path.join(_names_dir(), ROUTE_NAMES), {"routes": rows})
+    with open(EXPORT + ".dirty", "a", encoding="utf-8"):
+        pass                                        # the board re-exports with the new names
+
+
+def assign_route(aid, name, kind_seen=None):
+    """Give route id `aid` a hand-made name (route_names.json). -> message. ValueError on a bad id or name."""
+    aid, name = str(aid or "").strip(), " ".join(str(name or "").split())
+    if not aid or len(aid) > 30 or not aid.isprintable():
+        raise ValueError("bad route id")
+    if not name or len(name) > 60 or not name.isprintable():
+        raise ValueError("name must be 1-60 characters")
+    with locked():
+        rows = [r for r in _route_rows() if r["id"] != aid]
+        if any(r["name"].casefold() == name.casefold() for r in rows):
+            raise ValueError("another route already has that name")
+        rows.append({"id": aid, "name": name, "kind": str(kind_seen or "")[:12]})
+        _save_routes(rows)
+    return f"{aid} is now called {name}"
+
+
+def unassign_route(name_or_id):
+    """Remove a hand-made name, by name or by route id. -> message. ValueError when it has no hand-made name."""
+    x = " ".join(str(name_or_id or "").split())
+    with locked():
+        rows = _route_rows()
+        keep = [r for r in rows if r["id"] != x and r["name"].casefold() != x.casefold()]
+        if len(keep) == len(rows):
+            raise ValueError("no hand-made name like that (learned names cannot be removed here)")
+        _save_routes(keep)
+    return f"removed {x}"
+
+
 def learn_route_names(entries, c=None, taken=(), hand=()):
     """Learn the routes from the teleports (learn_route_points), name them and write activity_names_auto.json when
     that changed -> {aid: name}. taken: names given by hand elsewhere (never given again), hand: aids named by hand

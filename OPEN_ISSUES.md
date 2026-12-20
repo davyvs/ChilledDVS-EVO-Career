@@ -31,7 +31,7 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
 8. **Medal texts.** Routes without medal times showed "133.521 s to go". Fixed in `evo_drift.py` (`medal_wait`,
    `medal_beaten`), not in a released app yet.
 
-9. **The admin routes page returns 503.** The site calls `load_routes`, `assign_route` and `unassign_route`, which the
+9. ~~**The admin routes page returns 503.**~~ Fixed 20/12: `load_routes`/`assign_route`/`unassign_route` + `evo-routes-admin.html`. The site calls `load_routes`, `assign_route` and `unassign_route`, which the
    engine does not have. Build them or remove the page.
 
 10. **6.2 went live without its last review round.** Review crews 2.0 (closed-crew page, prize share, heartbeat),
