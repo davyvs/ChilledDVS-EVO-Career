@@ -583,7 +583,9 @@ CH_UNITS = {"routes": "routes", "finishes": "finishes", "pbs": "personal bests",
 WEEKLY_TYPES = ("routes_week", "days_week", "improve_week", "route_week", "contracts_week", "race_wins_week",
                 "drag_wins_week", "medal_week")                         # also the fallback order
 KEEP_WEEKLY_DONE = 50
-SPONSOR_TERMS = ("routes", "days", "improve", "races", "drag_wins", "contracts", "max_dnf", "garage")   # display order
+SPONSOR_TERMS = ("routes", "days", "improve", "races", "drag_wins", "contracts", "drive_days", "models_week", "jobs",
+                 "villages", "squares_week", "max_dnf", "garage")
+SPONSOR_P2_TERMS = ("drive_days", "models_week", "jobs", "villages", "squares_week")   # 2026-12-20 issue 3: P2 week_count   # display order
 SPONSOR_EVENTS = ("finish", "pb", "record", "race_finish", "drag_win", "contract")
 KEEP_SPONSOR_PAST = 10
 KIND_NAMES = {"TIMEATTACK": "Time Attack", "SPRINT": "Sprint", "DRIFT": "Drift", "CHECKPOINT": "Checkpoint", "RACE": "Race"}
@@ -1831,11 +1833,15 @@ def sponsor_book(c, week):
         rank = str(req.get("rank") or "").strip()
         if rank and rank.lower() not in ranks:
             continue
+        alts = _sponsor_alts(req.get("any"), ranks) if "any" in req else None
+        if alts == []:                  # issue 3: an any-form with an unknown rank/scene or a bad "before" skips the deal
+            continue
         wk = x.get("weekly") if isinstance(x.get("weekly"), dict) else {}
         deals[did] = {"id": did, "name": str(x.get("name") or did)[:40], "tagline": str(x.get("tagline") or "")[:120],
                       "order": _int(x.get("order"), 1000 + i),
                       "requires": {"rank": ranks[rank.lower()][1] if rank else "", "rank_xp": ranks[rank.lower()][0] if rank else 0,
-                                   "chapter": max(0, _int(req.get("chapter"))), "achievement": str(req.get("achievement") or "")},
+                                   "chapter": max(0, _int(req.get("chapter"))), "achievement": str(req.get("achievement") or ""),
+                                   **({"any": alts} if alts else {})},
                       "terms": terms, "weekly": {"money": max(0, _int(wk.get("money"))), "xp": max(0, _int(wk.get("xp")))},
                       "per": {k: _int(v) for k, v in (x.get("per") or {}).items() if k in SPONSOR_EVENTS and _int(v) > 0}}
     return {"on": bool(sr.get("enabled")), "start": str(sr.get("start") or "9999-12-31")[:10],
@@ -1845,9 +1851,123 @@ def sponsor_book(c, week):
             "deals": deals if sr.get("enabled") else {}}
 
 
+_BEFORE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}( \d{2}:\d{2}:\d{2})?$")
+
+
+def _before19(v):
+    v = str(v or "").strip()
+    return (v + " 00:00:00" if len(v) == 10 else v) if _BEFORE_RE.match(v) else None
+
+
+def _sponsor_alts(raw, ranks):
+    """2026-12-20 issue 3 (P2 4.2): requires.any -> [{"scene", "level"} | {"rank", "rank_xp", "chapter", "achievement",
+    "before"}], or [] when any alternative is unknown (the deal is skipped, as an unknown rank always was)."""
+    if not isinstance(raw, list) or not raw:
+        return []
+    PG = _mod62("evo_progress")
+    scenes = getattr(PG, "SCENES", ()) if PG is not None else ()
+    out = []
+    for a in raw:
+        if not isinstance(a, dict):
+            return []
+        if "scene" in a:
+            sc, lv = str(a.get("scene") or ""), _int(a.get("level"))
+            if sc not in scenes or lv < 1:
+                return []
+            out.append({"scene": sc, "level": lv})
+            continue
+        rank = str(a.get("rank") or "").strip()
+        if rank and rank.lower() not in ranks:
+            return []
+        before = _before19(a.get("before")) if a.get("before") else ""
+        if before is None:
+            return []
+        out.append({"rank": ranks[rank.lower()][1] if rank else "", "rank_xp": ranks[rank.lower()][0] if rank else 0,
+                    "chapter": max(0, _int(a.get("chapter"))), "achievement": str(a.get("achievement") or ""),
+                    "before": before})
+    return out
+
+
+def _sponsor_befores(c):
+    """Every "before" moment of a requires.any alternative in the config (base deals and dated changes rows)."""
+    sp = c.get("sponsors") if isinstance(c.get("sponsors"), dict) else {}
+    out = set()
+    for layer in [sp] + [r for r in (sp.get("changes") or []) if isinstance(r, dict)]:
+        for x in (layer.get("deals") or {}).values() if isinstance(layer.get("deals"), dict) else ():
+            req = x.get("requires") if isinstance(x, dict) and isinstance(x.get("requires"), dict) else {}
+            for a in req.get("any") or () if isinstance(req.get("any"), list) else ():
+                b = _before19(a.get("before")) if isinstance(a, dict) and a.get("before") else None
+                if b:
+                    out.add(b)
+    return sorted(out)
+
+
+def _scene_level_text(c, sc, lv):
+    """("Time attack", "Apex Hunter") for a scene level, for the sponsor texts."""
+    PG = _mod62("evo_progress")
+    scn = (getattr(PG, "SCENE_NAMES", {}) or {}).get(sc, sc) if PG is not None else sc
+    try:
+        lvn = PG.LEVELS[sc]["levels"][lv - 1]["name"]
+    except Exception:                   # noqa: BLE001 - a text only
+        lvn = str(lv)
+    return scn, lvn
+
+
+def _sponsor_any_block(result, c, sid, alts, name):
+    """("", "") when one alternative is met: a scene level (result["progress"]), or the old rank/chapter/badge, read
+    from the fold's snapshot at "before" once that moment has passed (grandfathering, P2 R19)."""
+    p = result["people"][sid]
+    nowts = now_ts(result.get("now"))
+    gf = result.get("sp_gf") or {}
+    pr = result.get("progress") if isinstance(result.get("progress"), dict) else {}
+    lvp = ((pr.get("people") or {}).get(sid) or {}).get("lv") or {}
+    achs = {a["id"] for a in result.get("ach_defs") or []}
+    for a in alts:
+        if "scene" in a:
+            got = lvp.get(a["scene"])
+            if isinstance(got, list) and got and _int(got[0]) >= a["level"]:
+                return "", ""
+            continue
+        if a["before"] and nowts >= a["before"]:
+            snap = (gf.get(a["before"]) or {}).get(sid)
+            if snap is None:
+                continue
+            xp, ch, ach = snap
+        else:
+            xp, ch, ach = p["xp"], _int(p.get("chapter_n")), p["ach"]
+        if xp >= a["rank_xp"] and (not a["chapter"] or not chapters_on(c) or ch >= a["chapter"]) \
+                and (a["achievement"] not in achs or a["achievement"] in ach):
+            return "", ""
+    sc = next((a for a in alts if "scene" in a), None)
+    if sc is not None:
+        scn, lvn = _scene_level_text(c, sc["scene"], sc["level"])
+        return f"{name} signs drivers from {scn} level {lvn} on", f"Needs {scn} level {lvn}"
+    a = alts[0]
+    return (f"{name} signed drivers who had the rank {a['rank'] or 'needed'} by {a['before'][:10]}",
+            f"Only for drivers who had rank {a['rank'] or 'needed'} by {a['before'][:10]}")
+
+
+def _sponsor_any_text(c, alts):
+    out = []
+    for a in alts:
+        if "scene" in a:
+            out.append("%s level %s" % _scene_level_text(c, a["scene"], a["level"]))
+        elif a["rank"]:
+            out.append(f'rank {a["rank"]}' + (f' if you had it by {a["before"][:10]}' if a["before"] else ""))
+    return " or ".join(out)
+
+
+def _deal_terms(deal, d):
+    """The deal with the terms of its signing day (P2 R11): a running deal keeps them until it ends."""
+    if deal is not None and d and isinstance(d.get("terms"), dict):
+        return dict(deal, terms=d["terms"])
+    return deal
+
+
 def sponsor_counts():
     """What a deal counts in its current week (only events after the signing, only entries seen before the week ended)."""
-    return {"routes": set(), "days": set(), "improve": set(), "races": 0, "drag_wins": 0, "contracts": 0, "dnf": 0}
+    return {"routes": set(), "days": set(), "improve": set(), "races": 0, "drag_wins": 0, "contracts": 0, "dnf": 0,
+            **dict.fromkeys(SPONSOR_P2_TERMS, 0)}
 
 
 def _classes_text(c, ids):
@@ -1878,6 +1998,11 @@ def sponsor_terms_text(c, deal, now=None):
                     "races": f"finish {n} race{'s' if n != 1 else ''} against other players a week",
                     "drag_wins": f"win {n} drag duel{'s' if n != 1 else ''} a week",
                     "contracts": f"complete {n} daily contract{'s' if n != 1 else ''} a week",
+                    "drive_days": f"drive on {n} different day{'s' if n != 1 else ''} a week",
+                    "models_week": f"drive {n} different car model{'s' if n != 1 else ''} a week",
+                    "jobs": f"do {n} paid job{'s' if n != 1 else ''} a week",
+                    "villages": f"deliver to {n} different village{'s' if n != 1 else ''} a week",
+                    "squares_week": f"drive through {n} different map square{'s' if n != 1 else ''} a week",
                     "max_dnf": "no race DNF" if n == 0 else f"at most {n} race DNF{'s' if n != 1 else ''} a week",
                     "garage": f"keep a {_classes_text(c, n) if isinstance(n, list) else n} car in your garage"
                               + _rent_note(c, now)}[k])
@@ -1915,7 +2040,8 @@ def _status_short(c, x, t=None):
     if x["term"] == "max_dnf":
         return f'{x["have"]} race DNF{"s" if x["have"] != 1 else ""}'
     unit = {"routes": "routes", "days": "days", "improve": "routes improved", "races": "races",
-            "drag_wins": "drag wins", "contracts": "contracts"}[x["term"]]
+            "drag_wins": "drag wins", "contracts": "contracts", "drive_days": "days driven", "models_week": "car models",
+            "jobs": "jobs", "villages": "villages", "squares_week": "map squares"}[x["term"]]
     return f'{x["have"]} of {x["need"]} {unit}'
 
 
@@ -1935,10 +2061,14 @@ def _sponsor_block(result, c, sid, deal, today):
     the progress where there is one, e.g. "From rank Local: 230/300 XP"), ("", "") = can sign."""
     p = result["people"][sid]
     req, name = deal["requires"], deal["name"]
-    if req["rank"] and p["xp"] < req["rank_xp"]:
+    if req.get("any"):                  # issue 3: any-of; the plain rank/chapter checks below are then empty
+        why = _sponsor_any_block(result, c, sid, req["any"], name)
+        if why[0]:
+            return why
+    elif req["rank"] and p["xp"] < req["rank_xp"]:
         return (f'{name} signs drivers from the rank {req["rank"]} on',
                 f'From rank {req["rank"]}: {_int(p["xp"]):,}/{req["rank_xp"]:,} XP')
-    if req["chapter"] and chapters_on(c) and _int(p.get("chapter_n")) < req["chapter"]:
+    if not req.get("any") and req["chapter"] and chapters_on(c) and _int(p.get("chapter_n")) < req["chapter"]:
         return (f'{name} signs drivers who finished story chapter {req["chapter"]}',
                 f'After story chapter {req["chapter"]} ({_int(p.get("chapter_n"))}/{req["chapter"]} done)')
     ach = {a["id"]: a["name"] for a in result.get("ach_defs") or []}
@@ -3333,11 +3463,12 @@ def compute(entries, c, names=None, now=None, trace=None):
     def settle_one(sid, d):
         """Close the deal's current week at its Sunday 23:59:59: the weekly bonus, a miss, or the end of the deal."""
         b, p, stamp = book(d["week"]), people[sid], week_stamp(d["week"])
-        deal = b["deals"].get(d["id"])
+        deal = _deal_terms(b["deals"].get(d["id"]), d)
         if deal is None:
             end_deal(sid, "withdrawn", stamp)
             pay(p, stamp, f'your deal with {d["name"]} ended: that sponsor is no longer in the career', "Sponsor", 0, 0, public=False)
             return
+        sp_fill(sid, d, _epoch(stamp))
         st = sponsor_status(c, deal, d["cnt"], p["cars"])
         if all(x["ok"] for x in st):
             pct = min(b["loyalty_max_pct"], b["loyalty_step_pct"] * d["paid_weeks"])
@@ -3364,6 +3495,22 @@ def compute(entries, c, names=None, now=None, trace=None):
                 pay(p, stamp, f'{deal["name"]}: terms missed this week ({miss}), no bonus', "Sponsor", 0, 0, public=False)
         if defs or chdefs:
             ach_check(sid, stamp)
+
+    def sp_fill(sid, d, until_t):
+        """issue 3: the P2 terms of the deal's week so far (P2 4.2: events in [later of week start and signing, until_t])."""
+        need = [k for k in SPONSOR_P2_TERMS if k in (d.get("terms") or {})]
+        if not need:
+            return
+        a = max(_epoch(d["week"] + " 00:00:00"), _epoch(d["since"]))
+        for k in need:
+            d["cnt"][k] = _int(_pg("week_count", sid, k, a, until_t))
+
+    sp_befores, sp_gf = _sponsor_befores(c), {}
+
+    def gf_snap(ts):
+        """P2 R19: at the first fold step at or after each "before", who met the old rank/chapter/badge then."""
+        while sp_befores and sp_befores[0] <= ts:
+            sp_gf[sp_befores.pop(0)] = {sid: (p["xp"], _int(p.get("chapter_n")), set(p["ach"])) for sid, p in people.items()}
 
     def settle_to(w):
         """Settle every deal week before w (also weeks without any entry: a silent week is a miss)."""
@@ -4463,7 +4610,8 @@ def compute(entries, c, names=None, now=None, trace=None):
                 if e["sid"] in deals:   # only when a late entry kept a dropped deal alive: the newer signing wins
                     end_deal(e["sid"], "switched", e["ts"])
                 deals[e["sid"]] = {"id": deal["id"], "name": deal["name"], "since": e["ts"], "signed_week": cur_week,
-                                   "week": cur_week, "paid_weeks": 0, "misses": 0, "earned": 0, "cnt": sponsor_counts()}
+                                   "week": cur_week, "paid_weeks": 0, "misses": 0, "earned": 0, "cnt": sponsor_counts(),
+                                   "terms": json.loads(json.dumps(deal["terms"]))}       # issue 3: terms at signing
                 sp_signs[(e["sid"], cur_week)] = sp_signs.get((e["sid"], cur_week), 0) + 1
                 pay(p, e["ts"], f'signed a sponsor deal with {deal["name"]}', "Sponsor", 0, 0, public=False)
                 recent.append({"at": e["ts"], "driver": p["driver"], "what": f'signed with {deal["name"]}', "route": "Sponsor",
@@ -4879,6 +5027,7 @@ def compute(entries, c, names=None, now=None, trace=None):
             max_ledger_ts = max(max_ledger_ts, e["ts"][:19])
         if typ == "rp_tp":              # 6.1 (2026-12-20): teleports only name routes (learn_route_names): no fold at all
             continue
+        gf_snap(str(e["ts"])[:19])      # issue 3: grandfathering snapshots before this entry
         tt = _t_of(e) if live62 else None   # 2026-12-20 (6.2) 2.7: the canonical loop (every hook is a no-op while off)
         cur62["t"], cur62["day"] = tt, e["ts"][:10]
         crew2("advance", tt)            # crews2 hook 3: before the entry and outside its try; never raises
@@ -4927,7 +5076,10 @@ def compute(entries, c, names=None, now=None, trace=None):
     snap(today)                         # no-op when today was taken on the way; else every entry is before today
     if mr["enabled"] and medal_today is None:
         medal_today = auto_times(best, mr)
+    gf_snap(now_ts(now))
     settle_to(this_week)                # deal weeks that ended since the last entry (the clock alone settles them)
+    for sid in sorted(deals):           # issue 3: this week's P2 term counts so far
+        sp_fill(sid, deals[sid], float(now))
     wsnap(this_week)
     wk_on, sp_on = weekly_on(c, this_week), book(this_week)["on"]
     since = (datetime.date.fromtimestamp(now) - datetime.timedelta(days=1)).isoformat()
@@ -4983,7 +5135,7 @@ def compute(entries, c, names=None, now=None, trace=None):
             d = deals.get(sid)
             drivers[-1]["sponsor"] = d["name"] if d else ""
             if d:
-                deal = book(this_week)["deals"].get(d["id"])
+                deal = _deal_terms(book(this_week)["deals"].get(d["id"]), d)
                 drivers[-1]["sponsor_weeks"] = d["paid_weeks"]
                 drivers[-1]["sponsor_terms"] = ([{k: x[k] for k in ("term", "have", "need", "ok")}
                                                  for x in sponsor_status(c, deal, d["cnt"], p["cars"])] if deal else [])
@@ -5000,7 +5152,7 @@ def compute(entries, c, names=None, now=None, trace=None):
                        "items": wdefs.get(this_week) or []},
             "weekly_log": {sid: v for (sid, w), v in wlogs.items() if w == this_week},
             "rp_spots": rp_fold_state["spots"],
-            "now": now, "sp_book": book(this_week), "deals": deals, "sp_past": sp_past, "sp_cool": sp_cool,
+            "now": now, "sp_book": book(this_week), "deals": deals, "sp_past": sp_past, "sp_cool": sp_cool, "sp_gf": sp_gf,
             "sp_signs": {sid: n for (sid, w), n in sp_signs.items() if w == this_week},
             "club": club, "club_results": club_results, "backs": backs, "back_results": back_results, "back_cfg": bk,
             "club_bonus_today": {sid: n for (sid, d), n in paid_club_bonus.items() if d == today},
@@ -5644,6 +5796,8 @@ def sponsor_catalog(c, b, now=None):
     out = []
     for d in sorted(b["deals"].values(), key=lambda d: (d["order"], d["id"])):
         req = []
+        if d["requires"].get("any"):
+            req.append(_sponsor_any_text(c, d["requires"]["any"]))
         if d["requires"]["rank"]:
             req.append(f'rank {d["requires"]["rank"]} or higher')
         if d["requires"]["chapter"] and chapters_on(c):
@@ -5683,7 +5837,7 @@ def sponsor_private(result, c, sid):
     p = result["people"][sid]
     today = local_day(result.get("now"))
     d = (result.get("deals") or {}).get(sid)
-    deal = b["deals"].get(d["id"]) if d else None
+    deal = _deal_terms(b["deals"].get(d["id"]), d) if d else None
     mine = None
     if d:
         st = sponsor_status(c, deal, d["cnt"], p["cars"]) if deal else []

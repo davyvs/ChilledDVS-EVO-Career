@@ -11,7 +11,7 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
    matched to the official start and finish villages; some routes stay ambiguous, so they get named by hand in
    `route_names.json`. Wanted: a name from one sample, or the app reading the activity name from the game.
 
-3. **New sponsor deals are off.** Six 6.2 deals use new rules (`requires.any`, and the terms `drive_days`, `models_week`,
+3. ~~**New sponsor deals are off.**~~ Fixed 20/12: the engine reads `requires.any` (rank before a moment, or a scene level), the P2 terms via `week_count`, and keeps a deal's signing-day terms (`test_sponsor_any.py`). Six 6.2 deals use new rules (`requires.any`, and the terms `drive_days`, `models_week`,
    `jobs`, `villages`, `squares_week`). The engine drops some of these deals and ignores those fields, so a deal would be
    open to everyone at the wrong pay. Teach the engine these fields, with tests, before the deals can go on.
 
