@@ -39,6 +39,9 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
     long (219 characters, the limit is 200).
 
 11. **Timing board.** Add a car column. The free-roam board sometimes posts a result twice.
+    Checked 20/12: the last 200 MB of the server log has no lap logged twice, and `freeroam_board.py` drops repeats
+    by signature (time|car|lap). Not reproduced; if you see it again, note the route, driver and time. The car column
+    needs the app's car name (EVO 0.10 logs no car model), see `docs/CARS_RENT_SPEC.md`.
 
 12. ~~**Drag pay fails open.**~~ Fixed 20/12: a 404 now pays nothing. `drag_pay()` in `evo-relay.py` pays drag wins by driver name when the website answers 404
     on `/api/drag-verified`. It should pay nothing on a 404.
