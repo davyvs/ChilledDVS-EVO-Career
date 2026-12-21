@@ -5073,6 +5073,11 @@ def compute(entries, c, names=None, now=None, trace=None):
         if crew_badges:                 # 6.1: ... or by the clock alone (a stat that recovers with time)
             for sid in sorted(s2 for s2 in touched if people[s2]["crew"]):
                 ach_check(sid, now_ts(now))
+    if pg is not None:                  # review progression #1: realism decided by the clock-only steps above
+        for o in _pg("see", None, today, None) or []:
+            if o.get("sid") in people:
+                pay(person(o["sid"]), now_ts(now), o["what"], o["route"], o["money"], o["xp"],
+                    public=False, real=o.get("real"), src=o["src"])
     snap(today)                         # no-op when today was taken on the way; else every entry is before today
     if mr["enabled"] and medal_today is None:
         medal_today = auto_times(best, mr)

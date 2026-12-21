@@ -164,6 +164,25 @@ class TestOn(unittest.TestCase):
         self.assertNotIn("src", rows[0])
         self.assertFalse([x for x in r["recent"] if x["what"] == "realism top-up (b1)"])
 
+    def test_review_flush_after_the_loop_is_paid(self):
+        """Review progression #1 (21/12): realism decided by the clock-only steps after the last entry (a crew
+        event the advance decides) is paid in the same compute, not left in Fold.out until a later one."""
+        c = cfg()
+        real = PG.Fold.see
+
+        def see(self, e, day, p):
+            out = list(real(self, e, day, p) or [])
+            if e is None:
+                out.append({"sid": S1, "what": "realism top-up (flush)", "route": "Realism", "money": 40, "xp": 1,
+                            "src": "realism", "real": {"car": 40}})
+            return out
+
+        with mock.patch.object(PG.Fold, "see", see):
+            r = _quiet(E.compute, runs(), c, None, T0 + 3600)
+        rows = [h for h in r["people"][S1]["history"] if h["what"] == "realism top-up (flush)"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["money"], 40)
+
     def test_money_in_for_positive_pays_with_src(self):
         c = cfg()
         got = []

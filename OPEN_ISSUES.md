@@ -53,9 +53,8 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
     "split" versus win the whole pot, winners' own stakes included, is shared by the team (one team pot). Intended.
     Second round (challenges 2.0 player rows + progression): fixed a staked duel that could be accepted after money
     was paused and back on (the maker's stake had gone back, so the maker could win the other stake risking nothing);
-    picks can no longer be set to pay money; the realism cap can no longer be set above 20 %. Still open (low): a
-    realism bonus decided after the last journal entry of a compute is paid only on a later compute, while /evo/me
-    "today" already counts it (`evo_progress` `finish()` should flush or hand back `self.out`).
+    picks can no longer be set to pay money; the realism cap can no longer be set above 20 %. A realism bonus decided
+    after the last journal entry of a compute (by the clock-only steps) is now paid in that same compute.
 
 13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
     Drift pays no money, but the board can be spammed. Per-player tokens or rate limits would fix it.
