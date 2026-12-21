@@ -702,6 +702,7 @@ RP_KEEP_FINES = 50                  # fines kept per driver for the wanted level
 RP_KEEP_LOG = 10                    # fines / busts listed in the own export
 RP_TOP = 10                         # drivers on the public explorers and jobs boards
 RP_SEEN_SQUARE_M = 1000             # rp_seen_outside.json: cells outside the counted set per 1 km square
+RP_FUEL_PER_DAY = 30                # security review 21/12: refuels a driver a day (a real day needs a handful)
 RP_FUEL_MAX_L = 150                 # litres charged at most for one refuel (the app caps an event at the tank size)
 RP_SPOT_M = 10                      # rp_refuel_spots.json: refuel positions rounded to this many metres
 RP_KEEP_SPOTS = 2000                # refuel positions kept (the export groups them per rounded spot)
@@ -4151,6 +4152,10 @@ def compute(entries, c, names=None, now=None, trace=None):
             s["fuel_l"] = round(s["fuel_l"] + litres, 1)
             s["fuel_money"] += e["cost"]
             s["refuels"] += 1
+            fd = s.setdefault("fuel_days", {})          # security review 21/12: RP_FUEL_PER_DAY
+            fd[day] = fd.get(day, 0) + 1
+            for k in [k for k in fd if k < day][:-7]:
+                del fd[k]
             real = isinstance(e.get("price"), (int, float)) and not isinstance(e.get("price"), bool)
             rest = rp_charge(p, s, ts, f"fuel: {litres:.1f} L" + (f' in {e["village"]}' if e.get("village") else "")
                              + (f' at {e["price"]:.3f}/L (real price)' if real else ""), "Fuel", e["cost"])
@@ -7389,6 +7394,8 @@ def rp_action(result, c, sid, p, action, params, base):
         litres = round(_rp_num(params.get("litres"), 0.0), 1)
         if litres < 0.1:
             raise ValueError("no fuel was added")
+        if (s.get("fuel_days") or {}).get(day, 0) >= RP_FUEL_PER_DAY:
+            raise ValueError(f"that is {RP_FUEL_PER_DAY} refuels today: try again tomorrow")
         cap = min(RP_FUEL_MAX_L, _rp_num(f.get("max_refuel_l"), RP_FUEL_MAX_L) or RP_FUEL_MAX_L)
         claimed, litres = litres, min(litres, cap)
         at_station = params.get("at_station") is True

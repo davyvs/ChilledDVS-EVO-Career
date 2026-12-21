@@ -599,6 +599,13 @@ class FuelTest(unittest.TestCase):
     """the owner 20/12: fuel = the game's own tank. Every refill the app saw is charged per litre (no virtual tank, no tow),
     at a station or not; what the wallet does not hold becomes debt."""
 
+    def test_security_review_refuels_a_day(self):
+        """Security review 21/12: at most ec.RP_FUEL_PER_DAY refuels a driver a day (tiny refuels flooded the ledger)."""
+        w = Career(money=100000)
+        for _ in range(ec.RP_FUEL_PER_DAY):
+            w.act(A, "rp_fuel", {"litres": 0.1})
+        self.assertIn("refuels today", w.refused(A, "rp_fuel", {"litres": 0.1}))
+
     def test_game_refuels_are_always_charged(self):
         w = Career(money=300)
         st = w.world().fuel[0]

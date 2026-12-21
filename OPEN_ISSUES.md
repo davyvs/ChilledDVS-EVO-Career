@@ -56,6 +56,12 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
     picks can no longer be set to pay money; the realism cap can no longer be set above 20 %. A realism bonus decided
     after the last journal entry of a compute (by the clock-only steps) is now paid in that same compute.
 
+15. **Security review 21/12 of the action queue** (`evo_actions.py`, `evo-relay.py`): no way to act as another
+    player or to raise money was found. Fixed: at most 30 refuels a driver a day (tiny refuels could flood the ledger,
+    because the queue's 150-a-day roleplay count only sees items still in the trimmed queue file); a 400-digit number
+    or `Infinity` gives a 400, not a 500; a corrupt queue item no longer stops a relay round. Still open (low): the
+    queue's per-day roleplay count should keep its own submit times, apart from the trimmed items.
+
 13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
     Drift pays no money, but the board can be spammed. Per-player tokens or rate limits would fix it.
     Step 1 done 20/12 (app 6.2.5): every drift run carries `proof = {pk, ts, mac}`. pk is the first half of the

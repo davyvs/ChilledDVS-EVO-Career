@@ -202,7 +202,7 @@ def _rp_num(v, lo, hi, what, whole=False):
         raise ValueError(what)
     try:
         f = float(v)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):     # security review 21/12: a 400-digit number
         raise ValueError(what)
     if not math.isfinite(f) or not lo <= f <= hi:
         raise ValueError(what)
@@ -669,7 +669,7 @@ def validate(action, params):
             return action, {"to": to}
         try:
             stake = int(p.get("stake"))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):  # security review 21/12: Infinity
             raise ValueError("stake must be a whole number")
         if not 1 <= stake <= 10_000_000:
             raise ValueError("stake must be a whole number")

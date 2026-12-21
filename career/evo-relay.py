@@ -312,6 +312,7 @@ def work(source, names, server):
                 n += 1
             verdict(source, it, *got)
         items = [] if stopped else source.pull()
+        items = [it for it in items if isinstance(it, dict)]    # security review 21/12: a corrupt line never stops a round
         for i, it in enumerate(items):
             got = apply_item(it, names, server)
             if got is None:
