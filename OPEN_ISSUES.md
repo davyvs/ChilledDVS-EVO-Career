@@ -49,8 +49,8 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
     (organiser left, crew closed) no longer pays out; the crew "top" prize share now works; a plates-off refund can
     no longer be paid twice; a queued versus decline re-checks the "versus" right. Still open (low): attend-pay limits are used up when no money is paid (money paused or
     weekly cap: the CrewBook counts the visit when it makes the order, before Challenges cuts it); fake-plate fits keep charging if
-    the police2 rows are ever removed; `plate_pairs` / `plate_seen` are never pruned. Question for the owner: in a
-    "split" versus win, a winning staker shares their own stake with teammates (one team pot) - intended?
+    the police2 rows are ever removed; `plate_pairs` / `plate_seen` are never pruned. Owner decision 21/12: in a
+    "split" versus win the whole pot, winners' own stakes included, is shared by the team (one team pot). Intended.
     Second round (challenges 2.0 player rows + progression): fixed a staked duel that could be accepted after money
     was paused and back on (the maker's stake had gone back, so the maker could win the other stake risking nothing);
     picks can no longer be set to pay money; the realism cap can no longer be set above 20 %. Still open (low): a
