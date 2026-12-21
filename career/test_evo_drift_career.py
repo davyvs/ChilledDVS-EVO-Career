@@ -3158,7 +3158,7 @@ class MenuCrewToolsDataTest(unittest.TestCase):
         self.assertEqual(([x["driver"] for x in m["invited"]], [x["driver"] for x in m["applying"]]), (["Ronny GT"], ["TurboTim"]))
         self.assertIsNone(d["crew"]["application"])
         self.assertTrue(d["backs"]["on"] and d["backs"]["mine"] and d["backs"]["money"] and d["backs"]["results"])
-        self.assertEqual(ed.APP_VERSION, "6.2.5")                                   # 6.1: the HUD bar, drag timer on revs; 6.2 (2026-12-20): B7 version bump
+        self.assertEqual(ed.APP_VERSION, "6.2.6")                                   # 6.1: the HUD bar, drag timer on revs; 6.2 (2026-12-20): B7 version bump
 
 
 class MenuCrewToolsRenderTest(_RenderBase, unittest.TestCase):

@@ -17,7 +17,7 @@ import math
 import re
 import time
 
-VERSION = "6.2.5"
+VERSION = "6.2.6"
 # for evo_drift to merge (MENU_SCREENS, MENU_ICON / MENU_ICON_TEXT, MENU_NEEDS_SIGNIN). Segoe MDL2 Assets (Windows 10)
 # has no trophy glyph (rendered and checked 2026-12-20): the You icon is its star U+E735 (as evo_drift's MENU_ICON),
 # "Y" without the font.
@@ -502,6 +502,13 @@ def confirm_for(action, params, data):
 
     def after(n):
         return [("Wallet after", eur(wallet - n, cur))] if wallet is not None and n else []
+    if action == "ch_create" and p.get("fmt") in ("meet", "drift"):     # 21/12: the in-game Activities form
+        start, mins = _i(p.get("start"), 0, 10 ** 10), _i(p.get("mins"), 0, 20000)
+        rows = [("Starts", bx_text(start)), ("Ends", bx_text(start + mins * 60)),
+                ("For", "Your crew" if p.get("scope") == "crew" else "Everyone"), ("Place", "where your car is now")]
+        return {"title": "Start a meet" if p.get("fmt") == "meet" else "Start a drift session", "rows": rows,
+                "note": "Place, start and length cannot change later. Cancel and make a new one instead.",
+                "ok": "Put it on the calendar", "bad": False}
     if action == "ch_create":
         prize, stake = _i(p.get("prize"), 0, 10 ** 7), _i(p.get("stake"), 0, 10 ** 7)
         money = prize or stake
@@ -1278,12 +1285,73 @@ def _crew_members(ui, d, cr, ch, x, y, w):
     ui.pager(x, y + 8 * 54 + 2, w, "crew_members", pg, pages)
 
 
+_EV_FORM = {"open": False, "fmt": "meet", "scope": "crew", "when": "1h", "mins": 60}
+
+
+def _ev_starts(now=None):
+    """The start choices of the in-game form: (id, label, epoch), each 60+ minutes ahead as the engine wants."""
+    import time as _tm
+    now = _tm.time() if now is None else now
+    out = [("1h", "In 1 hour", now + 75 * 60), ("2h", "In 2 hours", now + 2 * 3600 + 15 * 60)]
+    lt = _tm.localtime(now)
+    t20 = _tm.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, 20, 0, 0, 0, 0, -1))
+    if t20 >= now + 75 * 60:
+        out.append(("t20", "Today 20:00", t20))
+    lt2 = _tm.localtime(now + 86400)
+    out.append(("m20", "Tomorrow 20:00", _tm.mktime((lt2.tm_year, lt2.tm_mon, lt2.tm_mday, 20, 0, 0, 0, 0, -1))))
+    return out
+
+
+def _crew_act_form(ui, d, x, y, w):
+    """Meet or drift session where the car is now: what, for whom, when, how long, then the usual confirm box."""
+    P, p, F = ui.pal, ui.paint, _EV_FORM
+    ok, why = ui._can_act(d)
+    here = _here(ui)
+    starts = _ev_starts()
+    if F["when"] not in [s0[0] for s0 in starts]:
+        F["when"] = starts[0][0]
+    redraw = lambda: ui.mode.redraw(force=True)
+
+    def pick(k):
+        return lambda v: (F.__setitem__(k, v), redraw())
+    ui.card(x, y, w, 300, accent=True)
+    p.text(x + 20, y + 14, "START AN ACTIVITY HERE", ui.HEAD, 12, P["muted"])
+    lab = x + 20
+    for i, (k, name, opts) in enumerate((("fmt", "What", [("meet", "Meet"), ("drift", "Drift session")]),
+                                         ("scope", "For", [("crew", "My crew"), ("open", "Everyone")]),
+                                         ("when", "Starts", [(a, b) for a, b, _t0 in starts]),
+                                         ("mins", "How long", [(30, "30 min"), (60, "60 min"), (90, "90 min")]))):
+        ry = y + 44 + i * 44
+        p.text(lab, ry + 8, name, ui.TEXT, 13.5, P["fg"])
+        _chips(ui, x + 130, ry, w - 150, opts, F[k], pick(k))
+    by = y + 44 + 4 * 44 + 8
+    if here is None:
+        p.text(lab, by + 10, "Drive in EVO first: the activity is placed where your car is.", ui.TEXT, 13, P["muted"])
+    else:
+        st = dict((a, t0) for a, _b, t0 in starts)[F["when"]]
+        params = {"fmt": F["fmt"], "scope": F["scope"], "start": int(st), "mins": int(F["mins"]),
+                  "x": int(round(here[0])), "z": int(round(here[1]))}
+        p.text(lab, by + 10, "Placed where your car is now." + ("" if ok else " " + why[:1].upper() + why[1:]), ui.TEXT,
+               13, P["muted"], maxw=w - 300)
+        p.button(x + w - 170, by, 150, 38, "Start here", _ask(ui, ok, "ch_create", params), "primary", 13)
+    p.button(x + w - 330, by, 150, 38, "Back", lambda: (F.__setitem__("open", False), redraw()), "ghost", 13)
+
+
 def _crew_acts(ui, d, cr, ch, x, y, w):
     rows = _event_rows(d, ch)
+    can = "events" in cr["can"]
+    if can and (_EV_FORM["open"] or not rows):
+        if _EV_FORM["open"]:
+            return _crew_act_form(ui, d, x, y, w)
+        return ui.notice(x, y, w, 150, "No activities yet", "Start a meet or drift session here, where your car is.",
+                         "check", button=("Start one", lambda: (_EV_FORM.__setitem__("open", True),
+                                                                ui.mode.redraw(force=True))))
     if not rows:
-        return ui.notice(x, y, w, 150, "No activities yet", "Meets, cruises, drift sessions and versus races of your crew "
-                         "show here. Start one on chilleddvs.com/evo/me (Crew > Activities)"
-                         + (": you have the right to." if "events" in cr["can"] else "."), "check")
+        return ui.notice(x, y, w, 150, "No activities yet", "Your crew's meets and races show here.", "check")
+    if can:
+        ui.paint.button(x, y, 170, 34, "Start one", lambda: (_EV_FORM.__setitem__("open", True),
+                                                             ui.mode.redraw(force=True)), "ghost", 12)
+        return _event_list(ui, d, rows, x, y + 48, w, "crew_acts", per=5)
     _event_list(ui, d, rows, x, y, w, "crew_acts")
 
 

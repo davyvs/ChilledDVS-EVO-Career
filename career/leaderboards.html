@@ -746,7 +746,7 @@ h4.scg{margin:0;padding:16px 16px 4px;font:700 13px var(--head);letter-spacing:.
       return {name:e.name,car:e.car,third:day(e.ts),_m:Number(e.score||0),val:num(Math.round(e.score)),extra:x.join(' · ')};}).sort(function(a,b){return b._m-a._m;});}
     evo.set(rows,evoTab==='drift');
     if(!rows.length){var p=el('p','msg',evoTab==='drift'?'No drift runs logged yet. ':'No lap times yet. Be the first.');
-      if(evoTab==='drift'){var a=el('a','','Get the drift & drag tool');a.href='https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.2.5.zip?v=625';a.rel='noopener';p.append(a,' and run it while you play AC EVO.');}
+      if(evoTab==='drift'){var a=el('a','','Get the drift & drag tool');a.href='https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.2.6.zip?v=626';a.rel='noopener';p.append(a,' and run it while you play AC EVO.');}
       $('evoRows').textContent='';$('evoRows').append(p);}
     $('evoSub').textContent=(evoTab==='drift'?'Drift':'Timing')+' · '+rows.length+' driver'+(rows.length===1?'':'s');
   }
@@ -1240,7 +1240,7 @@ h4.scg{margin:0;padding:16px 16px 4px;font:700 13px var(--head);letter-spacing:.
       duels.forEach(function(u){var names=u.drivers.map(function(x){return x.name;}),row=el('div','row');
         var who=u.winner?u.winner+' beat '+names.filter(function(n){return n!==u.winner;}).join(', '):names.join(' vs ');
         row.append(el('span','p',''),el('span','d',who+' · '+(u.distance===201?'1/8':'1/4')),el('span','c',u.winner?'':(u.reason||'')),el('span','s',day(u.ts)),el('span','t',u.margin!=null?dragTime(u.margin):''));box.append(row);});}
-    if(!shown&&!duels.length){var p=el('p','msg','No drag runs yet. ');var a=el('a','','Get the drift & drag tool');a.href='https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.2.5.zip?v=625';a.rel='noopener';p.append(a,', stop on a straight and floor it.');box.append(p);}
+    if(!shown&&!duels.length){var p=el('p','msg','No drag runs yet. ');var a=el('a','','Get the drift & drag tool');a.href='https://downloads.chilleddvs.com/downloads/evo/ChilledDVS-Drift-v6.2.6.zip?v=626';a.rel='noopener';p.append(a,', stop on a straight and floor it.');box.append(p);}
     $('evoSub').textContent='Drag · '+shown+' time'+(shown===1?'':'s');
   }
   function loadDrag(){var mine=++dragSeq;dragData=undefined;

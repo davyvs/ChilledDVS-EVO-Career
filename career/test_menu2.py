@@ -224,7 +224,7 @@ class NormalizeTest(unittest.TestCase):
 
 class WiringTest(unittest.TestCase):
     def test_module_api(self):
-        self.assertEqual(M.VERSION, "6.2.5")
+        self.assertEqual(M.VERSION, "6.2.6")
         for name in ("sections", "labels", "owns", "draw", "normalize", "confirm_for", "next_items", "toasts"):
             self.assertTrue(callable(getattr(M, name)), name)
         self.assertEqual(M.SCREENS["you"], ("you", "You"))
@@ -544,6 +544,49 @@ class PagesTest(unittest.TestCase):
         self.assertFalse([t for t in members if "Trial \u00b7 Trial" in t])    # a title equal to the rank is said once
         mode.nav.tab["crew"] = "mine"                                          # 6.1's tab id: the Hub
         self.assertIn("NOTICE", self.page(mode, "crew"))
+
+    def test_crew_activity_from_the_app(self):
+        """21/12 (Davy: start from the app): Crew > Activities has Start one; the form fits the page and sends
+        ch_create with the car's own spot; without a position it says so and offers no Start here."""
+        import types
+        import evo_menu2 as M
+        mode = self.mode(self.answer())
+        M._EV_FORM.update(open=False, fmt="meet", scope="crew", when="1h", mins=60)
+        self.addCleanup(M._EV_FORM.update, open=False)
+        texts = [t.upper() for t in self.page(mode, "crew", "crew", "acts")]
+        self.assertIn("START ONE", texts)
+        M._EV_FORM["open"] = True
+        texts = self.page(mode, "crew", "crew", "acts")
+        self.assertIn("START AN ACTIVITY HERE", texts)
+        self.assertNotIn("START HERE", [t.upper() for t in texts])           # no position yet
+        self.assertTrue([t for t in texts if t.startswith("Drive in EVO first")])
+        mode.rp_mode = types.SimpleNamespace(core=types.SimpleNamespace(sample={"x": 1234.6, "z": -567.2}))
+        asked = []
+        mode.ask = lambda action, params: asked.append((action, params))
+        M._EV_FORM.update(fmt="drift", scope="open", mins=90)
+        texts = self.page(mode, "crew", "crew", "acts")
+        self.assertIn("START HERE", [t.upper() for t in texts])
+        mode.open_menu(); mode.go("crew"); mode.nav.tab["crew"] = "acts"
+        btn, got = mode.ui.paint.button, {}
+
+        def spy(x, y, w, h, label, cb=None, *a, **k):
+            got[str(label).upper()] = cb
+            return btn(x, y, w, h, label, cb, *a, **k)
+        mode.ui.paint.button = spy
+        mode.ui.render()
+        self.assertIsNotNone(got.get("START HERE"))
+        got["START HERE"]()
+        mode.close()
+        self.assertEqual(len(asked), 1)
+        a, prm = asked[0]
+        self.assertEqual(a, "ch_create")
+        self.assertEqual({k: prm[k] for k in ("fmt", "scope", "mins", "x", "z")},
+                         {"fmt": "drift", "scope": "open", "mins": 90, "x": 1235, "z": -567})
+        box = M.confirm_for("ch_create", prm, {})
+        self.assertEqual((box["title"], box["ok"]), ("Start a drift session", "Put it on the calendar"))
+        self.assertIn(("For", "Everyone"), box["rows"])
+        starts = M._ev_starts(1_800_000_000)
+        self.assertTrue(all(t0 >= 1_800_000_000 + 3600 for _i, _l, t0 in starts))
 
     def test_you_pages(self):
         mode = self.mode(self.answer())
