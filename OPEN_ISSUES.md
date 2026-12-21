@@ -47,9 +47,9 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
 
 14. **Review 20/12 of police 2.0 and crews 2.0 money paths.** Fixed: a crew event cancelled by the crew itself
     (organiser left, crew closed) no longer pays out; the crew "top" prize share now works; a plates-off refund can
-    no longer be paid twice; a queued versus decline re-checks the "versus" right. Still open (low): attend-pay limits are still used up when the weekly mint cap cuts
-    the pay (the CrewBook counts the visit before Challenges cuts it; money paused no longer counts); fake-plate fits keep charging if
-    the police2 rows are ever removed; `plate_pairs` / `plate_seen` are never pruned. Owner decision 21/12: in a
+    no longer be paid twice; a queued versus decline re-checks the "versus" right. Fixed 21/12 too: attend-pay limits get back
+    what Challenges did not pay (money paused, weekly mint cap, no career); a fake plate is charged only while
+    police2 plates are on; `plate_pairs` / `plate_seen` keep 7 older days like `plate_days`. Nothing left open here. Owner decision 21/12: in a
     "split" versus win the whole pot, winners' own stakes included, is shared by the team (one team pot). Intended.
     Second round (challenges 2.0 player rows + progression): fixed a staked duel that could be accepted after money
     was paused and back on (the maker's stake had gone back, so the maker could win the other stake risking nothing);

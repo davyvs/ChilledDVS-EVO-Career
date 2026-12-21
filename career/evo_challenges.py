@@ -3023,9 +3023,13 @@ class Book:
         orders = self._crew_result(row, T, facts, winners)
         act = getattr(self.x, "act", None)
         day = _day_of(T)
+        cb = self._cb() if hasattr(self, "_cb") else None
         for o in sorted(orders, key=lambda o: (str(o[0]), str(o[2]))):
             sid, money, what = o[0], max(0, _int(o[1])), str(o[2])
+            asked = money if what in ("attend", "guest") else 0     # review leftovers 21/12
             if not self._career(sid):
+                if asked and cb is not None and hasattr(cb, "pay_cut"):
+                    cb.pay_cut(row["id"], sid, asked, 0)
                 continue
             cut = ""
             if money > 0:
@@ -3033,6 +3037,8 @@ class Book:
                     money, cut = 0, "challenge money is paused"
                 else:
                     money, cut = self._minted(sid, money, T, "weekly event pay complete")
+            if asked and money < asked and cb is not None and hasattr(cb, "pay_cut"):
+                cb.pay_cut(row["id"], sid, asked, money)
             text = f'crew event {what}: {row.get("title") or fmt}' + (f" ({cut})" if cut else "")
             f = facts.get(sid) or {}
             info = {"ts": _ts_of(T), "what": text, "route": "Crew event", "ch": row["id"],

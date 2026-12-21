@@ -937,6 +937,22 @@ class ActivityTest(unittest.TestCase):
         ch2, orders2 = w.meet(Y[0], self.y, "2027-01-11 18:00:00", list(w.crews[self.y]["members"]) + [G])
         self.assertEqual({o[0]: o[1] for o in orders2 if o[2] != "host"}[G], 200)
 
+    def test_review_pay_cut_gives_the_limits_back(self):
+        """Review leftovers 21/12: what Challenges did not pay (weekly mint cap, no career) goes back to the attend
+        limits: nothing paid = the visit counts for nothing; a part paid = the rest back under the week ceiling."""
+        w, X, Y, G = self.w, self.X, self.Y, self.G
+        ch, orders = w.meet(X[0], self.x, "2027-01-11 14:00:00", X + [G])
+        self.assertEqual({o[0]: o[1] for o in orders if o[2] != "host"}[G], 200)
+        w.book.pay_cut(ch, G, 200, 0)
+        w.book.pay_cut(ch, G, 200, 0)                           # twice: nothing more given back
+        ch2, orders2 = w.meet(Y[0], self.y, "2027-01-11 18:00:00", list(w.crews[self.y]["members"]) + [G])
+        self.assertEqual({o[0]: o[1] for o in orders2 if o[2] != "host"}[G], 200)    # the day's 1 paid visit is free
+        w.book.pay_cut(ch2, G, 200, 50)
+        pw = w.book._p(G)["pw"][w.book._week(w.book._day(w.rows[ch2]["to"]))]
+        self.assertEqual(pw, [1, 50])
+        w.book.pay_cut("no-such-event", G, 200, 0)              # unknown: no change, no error
+        self.assertEqual(pw, [1, 50])
+
     def test_stored_amount_survives_a_later_pay_row(self):
         w = W(rows=ON + [{"from": "2027-01-20 00:00:00", "pay": {"attend": 100}}])
         X, G = [w.driver("Xa"), w.driver("Xb")], w.driver("Gus")

@@ -3961,6 +3961,11 @@ def compute(entries, c, names=None, now=None, trace=None):
         pd[day], pp[pair], tsn[day] = pd.get(day, 0) + 1, pp.get(pair, 0) + 1, tsn.get(day, 0) + 1
         for k in [k for k in pd if k < day][:-7]:
             del pd[k]
+        for k in [k for k in tsn if k < day][:-7]:      # review leftovers 21/12: the same 7 older days
+            del tsn[k]
+        old = sorted({k[:10] for k in pp if k[:10] < day})[:-7]
+        for k in [k for k in pp if k[:10] in old]:
+            del pp[k]
         caught = e["caught"] is True and q["fake"] is not None and q["fake"]["car"] == e["car"] \
             and e["car"] in q["cars"]
         name = str((sh["cars"].get(e["car"]) or {}).get("name") or e.get("name") or e["car"])[:48]   # the dealer name
@@ -4520,6 +4525,8 @@ def compute(entries, c, names=None, now=None, trace=None):
                 fk = p["fake"]
                 if e["on"]:
                     if fk or e["car"] not in p["cars"] or e["car"] in p["impounded"]:
+                        return
+                    if not (_po("at", po, _t_of(e)) or {}).get("plates"):   # review leftovers 21/12: plates off
                         return
                     price = max(0, _int(e["price"]))
                     name = str(e.get("name") or e["car"])[:48]

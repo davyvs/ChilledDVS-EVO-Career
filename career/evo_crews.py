@@ -2223,6 +2223,31 @@ class CrewBook:
             w["ph"][host] = hist + [day]
         return money
 
+    def pay_cut(self, ch, sid, asked, paid):
+        """review leftovers 21/12: Challenges paid `paid` of an attend/guest order of `asked` (the weekly mint cap,
+        no career): give the attend limits back what was not paid. Nothing paid = the visit counts for nothing."""
+        try:
+            asked, paid = max(0, int(asked)), max(0, int(paid))
+            ev = self.evs.get(ch) if isinstance(ch, str) else None
+            if ev is None or asked <= 0 or paid >= asked or ev.get("decided") is None:
+                return
+            host, day = ev["crew"], self._day(ev["end"] or ev["decided"])
+            w = self._p(sid)
+            pw = w["pw"].get(self._week(day))
+            if pw is None:
+                return
+            pw[1] = max(0, pw[1] - (asked - paid))
+            if paid == 0:
+                if w["pd"].get(day, 0) > 0:
+                    w["pd"][day] -= 1
+                pw[0] = max(0, pw[0] - 1)
+                h = w["ph"].get(host)
+                if h and day in h:
+                    h.reverse(); h.remove(day); h.reverse()     # the newest one
+            self._touch()
+        except Exception:               # noqa: BLE001 - never breaks a payout
+            return
+
     def _decide_challenge(self, ev, row, att, res, t):
         host = ev["crew"]
         x = self.cr2.get(host) if host else None

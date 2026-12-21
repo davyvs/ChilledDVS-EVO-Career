@@ -359,6 +359,30 @@ class TestPlates(unittest.TestCase):
         board = json.dumps(E.export_doc(k.result(later), k.c), ensure_ascii=False)
         self.assertNotIn("fake plates closed", board)
 
+    def test_review_rows_removed_never_charge_a_plate(self):
+        """Review leftovers 21/12: the police2 rows taken out of the config = a fitted plate was never charged."""
+        k = Career(cfg())
+        k.act(B, "buy_car", {"car": SUPRA})
+        m = k.p(B)["money"]
+        k.act(B, "fake_plate", {"car": SUPRA, "on": True})
+        self.assertEqual(k.p(B)["money"], m - 2500)
+        k.c = cfg(rows=[])
+        pb = k.p(B)
+        self.assertIsNone(pb["fake"])
+        self.assertEqual(pb["money"], m)
+
+    def test_review_plate_counters_keep_7_older_days(self):
+        """Review leftovers 21/12: plate_pairs and plate_seen are pruned like plate_days (7 older days kept)."""
+        k = Career(cfg())
+        k.act(B, "buy_car", {"car": SUPRA})
+        for d in range(10):
+            k.act(A, "rp_plate", {"target_pk": E.private_key(B), "car": LIVE}, dt=86400 if d else 60)
+        r = k.result()
+        sa, sb = E._rp_of(r["people"][A]), E._rp_of(r["people"][B])
+        self.assertEqual(len(sa["plate_days"]), 8)
+        self.assertEqual(len(sa["plate_pairs"]), 8)
+        self.assertEqual(len(sb["plate_seen"]), 8)
+
     def test_p2_fine_voided_is_event_and_warning_only(self):
         PG = _quiet(E._mod62, "evo_progress")
         if PG is None:
