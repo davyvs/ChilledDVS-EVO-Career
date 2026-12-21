@@ -27,6 +27,12 @@ Open an issue to say what you're working on, then send a pull request. — Chill
 
 The paths in `app/build_app62.py` point at the ChilledDVS server PC: change them for your own machine.
 
+## Languages
+
+App 6.3 speaks English and Español (F7 > Settings > Language; auto follows Windows). How it works and how to
+add a language: [career/i18n/README.md](career/i18n/README.md). The Spanish was written by machine: native speakers,
+please fix lines and send a pull request.
+
 ## Run the tests
 
 ```

@@ -32,12 +32,22 @@ from car heading vs. world velocity direction (both early/stable struct fields).
 import sys, os, re, json, time, math, struct, threading, queue, collections, random, weakref, urllib.request, urllib.error, urllib.parse, ctypes, ctypes.wintypes as _wt
 import hashlib
 import hmac
+try:
+    import evo_i18n                     # 6.3 (21/12): English / Español at draw time
+except Exception:                       # pragma: no cover - the app works in English without it
+    class evo_i18n:
+        LANGS = ("auto", "en", "es")
+        LANG_NAMES = {"auto": "Automatic", "en": "English", "es": "Espa\u00f1ol"}
+        LANG = "en"
+        tr = staticmethod(lambda s: s)
+        set_lang = staticmethod(lambda lang: "en")
+        hook_tk = staticmethod(lambda: None)
 
 HERE   = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) \
          else os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 STATE  = os.path.join(HERE, "state.json")
-APP_VERSION = "6.2.6"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
+APP_VERSION = "6.3.0"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
                         # one toast queue and the 3-pill HUD bar, F7 > Settings > Share my drive (INTEGRATION_62)
                         # 6.1 (2026-12-20): the HUD bar (design B, top or bottom centre), the drag timer arms on a deliberate launch only (revs)
                         # 6.0 (2026-12-20): EVO Roleplay for everyone + zero config (no config.json); 3.0 (2026-12-14): drag timing + 1v1 drag duels; 4.0 (2026-12-16): EVO Career strip + drag token
@@ -278,6 +288,8 @@ def cfg():
     # 6.1 (2026-12-20): what F7 > Settings saved (menu_settings.json), already here: the HUD bar and the drag timer start
     # before the menu does (make_menu applies it again: same values)
     load_menu_settings(c)
+    evo_i18n.set_lang(c.get("lang", "auto"))           # 6.3: before any window is drawn
+    evo_i18n.hook_tk()
     return c
 
 def drift_proof(c, player, score, now=None):
@@ -2533,7 +2545,8 @@ MENU_SIZES = {"auto": 1.0, "small": 0.85, "large": 1.15}
 MENU_SET_KEYS = {"menu_accent": tuple(MENU_ACCENTS), "menu_size": tuple(MENU_SIZES), "menu_dim": (True, False),
                  "menu_peek_pos": ("right", "left"),
                  # 6.1 (2026-12-20): F7 > Settings > HUD position (the HUD bar, top or bottom centre) and Drag timer
-                 "hud_pos": ("top", "bottom"), "drag_timer": DRAG_TIMER_MODES}
+                 "hud_pos": ("top", "bottom"), "drag_timer": DRAG_TIMER_MODES,
+                 "lang": tuple(evo_i18n.LANGS)}                  # 6.3: F7 > Settings > Language
 MENU_NEEDS_SIGNIN = ("garage", "club", "chapters", "history", "crew", "you")   # private: the public card does not have these
 MENU_TIERS = ("bronze", "silver", "gold")
 MENU_PAL = {"accent": "#ffb000", "on_accent": "#0b0b0d", "bg": "#0a0c11", "rail": "#0c0e13", "panel": "#11151c",
@@ -2729,6 +2742,7 @@ def menu_defaults(c):
     c.setdefault("menu_offer_alerts", True)            # 5.1: signed in + on a server: check for bet offers every 2 min
     c.setdefault("hud_pos", "top")                     # 6.1: the HUD bar: top | bottom centre of the screen
     c.setdefault("drag_timer", "auto")                 # 6.1: auto = the solo drag timer arms on revs at a standstill | off
+    c.setdefault("lang", "auto")                       # 6.3: auto (Windows in Spanish -> es) | en | es
     c.setdefault("menu_url", base + "/api/evo-app/me")
     c.setdefault("menu_action_url", base + "/api/evo-app/action")
     c.setdefault("menu_web_url", base + "/evo/me")
@@ -5654,6 +5668,8 @@ class MenuMode:
         if not self.demo and not save_menu_setting(key, value):      # 6.1 (ZC-06): works now, lost at the next start
             self.toast = ("err", "Could not save the setting: it is back to before at the next start",
                           self.clock() + MENU_TOAST_S * 2)
+        if key == "lang":                      # 6.3: every text is translated as it is drawn: a redraw is enough
+            evo_i18n.set_lang(value)
         if self.ui is not None:
             self.ui.restyle()
         if key == "hud_pos":                   # 6.1: the HUD bar moves at once (the drag timer reads its key each tick)
@@ -5704,7 +5720,7 @@ class _Paint:
         return self.cv.create_polygon(pts, smooth=True, fill=fill, outline=outline, width=width if outline else 0, tags=tags)
 
     def fit(self, text, f, maxw):
-        text = _trunc(text, 400)
+        text = _trunc(evo_i18n.tr(text), 400)
         if maxw is None or f.measure(text) <= maxw:
             return text
         lo, hi = 0, len(text)
@@ -5733,7 +5749,7 @@ class _Paint:
         """The lines wrap() draws (nothing drawn)."""
         f = self.font(fam, px)
         maxw = self.X(w)
-        words, out, cur = _trunc(s, 600).split(), [], ""
+        words, out, cur = _trunc(evo_i18n.tr(s), 600).split(), [], ""
         for i, wd in enumerate(words):
             t = (cur + " " + wd).strip()
             if f.measure(t) <= maxw or not cur:
@@ -5792,6 +5808,7 @@ class _Paint:
 
     def chip(self, x, y, label, on, cb=None, extra=""):
         P = self.P
+        label, extra = evo_i18n.tr(label), evo_i18n.tr(extra)
         f = self.font(self.ui.HEAD, 12)
         tw = (f.measure(label.upper()) + (f.measure(extra) + self.X(8) if extra else 0)) / self.S + 22
         tag = self.ui.tag()
@@ -5806,6 +5823,7 @@ class _Paint:
     def pill(self, x, y, label, kind="accent", px=11, anchor="w"):
         """A small tag (accent / grey / ok / warn / bad). -> its width; anchor "e" ends it at x."""
         P = self.P
+        label = evo_i18n.tr(label)
         f = self.font(self.ui.HEAD, px)
         tw = f.measure(label.upper()) / self.S + 14
         x = x - tw if anchor == "e" else x
@@ -8359,6 +8377,17 @@ class MenuUI:
             p.text(rx + 20, ry, label, self.TEXT, 14, P["fg"], bold=True)
             p.text(rx + 20, ry + 22, sub, self.TEXT, 12, P["muted"], maxw=cw - 230)
             p.rect(rx + 16, ry + 50, cw - 32, 1, P["line"])
+        lang = c.get("lang", "auto") if c.get("lang") in evo_i18n.LANGS else "auto"     # 6.3 (21/12)
+        row("Language", evo_i18n.LANG_NAMES.get(evo_i18n.LANG, "English") + (" (Windows)" if lang == "auto" else "")
+            + " \u00b7 Language / Idioma")
+        cx = rx + cw - 20
+        for name in ("es", "en", "auto"):
+            f = self.font(self.HEAD, 12)
+            wch = f.measure(evo_i18n.tr(name).upper()) / self.S + 22
+            cx -= wch
+            p.chip(cx, ry + 4, name, lang == name, lambda n=name: self.mode.set_setting("lang", n))
+            cx -= 6
+        ry += 66
         row("Accent colour", MENU_ACCENTS.get(c.get("menu_accent"), MENU_ACCENTS["amber"])[2])
         sx = rx + cw - 20 - len(MENU_ACCENTS) * 40
         for name, (col, _on, label) in MENU_ACCENTS.items():
@@ -8372,7 +8401,7 @@ class MenuUI:
         cx = rx + cw - 20
         for name in reversed(tuple(MENU_SIZES)):
             f = self.font(self.HEAD, 12)
-            wch = f.measure(name.upper()) / self.S + 22
+            wch = f.measure(evo_i18n.tr(name).upper()) / self.S + 22
             cx -= wch
             p.chip(cx, ry + 4, name, c.get("menu_size", "auto") == name, lambda n=name: self.mode.set_setting("menu_size", n))
             cx -= 6
@@ -8384,7 +8413,7 @@ class MenuUI:
         cx = rx + cw - 20
         for name in ("left", "right"):
             f = self.font(self.HEAD, 12)
-            wch = f.measure(name.upper()) / self.S + 22
+            wch = f.measure(evo_i18n.tr(name).upper()) / self.S + 22
             cx -= wch
             p.chip(cx, ry + 4, name, c.get("menu_peek_pos", "right") == name, lambda n=name: self.mode.set_setting("menu_peek_pos", n))
             cx -= 6
@@ -8394,7 +8423,7 @@ class MenuUI:
         cx = rx + cw - 20
         for name in ("bottom", "top"):
             f = self.font(self.HEAD, 12)
-            wch = f.measure(name.upper()) / self.S + 22
+            wch = f.measure(evo_i18n.tr(name).upper()) / self.S + 22
             cx -= wch
             p.chip(cx, ry + 4, name, c.get("hud_pos", "top") == name, lambda n=name: self.mode.set_setting("hud_pos", n))
             cx -= 6
@@ -8404,7 +8433,7 @@ class MenuUI:
         cx = rx + cw - 20
         for name in ("off", "auto"):
             f = self.font(self.HEAD, 12)
-            wch = f.measure(name.upper()) / self.S + 22
+            wch = f.measure(evo_i18n.tr(name).upper()) / self.S + 22
             cx -= wch
             p.chip(cx, ry + 4, name, c.get("drag_timer", "auto") == name, lambda n=name: self.mode.set_setting("drag_timer", n))
             cx -= 6
@@ -8412,8 +8441,9 @@ class MenuUI:
         row("App version", f"ChilledDVS Drift & Drag {APP_VERSION}" + (" · demo" if self.mode.demo else ""))
         p.button(rx + cw - 160, ry + 6, 140, 32, "How it works", lambda: self.mode.go("manual"), "ghost", 11.5)
         ry += 66
-        p.wrap(rx + 20, ry, "Settings are saved on this PC by themselves: there is no config file to edit.",
-               self.TEXT, 12, P["dim"], cw - 40, 2)
+        if ry + 34 <= y + 612:                         # 6.3: the Language row took its place when it does not fit
+            p.wrap(rx + 20, ry, "Settings are saved on this PC by themselves: there is no config file to edit.",
+                   self.TEXT, 12, P["dim"], cw - 40, 2)
 
     def toggle(self, x, y, on, cb):
         P, p = self.pal, self.paint
@@ -8450,7 +8480,7 @@ class MenuUI:
         f = self.font(self.HEAD, 12)
         cx = x + cw - 20
         for name in ("off", "mine", "all"):
-            cx -= f.measure(name.upper()) / self.S + 22
+            cx -= f.measure(evo_i18n.tr(name).upper()) / self.S + 22
             p.chip(cx, sy, name, st["events"] == name, lambda n=name: m.set_setting62("events", n))
             cx -= 6
         sy += 32

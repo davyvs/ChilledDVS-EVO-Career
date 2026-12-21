@@ -68,9 +68,22 @@ import urllib.request
 import zlib
 
 import evo_rp as R
+try:
+    from evo_i18n import tr as _tr   # 6.3 (21/12): English / Español at draw time
+except Exception:                    # pragma: no cover
+    def _tr(s):
+        return s
+
+
+def _lang():
+    try:
+        import evo_i18n
+        return evo_i18n.LANG
+    except Exception:
+        return "en"
 import evo_world as W
 
-RP_VERSION = "6.2.6"
+RP_VERSION = "6.3.0"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -930,7 +943,13 @@ _PS_VOICE = ("$ErrorActionPreference='SilentlyContinue'; Add-Type -AssemblyName 
              "$in=New-Object System.IO.StreamReader([Console]::OpenStandardInput(),[System.Text.Encoding]::UTF8); "
              "while($true){$l=$in.ReadLine(); if($l -eq $null){break}; "
              "if($l.StartsWith([string][char]1)){$p=$l.Substring(1).Split(' '); "
-             "if($p[0] -eq 'vol'){$s.Volume=[int]$p[1]}; if($p[0] -eq 'rate'){$s.Rate=[int]$p[1]}; continue}; "
+             "if($p[0] -eq 'vol'){$s.Volume=[int]$p[1]}; if($p[0] -eq 'rate'){$s.Rate=[int]$p[1]}; "
+             # 6.3 (21/12): "lang es" picks an installed Spanish voice; then a line "english<TAB>espanol" says the
+             # Spanish half. No Spanish voice: the English half (an English voice reading Spanish is no good).
+             "if($p[0] -eq 'lang'){$v=$s.GetInstalledVoices()|Where-Object{$_.Enabled -and "
+             "$_.VoiceInfo.Culture.TwoLetterISOLanguageName -eq $p[1]}|Select-Object -First 1; "
+             "if($v){$s.SelectVoice($v.VoiceInfo.Name); $es=$true}}; continue}; "
+             "$i=$l.IndexOf([char]9); if($i -ge 0){if($es){$l=$l.Substring($i+1)}else{$l=$l.Substring(0,$i)}}; "
              "if($l.Length -gt 0){$s.SpeakAsyncCancelAll(); [void]$s.SpeakAsync($l)}}; $s.Dispose()")
 CREATE_NO_WINDOW = 0x08000000
 
@@ -979,7 +998,8 @@ class Voice:
             self.thread.start()
         if self.q.qsize() >= 4:
             return False
-        self.q.put(line)
+        es = speakable(_tr(text)) if _lang() == "es" else ""
+        self.q.put(line + ("\t" + es if es and es != line else ""))      # 6.3: the voice child picks the half
         return True
 
     def _spawn(self):
@@ -993,6 +1013,9 @@ class Voice:
                                    creationflags=CREATE_NO_WINDOW)
             if self.volume is not None:
                 self.proc.stdin.write(("\x01vol %d\n" % int(self.volume)).encode("ascii"))
+                self.proc.stdin.flush()
+            if _lang() == "es":                                            # 6.3: a Spanish voice when installed
+                self.proc.stdin.write(b"\x01lang es\n")
                 self.proc.stdin.flush()
             return True
         except Exception as e:
@@ -3361,7 +3384,7 @@ class RPHud:
         return f
 
     def fit(self, text, f, maxw):
-        text = _txt(text, 200)
+        text = _txt(_tr(text), 200)
         maxw *= self.k
         if f.measure(text) <= maxw:
             return text
@@ -3376,7 +3399,7 @@ class RPHud:
 
     def lines(self, text, f, maxw, n=2):
         """Word-wrapped text in at most n lines (the last one cut with an ellipsis)."""
-        words, out, cur = _txt(text, 200).split(), [], ""
+        words, out, cur = _txt(_tr(text), 200).split(), [], ""
         lim = maxw * self.k
         for i, wd in enumerate(words):
             t = (cur + " " + wd).strip()

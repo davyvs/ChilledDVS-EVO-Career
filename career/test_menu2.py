@@ -224,7 +224,7 @@ class NormalizeTest(unittest.TestCase):
 
 class WiringTest(unittest.TestCase):
     def test_module_api(self):
-        self.assertEqual(M.VERSION, "6.2.6")
+        self.assertEqual(M.VERSION, "6.3.0")
         for name in ("sections", "labels", "owns", "draw", "normalize", "confirm_for", "next_items", "toasts"):
             self.assertTrue(callable(getattr(M, name)), name)
         self.assertEqual(M.SCREENS["you"], ("you", "You"))

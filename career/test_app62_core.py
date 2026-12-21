@@ -244,8 +244,8 @@ def texts_of(name):
 # ------------------------------------------------------------------------------------------------ version, labels, texts
 class VersionTest(unittest.TestCase):
     def test_the_app_is_6_2_and_the_user_agent_says_so(self):
-        self.assertEqual(ed.APP_VERSION, "6.2.6")
-        self.assertIn("/6.2.6 ", ed.UA)
+        self.assertEqual(ed.APP_VERSION, "6.3.0")
+        self.assertIn("/6.3.0 ", ed.UA)
 
     def test_the_action_labels_are_the_engines_and_6_1_keeps_its_own(self):
         self.assertEqual(ed.ACTION_LABELS, evo_actions.ACTIONS)
@@ -287,7 +287,7 @@ class FeaturesTest(unittest.TestCase):
         self.assertTrue(d["rent"]["on"] and d["features"]["rent"]["live"])
         self.assertEqual((d["rent"]["start_t"], d["rent"]["start"], d["rent"]["pct"], d["rent"]["bonus_pct"]),
                          (START_T, "2026-12-27 20:00:00", 1, 5))
-        me["features"]["rent"]["min_app"] = "6.3"                                 # the server wants a newer app
+        me["features"]["rent"]["min_app"] = "9.9"                                 # the server wants a newer app
         self.assertFalse(data(me)["rent"]["on"])
         me["features"]["rent"] = {"enabled": "yes", "start_t": 1}                  # junk = off
         self.assertFalse(data(me)["rent"]["on"])
