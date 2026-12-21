@@ -923,6 +923,20 @@ class ActivityTest(unittest.TestCase):
         self.assertEqual(got, [400, 200, 0])
         self.assertEqual(go(self.x, "2027-02-15 18:00:00")[N], 0)                # not established
 
+    def test_review_unpaid_meet_uses_no_attend_limit(self):
+        """Review crews #4 (21/12): a meet decided while challenge money is paused (C2 sends money_on False) pays
+        nothing and uses none of the 1-a-day / 3-a-week / decay limits, so a paid meet the same day still pays."""
+        w, X, Y, G = self.w, self.X, self.Y, self.G
+        ch = w.event(X[0], self.x, "meet", "2027-01-11 14:00:00")
+        for s in X + [G]:
+            w.checkin(s, ch, w.rows[ch]["from"] - 300)
+        w.rows[ch]["money_on"] = False
+        orders = w.decide(ch, X + [G])
+        self.assertTrue(orders and all(o[1] == 0 for o in orders))
+        self.assertEqual(w.book.outcome(ch), "held")
+        ch2, orders2 = w.meet(Y[0], self.y, "2027-01-11 18:00:00", list(w.crews[self.y]["members"]) + [G])
+        self.assertEqual({o[0]: o[1] for o in orders2 if o[2] != "host"}[G], 200)
+
     def test_stored_amount_survives_a_later_pay_row(self):
         w = W(rows=ON + [{"from": "2027-01-20 00:00:00", "pay": {"attend": 100}}])
         X, G = [w.driver("Xa"), w.driver("Xb")], w.driver("Gus")

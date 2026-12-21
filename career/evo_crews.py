@@ -2024,7 +2024,7 @@ class CrewBook:
         att = att if isinstance(att, dict) else (row.get("att") if isinstance(row.get("att"), dict) else {})
         res = row.get("result") if isinstance(row.get("result"), dict) else {}
         if fmt in PRESENCE or fmt == "race":
-            orders = self._decide_presence(ev, att, res, t)
+            orders = self._decide_presence(ev, att, res, t, row.get("money_on") is not False)    # review crews #4
         elif fmt == "vs":
             orders = self._decide_vs(ev, row, res, t)
         else:
@@ -2041,7 +2041,7 @@ class CrewBook:
         ev = self.evs.get(ch)
         return ev["outcome"] if ev else None
 
-    def _decide_presence(self, ev, att, res, t):
+    def _decide_presence(self, ev, att, res, t, money_on=True):
         A = self._A(t)
         L, P, R = A["limits"], A["pay"], A["rep_rules"]
         host = ev["crew"]
@@ -2114,7 +2114,7 @@ class CrewBook:
                     self._fact(sd, "crew_visits")
         # pay orders (C6): money only at a crew's held OPEN meet, drift session or cruise, to established attendees
         orders = []
-        pay_ok = bool(host) and ev["fmt"] in PRESENCE and ev["scope"] == "open"
+        pay_ok = bool(host) and ev["fmt"] in PRESENCE and ev["scope"] == "open" and money_on
         base = ev["terms"].get("pay")
         base = _int(base, -1) if not isinstance(base, bool) else -1
         if base < 0:

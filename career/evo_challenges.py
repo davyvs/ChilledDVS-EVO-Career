@@ -2958,6 +2958,7 @@ class Book:
         else:
             res["by"] = sorted(s for s, f in facts.items() if f.get("attended"))
         view = self._crew_view(row, T, "result")
+        view["money_on"] = bool(self.on("money", T))   # review crews #4: no attend limits used on unpaid visits
         view["att"] = facts
         view["result"] = res
         return cb.on_result(view, T) or []
