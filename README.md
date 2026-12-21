@@ -7,6 +7,13 @@ Made for the ChilledDVS server, now open for anyone to improve.
 - Play: join the ChilledDVS EVO server and get the free app at https://chilleddvs.com/evo/guide
 - Your career page: https://chilleddvs.com/evo/me
 
+## Why this is open
+
+Imagine if we all built an EVO career together with the same energy people put into getting GTA 6 on PC. XD
+
+That's the idea. Anyone can pick something from [OPEN_ISSUES.md](OPEN_ISSUES.md), add a feature, or fix a bug.
+Open an issue to say what you're working on, then send a pull request. — ChilledDvs
+
 ## How it works
 
 | Part | Files | What it does |
