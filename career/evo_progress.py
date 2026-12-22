@@ -760,6 +760,7 @@ class Fold:
         self.err = {}
         self.stats = {"rows": 0, "money": 0, "xp": 0, "expired": 0, "decided": 0, "funded": 0, "xp_rows": 0}
         self.now = self.now_day = None
+        self.loyal = {}             # -- engine500 -- sid -> (own days, drive days, latest due, the union's size)
         self._touched = {}          # sid -> scenes whose P2-owned numbers moved in this step
 
     # ---- plumbing
@@ -1797,12 +1798,21 @@ class Fold:
         tt = _num(t)
         if tt is None or not isinstance(p, dict) or not self._sw("loyalty_union", _cut(tt)):
             return None
-        days = set(p.get("days") or ())
+        # -- engine500 -- asked after every entry of the driver: counted again only after a new day of either kind
+        own, first = p.get("days") or (), getattr(self.est, "_first", {}).get((sid, "drive")) or ()
+        memo = self.loyal.get(sid)
+        if memo is not None and memo[0] == len(own) and memo[1] == len(first) and tt >= memo[2]:
+            return memo[3]
+        days = set(own)
         if self.est is not None:
             try:
                 days |= set(self.est.days(sid, "drive", tt))
             except Exception as ex:
                 self._fault("est", ex)
+                return len(days)
+        top = max(first.values()) if first else -math.inf
+        if tt >= top:                   # every day counts by now: the answer holds until another day is added
+            self.loyal[sid] = (len(own), len(first), top, len(days))
         return len(days)
 
     def errors(self):

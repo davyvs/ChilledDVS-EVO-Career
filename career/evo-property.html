@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="referrer" content="same-origin">
+<title>Houses and businesses - ChilledDVS EVO</title>
+<meta name="description" content="Buy a house, a business or a crew headquarters on the map of the ChilledDVS AC EVO Eifel free roam server.">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 2026-12-22: /evo/property. Places and prices from /api/evo-property, the own places from /api/evo-me (me.property),
+     the roads from /evo/world.json. Buying, selling and showing go through /api/evo-action like everything on /evo/me.
+     Numbers and names sit in their own text nodes, so the Spanish block at the end finds the words around them. -->
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--line:#2c2c31;--amber:#ffb000;--lcd:#2dff8a;--mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:500 17px/1.45 var(--head);background:linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:var(--amber)}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;padding:0 24px}
+.top a{text-decoration:none;color:var(--muted);font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.top a:hover{color:var(--amber)}
+.top .brand{font:700 20px/1 var(--head);letter-spacing:.1em;color:var(--fg)}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:20px}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 420px;height:calc(100vh - 64px);min-height:480px}
+.stage{position:relative;min-width:0;border-right:1px solid var(--line)}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.zoom button{width:38px;height:38px;border:1px solid #45454b;background:rgba(17,17,19,.92);border-radius:6px;font:700 18px var(--mono);cursor:pointer}
+.key{position:absolute;left:12px;top:12px;background:rgba(10,10,11,.88);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:400 11px/1.7 var(--mono);color:#cfccc4}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+.attr{position:absolute;left:12px;bottom:8px;font:400 10px var(--mono);color:var(--muted)}
+.side{overflow-y:auto;padding:16px 20px 60px}
+h1{font-size:26px;line-height:1.1;margin:0 0 4px;text-transform:uppercase}
+h2{font-size:19px;margin:20px 0 8px;text-transform:uppercase}
+p{margin:6px 0}
+.dim{color:var(--muted)}
+.cash{font:700 14px var(--mono);color:var(--lcd)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.tabs button{border:1px solid #45454b;background:#18181c;border-radius:5px;padding:5px 11px;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.tabs button.on{background:var(--amber);color:#0b0b0d;border-color:var(--amber)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li button.row{width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;background:#141416;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+li button.row:hover,li button.row.on{border-color:var(--amber)}
+.row b{overflow-wrap:anywhere;line-height:1.2}
+.row small{font:400 11.5px var(--mono);color:var(--muted)}
+.row .pr{font:700 13px var(--mono);color:var(--lcd);text-align:right}
+.row .pr.no{color:var(--muted)}
+.card{background:#141416;border:1px solid var(--amber);border-radius:8px;padding:13px 16px;margin:10px 0}
+.card h3{margin:0;font-size:21px;line-height:1.15;overflow-wrap:anywhere}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:9px 0}
+.card dt{color:var(--muted)}.card dd{margin:0;font:700 14px/1.7 var(--mono);text-align:right}
+.btn{background:var(--amber);color:#0b0b0d;border:1px solid var(--amber);border-radius:6px;padding:8px 15px;margin:8px 8px 0 0;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.warn{color:#ff8a98}
+.say{position:sticky;top:0;z-index:4;background:#04120a;border:1px solid var(--lcd);color:var(--lcd);border-radius:6px;padding:8px 12px;font:400 12.5px/1.5 var(--mono)}
+.say.bad{background:#1c0609;border-color:#ff6b80;color:#ff8a98}
+label{display:flex;gap:9px;align-items:center;margin-top:9px;cursor:pointer}
+input{accent-color:var(--amber);width:16px;height:16px}
+@media(max-width:860px){main{display:block;height:auto}.stage{height:52vh;min-height:300px;border-right:0;border-bottom:1px solid var(--line)}.side{overflow:visible}.top{padding:0 14px}}
+@media(max-width:560px){.top .back,.top nav a.nb{display:none}.brand{font-size:16px!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/evo/me">&larr; My career</a>
+  <a class="brand" href="/evo/property">Chilled<b>DVS</b> &middot; <span>Places</span></a>
+  <nav aria-label="Page"><a href="/evo/map">Live map</a><a class="nb" href="/evo/guide">Guide</a></nav>
+</header>
+<div class="rail" aria-hidden="true"></div>
+<main>
+  <div class="stage" id="stage">
+    <canvas id="map" role="img" aria-label="Map with every place you can buy. The list next to it has the same places."></canvas>
+    <div class="key" aria-hidden="true"><div><i style="background:#2dff8a"></i><span>For sale</span></div><div><i style="background:#ffb000"></i><span>Yours</span></div><div><i style="background:#5c5a55"></i><span>Sold</span></div></div>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
+    <div class="attr">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
+  </div>
+  <aside class="side" id="side">
+    <p class="say" id="say" role="status" hidden></p>
+    <h1>Houses and businesses</h1>
+    <p id="wallet" class="dim"></p>
+    <div id="mine"></div>
+    <div id="pick"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Kind of place"></div>
+    <p id="what" class="dim"></p>
+    <ul id="list"></ul>
+  </aside>
+</main>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+var P=null,ME=null,ST=0,tab='house',sel=null,busy=false,sayT=null;
+var LET={house:'H',fuel:'F',garage:'G',hq:'C'},KIND={house:'House',fuel:'Fuel station',garage:'Garage',hq:'Crew headquarters'};
+var TABS=[['house','Houses'],['biz','Businesses'],['hq','Crew headquarters']];
+function el(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;
+  for(var i=2;i<arguments.length;i++){var a=arguments[i];if(a==null||a==='')continue;e.appendChild(typeof a==='object'?a:document.createTextNode(String(a)));}return e;}
+function eur(n){return '\u20ac'+Math.round(n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function name(q){ // "Burgstrasse, plot 3" / "Guest house, Kirchstrasse 2": every word its own node (translated one by one)
+  var s=el('span');String(q.n).split(/(\bplot\b|\bFuel station\b|\bGarage\b|\bCar dealer\b|\bParts shop\b|\bHotel\b|\bGuest house\b|\bRestaurant\b|\bPub\b|\bBar\b|\bCafe\b|\bMuseum\b)/).forEach(function(t){if(t)s.appendChild(el('span','',t));});return s;}
+function biz(k){return k==='fuel'||k==='garage';}
+function group(k){return biz(k)?'biz':k;}
+function mineAll(){var m=ME&&ME.property;return m?(m.mine||[]).concat(m.hq?[m.hq]:[]):[];}
+function mineOf(id){return mineAll().filter(function(q){return q.id===id;})[0];}
+function rows(){return (P&&P.places||[]).filter(function(q){return group(q.k)===tab&&(q.k!=='garage'||P.garages||q.taken);});}
+
+/* ---------- messages and actions ---------- */
+var TPL=[[/^(.+) is yours for (\S+)$/,'$1 es tuyo por $2'],[/^sold (.+): (\S+) back$/,'vendido $1: recibes $2'],
+  [/^sold (.+): (\S+) back to (.+), who bought it$/,'vendido $1: $2 para $3, que lo compr\u00f3'],
+  [/^(.+): shown on the live map$/,'$1: visible en el mapa en vivo'],[/^(.+): off the live map$/,'$1: oculto en el mapa en vivo'],
+  [/^you need (\S+) XP for a business$/,'necesitas $1 XP para un negocio'],[/^you can own (\S+) business at most$/,'puedes tener $1 negocio como m\u00e1ximo'],
+  [/^you can own (\S+) businesses at most$/,'puedes tener $1 negocios como m\u00e1ximo'],
+  [/^the price is now (\S+): look again$/,'el precio ahora es $1: mira otra vez'],
+  [/^you do not have enough money: (\S+)$/,'no te alcanza el dinero: $1']];
+function msg(s){ // the career's answers with a name or an amount in them; the rest is in the Spanish block at the end
+  s=String(s);if(document.documentElement.lang==='es')for(var i=0;i<TPL.length;i++)if(TPL[i][0].test(s)){s=s.replace(TPL[i][0],TPL[i][1]);break;}
+  return name({n:s});}
+function say(node,bad,keep){var s=$('say');s.textContent='';s.appendChild(typeof node==='object'?node:msg(node));s.className='say'+(bad?' bad':'');s.hidden=false;clearTimeout(sayT);if(!keep)sayT=setTimeout(function(){s.hidden=true;},15000);}
+function send(action,params){
+  if(busy)return;busy=true;draw();say('Sent. This takes a few seconds.',false,true);
+  fetch('/api/evo-action',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-SDC-Action':'1'},body:JSON.stringify({action:action,params:params})})
+  .then(function(r){return r.json().catch(function(){return {ok:false};});})
+  .then(function(j){if(!j.ok){busy=false;say(j.error||'That did not work, try again',true);draw();return;}wait(j.item&&j.item.id,Date.now()+90000);})
+  .catch(function(){busy=false;say('No connection, try again',true);draw();});
+}
+function wait(id,until){
+  loadMe().then(function(j){
+    var it=(j&&j.actions||[]).filter(function(x){return x.id===id;})[0];
+    if(it&&(it.status==='done'||it.status==='failed')){busy=false;say(it.result||(it.status==='done'?'Done':'That did not work, try again'),it.status!=='done');draw();setTimeout(load,4000);setTimeout(load,34000);return;}
+    if(Date.now()<until)setTimeout(function(){wait(id,until);},3000);
+    else{busy=false;say('Still waiting. The result will show on your career page.',true);draw();}
+  });
+}
+
+/* ---------- the side: own places, the picked one, the list ---------- */
+function kv(dl,k,v,cls){dl.appendChild(el('dt','',k));dl.appendChild(el('dd',cls||'',v));}
+function btn(txt,cls,fn,off){var b=el('button','btn '+(cls||''),txt);b.type='button';b.disabled=!!off||busy;b.addEventListener('click',fn);return b;}
+function card(q){
+  var m=mineOf(q.id),own=m&&(q.k!=='hq'||m.run),c=el('div','card',el('h3','',name(q)),el('div','dim',el('span','',KIND[q.k]),' \u00b7 ',el('span','',q.v))),dl=el('dl');
+  c.appendChild(dl);
+  if(m){
+    if(own){kv(dl,'Weekly upkeep',eur(m.upkeep));}
+    if(biz(q.k)){kv(dl,'Earned in 7 days',eur(m.week),'cash');kv(dl,'Earned in total',eur(m.earned));}
+    if(own)kv(dl,m.payer?'If sold, the first buyer gets':'You get back when you sell',eur(m.sell));
+    if(m.owed&&own){c.appendChild(el('p','warn',el('span','','Closed: upkeep not paid. You owe'),' ',eur(m.owed),'. ',el('span','','It is taken on Monday when you have the money.'),' ',el('span','','Unpaid Mondays left before the bank takes it:'),' ',m.left));}
+    if(m.k==='hq'&&!m.works&&!m.owed)c.appendChild(el('p','warn',el('span','','No bonus yet. Members needed:'),' ',P.rules.hq_min_members));
+    if(own){
+      var l=el('label'),i=el('input');i.type='checkbox';i.checked=!!m.show;i.disabled=busy;i.addEventListener('change',function(){send('prop_show',{prop:q.id,on:i.checked});});
+      l.appendChild(i);l.appendChild(el('span','',q.k==='hq'?'Show it on the live map with the crew name':'Show it on the live map with my name'));c.appendChild(l);
+      c.appendChild(btn('Sell','ghost',function(){if(sel2===q.id){sel2=null;send('prop_sell',{prop:q.id});}else{sel2=q.id;draw();}},false));
+      if(sel2===q.id){c.lastChild.textContent='Yes, sell it';c.appendChild(btn('Keep it','ghost',function(){sel2=null;draw();}));}
+    }
+    return c;
+  }
+  kv(dl,'Price',eur(q.price),'cash');kv(dl,'Weekly upkeep',eur(q.upkeep));
+  if(q.taken){c.appendChild(el('p','dim',el('span','',q.owner?'Owner:':'This place has an owner.'),q.owner?' '+q.owner:''));return c;}
+  var why=!ME?'':(ME.property&&ME.property.can||{})[q.k]||'',poor=ME&&ME.money<q.price;
+  if(ST===401){var a=el('a','btn','Sign in with Steam');a.href='/evo/login';c.appendChild(a);return c;}
+  if(!ME||!ME.property){c.appendChild(el('p','dim','Finish a route on the Eifel server first.'));return c;}
+  if(why)c.appendChild(el('p','warn',msg(why)));
+  else if(poor)c.appendChild(el('p','warn',el('span','','You still need'),' ',eur(q.price-ME.money)));
+  else if(sel2===q.id){c.appendChild(btn('Yes, buy it','',function(){sel2=null;send('prop_buy',{prop:q.id,quote:q.price,show:false});}));c.appendChild(btn('No','ghost',function(){sel2=null;draw();}));}
+  else c.appendChild(btn('Buy','',function(){sel2=q.id;draw();}));
+  return c;
+}
+var sel2=null;      // the place whose Buy / Sell was clicked once
+var WHAT={
+  house:['One house each. Quick repairs and services at home cost the garage price.'],
+  biz:['You get a small share of what other drivers pay here. It is paid every night.'],
+  hq:['One per crew, bought by the Founder. Members earn a little more on every job.']};
+function draw(){
+  if(!P)return;
+  var m=ME&&ME.property,w=$('wallet'),mi=$('mine'),t=$('tabs'),li=$('list'),wh=$('what');
+  w.textContent='';mi.textContent='';t.textContent='';li.textContent='';wh.textContent='';$('pick').textContent='';
+  if(!P.on){w.appendChild(el('span','','Nothing is for sale yet. This page opens later.'));kick();return;}
+  if(ME)w.appendChild(el('span','',el('span','','Your wallet:'),' ',el('b','cash',eur(ME.money))));
+  if(m&&m.gone)mi.appendChild(el('p','warn',el('span','',m.gone.why==='away'?'You were away too long. The bank took back:':'The upkeep was not paid. The bank took back:'),' ',m.gone.n));
+  var all=mineAll();
+  if(all.length){
+    mi.appendChild(el('h2','','Your places'));var u=el('ul');mi.appendChild(u);all.forEach(function(q){u.appendChild(line(q,true));});
+    if(m.bill)mi.appendChild(el('p','dim',el('span','','Next bill, Monday 00:00:'),' ',el('b','',eur(m.bill))));
+    if(m.today)mi.appendChild(el('p','dim',el('span','','Paid tonight:'),' ',el('b','cash',eur(m.today))));
+  }
+  var q=sel&&(P.places.filter(function(x){return x.id===sel;})[0]);
+  if(q)$('pick').appendChild(card(q));
+  TABS.forEach(function(x){var b=el('button',tab===x[0]?'on':'',x[1]);b.type='button';b.setAttribute('aria-pressed',tab===x[0]);b.addEventListener('click',function(){tab=x[0];sel=sel2=null;draw();});t.appendChild(b);});
+  wh.appendChild(el('span','',tab==='house'&&!P.garages?'One house each. Its garage opens later, with car damage.':WHAT[tab][0]));wh.appendChild(document.createTextNode(' '));
+  wh.appendChild(el('span','','You pay upkeep every Monday. Selling gives back'));wh.appendChild(document.createTextNode(' '+P.rules.sell_pct+'%. '));
+  wh.appendChild(el('span','','Days away before the bank takes it back:'));wh.appendChild(document.createTextNode(' '+(tab==='biz'?P.rules.away_biz_days:P.rules.away_days)));
+  var l=rows();
+  if(tab==='biz'&&!P.garages)wh.appendChild(el('span','',' ',el('span','','Garages come later, with car damage.')));
+  l.sort(function(a,b){return (!!a.taken-!!b.taken)||a.price-b.price||(a.v+a.n).localeCompare(b.v+b.n,undefined,{numeric:true});});
+  l.forEach(function(q){li.appendChild(line(q));});
+  kick();
+}
+function line(q,own){
+  var b=el('button','row'+(sel===q.id?' on':''),el('b','',name(q)),el('span','pr'+(q.taken||own&&q.owed?' no':''),own?(q.owed?'Closed':'+'+eur(q.week||0)):(mineOf(q.id)?'Yours':q.taken?'Sold':eur(q.price))),el('small','',q.v));
+  if(own&&!biz(q.k)&&!q.owed)b.children[1].textContent='';
+  b.type='button';b.addEventListener('click',function(){choose(q.id,true);});return el('li','',b);
+}
+function choose(id,move){
+  var q=P.places.filter(function(x){return x.id===id;})[0];if(!q)return;
+  sel=id;sel2=null;tab=group(q.k);if(move){V.cx=q.x;V.cz=q.z;V.s=Math.max(V.s,0.45);}draw();
+  $('pick').scrollIntoView({block:'nearest'});
+}
+
+/* ---------- the map ---------- */
+var cv=$('map'),ctx=cv.getContext('2d'),W=0,H=0,DPR=1,V={cx:2300,cz:2600,s:0.12},R=[],raf=0,moved=false,ptr={},pin=0;
+var COL={1:'#ff8a3d',2:'#c78a1c',3:'#a88f50',4:'#7d7b75',5:'#66645f',6:'#55534f',7:'#55534f',8:'#333338',10:'#d02a45'};
+function kick(){if(!raf)raf=requestAnimationFrame(paint);}
+function X(x){return (x-V.cx)*V.s+W/2;}function Z(z){return (z-V.cz)*V.s+H/2;}
+function paint(){
+  raf=0;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#0d0e10';ctx.fillRect(0,0,W,H);ctx.lineJoin=ctx.lineCap='round';
+  var x0=V.cx-W/2/V.s,x1=V.cx+W/2/V.s,z0=V.cz-H/2/V.s,z1=V.cz+H/2/V.s;
+  [8,7,6,5,4,3,2,1,10].forEach(function(c){
+    if(c===8&&V.s<0.2)return;ctx.beginPath();
+    R.forEach(function(r){if(r.c!==c||r.b[2]<x0||r.b[0]>x1||r.b[3]<z0||r.b[1]>z1)return;
+      r.p.forEach(function(p,i){if(i)ctx.lineTo(X(p[0]),Z(p[1]));else ctx.moveTo(X(p[0]),Z(p[1]));});});
+    ctx.strokeStyle=COL[c];ctx.lineWidth=Math.max(0.7,(c===10||c<4?3:c<6?2.2:1.6)*Math.min(3,Math.sqrt(V.s/0.12)));ctx.stroke();});
+  VIL.forEach(function(v){ctx.font='700 14px Rajdhani,sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#0d0e10';ctx.strokeText(v.name,X(v.x),Z(v.z));ctx.fillStyle='#e9e6df';ctx.fillText(v.name,X(v.x),Z(v.z));});
+  if(P&&P.on)rows().slice().sort(function(a,b){return (a.id===sel)-(b.id===sel);}).forEach(function(q){
+    var x=X(q.x),z=Z(q.z);if(x<-20||z<-20||x>W+20||z>H+20)return;
+    var r=q.id===sel?12:V.s<0.2?6:9;
+    ctx.fillStyle=mineOf(q.id)?'#ffb000':q.taken?'#5c5a55':'#2dff8a';ctx.strokeStyle=q.id===sel?'#fff':'#0b0b0d';ctx.lineWidth=2;
+    ctx.beginPath();ctx.rect(x-r,z-r,2*r,2*r);ctx.fill();ctx.stroke();
+    if(r>6){ctx.fillStyle='#0b0b0d';ctx.font='700 '+(r+2)+'px "Space Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(LET[q.k],x,z+0.5);ctx.textBaseline='alphabetic';}
+  });
+  if(P&&P.on&&V.s>=0.2)rows().forEach(function(q){       // the owners' names on top of every marker
+    var x=X(q.x),z=Z(q.z),r=q.id===sel?12:9;if(q.owner){ctx.font='700 12px "Space Mono",monospace';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='#0d0e10';ctx.strokeText(q.owner,x+r+5,z+4);ctx.fillStyle='#fff';ctx.fillText(q.owner,x+r+5,z+4);}
+  });
+}
+var VIL=[];
+function size(){var b=$('stage').getBoundingClientRect();W=b.width;H=b.height;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;kick();}
+function zoom(f,px,pz){px=px==null?W/2:px;pz=pz==null?H/2:pz;var wx=V.cx+(px-W/2)/V.s,wz=V.cz+(pz-H/2)/V.s;V.s=Math.max(0.04,Math.min(3,V.s*f));V.cx=wx-(px-W/2)/V.s;V.cz=wz-(pz-H/2)/V.s;kick();}
+function at(e){var b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];}
+function gap(){var k=Object.keys(ptr);return k.length<2?0:Math.hypot(ptr[k[0]][0]-ptr[k[1]][0],ptr[k[0]][1]-ptr[k[1]][1]);}
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);if(!Object.keys(ptr).length)moved=false;ptr[e.pointerId]=at(e);pin=gap();});
+cv.addEventListener('pointermove',function(e){var o=ptr[e.pointerId];if(!o)return;var p=at(e);
+  if(pin){ptr[e.pointerId]=p;var g=gap();zoom(g/pin,p[0],p[1]);pin=g||1;moved=true;return;}
+  if(!moved&&Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1])<6)return;moved=true;V.cx-=(p[0]-o[0])/V.s;V.cz-=(p[1]-o[1])/V.s;ptr[e.pointerId]=p;kick();});
+function up(e){var o=ptr[e.pointerId];delete ptr[e.pointerId];pin=gap();if(!o||moved||!P||!P.on||e.type==='pointercancel')return;
+  var best=null,bd=20;rows().forEach(function(q){var d=Math.hypot(X(q.x)-o[0],Z(q.z)-o[1]);if(d<bd){bd=d;best=q;}});if(best)choose(best.id);}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',function(e){e.preventDefault();var p=at(e);zoom(Math.pow(1.0018,-Math.max(-400,Math.min(400,e.deltaY*(e.deltaMode===1?40:1)))),p[0],p[1]);},{passive:false});
+$('zin').addEventListener('click',function(){zoom(1.7);});$('zout').addEventListener('click',function(){zoom(1/1.7);});
+window.addEventListener('resize',size);
+
+/* ---------- loading ---------- */
+function loadMe(){return fetch('/api/evo-me',{credentials:'same-origin',cache:'no-store'}).then(function(r){ST=r.status;return r.json();}).then(function(j){ME=j&&j.known&&j.me||null;return j;}).catch(function(){return null;});}
+function load(){return Promise.all([fetch('/api/evo-property',{credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){P=j;}),loadMe()]).then(draw).catch(function(){say('The places did not load. Try again in a minute.',true);});}
+size();
+load().then(function(){var m=/^#([A-Za-z0-9_]{2,40})$/.exec(location.hash||'');if(m&&P&&P.on)choose(m[1],true);});
+fetch('/evo/world.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(w){
+  (w.roads||[]).forEach(function(r){var p=r.pts||[];if(p.length<2||!COL[r.c])return;var b=[1e9,1e9,-1e9,-1e9];p.forEach(function(q){b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]);b[3]=Math.max(b[3],q[1]);});R.push({c:r.c,p:p,b:b});});
+  VIL=(w.places||[]).filter(function(p){return p.kind==='town'||p.kind==='village';});kick();
+}).catch(function(){});
+})();
+</script>
+<!-- i18n-es:start -->
+<script>
+(function(){
+var ES={"Houses and businesses - ChilledDVS EVO":"Casas y negocios - ChilledDVS EVO","← My career":"← Mi carrera","Places":"Lugares","Live map":"Mapa en vivo","Guide":"Guía","Page":"Página","Map with every place you can buy. The list next to it has the same places.":"Mapa con todos los lugares que puedes comprar. La lista de al lado tiene los mismos lugares.","For sale":"En venta","Yours":"Tuyo","Sold":"Vendido","Zoom in":"Acercar","Zoom out":"Alejar","Map data ©":"Datos del mapa ©","OpenStreetMap contributors":"colaboradores de OpenStreetMap","Houses and businesses":"Casas y negocios","Kind of place":"Tipo de lugar","Houses":"Casas","Businesses":"Negocios","Crew headquarters":"Sede de la banda","House":"Casa","Fuel station":"Gasolinera","Garage":"Taller","Car dealer":"Concesionario","Parts shop":"Tienda de recambios","plot":"parcela","Guest house":"Pensión","Restaurant":"Restaurante","Cafe":"Cafetería","Museum":"Museo","Sent. This takes a few seconds.":"Enviado. Tarda unos segundos.","That did not work, try again":"No ha funcionado, prueba otra vez","No connection, try again":"Sin conexión, prueba otra vez","Done":"Hecho","Still waiting. The result will show on your career page.":"Seguimos esperando. El resultado saldrá en tu página de carrera.","The places did not load. Try again in a minute.":"Los lugares no se han cargado. Prueba en un minuto.","Weekly upkeep":"Gastos semanales","Earned in 7 days":"Ganado en 7 días","Earned in total":"Ganado en total","You get back when you sell":"Recibes al vender","Closed: upkeep not paid. You owe":"Cerrado: gastos sin pagar. Debes","It is taken on Monday when you have the money.":"Se cobra el lunes si tienes el dinero.","No bonus yet. Members needed:":"Aún sin bono. Miembros necesarios:","Show it on the live map with my name":"Mostrarlo en el mapa en vivo con mi nombre","Sell":"Vender","Yes, sell it":"Sí, venderlo","Keep it":"Conservarlo","Price":"Precio","Owner:":"Dueño:","This place has an owner.":"Este lugar tiene dueño.","Sign in with Steam":"Entrar con Steam","Finish a route on the Eifel server first.":"Primero termina una ruta en el servidor de Eifel.","You still need":"Te faltan","Yes, buy it":"Sí, comprarlo","Buy":"Comprar","One house each. Quick repairs and services at home cost the garage price.":"Una casa por piloto. Las reparaciones rápidas y revisiones en casa cuestan como en el taller.","You get a small share of what other drivers pay here. It is paid every night.":"Recibes una pequeña parte de lo que otros pilotos pagan aquí. Se paga cada noche.","One house each. Its garage opens later, with car damage.":"Una casa por piloto. Su garaje abre más tarde, con los daños del coche.","One per crew, bought by the Founder. Members earn a little more on every job.":"Una por banda, la compra el fundador. Los miembros ganan un poco más en cada trabajo.","Nothing is for sale yet. This page opens later.":"Aún no hay nada en venta. Esta página abrirá más tarde.","Your wallet:":"Tu cartera:","You were away too long. The bank took back:":"Has estado fuera demasiado tiempo. El banco recuperó:","The upkeep was not paid. The bank took back:":"No se pagaron los gastos. El banco recuperó:","Your places":"Tus lugares","Next bill, Monday 00:00:":"Próximo cobro, lunes 00:00:","Paid tonight:":"Se paga esta noche:","You pay upkeep every Monday. Selling gives back":"Pagas gastos cada lunes. Al vender recuperas el","Days away before the bank takes it back:":"Días fuera antes de que el banco lo recupere:","Garages come later, with car damage.":"Los talleres llegan más tarde, con los daños del coche.","Closed":"Cerrado","yesterday at your business":"ayer en tu negocio","crew headquarters: yesterday's job bonus":"sede de la banda: bono de trabajos de ayer","houses and businesses are not open yet":"las casas y los negocios aún no están abiertos","pick a place on the map":"elige un lugar en el mapa","this place has an owner already":"este lugar ya tiene dueño","that is not your place":"ese lugar no es tuyo","no places are for sale right now":"ahora no hay lugares en venta","you have a house already: sell it first":"ya tienes una casa: véndela primero","you need a crew first":"primero necesitas una banda","only the Founder can buy the crew headquarters":"solo el fundador puede comprar la sede de la banda","your crew has a headquarters already":"tu banda ya tiene una sede","garages come up for sale when car damage starts":"los talleres saldrán a la venta cuando empiecen los daños del coche","you have a fuel station already":"ya tienes una gasolinera","you have a garage already":"ya tienes un taller","Buy a place":"Comprar un lugar","Sell a place":"Vender un lugar","Place on the map":"Lugar en el mapa","Property":"Propiedades","If sold, the first buyer gets":"Al venderla, quien la compró recibe","Unpaid Mondays left before the bank takes it:":"Lunes sin pagar que quedan antes de que el banco lo recupere:","Show it on the live map with the crew name":"Mostrarla en el mapa en vivo con el nombre de la banda","look at the price first":"mira primero el precio"};
+var KEY='dvs_lang',SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1},ATTRS=['title','alt','placeholder','aria-label'];
+var orig=new WeakMap(),attrs=new WeakMap(),lang='en',obs=null,cache=new Map(),byWord=null,open=[],title0=null;
+function pick(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q;
+var s=localStorage.getItem(KEY);if(s==='es'||s==='en')return s;}catch(e){}
+return ((navigator.language||'')+'').slice(0,2).toLowerCase()==='es'?'es':'en';}
+function norm(s){return s.replace(/\s+/g,' ').trim();}
+function has(k){return Object.prototype.hasOwnProperty.call(ES,k);}
+/* numbers and dates: the same rules as num() in evo_i18n.py */
+var MON={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sep',Sept:'sep',Oct:'oct',Nov:'nov',Dec:'dic',
+ January:'enero',February:'febrero',March:'marzo',April:'abril',June:'junio',July:'julio',August:'agosto',September:'septiembre',
+ October:'octubre',November:'noviembre',December:'diciembre'};
+var DAY={Mon:'lun',Tue:'mar',Wed:'mi\u00e9',Thu:'jue',Fri:'vie',Sat:'s\u00e1b',Sun:'dom',Monday:'lunes',Tuesday:'martes',Wednesday:'mi\u00e9rcoles',
+ Thursday:'jueves',Friday:'viernes',Saturday:'s\u00e1bado',Sunday:'domingo',today:'hoy',tomorrow:'ma\u00f1ana',yesterday:'ayer',Today:'Hoy',Tomorrow:'Ma\u00f1ana',Yesterday:'Ayer'};
+function alt(o){return Object.keys(o).sort(function(a,b){return b.length-a.length;}).join('|');}
+var DM=new RegExp('\\b(\\d{1,2}) ('+alt(MON)+')\\b','g'),DW=new RegExp('\\b('+alt(DAY)+')\\b','g'),
+ DATE=new RegExp('^(?:(?:'+alt(DAY)+'|'+alt(MON)+')\\b[ ,.]*|\\d{1,4}(?::\\d\\d)?[ ,.]*)+$');
+function num(s){if(!/\d/.test(s))return s;
+ s=s.replace(/\u20ac([\d,]+)\u2013([\d,]*\d)/g,function(m,a,b){return (a+'\u2013'+b).replace(/,/g,'.')+' \u20ac';});
+ s=s.replace(/(^|[^\w.,\u20ac])([+\-\u2212]?)\u20ac(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([kM]?)(?![\w,.]*\d)/g,function(m,b,g,n,d,k){
+  return b+g+n.replace(/,/g,'.')+(d||'').replace('.',',')+k+' \u20ac';});
+ s=s.replace(/(^|[^\w.,:])(\d{1,3}(?:,\d{3})+)(\.\d+)?(?![\w,]| ?\u20ac)/g,function(m,b,n,d){return b+n.replace(/,/g,'.')+(d||'').replace('.',',');});
+ s=s.replace(/(^|[^\w.,:])(\d+)\.(\d{1,2})(?= ?(?:km|km\/h|m|L|%|kg|pts)(?!\w))/g,'$1$2,$3');
+ s=s.replace(/\b(\d{4})-(0\d|1[0-2])-([0-2]\d|3[01])\b/g,'$3/$2/$1').replace(/(^|[^\d-])(0\d|1[0-2])-([0-2]\d|3[01])(?= \d\d:\d\d)/g,'$1$3/$2').replace(/^(0\d|1[0-2])-([0-2]\d|3[01])$/,'$2/$1');
+ return s.replace(DM,function(m,d,w){return d+' '+(w.length>4?'de ':'')+MON[w];});}
+/* texts with a name or a number in them: "Follow {0}". A {n} the Spanish leaves out is an English plural */
+function word(s){var m=/^[^A-Za-z]*([A-Za-z']+)/.exec(s);return m?m[1].toLowerCase():'';}
+function build(){byWord={};Object.keys(ES).forEach(function(k){if(!/\{\d+\}/.test(k))return;
+ var parts=k.split(/\{(\d+)\}/),idx=[],rx='',size=0,abc=0,i;
+ for(i=0;i<parts.length;i++){if(i%2===0){size+=parts[i].length;abc+=parts[i].replace(/[^A-Za-z]/g,'').length;rx+=parts[i].replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');}
+  else{idx.push(+parts[i]);rx+=ES[k].indexOf('{'+parts[i]+'}')<0&&/[A-Za-z]$/.test(parts[i-1])&&!/^[A-Za-z]/.test(parts[i+1])?(/[sxzho]$/i.test(parts[i-1])?'((?:e?s|y|ies)?)':'((?:s|y|ies)?)')+'(?![A-Za-z\u00c0-\u024f])':parts[i-1].slice(-1)==='/'||parts[i+1].charAt(0)==='/'?'([^ ,]+?)':'([^]+?)';}}
+ var t={rx:new RegExp('^'+rx+'$'),es:ES[k],idx:idx,size:size,thin:abc<5&&!/[A-Za-z]/.test(parts[0])};
+ if(/[A-Za-z]/.test(parts[0]))(byWord[word(parts[0])]=byWord[word(parts[0])]||[]).push(t);else open.push(t);});
+ function by(a,b){return b.size-a.size||a.idx.length-b.idx.length;}
+ for(var w in byWord)byWord[w].sort(by);open.sort(by);}
+/* a line end after every sentence; "St. Vith" and "Dr. No" are not the end of one */
+function lines(s){return s.replace(/([.?!]["\u201d)]?) (?=\S)/g,function(m,p,i){return p==='.'&&/(^|[ (])[A-Z][a-z]{0,2}$/.test(s.slice(Math.max(0,i-4),i))?m:p+'\n';});}
+function templ(s,lax){if(!byWord)build();var w=word(s),c=(Object.prototype.hasOwnProperty.call(byWord,w)?byWord[w]:[]).concat(open);
+ for(var i=0;i<c.length;i++){var t=c[i],m;if(t.thin&&s.length>160||!(m=t.rx.exec(s)))continue;var v={},bad=false;
+  for(var j=0;j<t.idx.length;j++){var a=m[j+1],b;if(!lax&&!has(a)&&(t.thin&&/, /.test(a)||/: /.test(a)||lines(a)!==a||/(^| )[\u00b7\u2192]( |$)/.test(a))){bad=true;break;}b=tr(a);v[t.idx[j]]=b;if(a===b&&(t.thin&&/^[a-z]{3}/.test(a)&&!/\d/.test(a)||(t.thin||!lax)&&/[a-z] [a-z']+ [a-z]/.test(a)))bad=true;}
+  if(!bad)return num(t.es.replace(/\{(\d+)\}/g,function(x,n){return v[n]===undefined?'':v[n];}));}
+ return null;}
+function split(s,re,glue,all){var p=s.split(re);if(p.length<2)return null;var o=p.map(tr);
+ if(all&&o.some(function(x,i){return x===p[i]&&!/^[A-Z0-9]\S*$/.test(x);}))return null;return o.join('\n')===p.join('\n')?null:o.join(glue);}
+function tr(s){if(!s)return s;var r=cache.get(s);if(r===undefined){r=find(s);if(cache.size>4000)cache.clear();cache.set(s,r);}return r;}
+function find(s){if(has(s))return ES[s];
+ var e=/^(.*?)( ?\u2192|\u2026|[.!?:;,])$/.exec(s);if(e&&has(e[1]))return ES[e[1]]+e[2];
+ var l=/^([+\-\u00b7(,;] ?)(.+)$/.exec(s);if(l&&has(l[2]))return l[1]+ES[l[2]];
+ if(DATE.test(s)&&/[A-Za-z]/.test(s))return num(s).replace(DW,function(m){return DAY[m];});
+ if(!/[A-Za-z]/.test(s))return num(s);
+ var t=templ(s);if(t!==null)return t;
+ if(e&&!/[!?]/.test(e[2])){t=templ(e[1]);if(t!==null)return t+e[2];}
+ t=split(s,' \u00b7 ',' \u00b7 ');if(t!==null)return t;
+ t=split(s,' \u2192 ',' \u2192 ');if(t!==null)return t;
+ var q=lines(s);       /* sentence by sentence */
+ if(q!==s){t=split(q,'\n',' ');if(t!==null)return t;}
+ t=split(s,': ',': ');if(t!==null)return t;t=split(s,', ',', ',true);if(t!==null)return t;
+ t=templ(s,true);return t===null?num(s):t;}
+function full(s){return String(s).split('\n').map(function(x){return tr(norm(x));}).join('\n');}
+function doText(n,to){var p=n.parentNode,r=orig.get(n),v=n.nodeValue;if(!p||SKIP[p.nodeName]||(p.closest&&p.closest('[data-no-es]')))return;
+ if(to==='es'){if(r&&r.es===v)return;var k=norm(v);if(!k)return;var x=tr(k);if(x===k){orig.delete(n);return;}
+  x=v.match(/^\s*/)[0]+x+v.match(/\s*$/)[0];orig.set(n,{en:v,es:x});n.nodeValue=x;}
+ else if(r){if(v===r.es)n.nodeValue=r.en;orig.delete(n);}}
+function doEl(el,to){if(el.closest&&el.closest('[data-no-es]'))return;var r=attrs.get(el);
+ for(var i=0;i<ATTRS.length;i++){var a=ATTRS[i],v=el.getAttribute(a),o=r&&r[a];
+ if(to==='es'){if(!v||(o&&o.es===v))continue;var k=norm(v),x=tr(k);if(x!==k){if(!r)attrs.set(el,r={});r[a]={en:v,es:x};el.setAttribute(a,x);}}
+ else if(o&&v===o.es)el.setAttribute(a,o.en);}
+ if(to!=='es')attrs.delete(el);}
+function walk(root,to){if(root.nodeType===3){doText(root,to);return;}if(root.nodeType!==1||SKIP[root.nodeName])return;
+ doEl(root,to);var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,null),n;
+ while((n=w.nextNode())){if(n.nodeType===3)doText(n,to);else doEl(n,to);}}
+function apply(to){lang=to;document.documentElement.lang=to;if(obs){obs.disconnect();obs=null;}
+ if(to==='es'){var t=tr(norm(document.title||''));if(t!==document.title){title0=[document.title,t];document.title=t;}}
+ else if(title0){if(document.title===title0[1])document.title=title0[0];title0=null;}
+ walk(document.body,to);if(to==='es'&&window.MutationObserver){obs=new MutationObserver(function(ms){
+  for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doText(m.target,'es');else if(m.type==='attributes')doEl(m.target,'es');
+   else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j],'es');}});
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});}
+ btn.textContent=to==='es'?'EN':'ES';btn.title=to==='es'?'English':'Espa\u00f1ol';}
+var ask=window.confirm;if(ask)window.confirm=function(t){return ask.call(window,lang==='es'?full(t):t);};
+var btn=document.createElement('button');btn.type='button';btn.setAttribute('data-no-es','');
+btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;font:700 12px/1 system-ui,Segoe UI,sans-serif;'+
+ 'letter-spacing:.06em;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,17,.85);'+
+ 'color:#fff;cursor:pointer;backdrop-filter:blur(4px)';
+btn.onclick=function(){var to=lang==='es'?'en':'es';try{localStorage.setItem(KEY,to);}catch(e){}apply(to);};
+function start(){document.body.appendChild(btn);apply(pick());}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<!-- i18n-es:end -->
+</body>
+</html>

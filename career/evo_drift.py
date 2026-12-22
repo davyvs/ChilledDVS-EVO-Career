@@ -34,6 +34,13 @@ import hashlib
 import hmac
 try:
     import evo_i18n                     # 6.3 (21/12): English / Español at draw time
+    # -- abuse --
+    try:
+        import evo_abuse
+        getattr(evo_i18n, "add", lambda table: None)(evo_abuse.ES)
+    except Exception:
+        pass
+    # -- abuse --
 except Exception:                       # pragma: no cover - the app works in English without it
     class evo_i18n:
         LANGS = ("auto", "en", "es")
@@ -47,7 +54,7 @@ HERE   = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) \
          else os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 STATE  = os.path.join(HERE, "state.json")
-APP_VERSION = "6.3.0"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
+APP_VERSION = "7.0.0"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
                         # one toast queue and the 3-pill HUD bar, F7 > Settings > Share my drive (INTEGRATION_62)
                         # 6.1 (2026-12-20): the HUD bar (design B, top or bottom centre), the drag timer arms on a deliberate launch only (revs)
                         # 6.0 (2026-12-20): EVO Roleplay for everyone + zero config (no config.json); 3.0 (2026-12-14): drag timing + 1v1 drag duels; 4.0 (2026-12-16): EVO Career strip + drag token
@@ -288,6 +295,13 @@ def cfg():
     # 6.1 (2026-12-20): what F7 > Settings saved (menu_settings.json), already here: the HUD bar and the drag timer start
     # before the menu does (make_menu applies it again: same values)
     load_menu_settings(c)
+    # -- routes --
+    try:
+        import evo_routes                              # the learned route names in Spanish
+        evo_routes.register_es()
+    except ImportError:
+        pass
+    # -- routes --
     evo_i18n.set_lang(c.get("lang", "auto"))           # 6.3: before any window is drawn
     evo_i18n.hook_tk()
     return c
@@ -2305,6 +2319,10 @@ class HudBar:
 
     def draw(self):
         pills = self.pills()
+        # -- phoneui -- the cards the player moved draw in windows of their own (evo_cards)
+        if getattr(self, "cards", None) is not None:
+            pills = self.cards.take(self, pills)
+        # -- phoneui --
         key = (repr(pills), self.pos, self.S)
         if key == self.drawn_key:
             return
@@ -2567,7 +2585,11 @@ MENU_ICON_TEXT = {"back": "<", "home": "H", "drive": "D", "car": "V", "book": "S
 MENU_SCREENS = {"home": ("", "Career"), "contracts": ("drive", "Contracts & weekly"), "medals": ("drive", "Medals"),
                 "club": ("drive", "Races, bets & sponsors"), "garage": ("vehicles", "Garage"),
                 "chapters": ("story", "Chapters"), "badges": ("story", "Badges"), "history": ("story", "Pay history"),
-                "settings": ("plus", "Settings"), "manual": ("plus", "How it works"), "sec-drive": ("drive", "Drive"),
+                "settings": ("plus", "Settings"), "manual": ("plus", "How it works"),
+                # -- first day --
+                "help": ("plus", "Help"), "firstday": ("plus", "Your first day"),
+                # -- first day --
+                "sec-drive": ("drive", "Drive"),
                 "sec-vehicles": ("vehicles", "Vehicles"), "sec-story": ("story", "Story"), "sec-plus": ("plus", "More"),
                 "crew": ("drive", "Crew"),
                 # 2026-12-20 (6.2, 4.1): You (Realism, Scenes, Profile; drawn by evo_menu2 while progress is on)
@@ -2580,6 +2602,7 @@ MENU_SECTIONS = (
     ("story", "Story", "S", "book", (("chapters", "Chapters", "story"), ("badges", "Badges", "badges"),
                                      ("history", "Pay history", "history"))),
     ("plus", "More", "+", "plus", (("settings", "Settings", "settings"), ("manual", "How it works", "manual"),
+                                   ("help", "Help", "key"),          # -- first day -- (evo_appstart)
                                    ("web", "My page (website)", "website"))))
 MENU_CONTRACT_TAG = {"finish_route": "Route", "beat_time": "Time", "routes_count": "Tour"}
 # crews (2026-12-17): a fourth Drive page, only while the website says features.crews.enabled (else the rail, the
@@ -3319,7 +3342,24 @@ def menu_data(card, me, now=None, token=False, menu2=None):
             except Exception as e:                     # a broken 6.2 module never takes the 6.1 menu down
                 _say(f"\n  [menu] 6.2 data: {e!r}")
     # -- 6.2 shared --
+    # -- story --
+    stm = story_mod()                          # d["story"] only while the career sends one
+    st = stm.view(shop.get("story"), pv.get("story")) if stm is not None and me is not None else None
+    if st:
+        d["story"] = st
+    # -- story --
     return d
+
+
+# -- story --
+def story_mod():
+    """evo_story (the story Box 7), None when it does not load (the menu is then as before)."""
+    try:
+        import evo_story
+        return evo_story
+    except Exception:
+        return None
+# -- story --
 
 
 # -- 6.2 shared --
@@ -4172,7 +4212,8 @@ def crew_stat_step(metric, n, delta):
     return max(low, min(9999999, n))
 
 
-ACTION_LABELS = {"buy_car": "Buy car", "starter_car": "Free starter car", "sell_car": "Sell car", "buy_title": "Buy title",
+ACTION_LABELS = {"soc_send": "Send money",                              # -- social --
+                 "buy_car": "Buy car", "starter_car": "Free starter car", "sell_car": "Sell car", "buy_title": "Buy title",
                  "set_title": "Show title", "plate": "Number plate", "bet_offer": "Offer a bet", "bet_accept": "Accept bet",
                  "bet_decline": "Decline bet", "bet_cancel": "Cancel bet", "sponsor_sign": "Sign sponsor",
                  "sponsor_quit": "End sponsor deal", "club_enter": "Enter club race", "club_leave": "Leave club race",
@@ -4201,6 +4242,15 @@ ACTION_LABELS = {"buy_car": "Buy car", "starter_car": "Free starter car", "sell_
                  # -- police2 --
                  "fake_plate": "Fake plate", "impound_release": "Release from impound",
                  # -- police2 --
+                 # -- condition --
+                 "car_repair": "Repair car", "car_insure": "Insure car",
+                 # -- condition --
+                 # -- property --
+                 "prop_buy": "Buy a place", "prop_sell": "Sell a place", "prop_show": "Place on the map",
+                 # -- property --
+                 # -- showcase --
+                 "page_set": "Public driver page",
+                 # -- showcase --
                  }
 
 
@@ -4265,6 +4315,9 @@ RP_OUTBOX_KEEP_S = 2 * 86400           # an entry this old is given up
 RP_RESTART_DELAY_S = 2.0               # after a start the first re-send waits this long
 RP_BUSY_400 = ("wait for your last", "one action at a time")   # the queue is full for a moment: not a refusal
 RP_HELD_SIGNIN = "held: sign in again (F7 > Settings)"   # 6.1 r3: a refused sign-in (401) stops the re-sends
+# -- ring --
+ACTION_LABELS.update({"ring_ticket": "Ring ticket", "ring_school": "Racing school"})
+# -- ring --
 _CID_RE = re.compile(r"^[0-9a-f]{16}\Z")   # \Z: "$" also takes a newline at the end
 
 
@@ -5161,6 +5214,7 @@ class MenuMode:
         self.link = AppLink(self.c)            # 6.0: Sign in with Steam (zero config)
         self.restart_at = None
         self.restart = restart_app
+        self.start = None                      # -- first day -- evo_appstart's AppStart (run_live sets it)
 
     def sign_in(self):
         """Settings > Sign in with Steam: the browser opens, the app waits for the website (6.1, LINK-1: the player
@@ -5269,6 +5323,7 @@ class MenuMode:
         self._idle_poll()
         self._offer_alerts(now)
         self._toasts62(now)                    # 2026-12-20 (6.2): the one toast queue
+        self._story_tick(now)                  # -- story --
         self._still_waiting(now)
         self._link_tick(now)
         if self.toast and now >= self.toast[2]:
@@ -5446,6 +5501,32 @@ class MenuMode:
                 text = ""
             if text:
                 TOASTS.push("realism", text, f"car:borrowed:{tag}:{day}")
+
+    # -- story --
+    def story_voice(self):
+        return getattr(self.rp_mode if self.rp_mode is not None else getattr(self.rp, "rp", None), "voice", None)
+
+    def story_calls(self):
+        """evo_story.Calls, made the first time a story shows; its heard list sits in the app's own folder."""
+        if getattr(self, "_calls", None) is None:
+            self._calls = story_mod().Calls(None if self.demo else os.path.join(APP_HOME, "story_calls.json"))
+        return self._calls
+
+    def _story_tick(self, now):
+        """New calls of the story: a toast and the Windows voice, never during a job. A fault never stops the menu."""
+        try:
+            d = self.data() if getattr(self.net, "signed", False) else {}
+            if not d.get("story"):
+                return
+            core = getattr(self.rp_mode if self.rp_mode is not None else getattr(self.rp, "rp", None), "core", None)
+            run = getattr(core, "run", None)
+            self.story_calls().tick(now, d["driver"], d["story"], TOASTS.push, self.story_voice(),
+                                    run is not None and not run.finished)
+        except Exception as e:
+            if "story" not in self._m2_said:
+                self._m2_said.add("story")
+                _say(f"\n  [menu] story: {e!r}")
+    # -- story --
 
     def set_setting62(self, key, value):
         """F7 > Settings (2026-12-20, 6.2, 4.3): one of the five switches. Saved in menu_settings.json (Share my drive
@@ -6113,6 +6194,10 @@ class MenuUI:
         acc = MENU_ACCENTS.get(c.get("menu_accent"), MENU_ACCENTS["amber"])
         self.pal = dict(MENU_PAL, accent=acc[0], on_accent=acc[1])
         self.S = self.fixed_scale or menu_scale(self.sw, self.sh, c.get("menu_size", "auto"))
+        # -- phoneui -- text size 100-150 %: the whole menu grows with it, never bigger than the screen
+        if not self.fixed_scale and isinstance(c.get("text_size"), int):
+            self.S = max(self.S, min(self.S * c["text_size"] / 100.0, self.sw / MENU_W, self.sh / MENU_H))
+        # -- phoneui --
         self.fonts = {}
         if self.win is not None:
             self._place()
@@ -6616,6 +6701,8 @@ class MenuUI:
         if sid == "story":
             ch = d["chapters"]
             parts = [f"Chapter {min(ch['current'], ch['total']) or 1} of {ch['total']}"] if d["on"]["chapters"] and ch["total"] else []
+            if d.get("story"):                 # -- story --
+                parts = [story_mod().line(d["story"])]
             if d["badges"]:
                 parts.append(f"{sum(1 for b in d['badges'] if b['earned'])} of {len(d['badges'])} badges")
             return " · ".join(parts) or "Chapters, badges and your pay history"
@@ -6710,12 +6797,16 @@ class MenuUI:
                else ("Newest: " + ", ".join(d["badges_latest"]) if d["badges_latest"] else "Badges to earn"),
                "history": (f"Last: {d['history'][0]['what']}" if d["history"] else "Your last payouts and purchases"),
                "settings": f"Menu key {self.mode.key} · accent {MENU_ACCENTS.get(self.mode.c.get('menu_accent'), MENU_ACCENTS['amber'])[2]}",
-               "manual": "Earn, spend, medals, chapters, club races", "web": "Your own page, Steam login: chilleddvs.com/evo/me"}
+               "manual": "Earn, spend, medals, chapters, club races",
+               "help": "What is wrong, what to do, what is new",            # -- first day --
+               "web": "Your own page, Steam login: chilleddvs.com/evo/me"}
         if _dct(d.get("rent")).get("on"):           # 2026-12-20 (6.2, CARS 4.2): the car link's page lines
             if d["private"]:
                 out["garage:cars"] = say62(d["texts"], "garage_count", n=len(d["garage"]))
             if d["cars"]:
                 out["garage:dealer"] = say62(d["texts"], "dealer_count", n=len(d["cars"]), k=len(d["classes"]))
+        if d.get("story"):                          # -- story --
+            out["chapters"] = story_mod().line(d["story"])
         cr = d["crew"]
         if cr["on"]:
             m, a, n = cr["mine"], cr["application"], len(cr["invites"])
@@ -6919,11 +7010,18 @@ class MenuUI:
         P, p = self.pal, self.paint
         x, y, w = self.CX, self.CY, self.CW
         ch = d["chapters"]
+        # -- story --
+        if d.get("story"):
+            if not (d["on"]["chapters"] and self.mode.nav.sel.get("old_chapters")):
+                return story_mod().draw(self, d, self.mode.story_calls(), self.mode.clock(), self.mode.story_voice())
+        # -- story --
         if not d["on"]["chapters"]:
             return self.notice(x, y, w, 160, "Story chapters are not switched on yet",
                                "Five chapters with a few goals each; the goals tick off by themselves from the server log.", "lock")
         items = ch["items"]
         if not items:
+            if d.get("story"):                     # -- story --
+                self.mode.nav.sel.pop("old_chapters", None)
             return self.notice(x, y, w, 160, "No chapters yet", "The chapters show here once the server sends them.", "book")
         nav = self.mode.nav
         cur = next((c for c in items if c["n"] == nav.sel.get("chapter")), None) or next((c for c in items if c["state"] == "current"), None) or items[-1]
@@ -7005,6 +7103,8 @@ class MenuUI:
         nxt = next((c for c in items if c["n"] == cur["n"] + 1), None)
         p.text(rx + 18, ly + 336, f"Chapter {nxt['n']} · {nxt['name']}".upper() if nxt else "THE END, FOR NOW", self.COND, 20, P["fg"], maxw=rw - 36)
         p.wrap(rx + 18, ly + 368, "One chapter at a time; you never lose a chapter you finished.", self.TEXT, 12.5, P["muted"], rw - 36, 3)
+        if d.get("story"):                         # -- story --
+            story_mod().draw_back(self)
 
     def _step_chapter(self, items, n, delta):
         """Left / Right on the chapters screen (5.1): the previous / next chapter on the map."""
@@ -8514,6 +8614,16 @@ class MenuUI:
             p.text(tx + 18, ty + 154, title.upper(), self.COND, 22, P["fg"], maxw=tw - 36)
             p.wrap(tx + 18, ty + 188, text, self.TEXT, 12.5, P["muted"], tw - 36, 6)
 
+    # -- first day --
+    def scr_help(self, d):
+        import evo_appstart
+        evo_appstart.draw(self, d, "help", getattr(self.mode, "start", None))
+
+    def scr_firstday(self, d):
+        import evo_appstart
+        evo_appstart.draw(self, d, "firstday", getattr(self.mode, "start", None))
+    # -- first day --
+
     def scr_signin(self, d):
         P, p = self.pal, self.paint
         x, y, w = self.CX, self.CY, self.CW
@@ -8868,6 +8978,21 @@ def make_rp(c, m, gm=None, menu=None, roots=()):
 
 
 # ---------------------------------------------------------------- runners
+# -- phoneui --
+def make_phone(c, menu, rp=None):
+    """The phone (evo_phone): the menu's pages small, over the game, also while driving. None when "phone" is false in
+    config.json, without the F7 menu, or when it cannot start. Never stops the scorer."""
+    if menu is None or c.get("phone", True) is False:
+        return None
+    try:
+        import evo_phone
+        return evo_phone.make(c, sys.modules[__name__], menu, rp)
+    except Exception as e:
+        print(f"phone disabled: {e!r}")
+        return None
+# -- phoneui --
+
+
 def finish(run_snap, c, menu=None, rp=None):
     if run_snap["score"] < 1: return
     print(f"RUN ENDED: {int(run_snap['score']):,} pts "
@@ -8967,6 +9092,9 @@ def wait_for_game(c, opener=None, gfx=None, sleep=time.sleep, said=None, tries=N
         if n == 0:
             said("Waiting for AC EVO: start the game, this window can stay open (Ctrl-C stops the app).")
         n += 1
+        if n == 40:                            # -- first day -- two minutes
+            import evo_appstart                # brings its Spanish
+            said(evo_appstart.evo_i18n.tr("Still waiting for AC EVO. Start the game and get into a car: this goes on by itself."))
         if tries is not None and n >= tries:
             return None, None
         sleep(3.0)
@@ -9008,6 +9136,12 @@ def start_live(run=None):
         return 1
     RP_OUTBOX_FILE = os.path.join(APP_HOME, RP_OUTBOX_NAME)
     watch_console_close()
+    # -- first day --
+    if run is None:                            # live only: tests and demos write no log
+        import evo_report
+        evo_report.start_log(APP_HOME)         # app.log for F7 > More > Help > Something is wrong
+        _say(f"ChilledDVS EVO app {APP_VERSION}")
+    # -- first day --
     watch_session_end()                        # 2026-12-20 (6.1 r3): logging off / shutting down saves first too
     (run or run_live)(cfg())
     return 0
@@ -9049,6 +9183,15 @@ def run_live(c):
                                      "type the code the app shows there).")))
     rp = make_rp(c, m, gm, menu, (overlay["root"] if overlay else None, drag_root, career_root, menu_root))   # 6.0
     wire_hud(overlay, drag, career, menu, rp)                                                                # 6.1
+    # -- first day --
+    try:
+        import evo_appstart
+        evo_appstart.make(c, sys.modules[__name__], menu, rp, drag,
+                          (overlay["root"] if overlay else None) or drag_root or career_root or menu_root)
+    except Exception as e:
+        print(f"first day and help disabled: {e!r}")
+    # -- first day --
+    phone = make_phone(c, menu, rp)                                                                          # phoneui
     # 6.1 (ZC-10): what a restart, Ctrl-C, an error or closing the window must save first (the last hook runs first)
     if menu is not None:
         on_exit(getattr(menu.net, "flush", None))
@@ -9058,13 +9201,13 @@ def run_live(c):
             on_exit(getattr(act_net, "flush", None))
         on_exit(getattr(rp, "close", None))
     try:
-        _live_loop(c, m, gm, lap_mode, overlay, drag, drag_root, career, career_root, menu, menu_root, rp)
+        _live_loop(c, m, gm, lap_mode, overlay, drag, drag_root, career, career_root, menu, menu_root, rp, phone)
     finally:
         run_exit_hooks()
         _CLOSED.set()
 
 
-def _live_loop(c, m, gm, lap_mode, overlay, drag, drag_root, career, career_root, menu, menu_root, rp):
+def _live_loop(c, m, gm, lap_mode, overlay, drag, drag_root, career, career_root, menu, menu_root, rp, phone=None):
     """run_live's loop (6.1: on its own, so run_live can save in a finally around it)."""
     drag_err, career_err, menu_err, rp_err = {"t": 0.0}, {"t": 0.0, "ui": 0.0}, {"t": 0.0, "ui": 0.0}, {"t": 0.0}
     live = GameLive(lambda: read_packet_id(m)) if career is not None and drag is None else None
@@ -9120,7 +9263,7 @@ def _live_loop(c, m, gm, lap_mode, overlay, drag, drag_root, career, career_root
         if menu is not None:
             try:                         # the menu must never stop the drift scorer either
                 menu.tick(now, speed)
-                if menu_root is not None and now - menu_err["ui"] >= (0.03 if menu.active() else 0.1):
+                if menu_root is not None and now - menu_err["ui"] >= (0.03 if menu.active() or phone and phone.open_ else 0.1):
                     menu_err["ui"] = now
                     menu_root.update()
             except Exception as e:
@@ -9134,6 +9277,14 @@ def _live_loop(c, m, gm, lap_mode, overlay, drag, drag_root, career, career_root
                 if now - rp_err["t"] > 10:
                     rp_err["t"] = now
                     print(f"\n  [roleplay] error: {e!r}")
+        # -- first day --
+        if menu is not None and getattr(menu, "start", None) is not None:
+            menu.start.tick(now, speed)        # catches its own errors
+        # -- first day --
+        # -- phoneui --
+        if phone is not None:
+            phone.safe_tick(now, speed)        # never raises
+        # -- phoneui --
         if run.active:
             print(f"\r  drifting: {int(run.score):>7,} pts  angle {angle:4.0f}  "
                   f"{speed:3.0f}km/h  x{run.mult:.1f}   ", end="")
@@ -9956,6 +10107,10 @@ if __name__ == "__main__":
         secs = args[args.index("--seconds") + 1] if "--seconds" in args and args.index("--seconds") + 1 < len(args) else None
         evo_rp_app.run_demo(demo_cfg if isinstance(demo_cfg, dict) else {}, sys.modules[__name__],
                             seconds=float(secs) if secs else None)
+    elif "--report" in args:             # -- first day -- the "Something is wrong" file without the game
+        import evo_appstart
+        evo_appstart.report_only(sys.modules[__name__], cfg())
+        hold_window(30.0)
     elif "--probe" in args:
         run_probe()
     elif "--simulate" in args:

@@ -160,7 +160,7 @@ def build():
 HARNESS = r"""
 const fs = require('fs'), vm = require('vm');
 const page = process.argv[2], X = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), mode = process.argv[4] || 'all';
-const html = fs.readFileSync(page, 'utf8');
+const html = fs.readFileSync(page, 'utf8').replace(/<!-- i18n-es:start -->[\s\S]*?<!-- i18n-es:end -->\r?\n?/, '');   // without the Spanish block (test_i18n_web tests that)
 let src = /<script>([\s\S]*)<\/script>\s*<\/body>/.exec(html)[1];
 const cut = src.lastIndexOf('})();');
 src = src.slice(0, cut) + "globalThis.__t={draw:draw,setD:function(x){D=x;},setBusy:function(b){busy=b;},setSkew:function(s){skew=s;}," +
@@ -177,10 +177,21 @@ El.prototype.querySelector = function () { return null; };
 El.prototype.contains = function (x) { return !!(x && x.inApp); };
 El.prototype.focus = function () {};
 let els = { app: new El('MAIN', { id: 'app' }), toast: new El('DIV', { id: 'toast' }), nav: new El('NAV', { id: 'nav' }) };
-const doc = { title: '', visibilityState: 'visible', activeElement: null, getElementById: (id) => els[id] || null };
+const boxes = {};
+const doc = { title: '', visibilityState: 'visible', activeElement: null, getElementById: (id) => els[id] || boxes[id] || null };
 let confirmAnswer = false, asked = [], fetches = [], replies = {}, store = {};
+// the page's question box: what it asks is noted, then answered like a player would (the button, or "Go back")
+function askBoxes(els) {
+  const text = () => (els.askt.textContent + ' ' + els.askb.innerHTML.replace(/<\/p><p/g, '</p> <p').replace(/<[^>]+>/g, '')).replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const fire = (e) => [].concat(e.ev.click || []).forEach((f) => f({ target: e }));
+  for (const id of ['ask', 'askt', 'askb', 'asky', 'askn']) els[id] = new El('DIV', { id });
+  els.ask.close = () => { els.ask.open = false; };
+  els.ask.showModal = () => { els.ask.open = true; asked.push(text()); fire(confirmAnswer ? els.asky : els.askn); };
+}
+askBoxes(boxes);
 const ctx = { document: doc, navigator: {}, console,
-  window: { confirm: (m) => { asked.push(m); return confirmAnswer; }, addEventListener: () => {},
+  window: { confirm: () => { throw new Error('window.confirm is not used any more'); }, addEventListener: () => {},
             localStorage: { getItem: (k) => (k in store ? store[k] : null) } },
   fetch: (url, o) => { fetches.push([url, o ? (o.body || '') : '']); const r = replies[url];
     return r ? Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, json: () => Promise.resolve(JSON.parse(JSON.stringify(r))) })
@@ -329,7 +340,7 @@ const tick = () => new Promise((r) => setImmediate(() => setImmediate(r)));
 
 PHONE_HARNESS = r"""
 const fs = require('fs'), vm = require('vm');
-const html = fs.readFileSync(process.argv[2], 'utf8');
+const html = fs.readFileSync(process.argv[2], 'utf8').replace(/<!-- i18n-es:start -->[\s\S]*?<!-- i18n-es:end -->\r?\n?/, '');   // without the Spanish block (test_i18n_web tests that)
 let src = /<script>([\s\S]*)<\/script>\s*<\/body>/.exec(html)[1];
 const cut = src.lastIndexOf('})();');
 src = src.slice(0, cut) + "globalThis.__p={show:show};" + src.slice(cut);

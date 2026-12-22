@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="referrer" content="same-origin">
+<!-- driver-tags -->
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 2026-12-22: /evo/driver?id=<page id> (one driver who made their page public) and /evo/drivers (the drivers of the
+     week and every public page), from /api/evo-driver and /api/evo-drivers. server.py fills in the title and the
+     link-preview tags above (evo_showcase.site_html). Every name is a text node. -->
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0c0c0d;--fg:#e9e6df;--muted:#9a978f;--dim:#77746d;--line:#2c2c31;--amber:#ffb000;--red:#ff2d4d;--lcd:#2dff8a;--lcdbg:#04120a;--blue:#3d8bff;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;max-width:none}
+.top a{text-decoration:none}
+.back,.top nav{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.top nav{display:flex;gap:20px}
+.back:hover,.top nav a:hover{color:var(--amber)}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+main.wrap{padding-top:30px;padding-bottom:54px}
+.txt{overflow-wrap:anywhere;unicode-bidi:isolate}
+.msg,.note{font:400 13px/1.7 var(--mono);color:var(--muted)}
+.msg{margin:24px 0}
+.msg a,.note a{color:var(--amber)}
+.hero{display:flex;gap:20px 30px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.hero>div{min-width:0}
+.hero h1{font-size:54px;line-height:1}
+.kick{margin:0 0 8px;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0}
+.rank{background:var(--amber);color:#0b0b0d;border-radius:4px;padding:2px 12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.title{border:1px solid #45454b;border-radius:4px;padding:1px 11px}
+.plate{border:2px solid #111;border-radius:5px;background:#f1efe8;color:#111;padding:0 12px;font:700 19px/1.5 Bahnschrift,"Arial Narrow",Arial,sans-serif;letter-spacing:.08em}
+.crew{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+a.crew:hover{color:var(--amber)}
+.crew svg{display:block}
+.btn{background:var(--amber);color:#0b0b0d;border:0;border-radius:6px;padding:10px 18px;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.lcds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0 0}
+.lcd{background:var(--lcdbg);border:1px solid #123a24;border-radius:6px;padding:11px 14px;min-width:0}
+.lcd b{display:block;font:700 25px/1.2 var(--mono);color:var(--lcd);overflow-wrap:anywhere}
+.lcd b.car{font:700 21px/1.45 var(--head)}
+.lcd span{display:block;font:400 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#7fae92}
+.bar{height:9px;margin-top:16px;background:#24242a;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.blk{border-top:1px dashed #45454b;margin-top:28px;padding-top:20px;min-width:0}
+.blk h2{font-size:23px;margin-bottom:12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.blk h2 small{font:400 11.5px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #1f1f23}
+.list .n{font:700 13px var(--mono);color:var(--muted);min-width:26px}
+.list li:first-child .n{color:var(--amber)}
+.list .v{font:700 15px var(--mono);color:var(--lcd);white-space:nowrap}
+.list small{grid-column:2/4;font:400 12px/1.5 var(--mono);color:var(--muted)}
+.list a{text-decoration:none;border-bottom:1px solid #45454b}
+.list a:hover{color:var(--amber);border-color:var(--amber)}
+.high .n{min-width:112px;color:var(--amber);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.high .v{color:var(--muted);font-weight:400;font-size:12px}
+.m1{color:#d08a52}.m2{color:#c9ced6}.m3{color:#ffd24a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:#18181c;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-width:0}
+.chips small{display:block;font:400 11px/1.4 var(--mono);color:var(--muted)}
+.chips a{text-decoration:none}.chips a:hover{color:var(--amber)}
+footer{padding:14px 0 18px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.06em;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+footer a{color:var(--amber)}
+@media(max-width:720px){.wrap{padding:0 14px}.two{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:38px}.top nav{gap:12px;letter-spacing:.04em}.back span,.top nav a.nb{display:none}.brand{font-size:16px}
+  .lcds{grid-template-columns:repeat(2,minmax(0,1fr))}.high li{grid-template-columns:minmax(0,1fr) auto}.high .n{grid-column:1/3}.high small{grid-column:1/3}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/leaderboards#evo">&larr; <span>Race control</span></a>
+  <a class="brand" href="/evo/drivers">Chilled<b>DVS</b> &middot; EVO</a>
+  <nav aria-label="Page"><a href="/evo/drivers">Drivers of the week</a><a class="nb" href="/evo/me">My EVO Career</a><a class="nb" href="/evo/guide">Guide</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap" id="main"><p class="msg" role="status">Loading&hellip;</p></main>
+<footer><div class="wrap"><span>ChilledDVS &middot; EVO Career on the Eifel free roam server</span><span><a href="/evo/me">My EVO Career</a> &middot; <a href="/evo/guide">Guide</a> &middot; <a href="https://discord.gg/qbJjDrnttW" target="_blank" rel="noopener noreferrer">Discord &nearr;</a></span></div></footer>
+<script src="/evo-crew-emblem-v1.js"></script>
+<script>
+(function(){
+'use strict';
+var main=document.getElementById('main'),DOC=null,LIST=location.pathname.replace(/\/$/,'')==='/evo/drivers';
+function el(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;for(var i=2;i<arguments.length;i++){var x=arguments[i];if(x!=null&&x!=='')e.append(x);}return e;}
+function link(href,cls){var a=el.apply(null,['a',cls].concat([].slice.call(arguments,2)));a.href=href;return a;}
+function es(){return document.documentElement.lang==='es';}
+function num(v,d){return Number(v||0).toLocaleString(es()?'es-ES':'en-GB',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function day(s){return s?new Date(s+'T12:00:00Z').toLocaleDateString(es()?'es-ES':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'';}
+function lap(ms){ms=Math.round(ms);var h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=((ms%60000)/1000).toFixed(3);return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s;}
+function km(v){return num(v,v<100&&v%1?1:0)+' km';}
+function blk(title,small){var s=el('section','blk'),h=el('h2','',title);if(small)h.append(el('small','',small));s.append(h);return s;}
+function lcd(v,label,cls){return el('div','lcd',el('b',cls||'txt',v),el('span','',label));}
+function raw(e){e.setAttribute('data-no-es','');return e;}   // a name somebody chose is never translated
+function driver(x){return raw(link('/evo/driver?id='+x.id,'txt',x.driver));}
+var KINDS={record:'Route record',win:'Race win',medal:'Medal',badge:'Badge',chapter:'Story chapter',map:'Map driven'},MEDAL={bronze:'Bronze',silver:'Silver',gold:'Gold'};
+
+function crewOf(c){
+  var a=c.id?link('/evo/crew?id='+c.id,'crew'):el('span','crew');
+  if(c.emblem&&typeof window.crewEmblemSVG==='function'){try{a.append(window.crewEmblemSVG(c.emblem,c.tag,48));}catch(e){}}
+  a.append(raw(el('b','txt',(c.tag?'['+c.tag+'] ':'')+c.name)));return a;
+}
+function share(){
+  var b=el('button','btn','Share');b.type='button';
+  b.onclick=function(){
+    var u=location.origin+'/evo/driver?id='+DOC.driver.id,done=function(t){b.textContent=t;setTimeout(function(){b.textContent='Share';},2500);};
+    if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done('Link copied');},function(){window.prompt('',u);});
+    else window.prompt('',u);};
+  return b;
+}
+function drawDriver(p){
+  var left=el('div','',el('p','kick','EVO Career driver'),raw(el('h1','txt',p.driver))),sub=el('p','sub',el('span','rank',p.rank));
+  if(p.title)sub.append(el('span','title txt',p.title));
+  if(p.plate)sub.append(raw(el('span','plate txt',p.plate)));
+  if(p.crew)sub.append(crewOf(p.crew));
+  left.append(sub);main.append(el('section','hero',left,share()));
+  var g=el('div','lcds');
+  g.append(lcd(num(p.xp),'XP'),lcd('P'+p.pos+' / '+p.of,'Career board'));
+  if(p.km)g.append(lcd(km(p.km),'Driven with the app'));
+  if(p.fav)g.append(lcd(p.fav.name,'Favourite car','txt car'));
+  if(p.rp&&p.rp.taxi)g.append(lcd(num(p.rp.taxi,1)+' \u2605','Taxi rating'));
+  if(p.rp&&p.rp.jobs)g.append(lcd(num(p.rp.jobs),'Jobs done'));
+  if(p.rp&&p.rp.map_pct>=1)g.append(lcd(Math.floor(p.rp.map_pct)+' %','Of the Eifel driven'));
+  if(p.races)g.append(lcd(p.wins+' / '+p.races,'Race wins'));
+  if(p.records)g.append(lcd(num(p.records),'Route records'));
+  if(p.drag_wins)g.append(lcd(num(p.drag_wins),'Drag wins'));
+  main.append(g);
+  if(p.next_rank&&p.next_xp>p.xp){var bar=el('div','bar'),i=el('i');i.style.width=Math.max(2,Math.min(100,100*p.xp/p.next_xp))+'%';bar.append(i);
+    bar.setAttribute('aria-hidden','true');main.append(bar,el('p','note',el('span','',num(p.next_xp-p.xp)+' XP'),' ',el('span','','to the next rank:'),' ',el('span','',p.next_rank)));}
+  if(p.since)main.append(el('p','note',el('span','','Driving here since'),' ',el('span','',day(p.since))));
+  var two=el('div','two'),s,u;
+  if(p.high.length){s=blk('Latest highlights');u=el('ul','list high');
+    p.high.forEach(function(x){
+      var main=x.k==='medal'?MEDAL[x.what]||'':x.k==='win'?x.route:x.k==='map'?x.route+' %':x.k==='record'?x.route:x.what,
+          more=x.k==='medal'?el('span','txt',x.route):x.k==='win'?el('span','',el('span','','Drivers beaten:'),' '+x.what):x.k==='map'&&x.what?el('span','txt',x.what):null,
+          li=el('li','',el('span','n',KINDS[x.k]),el('b','txt'+(x.k==='medal'?' m'+(['bronze','silver','gold'].indexOf(x.what)+1):''),main),el('span','v',day(x.at)));
+      if(more)li.append(el('small','',more));u.append(li);});
+    s.append(u);two.append(s);}
+  if(p.laps.length){s=blk('Best laps',p.routes>p.laps.length?p.laps.length+' / '+p.routes:'');u=el('ul','list');
+    p.laps.forEach(function(x){var b=el('b','txt',x.route),li=el('li','',el('span','n','P'+x.pos),b,el('span','v',lap(x.ms))),sm=el('small','');
+      if(x.medal)sm.append(el('span','m'+x.medal,['Bronze','Silver','Gold'][x.medal-1]),' \u00b7 ');
+      sm.append(el('span','','Drivers on this route:'),' '+num(x.of));li.append(sm);u.append(li);});
+    s.append(u);two.append(s);}
+  if(two.firstChild)main.append(two);
+  if(p.badges.n){s=blk('Badges',num(p.badges.n));u=el('ul','chips');
+    p.badges.list.forEach(function(x){u.append(el('li','',el('b','txt',x.name),el('small','',day(x.at))));});s.append(u);main.append(s);}
+  var m=p.medals;if(m&&(m.gold||m.silver||m.bronze)){s=blk('Medals');u=el('ul','chips');
+    [['gold','m3'],['silver','m2'],['bronze','m1']].forEach(function(t){if(m[t[0]])u.append(el('li','',el('b',t[1],num(m[t[0]])),' ',el('span','',MEDAL[t[0]])));});s.append(u);main.append(s);}
+  if(p.garage&&p.garage.length){s=blk('Garage',num(p.garage.length));u=el('ul','chips');
+    p.garage.forEach(function(x){u.append(el('li','',el('b','txt',x.name)));});s.append(u);main.append(s);}
+}
+function board(title,sub,rows,line){
+  var s=blk(title,sub),u=el('ul','list');
+  rows.forEach(function(x,i){u.append(line(x,i));});
+  s.append(rows.length?u:el('p','note','Nobody yet this week.'));return s;
+}
+function row(i,who,v,small){var li=el('li','',el('span','n',String(i+1)),el('b','',who),el('span','v',v));if(small)li.append(el('small','',small));return li;}
+function crewLine(x,i){var n=(x.tag?'['+x.tag+'] ':'')+x.name;
+  return row(i,raw(x.id?link('/evo/crew?id='+x.id,'txt',n):el('span','txt',n)),num(x.jobs),el('span','','jobs done together'));}
+function drawList(d){
+  var w=d.week,l=d.last;
+  main.append(el('section','hero',el('div','',el('p','kick','Eifel free roam'),el('h1','','Drivers of the week'),
+    el('p','note',el('span','','New lists every Monday. Week from'),' ',el('span','',day(w.from))))));
+  var two=el('div','two');
+  two.append(
+    board('Most km','',w.km,function(x,i){return row(i,driver(x),km(x.km));}),
+    board('Best taxi rating','',w.taxi,function(x,i){return row(i,driver(x),num(x.stars,2)+' \u2605',el('span','',el('span','','Rides:'),' '+num(x.rides)));}),
+    board('Cleanest driver','',w.clean,function(x,i){return row(i,driver(x),km(x.km),el('span','','without a fine'));}),
+    board('Best crew','',w.crew,crewLine));
+  main.append(two);
+  main.append(el('p','note',el('span','','Km count while the app is running.'),' ',el('span','','Taxi: rated rides needed:'),' '+w.taxi_min+'. ',
+    el('span','','Cleanest: km needed:'),' '+w.clean_min+'. ',el('span','','The driver lists show only drivers with a public page.')));
+  var win=[['Most km',l.km[0]],['Best taxi rating',l.taxi[0]],['Cleanest driver',l.clean[0]],['Best crew',l.crew[0]]].filter(function(x){return x[1];});
+  if(win.length){var s=blk('Winners last week'),u=el('ul','chips');
+    win.forEach(function(x){var r=x[1];u.append(el('li','',el('small','',x[0]),el('b','',r.driver?driver(r):raw(el('span','txt',r.name)))));});s.append(u);main.append(s);}
+  var p=blk('Public driver pages',num(d.total)),c=el('ul','chips');
+  d.drivers.forEach(function(x){c.append(el('li','',el('b','',driver(x)),el('small','',x.tag?'['+x.tag+'] ':'',el('span','',x.rank))));});
+  if(d.drivers.length)p.append(c);
+  p.append(el('p','note',el('span','','Want your own page?'),' ',link('/evo/me#page','','Switch it on in My EVO Career')));main.append(p);
+}
+function draw(){
+  if(!DOC)return;main.textContent='';
+  if(DOC.driver)drawDriver(DOC.driver);else if(DOC.week)drawList(DOC);
+  else main.append(el('section','hero',el('div','',el('h1','',DOC.gone?'This page is private':'One moment'),
+    el('p','note',DOC.gone?'There is no public driver page here.':'This page is not available right now. Try again in a minute.'),el('p','note',link('/evo/drivers','','Drivers of the week')))));
+}
+var id='';try{id=new URLSearchParams(location.search).get('id')||'';}catch(e){}
+fetch(LIST?'/api/evo-drivers':'/api/evo-driver?id='+encodeURIComponent(id)).then(function(r){return r.status===404?{gone:true}:r.ok?r.json():{};})
+.catch(function(){return {};}).then(function(j){DOC=j;draw();});
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});   // dates and numbers follow the ES/EN button
+})();
+</script>
+<!-- i18n-es:start -->
+<script>
+(function(){
+var ES={"Race control":"Control de carrera","Drivers of the week":"Pilotos de la semana","My EVO Career":"Mi EVO Career","Guide":"Guía","Loading…":"Cargando…","ChilledDVS · EVO Career on the Eifel free roam server":"ChilledDVS · EVO Career en el servidor free roam de Eifel","Page":"Página","Route record":"Récord de ruta","Race win":"Carrera ganada","Medal":"Medalla","Badge":"Insignia","Story chapter":"Capítulo de historia","Map driven":"Mapa recorrido","Bronze":"Bronce","Silver":"Plata","Gold":"Oro","Share":"Compartir","Link copied":"Enlace copiado","EVO Career driver":"Piloto de EVO Career","Career board":"Clasificación de carrera","Driven with the app":"Recorridos con la app","Favourite car":"Coche favorito","Taxi rating":"Nota de taxi","Jobs done":"Trabajos hechos","Of the Eifel driven":"Del Eifel recorrido","Race wins":"Carreras ganadas","Route records":"Récords de ruta","Drag wins":"Victorias de drag","to the next rank:":"para el siguiente rango:","Driving here since":"Conduce aquí desde el","Latest highlights":"Lo último","Drivers beaten:":"Pilotos superados:","Best laps":"Mejores vueltas","Drivers on this route:":"Pilotos en esta ruta:","Badges":"Insignias","Medals":"Medallas","Garage":"Garaje","Nobody yet this week.":"Nadie todavía esta semana.","jobs done together":"trabajos hechos entre todos","Eifel free roam":"Free roam de Eifel","New lists every Monday. Week from":"Listas nuevas cada lunes. Semana del","Most km":"Más km","Best taxi rating":"Mejor nota de taxi","Rides:":"Viajes:","Cleanest driver":"Piloto más limpio","without a fine":"sin una multa","Best crew":"Mejor banda","Km count while the app is running.":"Los km cuentan con la app abierta.","Taxi: rated rides needed:":"Taxi: viajes con nota necesarios:","Cleanest: km needed:":"Más limpio: km necesarios:","The driver lists show only drivers with a public page.":"En las listas de pilotos solo salen los que tienen página pública.","Winners last week":"Ganadores de la semana pasada","Public driver pages":"Páginas públicas de pilotos","Want your own page?":"¿Quieres tu propia página?","Switch it on in My EVO Career":"Actívala en Mi EVO Career","This page is private":"Esta página es privada","One moment":"Un momento","There is no public driver page here.":"Aquí no hay ninguna página pública de piloto.","This page is not available right now. Try again in a minute.":"La página no está disponible ahora. Prueba en un minuto.","Tourist":"Turista","Ring Legend":"Leyenda del Ring","First Finish":"Primera llegada","Explorer":"Explorador","Route Collector":"Coleccionista de rutas","Every Corner":"Cada curva","Chasing Tenths":"A por las décimas","Record Breaker":"Rompe récords","King of the Eifel":"Rey del Eifel","Lights Out":"Semáforo apagado","First Win":"Primera victoria","Ten Wins":"Diez victorias","Beat the Pack":"Supera al grupo","Off the Line":"Buena salida","Strip Regular":"Fijo de la recta","Called It":"Lo sabía","High Roller":"Apostador fuerte","Keys in Hand":"Llaves en mano","Collector":"Coleccionista","Full Spectrum":"Gama completa","Rank: Local":"Rango: Local","Rank: Club Racer":"Rango: Club Racer","Rank: Ring Legend":"Rango: Ring Legend","Coming Back":"De vuelta","Regular":"Habitual","Eifel Resident":"Vecino del Eifel","Clean Week":"Semana limpia","Hill Climber":"Escalador","Night Owl":"Búho nocturno","Green Hell Regular":"Fijo del Infierno Verde","Big Spender":"Derrochador","Arrival":"Llegada","Reading the Roads":"Leyendo la carretera","A Name in the Valley":"Un nombre en el valle","Known at the Pumps":"Conocido en la gasolinera","Against the Clock":"Contra el crono","Clock Chaser":"Cazarrelojes","Club Night":"Noche de club","Club Licence":"Licencia de club"};
+var KEY='dvs_lang',SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1},ATTRS=['title','alt','placeholder','aria-label'];
+var orig=new WeakMap(),attrs=new WeakMap(),lang='en',obs=null,cache=new Map(),byWord=null,open=[],title0=null;
+function pick(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q;
+var s=localStorage.getItem(KEY);if(s==='es'||s==='en')return s;}catch(e){}
+return ((navigator.language||'')+'').slice(0,2).toLowerCase()==='es'?'es':'en';}
+function norm(s){return s.replace(/\s+/g,' ').trim();}
+function has(k){return Object.prototype.hasOwnProperty.call(ES,k);}
+/* numbers and dates: the same rules as num() in evo_i18n.py */
+var MON={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sep',Sept:'sep',Oct:'oct',Nov:'nov',Dec:'dic',
+ January:'enero',February:'febrero',March:'marzo',April:'abril',June:'junio',July:'julio',August:'agosto',September:'septiembre',
+ October:'octubre',November:'noviembre',December:'diciembre'};
+var DAY={Mon:'lun',Tue:'mar',Wed:'mi\u00e9',Thu:'jue',Fri:'vie',Sat:'s\u00e1b',Sun:'dom',Monday:'lunes',Tuesday:'martes',Wednesday:'mi\u00e9rcoles',
+ Thursday:'jueves',Friday:'viernes',Saturday:'s\u00e1bado',Sunday:'domingo',today:'hoy',tomorrow:'ma\u00f1ana',yesterday:'ayer',Today:'Hoy',Tomorrow:'Ma\u00f1ana',Yesterday:'Ayer'};
+function alt(o){return Object.keys(o).sort(function(a,b){return b.length-a.length;}).join('|');}
+var DM=new RegExp('\\b(\\d{1,2}) ('+alt(MON)+')\\b','g'),DW=new RegExp('\\b('+alt(DAY)+')\\b','g'),
+ DATE=new RegExp('^(?:(?:'+alt(DAY)+'|'+alt(MON)+')\\b[ ,.]*|\\d{1,4}(?::\\d\\d)?[ ,.]*)+$');
+function num(s){if(!/\d/.test(s))return s;
+ s=s.replace(/\u20ac([\d,]+)\u2013([\d,]*\d)/g,function(m,a,b){return (a+'\u2013'+b).replace(/,/g,'.')+' \u20ac';});
+ s=s.replace(/(^|[^\w.,\u20ac])([+\-\u2212]?)\u20ac(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([kM]?)(?![\w,.]*\d)/g,function(m,b,g,n,d,k){
+  return b+g+n.replace(/,/g,'.')+(d||'').replace('.',',')+k+' \u20ac';});
+ s=s.replace(/(^|[^\w.,:])(\d{1,3}(?:,\d{3})+)(\.\d+)?(?![\w,]| ?\u20ac)/g,function(m,b,n,d){return b+n.replace(/,/g,'.')+(d||'').replace('.',',');});
+ s=s.replace(/(^|[^\w.,:])(\d+)\.(\d{1,2})(?= ?(?:km|km\/h|m|L|%|kg|pts)(?!\w))/g,'$1$2,$3');
+ s=s.replace(/\b(\d{4})-(0\d|1[0-2])-([0-2]\d|3[01])\b/g,'$3/$2/$1').replace(/(^|[^\d-])(0\d|1[0-2])-([0-2]\d|3[01])(?= \d\d:\d\d)/g,'$1$3/$2').replace(/^(0\d|1[0-2])-([0-2]\d|3[01])$/,'$2/$1');
+ return s.replace(DM,function(m,d,w){return d+' '+(w.length>4?'de ':'')+MON[w];});}
+/* texts with a name or a number in them: "Follow {0}". A {n} the Spanish leaves out is an English plural */
+function word(s){var m=/^[^A-Za-z]*([A-Za-z']+)/.exec(s);return m?m[1].toLowerCase():'';}
+function build(){byWord={};Object.keys(ES).forEach(function(k){if(!/\{\d+\}/.test(k))return;
+ var parts=k.split(/\{(\d+)\}/),idx=[],rx='',size=0,abc=0,i;
+ for(i=0;i<parts.length;i++){if(i%2===0){size+=parts[i].length;abc+=parts[i].replace(/[^A-Za-z]/g,'').length;rx+=parts[i].replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');}
+  else{idx.push(+parts[i]);rx+=ES[k].indexOf('{'+parts[i]+'}')<0&&/[A-Za-z]$/.test(parts[i-1])&&!/^[A-Za-z]/.test(parts[i+1])?(/[sxzho]$/i.test(parts[i-1])?'((?:e?s|y|ies)?)':'((?:s|y|ies)?)')+'(?![A-Za-z\u00c0-\u024f])':parts[i-1].slice(-1)==='/'||parts[i+1].charAt(0)==='/'?'([^ ,]+?)':'([^]+?)';}}
+ var t={rx:new RegExp('^'+rx+'$'),es:ES[k],idx:idx,size:size,thin:abc<5&&!/[A-Za-z]/.test(parts[0])};
+ if(/[A-Za-z]/.test(parts[0]))(byWord[word(parts[0])]=byWord[word(parts[0])]||[]).push(t);else open.push(t);});
+ function by(a,b){return b.size-a.size||a.idx.length-b.idx.length;}
+ for(var w in byWord)byWord[w].sort(by);open.sort(by);}
+/* a line end after every sentence; "St. Vith" and "Dr. No" are not the end of one */
+function lines(s){return s.replace(/([.?!]["\u201d)]?) (?=\S)/g,function(m,p,i){return p==='.'&&/(^|[ (])[A-Z][a-z]{0,2}$/.test(s.slice(Math.max(0,i-4),i))?m:p+'\n';});}
+function templ(s,lax){if(!byWord)build();var w=word(s),c=(Object.prototype.hasOwnProperty.call(byWord,w)?byWord[w]:[]).concat(open);
+ for(var i=0;i<c.length;i++){var t=c[i],m;if(t.thin&&s.length>160||!(m=t.rx.exec(s)))continue;var v={},bad=false;
+  for(var j=0;j<t.idx.length;j++){var a=m[j+1],b;if(!lax&&!has(a)&&(t.thin&&/, /.test(a)||/: /.test(a)||lines(a)!==a||/(^| )[\u00b7\u2192]( |$)/.test(a))){bad=true;break;}b=tr(a);v[t.idx[j]]=b;if(a===b&&(t.thin&&/^[a-z]{3}/.test(a)&&!/\d/.test(a)||(t.thin||!lax)&&/[a-z] [a-z']+ [a-z]/.test(a)))bad=true;}
+  if(!bad)return num(t.es.replace(/\{(\d+)\}/g,function(x,n){return v[n]===undefined?'':v[n];}));}
+ return null;}
+function split(s,re,glue,all){var p=s.split(re);if(p.length<2)return null;var o=p.map(tr);
+ if(all&&o.some(function(x,i){return x===p[i]&&!/^[A-Z0-9]\S*$/.test(x);}))return null;return o.join('\n')===p.join('\n')?null:o.join(glue);}
+function tr(s){if(!s)return s;var r=cache.get(s);if(r===undefined){r=find(s);if(cache.size>4000)cache.clear();cache.set(s,r);}return r;}
+function find(s){if(has(s))return ES[s];
+ var e=/^(.*?)( ?\u2192|\u2026|[.!?:;,])$/.exec(s);if(e&&has(e[1]))return ES[e[1]]+e[2];
+ var l=/^([+\-\u00b7(,;] ?)(.+)$/.exec(s);if(l&&has(l[2]))return l[1]+ES[l[2]];
+ if(DATE.test(s)&&/[A-Za-z]/.test(s))return num(s).replace(DW,function(m){return DAY[m];});
+ if(!/[A-Za-z]/.test(s))return num(s);
+ var t=templ(s);if(t!==null)return t;
+ if(e&&!/[!?]/.test(e[2])){t=templ(e[1]);if(t!==null)return t+e[2];}
+ t=split(s,' \u00b7 ',' \u00b7 ');if(t!==null)return t;
+ t=split(s,' \u2192 ',' \u2192 ');if(t!==null)return t;
+ var q=lines(s);       /* sentence by sentence */
+ if(q!==s){t=split(q,'\n',' ');if(t!==null)return t;}
+ t=split(s,': ',': ');if(t!==null)return t;t=split(s,', ',', ',true);if(t!==null)return t;
+ t=templ(s,true);return t===null?num(s):t;}
+function full(s){return String(s).split('\n').map(function(x){return tr(norm(x));}).join('\n');}
+function doText(n,to){var p=n.parentNode,r=orig.get(n),v=n.nodeValue;if(!p||SKIP[p.nodeName]||(p.closest&&p.closest('[data-no-es]')))return;
+ if(to==='es'){if(r&&r.es===v)return;var k=norm(v);if(!k)return;var x=tr(k);if(x===k){orig.delete(n);return;}
+  x=v.match(/^\s*/)[0]+x+v.match(/\s*$/)[0];orig.set(n,{en:v,es:x});n.nodeValue=x;}
+ else if(r){if(v===r.es)n.nodeValue=r.en;orig.delete(n);}}
+function doEl(el,to){if(el.closest&&el.closest('[data-no-es]'))return;var r=attrs.get(el);
+ for(var i=0;i<ATTRS.length;i++){var a=ATTRS[i],v=el.getAttribute(a),o=r&&r[a];
+ if(to==='es'){if(!v||(o&&o.es===v))continue;var k=norm(v),x=tr(k);if(x!==k){if(!r)attrs.set(el,r={});r[a]={en:v,es:x};el.setAttribute(a,x);}}
+ else if(o&&v===o.es)el.setAttribute(a,o.en);}
+ if(to!=='es')attrs.delete(el);}
+function walk(root,to){if(root.nodeType===3){doText(root,to);return;}if(root.nodeType!==1||SKIP[root.nodeName])return;
+ doEl(root,to);var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,null),n;
+ while((n=w.nextNode())){if(n.nodeType===3)doText(n,to);else doEl(n,to);}}
+function apply(to){lang=to;document.documentElement.lang=to;if(obs){obs.disconnect();obs=null;}
+ if(to==='es'){var t=tr(norm(document.title||''));if(t!==document.title){title0=[document.title,t];document.title=t;}}
+ else if(title0){if(document.title===title0[1])document.title=title0[0];title0=null;}
+ walk(document.body,to);if(to==='es'&&window.MutationObserver){obs=new MutationObserver(function(ms){
+  for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doText(m.target,'es');else if(m.type==='attributes')doEl(m.target,'es');
+   else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j],'es');}});
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});}
+ btn.textContent=to==='es'?'EN':'ES';btn.title=to==='es'?'English':'Espa\u00f1ol';}
+var ask=window.confirm;if(ask)window.confirm=function(t){return ask.call(window,lang==='es'?full(t):t);};
+var btn=document.createElement('button');btn.type='button';btn.setAttribute('data-no-es','');
+btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;font:700 12px/1 system-ui,Segoe UI,sans-serif;'+
+ 'letter-spacing:.06em;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,17,.85);'+
+ 'color:#fff;cursor:pointer;backdrop-filter:blur(4px)';
+btn.onclick=function(){var to=lang==='es'?'en':'es';try{localStorage.setItem(KEY,to);}catch(e){}apply(to);};
+function start(){document.body.appendChild(btn);apply(pick());}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<!-- i18n-es:end -->
+</body>
+</html>

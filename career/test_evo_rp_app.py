@@ -1313,7 +1313,7 @@ class MenuTest(unittest.TestCase):
         drive = [p[0] for p in ed.menu_pages(mode.data(), "drive", secs)]
         self.assertEqual([p for p in drive if p.startswith("rp_")], ["rp_jobs", "rp_gps"])          # (Crew after them)
         self.assertEqual(drive[:3], ["contracts", "medals", "club"])
-        self.assertEqual([p[0] for p in ed.menu_pages(mode.data(), "driver", secs)], ["rp_fuel", "rp_licence", "rp_map", "rp_settings"])
+        self.assertEqual([p[0] for p in ed.menu_pages(mode.data(), "driver", secs)], ["rp_fuel", "rp_licence", "rp_map", "rp_social", "rp_settings"])
         for scr, sec in [("rp_jobs", "drive"), ("rp_gps", "drive"), ("rp_fuel", "driver"), ("rp_police", "police")]:
             mode.go(scr)
             self.assertEqual(mode.nav.section(), sec)

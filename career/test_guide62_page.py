@@ -34,8 +34,12 @@ NODE = shutil.which("node")
 STEAM = re.compile(r"7656119\d{10}")
 
 FLAGS = ("e", "c2", "c2gen", "c2com", "c2player", "c2events", "crews", "crewroles", "crewact", "crewrep", "scenes",
-         "police", "policew", "plates")
+         "police", "policew", "plates", "stars")
 ALL = {k: True for k in FLAGS}
+# -- missions --
+MS_FLAGS = ("msrep", "msdaily", "msclean", "msflash")
+FLAGS += MS_FLAGS
+# -- missions --
 E = {"e": True, "c2": True}
 MARKERS = ("<!-- cars -->", "<!-- progression 2.0 -->", "<!-- crews 2.0 -->", "<!-- challenges 2.0 -->", "<!-- police2 -->",
            "<!-- packs (D6) -->")
@@ -578,7 +582,9 @@ class GuidePage(unittest.TestCase):
             self.assertEqual(p.count(m) % 2, 0, m)
         used = set(re.findall(r'data-p62(?:-pre)?="([^"]+)"', p))
         self.assertEqual(used - set(FLAGS), set())
-        self.assertEqual(len(re.findall(r"<script[\s>]", p)), 1)
+        own = re.sub(r"<!-- i18n-es:start -->.*?<!-- i18n-es:end -->", "", p, flags=re.S)       # the Spanish block has its own script
+        own = re.sub(r"<!-- i18n-es:start -->.*?<!-- i18n-es:end -->", "", p, flags=re.S)
+        self.assertEqual(len(re.findall(r"<script[\s>]", own)), 2)       # the parts, and (21/12) the start page
         self.assertIn("/api/evo-leaderboard?server=nords", p)
         # every 6.2 line starts hidden; every 6.1 line it replaces starts visible
         for n in find(self.root, lambda n: "data-p62" in n.attrs):
@@ -644,8 +650,14 @@ class GuideScript(unittest.TestCase):
             ("step 2", {"career": {"challenges": dict(off, parts=dict(off["parts"], generated=True))}}, dict(E, c2gen=True)),
             ("step 3", {"career": {"challenges": off, "crews": crews_a}}, dict(E, crews=True)),
             ("police W only", {"career": {"police2": {"warning": True, "plates": False}}}, {"e": True, "police": True, "policew": True}),
+            # -- missions -- the day's first flash takes the place of the session warning
+            ("missions", {"career": {"police2": {"warning": True, "plates": False},
+                                     "missions": {"repeat": [100, 100, 75], "daily": True, "first_flash": True,
+                                                  "clean": {"need": 10, "minus": 3, "per_day": 3}}}},
+             dict({k: True for k in MS_FLAGS}, e=True, police=True)),
+            ("missions off", {"career": {"missions": {"repeat": [], "daily": False, "first_flash": False, "clean": None}}}, {}),
             ("everything", {"career": {"challenges": chpub, "crews": board["crews"], "progress": prog,
-                                       "police2": {"warning": True, "plates": True}}}, ALL),
+                                       "police2": {"warning": True, "plates": True}, "stars": {"enabled": True}}}, ALL),
         ]
 
     def run_cases(self, cases):

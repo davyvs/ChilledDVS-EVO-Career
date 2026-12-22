@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVO map editor - admin</title>
+<style>
+*{box-sizing:border-box}
+body{font:14px/1.4 system-ui,sans-serif;background:#111;color:#eee;margin:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 390px;overflow:hidden}
+#stage{position:relative;min-width:0;background:#0d0e10}
+canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+aside{border-left:1px solid #333;overflow-y:auto;padding:12px 14px 40px;background:#151517}
+h1{font-size:18px;margin:0 0 2px}h2{font-size:14px;margin:18px 0 6px;color:#ffb000}
+input,select{background:#222;color:#eee;border:1px solid #444;padding:4px 6px;font:inherit}
+input[type=number]{width:78px}input[type=time]{width:104px}input[type=text]{width:100%}
+button{background:#333;color:#eee;border:1px solid #444;padding:5px 9px;cursor:pointer;font:inherit}
+button:hover{border-color:#ffb000}button.go{background:#c0262d;border-color:#c0262d;color:#fff}button.on{background:#ffb000;border-color:#ffb000;color:#111}
+button:disabled{opacity:.45;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.dim{color:#999;font-size:12.5px}.row{display:flex;gap:8px;align-items:center;margin:7px 0;flex-wrap:wrap}
+.row>span:first-child{min-width:78px;color:#aaa}
+#msg{min-height:20px;margin:6px 0;color:#8f8;overflow-wrap:anywhere}#msg.err{color:#ff8a8a}
+#bad{background:#4a1518;padding:6px 8px;margin:6px 0}.warn{color:#ffcf70;margin:4px 0}
+#form{border:1px solid #444;padding:10px;background:#1b1b1e}
+.list{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:5px 0;border-bottom:1px solid #2a2a2d;align-items:center}
+.list li small{color:#888}.list li.un{opacity:.5;text-decoration:line-through}.list button{padding:2px 7px;font-size:12.5px}
+.list .t{cursor:pointer;overflow-wrap:anywhere}
+#hint{position:absolute;left:10px;top:10px;background:rgba(10,10,11,.88);border:1px solid #444;padding:6px 10px;max-width:60%;pointer-events:none}
+#attr{position:absolute;left:8px;bottom:6px;font-size:11px;color:#888;pointer-events:none}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:4px}
+#find{display:flex;gap:6px;margin:8px 0}
+</style></head><body>
+<div id="stage"><canvas id="map" aria-label="Map of the Eifel with the edits"></canvas><div id="hint">Loading the map</div>
+<div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div><div id="attr"></div></div>
+<aside>
+<h1>EVO map editor</h1>
+<div class="dim">Home only. A change reaches the website in about 2 minutes and the apps within 5 more. Jobs, pay and the licence course stay the same for every app version.</div>
+<div id="off" class="warn" hidden>Switched off: career_config.json has map_edits.enabled false. You can edit, but nobody sees it.</div>
+<div id="bad" hidden></div>
+<div id="msg" role="status"></div>
+<div class="tools" id="tools"></div>
+<div id="find"><input type="text" id="q" placeholder="Go to a village, camera or station" aria-label="Go to"><button id="go">Go</button></div>
+<div id="form" hidden></div>
+<h2>Edits (<span id="n">0</span>)</h2><ul class="list" id="items"></ul>
+<h2>History <button id="undo">Undo the last change</button></h2><ul class="list" id="hist"></ul>
+</aside>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id), API = "/api/evo-admin/map";
+const cv = $("map"), cx = cv.getContext("2d");
+const COL = {1:"#ff8a3d",2:"#ffb000",3:"#e8c46a",4:"#cfccc4",5:"#a3a098",6:"#77746d",7:"#77746d",8:"#55555c",9:"#3c3c42",10:"#b2455a"};
+const TOOLS = [["pan","Look"],["limit","Speed limit"],["closed","Close a road"],["camera","New camera"],["forbid","Never a job here"],["prefer","Jobs here first"],["point","Own point"]];
+const HOW = {pan:"Click a camera, a fuel station or an edit to change it. Drag to move, wheel to zoom.",
+  limit:"Click where the new limit starts, then where it ends. Double click takes the whole road.",
+  closed:"Click where the closed part starts, then where it ends. Double click takes the whole road.",
+  camera:"Click the road where the camera stands.", forbid:"Click the place jobs should never go to.",
+  prefer:"Click the place jobs should go to first.", point:"Click where the point is."};
+let M = null, S = null, V = {x:2900, z:3900, s:0.06}, W = 0, H = 0, DPR = 1, tool = "pan", F = null, A = null, busy = false, raf = 0, boxes = [];
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function btn(text, fn, cls) { const b = el("button", text, cls); b.type = "button"; b.onclick = fn; return b; }
+function say(t, err) { $("msg").textContent = t || ""; $("msg").className = err ? "err" : ""; }
+function X(x) { return (x - V.x) * V.s + W / 2; } function Z(z) { return (z - V.z) * V.s + H / 2; }
+function wx(px) { return (px - W / 2) / V.s + V.x; } function wz(py) { return (py - H / 2) / V.s + V.z; }
+const r1 = v => Math.round(v * 10) / 10;
+
+async function post(body) {
+  if (busy) return null;
+  busy = true; lock();
+  try {
+    const r = await fetch(API, {method: "POST", headers: {"Content-Type": "application/json", "X-SDC-Action": "1"}, body: JSON.stringify(body)});
+    const d = await r.json().catch(() => ({}));
+    if (d.ok) return d;
+    say(d.error || ("error " + r.status), true);
+    if (r.status === 409) await load();
+  } catch (e) { say("The website does not answer.", true); }
+  finally { busy = false; lock(); }
+  return null;
+}
+function lock() { for (const b of document.querySelectorAll("aside button")) if (b.dataset.w) b.disabled = busy || b.dataset.w === "no"; }
+async function change(body, close) {
+  const d = await post(Object.assign({rev: S.rev}, body));
+  if (!d) return;
+  if (close) shut();
+  await load();
+  say([d.message].concat(d.warn || []).join(" "));
+}
+async function load() {
+  const r = await fetch(API, {cache: "no-store"}), d = await r.json().catch(() => ({}));
+  if (!r.ok) { say(d.error || ("error " + r.status), true); return; }
+  S = d; lists(); draw();
+}
+function byId(id) { return S.items.find(i => i.id === id); }
+function camItem(id) { return S.items.find(i => i.kind === "camera" && i.cam === id); }
+function fuelItem(id) { return S.items.find(i => i.kind === "fuel" && i.st === id); }
+
+/* ---------- lists ---------- */
+function spot(i) { if (i.x != null) return [i.x, i.z]; if (i.lines && i.lines[0]) { const l = i.lines[0]; return l[Math.floor(l.length / 2)]; }
+  const f = i.st && M && M.fuel.find(f => f.id === i.st); return f ? [f.x, f.z] : null; }
+function lists() {
+  $("off").hidden = S.enabled; $("bad").hidden = !S.problem; $("bad").textContent = S.problem || "";
+  $("n").textContent = S.items.length; $("items").textContent = ""; $("hist").textContent = "";
+  for (const i of S.items.slice().reverse()) {
+    const li = el("li"), t = el("div", i.what + (i.note ? " (" + i.note + ")" : ""), "t");
+    if (S.stale.includes(i.id)) t.append(el("div", "Does not fit the map any more: draw it again.", "warn"));
+    t.onclick = () => { const p = spot(i); if (p) goTo(p[0], p[1]); openItem(i); };
+    const b = btn("Remove", () => change({action: "remove", id: i.id}, F && F.id === i.id)); b.dataset.w = "1";
+    li.append(t, b); $("items").append(li);
+  }
+  for (const h of S.history.slice(0, 60)) {
+    const li = el("li", null, h.undone ? "un" : ""), t = el("div");
+    t.append({add: "New: ", change: "Changed: ", remove: "Removed: ", undo: "Undone: ", redo: "Put back: "}[h.op] + h.what, el("br"), el("small", new Date(h.t * 1000).toLocaleString()));
+    li.append(t);
+    if (!h.undone) { const b = btn(h.op === "undo" ? "Redo" : "Undo", () => change({action: "undo", of: h.rev}, true)); b.dataset.w = "1"; li.append(b); }
+    $("hist").append(li);
+  }
+  $("undo").dataset.w = S.history.some(h => !h.undone && h.op !== "undo") ? "1" : "no";
+  lock();
+}
+
+/* ---------- the form ---------- */
+function shut() { F = null; A = null; $("form").hidden = true; $("form").textContent = ""; draw(); }
+function row(label, ...els) { const d = el("div", null, "row"); d.append(el("span", label), ...els); $("form").append(d); return d; }
+function num(v, lo, hi, step, set) { const i = el("input"); i.type = "number"; i.min = lo; i.max = hi; i.step = step; i.value = v; i.oninput = () => { set(i.valueAsNumber); draw(); }; return i; }
+function txt(v, n, set, ph) { const i = el("input"); i.type = "text"; i.maxLength = n; i.value = v || ""; i.placeholder = ph || ""; i.oninput = () => set(i.value); return i; }
+function tick(label, v, set) { const l = el("label"), i = el("input"); i.type = "checkbox"; i.checked = v; i.onchange = () => { set(i.checked); form(); }; l.append(i, " " + label); return l; }
+function hours() {
+  const h = F.hours;
+  row("Hours", tick("always", !h, v => { F.hours = v ? null : ["06:00", "22:00"]; }));
+  if (h) { const t = k => { const i = el("input"); i.type = "time"; i.value = h[k]; i.onchange = () => { h[k] = i.value; }; return i; };
+    row("", t(0), "to", t(1), el("span", "Brussels time", "dim")); }
+}
+function openItem(i) { F = JSON.parse(JSON.stringify(i)); A = null; pick("pan"); form(); }
+function form() {
+  const f = $("form"); f.textContent = ""; f.hidden = !F; if (!F) return draw();
+  const k = F.kind, title = {limit: "Speed limit", closed: "Closed road", camera: F.cam ? "Camera " + F.cam : "New camera", fuel: "Fuel station " + (F.name || F.st || ""),
+    dest: F.rule === "forbid" ? "Never a job here" : "Jobs here first", point: "Own point"}[k];
+  f.append(el("b", title));
+  if (F.m) f.append(el("div", (F.m / 1000).toFixed(2) + " km, " + F.parts.length + (F.parts.length === 1 ? " piece" : " pieces"), "dim"));
+  for (const w of F.warn || []) f.append(el("div", w, "warn"));
+  if (k === "limit") row("Limit", num(F.limit, 5, 130, 5, v => { F.limit = v; }), "km/h");
+  if (k === "closed") f.append(el("div", "The GPS goes around it. Jobs that need it are left out.", "dim"));
+  if (k === "camera") {
+    row("Works", tick("on", F.on, v => { F.on = v; }));
+    row("Fines above", num(F.limit, 5, 130, 5, v => { F.limit = v; }), "km/h");
+    row("Direction", btn("Turn around", () => { F.dir = [-F.dir[0], -F.dir[1]]; draw(); }), el("span", "the arrow = the cars it measures", "dim"));
+    row("Place", btn(F.move ? "Click the new place" : "Move it", () => { F.move = !F.move; form(); }));
+    hours();
+    f.append(el("div", "A camera you change here is always one of the working cameras.", "dim"));
+  }
+  if (k === "fuel") { row("In the game", tick("yes", F.on, v => { F.on = v; })); if (F.on) hours();
+    f.append(el("div", "Shown in the app and used for the nearest open station. The pump in the game always works and is paid as usual.", "dim")); }
+  if (k === "dest") { row("Name", txt(F.name, 40, v => { F.name = v; }, "only you see it")); row("Circle", num(F.r, 30, 3000, 10, v => { F.r = v; }), "m"); }
+  if (k === "point") { row("Name", txt(F.name, 40, v => { F.name = v; }, "players see it"));
+    const s = el("select"); for (const [v, n] of Object.entries(S.icons)) { const o = el("option", n); o.value = v; o.selected = v === F.icon; s.append(o); } s.onchange = () => { F.icon = s.value; }; row("Kind", s); }
+  row("Note", txt(F.note, 80, v => { F.note = v; }, "only you see it"));
+  const go = btn("Save", save, "go"), no = btn("Cancel", shut); go.dataset.w = no.dataset.w = "1"; row("", go, no); lock(); draw();
+}
+function save() {
+  const o = {}; for (const k of ["id", "kind", "parts", "limit", "cam", "on", "x", "z", "dir", "hours", "st", "rule", "r", "name", "icon", "note"]) if (F[k] !== undefined && !(k === "name" && F.kind === "fuel")) o[k] = F[k];
+  if (typeof o.limit === "number" && isNaN(o.limit)) return say("Fill in the limit.", true);
+  change({action: "save", item: o}, true);
+}
+
+/* ---------- picking on the map ---------- */
+function pick(t) { tool = t; A = null; for (const b of $("tools").children) b.className = b.dataset.t === t ? "on" : ""; $("hint").textContent = HOW[t]; draw(); }
+for (const [t, n] of TOOLS) { const b = btn(n, () => { shut(); pick(t); }); b.dataset.t = t; $("tools").append(b); }
+async function part(body) {
+  const d = await post(body); if (!d) return pick(tool);
+  F = {kind: tool, parts: d.parts, lines: d.lines, m: d.m, warn: d.warn}; if (tool === "limit") F.limit = 50; pick(tool); form();
+}
+const hidden = c => c === 9 && V.s < .2 || c === 8 && V.s < .1 || (c === 6 || c === 7) && V.s < .04;      // too small to show at this zoom
+function nearRoad(x, z, max) {
+  let best = null;
+  for (const r of M.roads) { if (hidden(r[1]) || x < r.b[0] - max || x > r.b[2] + max || z < r.b[1] - max || z > r.b[3] + max) continue; const p = r[5];
+    for (let i = 0; i + 3 < p.length; i += 2) { const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], l = dx * dx + dz * dz, t = l ? Math.max(0, Math.min(1, ((x - p[i]) * dx + (z - p[i + 1]) * dz) / l)) : 0;
+      const qx = p[i] + dx * t, qz = p[i + 1] + dz * t, d = Math.hypot(qx - x, qz - z); if (d <= max && (!best || d < best.d)) best = {d, x: qx, z: qz, dir: [dx, dz], sp: r[2], n: r[4]}; } }
+  return best;
+}
+function click(px, py, twice) {
+  if (!M || !S || busy) return;
+  const x = r1(wx(px)), z = r1(wz(py)), reach = Math.max(25, 12 / V.s);
+  if (F && F.kind === "camera" && F.move || tool === "camera") {
+    const n = nearRoad(x, z, reach); if (!n) return say("Click on a road.", true);
+    if (F && F.move) { F.x = r1(n.x); F.z = r1(n.z); if (n.dir[0] * F.dir[0] + n.dir[1] * F.dir[1] < 0) n.dir = [-n.dir[0], -n.dir[1]]; F.dir = n.dir; F.move = false; }
+    else F = {kind: "camera", cam: "", on: true, x: r1(n.x), z: r1(n.z), limit: n.sp || 50, dir: n.dir, hours: null};
+    say(""); pick("pan"); return form();
+  }
+  if (tool === "limit" || tool === "closed") {
+    const n = nearRoad(x, z, reach); if (!n) return say("Click on a road.", true);
+    const at = [r1(n.x), r1(n.z)]; say("");
+    if (twice) return part({action: "road", a: at});
+    if (!A) { A = at; $("hint").textContent = "Now click where it ends."; return draw(); }
+    if (Math.hypot(A[0] - x, A[1] - z) * V.s < 6) return;
+    return part({action: "section", a: A, b: at});
+  }
+  if (tool === "forbid" || tool === "prefer") { F = {kind: "dest", rule: tool, x, z, r: 200, name: ""}; pick("pan"); return form(); }
+  if (tool === "point") { F = {kind: "point", name: "", icon: "meet", x, z}; pick("pan"); return form(); }
+  let best = null; for (const b of boxes) { const d = Math.hypot(b.x - px, b.y - py); if (d < 14 && (!best || d < best.d)) best = {d, b}; }
+  if (best) return best.b.open();
+  for (const i of S.items) for (const l of i.lines || []) for (let k = 0; k + 1 < l.length; k++) {
+    const ax = X(l[k][0]), ay = Z(l[k][1]), dx = X(l[k + 1][0]) - ax, dy = Z(l[k + 1][1]) - ay, q = dx * dx + dy * dy, t = q ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / q)) : 0;
+    if (Math.hypot(ax + dx * t - px, ay + dy * t - py) < 7) return openItem(i); }
+  const n = nearRoad(x, z, reach); say(n ? (n.n || "Road without a name") + ": " + (n.sp ? n.sp + " km/h" : "no limit") : "");
+}
+
+/* ---------- drawing ---------- */
+function draw() { if (!raf) raf = requestAnimationFrame(paint); }
+function line(l, col, w, dash) { cx.beginPath(); l.forEach((p, i) => i ? cx.lineTo(X(p[0]), Z(p[1])) : cx.moveTo(X(p[0]), Z(p[1]))); cx.strokeStyle = col; cx.lineWidth = w; cx.lineCap = dash ? "butt" : "round"; cx.setLineDash(dash || []); cx.stroke(); cx.setLineDash([]); cx.lineCap = "round"; }
+function word(t, x, y, col, size) { cx.font = (size || 11) + "px system-ui,sans-serif"; cx.textBaseline = "middle"; cx.lineWidth = 3; cx.strokeStyle = "#0d0e10"; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); }
+function seen(x, z) { const a = X(x), b = Z(z); return a > -30 && b > -30 && a < W + 30 && b < H + 30; }
+function camera(c, col, hot, open) {
+  if (!seen(c.x, c.z)) return; const x = X(c.x), y = Z(c.z), n = Math.hypot(c.dir[0], c.dir[1]) || 1, ux = c.dir[0] / n, uz = c.dir[1] / n;
+  if (V.s > 0.08 || hot) { cx.beginPath(); cx.moveTo(x - ux * 20, y - uz * 20); cx.lineTo(x + ux * 20, y + uz * 20); cx.lineTo(x + ux * 13 - uz * 5, y + uz * 13 + ux * 5); cx.moveTo(x + ux * 20, y + uz * 20); cx.lineTo(x + ux * 13 + uz * 5, y + uz * 13 - ux * 5); cx.strokeStyle = col; cx.lineWidth = hot ? 3 : 1.6; cx.stroke(); }
+  cx.beginPath(); cx.arc(x, y, V.s > 0.08 || hot ? 9 : 3.5, 0, 7); cx.fillStyle = V.s > 0.08 || hot ? "#fff" : col; cx.fill(); cx.strokeStyle = col; cx.lineWidth = 2.5; cx.stroke();
+  if (V.s > 0.08 || hot) { cx.fillStyle = "#111"; cx.font = "700 9px system-ui"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(c.limit || "", x, y); cx.textAlign = "left"; }
+  if (open) boxes.push({x, y, open});
+}
+function paint() {
+  raf = 0; if (!M) return; boxes = [];
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.fillStyle = "#0d0e10"; cx.fillRect(0, 0, W, H); cx.lineJoin = cx.lineCap = "round";
+  const x0 = wx(0), z0 = wz(0), x1 = wx(W), z1 = wz(H), f = Math.max(.7, Math.min(3, Math.sqrt(V.s / .08)));
+  for (const c of [9, 8, 7, 6, 5, 4, 3, 2, 1, 10]) {
+    if (hidden(c)) continue;
+    cx.beginPath();
+    for (const r of M.by[c] || []) { const b = r.b; if (b[2] < x0 || b[0] > x1 || b[3] < z0 || b[1] > z1) continue; const p = r[5]; cx.moveTo(X(p[0]), Z(p[1])); for (let i = 2; i < p.length; i += 2) cx.lineTo(X(p[i]), Z(p[i + 1])); }
+    cx.strokeStyle = COL[c]; cx.lineWidth = (c < 5 || c === 10 ? 2 : 1.2) * f; cx.stroke();
+  }
+  if (!S) return;
+  if (M.playable) { const p = M.playable; cx.setLineDash([8, 6]); cx.strokeStyle = "#5a4a20"; cx.lineWidth = 1; cx.strokeRect(X(p[0]), Z(p[1]), (p[2] - p[0]) * V.s, (p[3] - p[1]) * V.s); cx.setLineDash([]); }
+  if (V.s > .15) for (const p of M.stops) if (seen(p[2], p[3])) { cx.fillStyle = "#5f8aa8"; cx.fillRect(X(p[2]) - 2, Z(p[3]) - 2, 4, 4); if (V.s > .6) word(p[1], X(p[2]) + 6, Z(p[3]), "#7fa9c6", 10); }
+  for (const p of M.places) if (seen(p[2], p[3]) && (p[1] === "town" || V.s > (p[1] === "village" ? .035 : .15))) word(p[0], X(p[2]) + 4, Z(p[3]), "#fff", p[1] === "town" ? 14 : 12);
+  const ed = F && F.id;
+  for (const i of S.items) {
+    if (i.id === ed) continue;
+    if (i.kind === "limit") for (const l of i.lines) { line(l, "#3d8bff", 5); if (V.s > .05) word(i.limit, X(l[Math.floor(l.length / 2)][0]) + 6, Z(l[Math.floor(l.length / 2)][1]) - 9, "#8fbaff", 12); }
+    if (i.kind === "closed") for (const l of i.lines) line(l, "#ff2d4d", 5, [7, 6]);
+    if (i.kind === "dest") circle(i);
+    if (i.kind === "point" && seen(i.x, i.z)) point(i);
+  }
+  for (const c of M.cams) { const i = camItem(c.id); if (!i) camera(c, !S.watched || S.watched.includes(String(c.id)) ? "#ff2d4d" : "#6b5a5d", false, () => openItem(Object.assign({kind: "camera", cam: c.id, on: true, hours: null}, c, {id: undefined}))); }
+  for (const i of S.items) if (i.kind === "camera" && i.id !== ed) camera(i, i.on ? "#ffb000" : "#555", false, () => openItem(i));
+  for (const s of M.fuel) if (seen(s.x, s.z)) { const i = fuelItem(s.id), x = X(s.x), y = Z(s.z); cx.fillStyle = i ? (i.on ? "#ffb000" : "#555") : "#2dff8a"; cx.fillRect(x - 6, y - 6, 12, 12); cx.fillStyle = "#111"; cx.font = "700 9px system-ui"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("F", x, y); cx.textAlign = "left";
+    boxes.push({x, y, open: () => openItem(i ? Object.assign({}, i, {name: s.name}) : {kind: "fuel", st: s.id, name: s.name, on: true, hours: ["06:00", "22:00"]})}); }
+  if (F) { for (const l of F.lines || []) line(l, "#fff", 4, F.kind === "closed" ? [7, 6] : null); if (F.kind === "camera") camera(F, "#fff", true); if (F.kind === "dest") circle(F, true); if (F.kind === "point") point(F, true); }
+  if (A) { cx.beginPath(); cx.arc(X(A[0]), Z(A[1]), 6, 0, 7); cx.fillStyle = "#fff"; cx.fill(); }
+}
+function circle(i, hot) { const x = X(i.x), y = Z(i.z), c = i.rule === "forbid" ? "#ff2d4d" : "#2dff8a"; cx.beginPath(); cx.arc(x, y, Math.max(5, (i.r || 0) * V.s), 0, 7); cx.fillStyle = c + "22"; cx.fill(); cx.strokeStyle = hot ? "#fff" : c; cx.lineWidth = 2; cx.stroke(); if (V.s > .05) word(i.name || (i.rule === "forbid" ? "never" : "first"), x + 6, y, c); if (!hot) boxes.push({x, y, open: () => openItem(i)}); }
+function point(i, hot) { const x = X(i.x), y = Z(i.z); cx.fillStyle = hot ? "#fff" : "#ffb000"; cx.fillRect(x - 5, y - 5, 10, 10); word(i.name || "", x + 9, y, "#ffd27a", 12); if (!hot) boxes.push({x, y, open: () => openItem(i)}); }
+
+/* ---------- moving around ---------- */
+function goTo(x, z) { V.x = x; V.z = z; V.s = Math.max(V.s, .35); draw(); }
+function zoom(px, py, k) { const x = wx(px), z = wz(py); V.s = Math.max(.01, Math.min(4, V.s * k)); V.x = x - (px - W / 2) / V.s; V.z = z - (py - H / 2) / V.s; draw(); }
+function size() { const r = $("stage").getBoundingClientRect(); W = r.width; H = r.height; DPR = window.devicePixelRatio || 1; cv.width = W * DPR; cv.height = H * DPR; draw(); }
+let D = null;
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); D = {x: e.offsetX, y: e.offsetY, moved: false}; });
+cv.addEventListener("pointermove", e => { if (!D) return; if (!D.moved && Math.hypot(e.offsetX - D.x, e.offsetY - D.y) < 5) return; D.moved = true; V.x -= (e.offsetX - D.x) / V.s; V.z -= (e.offsetY - D.y) / V.s; D.x = e.offsetX; D.y = e.offsetY; draw(); });
+let last = 0;
+cv.addEventListener("pointerup", e => { const d = D; D = null; if (!d || d.moved) return; const now = Date.now(), twice = now - last < 350; last = twice ? 0 : now; click(e.offsetX, e.offsetY, twice); });
+cv.addEventListener("pointercancel", () => { D = null; });
+cv.addEventListener("wheel", e => { e.preventDefault(); zoom(e.offsetX, e.offsetY, Math.pow(1.0018, -Math.max(-400, Math.min(400, e.deltaY)))); }, {passive: false});
+$("zin").onclick = () => zoom(W / 2, H / 2, 1.5); $("zout").onclick = () => zoom(W / 2, H / 2, 1 / 1.5);
+$("undo").onclick = () => change({action: "undo"}, true);
+const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function search() { const q = fold($("q").value).trim(); if (!q || !M) return;
+  const all = M.places.map(p => [p[0], p[2], p[3]]).concat(M.fuel.map(f => [f.name, f.x, f.z]), M.cams.map(c => [c.id, c.x, c.z]), S.items.filter(i => i.kind === "camera").map(i => [i.cam, i.x, i.z]), M.stops.map(p => [p[1], p[2], p[3]]));
+  const h = all.find(a => fold(a[0]) === q) || all.find(a => fold(a[0]).startsWith(q)) || all.find(a => fold(a[0]).includes(q));
+  if (h) { goTo(h[1], h[2]); say(h[0]); } else say("Nothing found.", true); }
+$("go").onclick = search; $("q").onkeydown = e => { if (e.key === "Enter") search(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { shut(); pick("pan"); } });
+window.addEventListener("resize", size);
+(async () => {
+  size();
+  const r = await fetch(API + "/world", {cache: "no-store"}), d = await r.json().catch(() => ({}));
+  if (!r.ok) { $("hint").textContent = d.error || "The map did not load."; return; }
+  d.by = {};
+  for (const q of d.roads) { const p = q[5], b = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < p.length; i += 2) { b[0] = Math.min(b[0], p[i]); b[1] = Math.min(b[1], p[i + 1]); b[2] = Math.max(b[2], p[i]); b[3] = Math.max(b[3], p[i + 1]); } q.b = b; (d.by[q[1]] = d.by[q[1]] || []).push(q); }
+  M = d; $("attr").textContent = d.attribution; await load(); pick("pan");
+})();
+})();
+</script></body></html>

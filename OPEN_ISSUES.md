@@ -22,10 +22,10 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
 5. ~~**Driving course.**~~ Fixed in app 6.2.1: the app refuses to start the course when it cannot help. It only counts while your licence is under 6 points or suspended. Players don't know that, so
    they drive it for nothing. The app should say so when you start it.
 
-6. **Wanted stars.** App 6.2.1 shows "a star fades every 10 min". Still open: paying off stars at a police station. Players think stars never go away. Each star fades 10 minutes after its fine, and a police bust
+6. **Wanted stars.** (7.0: `evo_stars.py` lets you pay them off at a police station; off until driven in the game.) App 6.2.1 shows "a star fades every 10 min". Still open: paying off stars at a police station. Players think stars never go away. Each star fades 10 minutes after its fine, and a police bust
    clears them. Show that in the app. Idea: pay off your stars at a police station.
 
-7. **Cruise control.** Players want it (SDC Underground on Assetto Corsa 1 has it). EVO has no mod API; needs research,
+7. **Cruise control.** (7.0: `evo_speedrules.py` has a cruise switch; off until driven in the game.) Players want it (SDC Underground on Assetto Corsa 1 has it). EVO has no mod API; needs research,
    for example a virtual controller from the app.
 
 8. **Medal texts.** Routes without medal times showed "133.521 s to go". Fixed in `evo_drift.py` (`medal_wait`,
@@ -59,8 +59,8 @@ Pick one, say in a GitHub issue that you're on it, and open a pull request.
 15. **Security review 21/12 of the action queue** (`evo_actions.py`, `evo-relay.py`): no way to act as another
     player or to raise money was found. Fixed: at most 30 refuels a driver a day (tiny refuels could flood the ledger,
     because the queue's 150-a-day roleplay count only sees items still in the trimmed queue file); a 400-digit number
-    or `Infinity` gives a 400, not a 500; a corrupt queue item no longer stops a relay round. Still open (low): the
-    queue's per-day roleplay count should keep its own submit times, apart from the trimmed items.
+    or `Infinity` gives a 400, not a 500; a corrupt queue item no longer stops a relay round. Fixed in 7.0:
+    the queue keeps the submit times of the last day apart from the trimmed items.
 
 13. **The app's relay secret is the same in every download**, so anyone can post fake drift runs (`--simulate`).
     Drift pays no money, but the board can be spammed. Per-player tokens or rate limits would fix it.

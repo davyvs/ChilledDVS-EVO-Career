@@ -1129,5 +1129,123 @@
   },
   "backs": {
     "enabled": true
+  },
+  "abuse": {
+    "from": "",
+    "pair_net_7d": 30000,
+    "recv_net_7d": 100000,
+    "end_m": 600,
+    "start_m": 1500
+  },
+  "newjobs": {
+    "_note": "special jobs (evo_newjobs.py DEFAULTS has every number); works only while roleplay.jobs is on; from = first job day",
+    "enabled": false,
+    "from": "2026-12-28",
+    "daily_cap": 10
+  },
+  "ring": {
+    "_note": "Nürburgring laps, tickets and school (evo_ring.py). Off until enabled is true; laps count from this day.",
+    "enabled": false,
+    "from": "2027-01-01",
+    "laps_per_day": 60,
+    "top": 10,
+    "tickets": {
+      "day": 750,
+      "season": 9000
+    },
+    "school": {
+      "c": {
+        "fee": 1500,
+        "off_pct": 5,
+        "lessons": [
+          {
+            "id": "c1",
+            "kind": "clean",
+            "layout": "nords"
+          },
+          {
+            "id": "c2",
+            "kind": "clean",
+            "layout": "gp"
+          },
+          {
+            "id": "c3",
+            "kind": "steady",
+            "layout": "gp",
+            "laps": 2,
+            "within_s": 5
+          }
+        ]
+      },
+      "b": {
+        "fee": 5000,
+        "off_pct": 10,
+        "lessons": [
+          {
+            "id": "b1",
+            "kind": "time",
+            "layout": "nords",
+            "max_s": 540
+          },
+          {
+            "id": "b2",
+            "kind": "time",
+            "layout": "gp",
+            "max_s": 155
+          },
+          {
+            "id": "b3",
+            "kind": "steady",
+            "layout": "gp",
+            "laps": 3,
+            "within_s": 3
+          }
+        ]
+      },
+      "a": {
+        "fee": 15000,
+        "off_pct": 20,
+        "lessons": [
+          {
+            "id": "a1",
+            "kind": "time",
+            "layout": "nords",
+            "max_s": 465
+          },
+          {
+            "id": "a2",
+            "kind": "time",
+            "layout": "gp",
+            "max_s": 132
+          },
+          {
+            "id": "a3",
+            "kind": "groups",
+            "layout": "nords",
+            "groups": 3
+          }
+        ]
+      }
+    }
+  },
+  "route_names": {
+    "enabled": true
+  },
+  "showcase": {
+    "enabled": false,
+    "top": 10,
+    "taxi_min_rides": 3,
+    "clean_min_km": 25
+  },
+  "stars": {
+    "_note": "Pay off wanted stars at a police station (evo_stars.py). Runs only when enabled is true and from (local time) has passed. prices = for 1, 2, 3 stars, each below the bust fine; per_day a driver a day.",
+    "enabled": false,
+    "from": "",
+    "prices": [
+      200,
+      450,
+      800
+    ],
+    "per_day": 3
   }
 }

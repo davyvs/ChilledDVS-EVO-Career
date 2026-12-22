@@ -17,7 +17,7 @@ import math
 import re
 import time
 
-VERSION = "6.3.0"
+VERSION = "7.0.0"
 # for evo_drift to merge (MENU_SCREENS, MENU_ICON / MENU_ICON_TEXT, MENU_NEEDS_SIGNIN). Segoe MDL2 Assets (Windows 10)
 # has no trophy glyph (rendered and checked 2026-12-20): the You icon is its star U+E735 (as evo_drift's MENU_ICON),
 # "Y" without the font.
@@ -756,13 +756,35 @@ def draw_challenges(ui, d):
     tabs = [("now", "Now", ""), ("open", "Open", (len(ch["open"]) + len(ch["personal"])) or ""),
             ("crew", "Crew", len(_event_rows(d, ch)) or ""), ("make", "Make", ""),
             ("mine", "Mine", (len(ch["mine"]) + len(ch["invites"])) or ""), ("history", "History", "")]
+    # -- missions --
+    if _missions() is not None:
+        tabs.insert(1, ("missions", "Missions", ""))
+    # -- missions --
     money = d.get("money")
     tab = _tabs(ui, "contracts", tabs, "now", eur(money, cur) if d.get("private") and isinstance(money, int) else "")
     x, y, w = ui.CX, ui.CY + 56, ui.CW
-    {"now": _ch_now, "open": _ch_open, "crew": _ch_crew, "make": _ch_make, "mine": _ch_mine,
+    {"missions": _ch_missions, "now": _ch_now, "open": _ch_open, "crew": _ch_crew, "make": _ch_make, "mine": _ch_mine,
      "history": _ch_history}[tab](ui, d, ch, x, y, w)
     if tab not in ("make", "history") and not (tab == "now" and ui.mode.nav.sel.get("ch_tune")):
         ui.act_note(d, ui.CY + 586)
+
+
+# -- missions --
+def _missions():
+    try:
+        import evo_missions
+        return evo_missions
+    except Exception:
+        return None
+
+
+def _ch_missions(ui, d, ch, x, y, w):
+    """Today's three missions, the server's goal, the week and the clean record (evo_missions.draw)."""
+    rpm = _rp_mode(ui)
+    core = getattr(rpm, "core", None)
+    cd = core.clean_card() if hasattr(core, "clean_card") else {}
+    _missions().draw(ui, d, ch.get("together"), cd, x, y, w, lambda n: eur(n, d.get("currency") or "EUR"))
+# -- missions --
 
 
 def _ch_now(ui, d, ch, x, y, w):

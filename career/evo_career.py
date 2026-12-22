@@ -95,7 +95,9 @@ import base64
 import bisect
 import contextlib
 import datetime
+import functools
 import hashlib
+import itertools
 import importlib
 import importlib.util
 import json
@@ -502,8 +504,45 @@ DEFAULTS = {
     # -- police2 --
     "police2": {"changes": []},
     # -- police2 --
+    # -- first day --
+    "first_day": {"enabled": False, "from": "", "reward": 300, "days": 14},     # evo_firstday.py: new drivers only
+    # -- first day --
+    # -- condition --
+    # 2026-12-21: own cars wear with the km the website measures; repairs, service, insurance (evo_condition.DEFAULTS has
+    # every number and its bounds). Needs "rent" on (the car link) and "progress" realism on (the website only measures
+    # the km per car then); without them no car wears (config_warnings says so). "hits" (crash damage guessed by the app) is a switch
+    # of its own: keep it false until it was tried in the game. Switch off with a dated row {"from": ..., "on": false}.
+    "condition": {"enabled": False, "start": "", "hits": False, "changes": []},
+    # -- condition --
+    # -- police stops --
+    "police_stops": {"changes": []},    # 2026-12-21 evo_stops: police stops between players, off without a dated row
+    # -- police stops --
+    # -- story --
+    # 2026-12-22: the story "Box 7" (evo_story.py). Counts from start on ("YYYY-MM-DD HH:MM:SS"); pay may override a
+    # chapter's money and xp. Next to the chapters block above, which stays as it is.
+    "story": {"enabled": False, "start": "", "pay": {}},
+    # -- story --
+    # -- social --
+    # sending money and the reward for roadside help, each from its own date; the numbers are evo_social.DEFAULTS
+    "social": {"send": {"enabled": False, "from": ""}, "help": {"enabled": False, "from": ""}},
+    # -- social --
+    # -- speed rules --
+    # 2026-12-21: the cruise switch (evo_speedrules): true lets drivers switch it on, from its "from" day
+    "speed_rules": {"cruise": {"enabled": False, "from": "", "cooldown_s": 60, "max_minutes": 30, "per_day": 80}},
+    # -- speed rules --
+    # -- missions --
+    "missions": {"changes": []},            # 2026-12-22: dated rows only; the numbers and their limits: evo_missions
+    # -- missions --
+    # -- property --
+    # 2026-12-22: houses, businesses and crew headquarters on the map (evo_property.DEFAULTS has every number and
+    # BOUNDS its limits). Off by default; stop it later with a dated row {"from": ..., "open": false}
+    "property": {"enabled": False, "start": "", "changes": []},
+    # -- property --
 }
 CONTRACT_TYPES =("finish_route", "beat_time", "routes_count", "race_win", "drag_win")   # also the fallback order
+# -- missions --
+CONTRACT_TYPES += ("jobs_day", "jobs_clean")    # only in a day's types while missions.daily is on (evo_missions.TYPES)
+# -- missions --
 KEEP_CONTRACT_DONE = 50
 ACH_METRICS = ("routes", "finishes", "pbs", "records", "records_held", "race_finishes", "wins", "win_vs", "drag_wins",
                "bets_won", "cars", "classes", "titles", "plate", "rank", "days", "streak_clean",
@@ -638,6 +677,22 @@ LEDGER_ACTIONS += ("prog_show",)
 # -- police2 --
 LEDGER_ACTIONS += POLICE2_KINDS
 # -- police2 --
+# -- condition --
+COND_KINDS = ("car_repair", "car_insure")
+LEDGER_ACTIONS += COND_KINDS
+# -- condition --
+# -- ring --
+RING_KINDS = ("ring_ticket", "ring_school", "rp_lap")                    # evo_ring.KINDS
+LEDGER_ACTIONS += RING_KINDS
+# -- ring --
+# -- social --
+SOC_KINDS = ("soc_send", "soc_help")    # evo_social.KINDS: money to a driver, a paid roadside help (website only)
+LEDGER_ACTIONS += SOC_KINDS
+# -- social --
+# -- property --
+PROP_KINDS = ("prop_buy", "prop_sell", "prop_show")      # 2026-12-22: evo_property.KINDS
+LEDGER_ACTIONS += PROP_KINDS
+# -- property --
 _NEEDS = {"activity": ("sid", "end"), "run": ("sid", "kind", "aid", "driver", "ms"), "race": ("kind", "aid", "players"), "drag": ("sid",),
           "buy_car": ("sid", "car"), "starter_car": ("sid", "car"), "sell_car": ("sid", "car"),
           "buy_title": ("sid", "title"), "set_title": ("sid", "title"), "plate": ("sid", "text"),
@@ -682,12 +737,52 @@ _NEEDS.update({"prog_show": ("sid", "scenes"), "drift": ("sid", "runs")})
 _NEEDS.update({"fake_plate": ("sid", "car", "on", "price"), "impound_release": ("sid", "car", "fee"),
                "rp_plate": ("sid", "target", "car", "caught")})
 # -- police2 --
+# -- condition --
+_NEEDS.update({"car_repair": ("sid", "car", "price", "what"), "car_insure": ("sid", "car", "price", "days"),
+               "rp_hit": ("sid", "hits")})
+# -- condition --
+_NEEDS["rp_stars"] = ("sid", "station", "fee")      # -- stars --
+# -- ring --
+_NEEDS.update({"ring_ticket": ("sid", "price"), "ring_school": ("sid", "price"), "rp_lap": ("sid", "ms")})
+# -- ring --
+# -- social --
+_NEEDS.update({"soc_send": ("sid", "to", "amount", "fee"), "soc_help": ("sid", "to", "pay", "gift")})
+# -- social --
+# -- group jobs --
+_NEEDS["rp_group"] = ("sid", "job_id", "pay")      # 2026-12-22: evo_groups; the amount is decided at check time
+# -- group jobs --
+# -- property --
+_NEEDS.update({"prop_buy": ("sid", "prop", "price", "place"), "prop_sell": ("sid", "prop"), "prop_show": ("sid", "prop", "on")})
+# -- property --
 # ── EVO Roleplay 6.0 (2026-12-20, design section 5) ──
 RP_KINDS = ("rp_cells", "rp_cars", "rp_job", "rp_fine", "rp_fuel", "rp_course", "rp_bust",       # no rp_tow (the owner 20/12)
             "rp_tp")                    # 6.1: the fold skips rp_tp (no money, no roleplay state)
 # -- police2 --
 RP_KINDS += ("rp_plate",)               # 2026-12-20 (6.2) F5: a plate check (system item, the officer's), folded as rp_bust
 # -- police2 --
+# -- condition --
+RP_KINDS += ("rp_hit",)                 # 2026-12-21: hard hits the app saw (no money; evo_condition reads them)
+# -- condition --
+# -- police stops --
+_NEEDS.update({"rp_stop": ("sid", "act")})
+RP_KINDS += ("rp_stop",)                # 2026-12-21: one police stop (evo_stops), amounts decided at check time
+
+
+def _stops_rows(c):
+    """police_stops.changes, None when the block is missing or no object (a typing mistake never stops the career)."""
+    b = c.get("police_stops")
+    return b.get("changes") if isinstance(b, dict) else None
+
+
+# -- police stops --
+RP_KINDS += ("rp_stars",)               # -- stars -- wanted stars paid off at a police station (evo_stars; system item)
+# -- speed rules --
+RP_KINDS += ("rp_cruise",)              # 2026-12-21: the cruise switch (evo_speedrules): no money, no fold of its own
+_NEEDS["rp_cruise"] = ("sid", "on")
+# -- speed rules --
+# -- group jobs --
+RP_KINDS += ("rp_group",)               # one paid car of a group job (system item)
+# -- group jobs --
 RP_CELL_RE = re.compile(r"^-?\d{1,6}:-?\d{1,6}$")      # "%d:%d" % (floor(x / 50), floor(z / 50)), like evo_actions
 RP_CELLS_PER_DAY = 1500             # new map cells kept per driver per local day (~75 km of new road at 50 m a cell;
 #                                     review 20/12: below the 4,703-cell map, so the tier money takes days of driving)
@@ -922,12 +1017,16 @@ def _config_rows62(a, b, old_c, new_c, names):
             "evo_crews": lambda x: bool(((x.get("crews") or {}).get("v2") or {}).get("changes")),
             "evo_progress": lambda x: bool((x.get("progress") or {}).get("start")),
             "evo_challenges": lambda x: bool((x.get("challenges") or {}).get("start")),
-            "evo_police2": lambda x: bool((x.get("police2") or {}).get("changes"))}
+            "evo_police2": lambda x: bool((x.get("police2") or {}).get("changes")),
+            "evo_stops": lambda x: bool(_stops_rows(x)),
+            "evo_missions": lambda x: bool((x.get("missions") or {}).get("changes"))}      # -- missions --
     for part, name, fn in (("CARS", "evo_cars", lambda m: m.config_rows(old_c, new_c)),
                            ("CREWS", "evo_crews", lambda m: m.config_rows(old_c, new_c)),
                            ("PROGRESS", "evo_progress", lambda m: m.config_diff_rows(a, b, names)),
                            ("CHALLENGES", "evo_challenges", lambda m: m.config_rows(old_c, new_c)),
-                           ("POLICE2", "evo_police2", lambda m: m.config_rows(old_c, new_c))):
+                           ("POLICE2", "evo_police2", lambda m: m.config_rows(old_c, new_c)),
+                           ("POLICE STOPS", "evo_stops", lambda m: m.config_rows(old_c, new_c)),
+                           ("MISSIONS", "evo_missions", lambda m: m.config_rows(old_c, new_c))):    # -- missions --
         try:
             m = _mod62(name)
             if m is None:
@@ -968,6 +1067,26 @@ def config_warnings(c, now=None):
             out.append(f"check: story chapter {d['n']} ({d['name']}) waits for {' and '.join(waits)}: that feature is off, "
                        f"so every driver stops at this chapter until it is on")
             break
+    # -- condition --
+    blk = c.get("condition") if isinstance(c.get("condition"), dict) else {}
+    if blk.get("enabled") is True:
+        rb, PG = c.get("rent") if isinstance(c.get("rent"), dict) else {}, _mod62("evo_progress")
+        day = max(today, str(blk.get("start") or "")[:10])
+        try:                            # as the website decides it: realism with a part that pays
+            real = PG is not None and any(PG.part_pm(c, k, day) > 0 for k in PG.PARTS)
+        except Exception:               # noqa: BLE001
+            real = False
+        need = ([] if rb.get("enabled") is True and rb.get("start") else ["rent"]) + ([] if real else ["progress realism"])
+        if not blk.get("start"):
+            out.append("check: condition is enabled without a start date: it stays off")
+        elif need:
+            out.append(f"check: condition is on but {' and '.join(need)} is not: no km per car are measured, so no car wears")
+    # -- condition --
+    # -- story --
+    if (c.get("story") or {}).get("enabled"):
+        ST = _mod62("evo_story")
+        out += ST.warnings(c, _story_feats(c, today)) if ST is not None else ["check: story is on but evo_story.py does not load"]
+    # -- story --
     return out
 
 
@@ -1075,10 +1194,19 @@ def _tp_median(v):
 def _tp_cluster(pts, radius):
     """The biggest group of points within `radius` of one of them -> (median x, median z, size) or None. Ties go to
     the tighter group, then the smaller x, z: the same points always give the same answer."""
+    return _tp_cluster_of(tuple(pts), radius)
+
+
+@functools.lru_cache(maxsize=2048)
+def _tp_cluster_of(pts, radius):        # -- engine500 -- most routes get no new sample between two exports
     best = None
     for x, z in pts:
-        group = [q for q in pts if math.hypot(q[0] - x, q[1] - z) <= radius]
-        key = (-len(group), round(sum(math.hypot(q[0] - x, q[1] - z) for q in group), 3), x, z)
+        dist = [math.hypot(q[0] - x, q[1] - z) for q in pts]
+        near = [d for d in dist if d <= radius]
+        if best is not None and -len(near) > best[0][0]:
+            continue
+        group = [q for q, d in zip(pts, dist) if d <= radius]
+        key = (-len(group), round(sum(near), 3), x, z)
         if best is None or key < best[0]:
             best = (key, group)
     if best is None:
@@ -1117,7 +1245,7 @@ def learn_route_points(entries):
         if e["type"] == "rp_tp":
             for r in e["tps"]:
                 row = _tp_row(r)
-                if row:
+                if row and row[1:3] != row[4:6]:                       # routes: before == after is a mark on a lap
                     tps.setdefault(e["sid"], set()).add(row)
             continue
         aid, kind = str(e.get("aid") or ""), str(e.get("kind") or "")
@@ -1144,6 +1272,11 @@ def learn_route_points(entries):
             i = bisect.bisect_left(posts[sid], a - TP_SKEW_S)
             if i < len(rs) and rs[i][3] <= b + TP_SKEW_S:            # the first teleport of the activity: its START
                 starts.setdefault(aid, {})[(sid, rs[i][3])] = (rs[i][4], rs[i][5])
+    # -- engine500 -- each driver's activities by start with the latest end so far: the check below stops early
+    tops = {}
+    for sid, lst in acts.items():
+        lst.sort()
+        tops[sid] = list(itertools.accumulate((b for a, b, aid in lst), max))
     for sid, aid, tf, secs in sorted(runs):
         rs = rows.get(sid)
         if not rs:
@@ -1155,7 +1288,14 @@ def learn_route_points(entries):
         k = bisect.bisect_left(p, tf - TP_SKEW_S)                   # the first teleport after the line
         if k < len(rs) and rs[k][3] <= tf + TP_FIN_AFTER_S + TP_SKEW_S and rs[k][0] >= tf - TP_SKEW_S:
             r = rs[k]                   # not the start of another route: its pre point can be anywhere by then
-            if not any(aid2 != aid and a2 - TP_SKEW_S <= r[3] <= b2 + TP_SKEW_S for a2, b2, aid2 in acts.get(sid, ())):
+            la, top = acts.get(sid, ()), tops.get(sid, ())
+            i = bisect.bisect_right(la, (r[3] + TP_SKEW_S + 1, math.inf)) - 1
+            other = False
+            while i >= 0 and not other and r[3] <= top[i] + TP_SKEW_S:
+                a2, b2, aid2 = la[i]
+                other = aid2 != aid and a2 - TP_SKEW_S <= r[3] <= b2 + TP_SKEW_S
+                i -= 1
+            if not other:
                 fins.setdefault(aid, {})[(sid, r[3])] = (r[1], r[2])
     out = {}
     for aid in sorted(starts):
@@ -1321,9 +1461,13 @@ def load_routes():
     """2026-12-20 (issue 9): every named route for the admin page: hand-made, then learned names, as {id, name, kind}."""
     hand = {r["id"]: r for r in _route_rows()}
     out = list(hand.values())
+    # -- routes -- how: official / own = learned, with its kind; a hand-made row has none
+    doc = _load(_auto_names_path(), None)
+    seen = doc.get("routes") if isinstance(doc, dict) and isinstance(doc.get("routes"), dict) else {}
     for k, v in auto_route_names().items():
         if k not in hand:
-            out.append({"id": k, "name": v, "kind": ""})
+            r = seen.get(k) if isinstance(seen.get(k), dict) else {}
+            out.append({"id": k, "name": v, "kind": str(r.get("kind") or "")[:12], "how": str(r.get("how") or "own")[:12]})
     return sorted(out, key=lambda r: r["name"].casefold())
 
 
@@ -1365,6 +1509,13 @@ def learn_route_names(entries, c=None, taken=(), hand=()):
     """Learn the routes from the teleports (learn_route_points), name them and write activity_names_auto.json when
     that changed -> {aid: name}. taken: names given by hand elsewhere (never given again), hand: aids named by hand
     (not named here). Needs the world file's places only when a learned point changed."""
+    # -- routes --
+    c = c if c is not None else config()
+    if isinstance(c.get("route_names"), dict) and c["route_names"].get("enabled") is True:
+        m = _mod62("evo_routes")
+        if m is not None:
+            return m.learn(globals(), entries, c, taken, hand)
+    # -- routes --
     routes = learn_route_points(entries)
     path = _auto_names_path()
     old = _load(path, None)
@@ -1424,8 +1575,9 @@ def _tp_inputs(entries, c, base, manual):
     compute() on a big ledger, and most recomputes (map cells, cars, app actions) change none of it."""
     sigs = tuple(str(e.get("sig")) for e in entries
                  if isinstance(e, dict) and e.get("type") in ("rp_tp", "activity", "run"))
-    path, world = _auto_names_path(), rp_paths(c if c is not None else config())[0]
-    return (path, _rp_mtime(path), world, _rp_mtime(world), len(sigs), hash(sigs),
+    c = c if c is not None else config()
+    path, world = _auto_names_path(), rp_paths(c)[0]
+    return (repr(c.get("route_names")), path, _rp_mtime(path), world, _rp_mtime(world), len(sigs), hash(sigs),
             tuple(sorted((str(k), str(v)) for k, v in base.items())), tuple(sorted(manual.items())))
 
 
@@ -1484,7 +1636,12 @@ def now_ts(now=None):
 
 
 def _epoch(ts):
-    s = str(ts)
+    # -- engine500 -- one entry's stamp is read many times by the parts of the fold: keep the last ones
+    return _epoch_s(str(ts))
+
+
+@functools.lru_cache(maxsize=8192)
+def _epoch_s(s):
     try:                               # 5x faster than strptime: the fold calls this per entry while bets are open
         return datetime.datetime(int(s[0:4]), int(s[5:7]), int(s[8:10]), int(s[11:13]), int(s[14:16]),
                                  int(s[17:19])).timestamp()
@@ -1506,7 +1663,16 @@ def _money(c, n):
 
 # ---------------------------------------------------------------- daily contracts (approved by the owner 2026-12-16)
 def local_day(now=None):
-    return time.strftime("%Y-%m-%d", time.localtime(now if now is not None else time.time()))
+    t = now if now is not None else time.time()
+    # -- engine500 -- every local midnight is a whole quarter of an hour of the epoch: one answer per quarter
+    if type(t) in (int, float) and 1e9 < t < 4e9:
+        return _quarter_day(int(t // 900))
+    return time.strftime("%Y-%m-%d", time.localtime(t))
+
+
+@functools.lru_cache(maxsize=16384)
+def _quarter_day(q):
+    return time.strftime("%Y-%m-%d", time.localtime(q * 900))
 
 
 def day_end_epoch(day):
@@ -1554,6 +1720,11 @@ def day_contracts(day, best, last, c, names=None, active=None):
     cc = contract_rules(c, day)
     if not cc.get("enabled") or not cc.get("start") or day < str(cc["start"]):
         return []
+    # -- missions --
+    msr = _missions_at(c, day)
+    if msr is not None:
+        cc = _mod62("evo_missions").daily_rules(msr, cc, rp_on(c, "jobs", day=day))
+    # -- missions --
     T = {t: v for t, v in (cc.get("types") or {}).items() if t in CONTRACT_TYPES and isinstance(v, dict)}
 
     def h(*parts):
@@ -1580,6 +1751,8 @@ def day_contracts(day, best, last, c, names=None, active=None):
             if len(known) < max(2, _int(T[t].get("min_routes"), 2)):
                 return []
             return [min(_int(T[t].get("count"), 3), len(known))]
+        if t in ("jobs_day", "jobs_clean"):     # -- missions --
+            return [max(1, _int(T[t].get("count"), 3))]
         gate = {"race_win": ("min_racers", "racers"), "drag_win": ("min_draggers", "draggers")}.get(t)
         if gate and _int(T[t].get(gate[0])) > 0 and (active or {}).get(gate[1], 0) < max(2, _int(T[t].get(gate[0]))):
             return []
@@ -1615,7 +1788,7 @@ def day_contracts(day, best, last, c, names=None, active=None):
                 k["target_ms"] = (max(lo, min(median, hi)) + 999) // 1000 * 1000
         else:
             used.add(t)
-            if t == "routes_count":
+            if t in ("routes_count", "jobs_day", "jobs_clean"):     # -- missions --
                 k["count"] = target
         k["title"] = (str(T[t].get("name") or t).replace("{route}", k["route"])
                       .replace("{target}", laptime(k["target_ms"]) if k["target_ms"] else "")
@@ -2340,6 +2513,10 @@ def title_names(c, defs=None):
         except Exception:               # noqa: BLE001 - a P2 fault never takes the shop's titles down
             pass
     # -- progression 2.0 --
+    # -- story --
+    for tid, name, _n, _ch in _story_titles(c):
+        out.setdefault(tid, name)
+    # -- story --
     return out
 
 
@@ -2558,6 +2735,13 @@ def append_journal(entries, path=None):
 
 
 def all_entries():
+    # -- engine500 -- the same list; this process parses a line only once, and compute() can use the checkpoints
+    K = _ckpt_mod()
+    if K is not None:
+        try:
+            return K.load(JOURNAL, LEDGER, SKIPPED)
+        except Exception:               # noqa: BLE001 - read them the plain way
+            pass
     return read_jsonl(JOURNAL) + read_jsonl(LEDGER)
 
 
@@ -2624,10 +2808,40 @@ def _entry_ok(e):
         return (isinstance(e["target"], str) and isinstance(e["car"], str) and isinstance(e["caught"], bool)
                 and all(_whole_ok(e[k]) for k in ("fine", "points", "officer_pay", "fee") if k in e))
     # -- police2 --
+    # -- condition --
+    if t in COND_KINDS:                               # the price was decided at check time
+        return (isinstance(e["car"], str) and _whole_ok(e["price"])
+                and (e["what"] in ("full", "urgent", "service") if t == "car_repair" else _whole_ok(e["days"])))
+    if t == "rp_hit":
+        return isinstance(e["hits"], list) and all(
+            isinstance(h, list) and len(h) == 2 and all(type(v) is int for v in h) for h in e["hits"])
+    # -- condition --
+    # -- police stops --
+    if t == "rp_stop":
+        return (e["act"] in ("warn", "fine", "letgo", "fled", "turnin", "rate")
+                and (e["act"] == "turnin" or isinstance(e.get("target"), str))
+                and all(_whole_ok(e[k]) for k in ("level", "fine", "points", "pay", "stars") if k in e))
+    # -- police stops --
+    # -- ring --
+    if t in RING_KINDS:                               # evo_ring checks the rest of the shape; the price must be sane
+        rg = _mod62("evo_ring")
+        return (t == "rp_lap" or _whole_ok(e["price"])) and (rg is None or rg.entry_ok(e))
+    # -- ring --
+    # -- social --
+    if t in SOC_KINDS:
+        return isinstance(e["to"], str) and all(_whole_ok(e[k]) for k in need[2:])
+    # -- social --
+    # -- property --
+    if t in PROP_KINDS:
+        m = _mod62("evo_property")
+        return m is None or m.entry_ok(e)
+    # -- property --
     if t in RP_KINDS:                                 # 2026-12-20 roleplay: stored amounts are whole euros >= 0
+        if t == "rp_cruise":                          # -- speed rules --
+            return isinstance(e["on"], bool)
         if t in ("rp_cells", "rp_cars"):
             return isinstance(e[need[1]], list) and all(isinstance(x, str) for x in e[need[1]])
-        if t in ("rp_job", "rp_fine", "rp_bust") and not isinstance(e[need[1]], str):
+        if t in ("rp_job", "rp_fine", "rp_bust", "rp_group") and not isinstance(e[need[1]], str):
             return False
         if t == "rp_fuel" and (isinstance(e["litres"], bool) or not isinstance(e["litres"], (int, float))):
             return False
@@ -2662,6 +2876,36 @@ def _rp_hit_epoch(e):
 
 def rp_in_event(intervals, sid, at):
     return any(a - RP_EVENT_BEFORE_S <= at <= b + RP_EVENT_GRACE_S for a, b in (intervals or {}).get(sid, ()))
+
+
+# -- engine500 --
+class _EventIndex:
+    """rp_in_event() for the fold: each driver's events by start, with the latest end so far, so one fine is one
+    bisect instead of a walk over every event the driver was ever in. Same comparisons, same answers."""
+
+    def __init__(self, intervals=None):
+        self.d = {sid: sorted((a - RP_EVENT_BEFORE_S, b + RP_EVENT_GRACE_S) for a, b in v)
+                  for sid, v in (intervals or {}).items()}
+        self.top = {}
+
+    def add(self, sid, a, b):
+        bisect.insort(self.d.setdefault(sid, []), (a - RP_EVENT_BEFORE_S, b + RP_EVENT_GRACE_S))
+        self.top.pop(sid, None)
+
+    def hit(self, sid, at):
+        lst = self.d.get(sid)
+        if not lst:
+            return False
+        top = self.top.get(sid)
+        if top is None:
+            top, m = [], -math.inf
+            for _a, b in lst:
+                m = max(m, b)
+                top.append(m)
+            self.top[sid] = top
+        i = bisect.bisect_right(lst, (at, math.inf))
+        return i > 0 and top[i - 1] >= at
+# -- engine500 --
 
 
 def race_start(e):
@@ -2966,7 +3210,156 @@ class _Person(dict):
     pass
 
 
-def compute(entries, c, names=None, now=None, trace=None):
+# -- engine500 --
+_CKPT = {}
+
+
+def _ckpt_mod():
+    """evo_ckpt.py next to this file, None without it. Loaded like _mod62 does, but not one of the career's modules:
+    it changes no answer, and without it nothing pauses."""
+    path = os.path.join(HERE, "evo_ckpt.py")
+    try:
+        st = os.stat(path)
+        key = (path, st.st_mtime_ns, st.st_size)
+        if _CKPT.get("key") != key:
+            with open(path, "rb") as f:
+                src = f.read()
+            mod = types.ModuleType("evo62_evo_ckpt")
+            mod.__file__ = path
+            exec(compile(src, path, "exec"), mod.__dict__)      # noqa: S102 - our own module file, next to this one
+            _CKPT.update(key=key, mod=mod)
+        return _CKPT["mod"]
+    except Exception:                   # noqa: BLE001 - the full fold needs nothing of it
+        return None
+
+
+def _no_gc():
+    """No garbage collection while millions of small objects are made or walked (evo_ckpt.no_gc)."""
+    K = _ckpt_mod()
+    return K.no_gc() if K is not None else contextlib.nullcontext()
+
+
+# Every name compute() itself uses. A feature that adds one may keep state in it that no checkpoint knows of (a reward
+# would then be paid twice): with an unknown name there are no checkpoints, only the slower full fold. So: put new state
+# into state_get() / state_set() (st_maps, st_objs, ...) first, then the name in here.
+CKPT_NAMES = frozenset("""
+    PG _c2 _c2m _car_fault _carm _cm _crew_can _load62 _pg _po _pom _setup62 _sh a ach_check ach_get ach_getter
+    ach_metric ach_need ach_police ach_value act62 asked award b back_race back_results backs beat best bets bk
+    blk62 book books c c2book c2s c2x cap_drag cap_drag_vs cap_pb cap_races cap_rec cap_route car_at car_mark
+    car_state cbook cdays chdefs ck club club_race club_results cmap contract_check contracts_of counted62 cr
+    crew2 crew_add crew_apps crew_badges crew_bench crew_codes crew_drop crew_fold crew_passes crew_pending
+    crew_req_check crew_tick crews crews2_lost cs cs2 cur cur62 cur_ch cur_day cur_late cur_week cur_week_end d
+    day_of daylog deadlines deal deals defs dlog drag drivers drove due_of e end_deal entries est event_hit
+    exp_at exp_soon expire expire_all fake_at fin fold g gf_snap h holder i job_stops judge_medal k last_drag
+    last_race last_seen learned62 legend62 lg live62 lp_memo max_ledger_ts max_seq medal_auto medal_times
+    medal_today min_fin mr n names names_of nd need62 new now now_t nxt o offer_s open_backs open_bets open_club
+    p p2c paid paid_club_bonus paid_drag paid_drag_vs paid_pb paid_races paid_rec paid_route pairs pass_for pay
+    pb people person pg pieces po police2_closing pub r rank_of ranks rec recent registered_ids result
+    rp_badge_add rp_badge_memo rp_badges rp_charge rp_earn rp_fold rp_fold_state rp_licence rp_on62 rp_on_memo
+    rp_plate_fold rp_rules rp_star_memo rp_stat rp_void_of rp_waive62 rrules s2 seen seen_names set_best
+    settle_one settle_to sh shared_errors shr sid sig since skipped snap sp_befores sp_bonus sp_cnt sp_cool
+    sp_day sp_fill sp_gf sp_on sp_past sp_signs st_days st_lists st_maps st_objs st_sets stat state_get
+    state_set stops_memo t this_week tiers tnames today top2 touched trace tt typ v v2rows vr w wbase wcheck
+    wdefs win window_s wk_on wlog wlogs wsnap x
+    ST _cd _msm _pr _prm _rm cdf cdm cm cruise ex fday fdm first_day fold_ts ms_at ms_dirty ms_first_flash ms_memo msb
+    prop ring rp_stop_fold scm srm st_at stm story story_do story_stat t_e
+""".split())
+CKPT_FOLD_KEYS = {"rules", "convoys", "fined", "spots", "events", "end"}      # rp_fold_state, the same way
+CKPT_BADGE_KEYS = {"jobs", "map", "counted"}                                  # rp_badge_memo
+
+
+def _ckpt_new_names():
+    code = compute.__wrapped__.__code__
+    return sorted((set(code.co_varnames) | set(code.co_cellvars)) - CKPT_NAMES)
+
+
+LAST_CKPT = {}                          # the last compute of this process: {"level", "folded", "saved", "error"}
+
+
+def _ckpt_run(entries, c, names, now):
+    """The checkpoints (evo_ckpt.py) for this compute, or None: a list that did not come from the two files, a short
+    career, switched off, or the module is not there."""
+    K = _ckpt_mod()
+    if K is None or getattr(entries, "files", None) is None:
+        return None
+    cfg = K.settings(c)
+    if not cfg["on"] or len(entries) < cfg["min"]:
+        return None
+    unknown = _ckpt_new_names()
+    if unknown:
+        LAST_CKPT.update(level=None, folded=len(entries), saved=[],
+                         error="compute() has names CKPT_NAMES does not know: " + ", ".join(unknown[:8]))
+        return None
+    folder = os.path.join(os.path.dirname(os.path.abspath(EXPORT)), "career_ckpt")
+    if os.path.exists(os.path.join(folder, "BAD")):     # evo_ckpt.check() found a difference
+        return None
+    day = local_day(now)
+    # every evo_*.py next to the engine: a feature module added later counts without being named here
+    files = [os.path.abspath(__file__), *(os.path.join(HERE, n) for n in sorted(os.listdir(HERE))
+             if n.startswith("evo_") and n.endswith(".py")), *rp_paths(c), os.path.join(HERE, RP_WORLD62)]
+    more = [bool(contract_rules(c, day).get("enabled")), _required62(c, now)]
+    grace = max(0, _int(((c.get("rent") if isinstance(c.get("rent"), dict) else {}) or {}).get("grace_s"), 60))
+
+    def blocks(new, asked, known):
+        """Does a new line change what the old part looked up ahead of time: an EVO event around a fine that was
+        already folded, or the car driven at a pay that was already folded?"""
+        ev, cars, last = asked
+        t_last = _epoch(last) if last else None
+        for e in new if t_last is not None else ():         # cruise switched before something already folded
+            if isinstance(e, dict) and e.get("type") == "rp_cruise" and _entry_ok(e) and _rp_hit_epoch(e) <= t_last:
+                return True
+        for sid, lst in _activity_intervals(new).items():
+            for at in ev.get(sid, ()):
+                if any(a - RP_EVENT_BEFORE_S <= at <= b + RP_EVENT_GRACE_S for a, b in lst):
+                    return True
+        old = None
+        for e in new:
+            if not isinstance(e, dict) or e.get("type") != "car_use" or not _entry_ok(e):
+                continue
+            if old is None:
+                old = known()
+            if e.get("sig") in old:
+                return True
+            ts = cars.get(e["sid"])
+            for x in e["pieces"] if ts else ():
+                f, to = (x.get("from"), x.get("to")) if isinstance(x, dict) else (None, None)
+                if not isinstance(f, (int, float)) or not isinstance(to, (int, float)):
+                    continue
+                i = bisect.bisect_left(ts, f - 600 - grace)     # (600: the most grace_s can be, evo_cars.rent_rules)
+                if i < len(ts) and ts[i] <= to + 600 + grace:
+                    return True
+        return False
+    return K.Run(entries, K.fingerprint(c, names, files, more), folder, cfg, day, float(now), _entry_ok, blocks)
+
+
+def _checkpointed(fold):
+    """compute() from the newest checkpoint that fits, when `entries` came from all_entries() of a long career. The
+    answer is the same either way; any doubt means the full fold (compute.__wrapped__ always does that one)."""
+    @functools.wraps(fold)
+    def compute(entries, c, names=None, now=None, trace=None):
+        now = now or time.time()
+        with _no_gc():
+            run = None
+            LAST_CKPT.clear()
+            if trace is None:
+                try:
+                    run = _ckpt_run(entries, c, names, now)
+                    if run is not None:
+                        out = fold(entries, c, names, now, None, run)
+                        LAST_CKPT.update(level=run.level, folded=len(run.rows), saved=run.saved, error=run.error)
+                        return out
+                except Exception as ex:     # noqa: BLE001 - a shortcut never decides: fold everything
+                    LAST_CKPT.update(level=None, folded=len(entries), saved=[], error=f"{type(ex).__name__}: {ex}"[:200])
+            out = fold(entries, c, names, now, trace)
+            if run is not None and run.head is not None:
+                run.discard()               # the checkpoint failed and the lines are fine: not once more next time
+            return out
+    return compute
+# -- engine500 --
+
+
+@_checkpointed
+def compute(entries, c, names=None, now=None, trace=None, ck=None):
     """Fold journal + ledger (oldest first) into wallets, garages and bets. Pure for a given `now`.
     Returns {"drivers": [...public...], "recent": [...], "people": {sid: full state}, "bets": {id: bet}, ...}.
     `trace` (config_diff only): a list that gets one row per one-off payout (contract, weekly, achievement, story,
@@ -3005,10 +3398,14 @@ def compute(entries, c, names=None, now=None, trace=None):
     cs = crew_settings(c)
     crews, crew_apps, crew_pending = {}, {}, set()      # crew id -> crew; sid -> last application; sids applying now
     rp_fold_state = {"rules": {}, "convoys": {}, "fined": set(), "spots": [],   # 6.0: touched only by rp_* entries
-                     "events": _activity_intervals(entries)}                     # who was in an EVO event, when
+                     "events": _EventIndex(_activity_intervals(entries if ck is None or ck.state is None else ck.new))}                     # who was in an EVO event, when
     rp_badge_memo = {"jobs": {}, "map": {}, "counted": None}    # 6.1: rp_badges' counts per driver, this compute only
     #                 (6.1 review: sid -> job counts / counted cells, kept by rp_badge_add as the fold adds them)
     ach_get, ach_need = {}, {}          # 6.1: metric -> its reader (ach_getter); sid -> {metric: smallest open target}
+    # -- first day --
+    fdm = _rp_mod("evo_firstday") if isinstance(c.get("first_day"), dict) and c["first_day"].get("enabled") is True else None
+    fday = fdm.book(c) if fdm is not None else None      # None = off: nothing below changes
+    # -- first day --
     crew_badges = any(a["metric"] == "crew" for a in defs)      # 6.1: a join by the entry test is checked at once
     ach_police = {a["id"] for a in defs if a["metric"] in ACH_POLICE_METRICS}    # 6.1 r3 (D8b): the driver's own
 
@@ -3090,7 +3487,22 @@ def compute(entries, c, names=None, now=None, trace=None):
         if trace is not None:
             trace.append({"sid": sid, "kind": kind, "key": str(key), "at": at, "what": what, "money": money, "xp": xp})
 
+    # -- engine500 -- no walk over every open bet at every entry: the earliest moment one can run out (never too late)
+    exp_at = [-math.inf]
+
+    def exp_soon(t):
+        exp_at[0] = min(exp_at[0], t - 1.0)
+
     def expire(t_now):
+        if t_now < exp_at[0]:
+            return
+        expire_all(t_now)
+        exp_at[0] = min([(b["offered_t"] + offer_s if b["state"] == "offered" else b["accepted_t"] + window_s)
+                         for b in open_bets.values()] + [x["entered_t"] + x["window_s"] for x in open_club.values()]
+                        + [b["placed_t"] + b["window_s"] for b in open_backs.values()], default=math.inf) - 1.0
+    # -- engine500 --
+
+    def expire_all(t_now):
         for bid in list(open_bets):
             b = open_bets[bid]
             if b["state"] == "offered" and t_now - b["offered_t"] > offer_s:
@@ -3145,6 +3557,8 @@ def compute(entries, c, names=None, now=None, trace=None):
                 ok = ev == "run" and route_key == k["route_key"] and ms <= k["target_ms"]
             elif t == "routes_count":
                 ok = ev == "run" and len(dlog(sid, d)["routes"]) >= k["count"]
+            elif t in ("jobs_day", "jobs_clean"):       # -- missions --
+                ok = ev == "job" and dlog(sid, d).get(t, 0) >= k["count"]
             else:
                 ok = (t == "race_win" and ev == "race_win") or (t == "drag_win" and ev == "drag")
             if ok:
@@ -3664,12 +4078,27 @@ def compute(entries, c, names=None, now=None, trace=None):
         have = stat(people[sid], req["metric"]) if sid in people else 0
         return have >= req["n"], have, req["n"]
 
+    crew_codes = {}                     # -- engine500 -- requirement code -> parsed (the tick asks for each pending
+    #                                     application at every entry); the first miss (hit) decides
+
     def crew_passes(cr, sid):
-        reqs = [r for r in map(crew_req_parse, cr["reqs"]) if r]
+        reqs = []
+        for code in cr["reqs"]:
+            if code not in crew_codes:
+                crew_codes[code] = crew_req_parse(code)
+            if crew_codes[code]:
+                reqs.append(crew_codes[code])
         if not reqs:
             return True
-        met = [crew_req_check(cr, r, sid)[0] for r in reqs]
-        return all(met) if cr["gate"] == "all" else any(met)
+        want = cr["gate"] != "all"
+        for r in reqs:
+            if r["type"] == "time" and (best.get(r["route"]) or {}).get(sid) is None:
+                ok = False              # no time there yet: no need for the crew's slowest
+            else:
+                ok = crew_req_check(cr, r, sid)[0]
+            if ok is want or ok == want:
+                return want
+        return not want
 
     def crew_add(cr, sid, ts, how=""):
         p = people[sid]
@@ -3844,6 +4273,15 @@ def compute(entries, c, names=None, now=None, trace=None):
             crew_drop(cr, to, ts, f'{p["driver"]} removed you from the crew {cr["name"]}')
             pay(p, ts, f'removed {people[to]["driver"]} from the crew {cr["name"]}', CREW_ROUTE, 0, 0, public=False)
 
+    # -- first day --
+    def first_day(p, step, ts):
+        """One step of a new driver's first day (evo_firstday): the reward once, when all three are done."""
+        money = fday.note(p["sid"], step, ts) if fday is not None else 0
+        if money > 0:
+            pay(p, ts, "first day done: taxi, delivery and fuel", "First day", money, 0, public=False)
+            award(p["sid"], "first day", "first_day", ts, "first day done", money, 0)
+    # -- first day --
+
     # ── EVO Roleplay 6.0 (2026-12-20): the fold of the rp_* ledger kinds. check_action decided every amount and stored
     # it in the entry; the fold applies it and enforces the limits again (no double pay, daily caps, bust limits).
     def rp_rules(day):
@@ -3854,6 +4292,15 @@ def compute(entries, c, names=None, now=None, trace=None):
             R = _rp_mod()
             rr[day] = R.rules(c, day) if R is not None else None
         return rr[day]
+
+    asked = ({}, {})                    # -- engine500 -- what the fold looked up ahead of time: sid -> [moment], for
+    #                                     the events around a fine and for the car at a pay (see _ckpt_run)
+
+    def event_hit(sid, at):
+        asked[0].setdefault(sid, []).append(at)
+        return rp_fold_state["events"].hit(sid, at)
+
+    rp_star_memo = {}                   # -- engine500 -- sid -> (jobs seen, the last 20 star ratings)
 
     def rp_stat(p, m):
         """A roleplay stat for crew tests (section 5b): jobs, deliveries, taxi_rides, convoys, taxi_stars (average stars
@@ -3873,14 +4320,18 @@ def compute(entries, c, names=None, now=None, trace=None):
         if m == "jobs":
             return len(s["jobs"])
         if m in ("deliveries", "taxi_rides", "convoys"):
-            k = {"deliveries": "delivery", "taxi_rides": "taxi", "convoys": "convoy"}[m]
-            return sum(1 for j in s["jobs"].values() if j["kind"] == k)
+            # -- engine500 -- the badge counts, kept job by job (rp_badge_add), instead of every job each time
+            return (rp_badge_memo["jobs"].get(p["sid"]) or {}).get(m, 0)
         if m == "taxi_stars":
-            st = [j["stars"] for j in s["jobs"].values() if j["kind"] == "taxi" and j.get("stars")][-20:]
+            memo = rp_star_memo.get(p["sid"])       # -- engine500 -- made again only after another job
+            if memo is None or memo[0] != len(s["jobs"]):
+                st = [j["stars"] for j in s["jobs"].values() if j["kind"] == "taxi" and j.get("stars")][-20:]
+                memo = rp_star_memo[p["sid"]] = (len(s["jobs"]), st)
+            st = memo[1]
             return int(round(sum(st) * 10.0 / len(st))) if st else 0
         if m == "map_pct":
             counted = rp_counted(c)
-            return len(s["cells"] & counted) * 100 // len(counted) if counted else 0
+            return rp_badge_memo["map"].get(p["sid"], 0) * 100 // len(counted) if counted else 0    # -- engine500 --
         if m == "busts":
             return s["busts_n"]
         return 0
@@ -3911,6 +4362,30 @@ def compute(entries, c, names=None, now=None, trace=None):
         w[1] += money
         w[2] = round(w[2] + km, 1)
 
+    # -- missions --
+    def ms_dirty(s, t):
+        """A fine or a police stop at t: the clean record goes down."""
+        r = ms_at(local_day(t))
+        if r is not None:
+            _msm.clean_fine(s.setdefault("clean", _msm.clean_state()), r, t)
+
+    def ms_first_flash(e, p, s, ts):
+        """missions.first_flash: the first camera flash of a day (at its hit time) is a warning: the same fine_log row
+        and counters as police2's warning."""
+        t_hit = _rp_hit_epoch(e)
+        d = local_day(t_hit)
+        if not (ms_at(d) or {}).get("first_flash") or not _msm.flash_take(s.setdefault("flash_days", []), d):
+            return False
+        s["fines_warned"] = s.get("fines_warned", 0) + 1
+        s["fine_log"].append({"at": ts, "cam": e["cam_id"], "kind": str(e.get("kind") or "fixed"), "speed": e.get("speed"),
+                              "limit": _int(e.get("limit")), "money": 0, "points": 0, "debt": 0, "voided": "warning",
+                              "would": {"money": _int(e.get("money")), "points": max(0, _int(e.get("points"))),
+                                        "wanted": max(0, _int(e.get("wanted")))}})
+        del s["fine_log"][:-RP_KEEP_LOG]
+        rp_void_of[e["sig"]] = "warning"
+        return True
+    # -- missions --
+
     # -- police2 --
     def rp_waive62(e, p, s, ts):
         """K46 (2) and (3), after the 6.1 event void: the session's warning (rule W, warn_take updates the driver's
@@ -3922,7 +4397,7 @@ def compute(entries, c, names=None, now=None, trace=None):
         if r2 is None:
             return False
         why = None
-        if e.get("wc"):
+        if e.get("wc") and not (ms_at(local_day(t_hit)) or {}).get("first_flash"):      # -- missions -- one a day then
             w = s.get("warn")
             if w is None:
                 w = s["warn"] = {"days": {}, "sess": [], "last": []}
@@ -3985,6 +4460,7 @@ def compute(entries, c, names=None, now=None, trace=None):
         qs["busted_n"] += 1
         qs["busted_money"] += fine
         qs["busted"].append(tt)
+        ms_dirty(qs, tt)                        # -- missions --
         del qs["busted"][:-RP_KEEP_LOG]
         rest = rp_charge(q, qs, ts, f"plate check: fake plate on the {name}, fine {_money(c, fine)}"
                          + (f", {pts} licence point{'' if pts == 1 else 's'}" if pts else "") + ", car impounded",
@@ -4004,6 +4480,47 @@ def compute(entries, c, names=None, now=None, trace=None):
         if pg is not None:
             _pg("note", p, "bust", tt, day, share, bxp, {"t0": tt, "what": "plate check", "route": "Police"})
     # -- police2 --
+
+    # -- police stops --
+    def rp_stop_fold(e, p, s, ts, tt, day):
+        """2026-12-21 (evo_stops): the amounts are the entry's; the counters and logs are the module's."""
+        act, target = e["act"], e.get("target")
+        if stm is None or target == e["sid"]:
+            return
+        q = qs = None
+        if act != "turnin":
+            q = people.get(target) or person(target, ts="")
+            qs = _rp_of(q, make=True)
+        if act in ("fled", "fine") and event_hit(target, _rp_hit_epoch(e)):
+            if act == "fled":
+                return                          # the driver was in an EVO event: the roads are closed, like a camera fine
+            e = dict(e, act="letgo", fine=0, points=0)
+            act = "letgo"
+        fine, pts, stars = _int(e.get("fine")), _int(e.get("points")), _int(e.get("stars"))
+        stm.fold(e, s, qs, (p["driver"], q["driver"] if q else ""), day, tt)
+        if act == "fled":
+            if stars:
+                qs["fines"].append({"t": tt, "wanted": stars, "cam": "stop"})
+                del qs["fines"][:-RP_KEEP_FINES]
+                rp_fold_state["fined"].add(target)
+            pay(q, ts, f'drove off from a police stop by {p["driver"]}', "Police", 0, 0, public=False)
+        elif act == "turnin":                   # the stars start again, like after a bust (but it is no bust)
+            s["busted"].append(tt)
+            del s["busted"][:-RP_KEEP_LOG]
+            rp_fold_state["fined"].add(e["sid"])
+            rp_charge(p, s, ts, f"turned yourself in: fine {_money(c, fine)}"
+                      + (f", {_pl(pts, 'licence point')}" if pts else ""), "Police", fine)
+            if pts:
+                rp_licence(s, day, "bust", pts)
+        elif act != "rate":
+            if act == "fine":
+                rp_charge(q, qs, ts, f'police stop by {p["driver"]}: fine {_money(c, fine)}'
+                          + (f", {_pl(pts, 'licence point')}" if pts else ""), "Police", fine)
+                if pts:
+                    rp_licence(qs, day, "fine", pts)
+            if _int(e.get("pay")):              # the same small amount for a warning, a fine and letting go
+                pay(p, ts, f'police stop: {q["driver"]}', "Police", e["pay"], 0, public=False)
+    # -- police stops --
 
     def rp_fold(e, t, day):
         p = person(e["sid"], ts=e["ts"])
@@ -4039,8 +4556,14 @@ def compute(entries, c, names=None, now=None, trace=None):
             capped = money > 0 and n >= (_int(r["jobs"].get("daily_cap"), 25) if r else 25)
             if capped:
                 money = 0
+            capped = capped or e.get("nj_cap") is True      # -- newjobs -- over the special cap (new entries only)
             if money > 0:
                 s["job_days"][day] = n + 1
+            # -- condition --
+            cut, cut_why = (_cd("job_cut", e["sid"], p, *_job_times(e, tt)) or (0, "")) if money > 0 else (0, "")
+            if cut:                             # a neglected own car: less pay
+                money -= int(money * cut / 100)
+            # -- condition --
             title = str(e.get("title") or "Job")[:90]
             group = e.get("group")
             kind = str(e.get("kind") or "")
@@ -4053,10 +4576,18 @@ def compute(entries, c, names=None, now=None, trace=None):
                               "pay": money, "t_end": te, "t_start": t0,
                               "group": group if isinstance(group, str) else "",
                               "stars": _int(e.get("stars")) if kind == "taxi" else 0}
+            # -- missions --
+            if e.get("trusted") is True:
+                s["jobs"][jid]["trusted"] = True
+            # -- missions --
             rp_badge_add(p["sid"], job=s["jobs"][jid])      # 6.1 review: the job badges' counts, job by job
             s["jobs_n"] += 1
             rp_earn(s, day, 1, money, _rp_num(e.get("route_km"), 0.0))      # the job's own route km, not the app's
             note = "daily job limit reached: not paid" if capped else str(e.get("note") or "")
+            # -- condition --
+            if cut:
+                note = ", ".join(x for x in (note, cdm.job_note(cut, cut_why)) if x)
+            # -- condition --
             # -- progression 2.0 --
             jxp = 0 if capped or pg is None else _int(_pg("xp_for", "job", day))    # P2 hook 10 (0 while off)
             # -- progression 2.0 --
@@ -4065,6 +4596,10 @@ def compute(entries, c, names=None, now=None, trace=None):
             if pieces is not None:              # CARS 3.1: the car of a paid job
                 car_mark(p, car_state(p, e["sid"], te, t0), te, money > 0 or jxp > 0, t0)
             # -- cars --
+            # -- first day --
+            if money > 0:
+                first_day(p, kind, ts)
+            # -- first day --
             # -- progression 2.0 --
             if pg is not None:
                 _pg("note", p, "job", te, day, money, jxp, {"t0": t0, "what": title, "route": "Job"})
@@ -4073,6 +4608,14 @@ def compute(entries, c, names=None, now=None, trace=None):
             if money > 0 and c2book is not None:
                 _c2("on_job", e, p, kind, _int(e.get("chain")), _int(e.get("stars")), te)
             # -- challenges 2.0 --
+            # -- missions --
+            if money > 0 and ms_at(day) is not None:        # the clean record, then today's job missions
+                clean = _msm.clean_job(s.setdefault("clean", _msm.clean_state()), ms_at(day), t0, te)
+                dl = dlog(e["sid"], day)
+                dl["jobs_day"] = dl.get("jobs_day", 0) + 1
+                dl["jobs_clean"] = dl.get("jobs_clean", 0) + clean
+                contract_check(p, e["sid"], day, ts, "job", "Job")
+            # -- missions --
             if not capped:              # section 5b: the weekly job goals (a capped job counts for nothing)
                 lg = wlog(e["sid"], cur_week)
                 key = {"delivery": "deliveries", "convoy": "convoys"}.get(kind)
@@ -4116,7 +4659,30 @@ def compute(entries, c, names=None, now=None, trace=None):
                                     _pg("note", q, "convoy", te, day, x["bonus"] + extra, cxp,
                                         {"t0": t0, "what": "convoy bonus", "route": "Job"})
                                 # -- progression 2.0 --
-        elif t == "rp_fine" and rp_in_event(rp_fold_state["events"], e["sid"], _rp_hit_epoch(e)):
+        # -- group jobs --
+        elif t == "rp_group":                   # everything is in the entry: the fold needs no module
+            jid = e["job_id"]
+            if jid in s["jobs"]:
+                return
+            money, title = e["pay"], str(e.get("title") or "Group job")[:90]
+            te = _rp_num(e.get("t_end"), tt)
+            t0 = min(te, _rp_num(e.get("t_start"), te))
+            if money > 0:
+                s["job_days"][day] = s["job_days"].get(day, 0) + 1
+            s["jobs"][jid] = {"at": ts, "day": str(e.get("day") or day), "kind": "group", "title": title, "pay": money,
+                              "t_end": te, "t_start": t0, "group": "", "stars": 0}
+            s["jobs_n"] += 1
+            rp_earn(s, day, 1, money, _rp_num(e.get("route_km"), 0.0))
+            jxp = 0 if money <= 0 or pg is None else _int(_pg("xp_for", "job", day))
+            bonus = _int(e.get("bonus"))
+            pay(p, ts, f"{title}: done" + (f" (team bonus {_money(c, bonus)})" if bonus > 0 else
+                                           "" if money > 0 else " (daily limit reached: not paid)"), "Job", money, jxp)
+            if pieces is not None:
+                car_mark(p, car_state(p, e["sid"], te, t0), te, money > 0 or jxp > 0, t0)
+            if pg is not None:
+                _pg("note", p, "job", te, day, money, jxp, {"t0": t0, "what": title, "route": "Job"})
+        # -- group jobs --
+        elif t == "rp_fine" and event_hit(e["sid"], _rp_hit_epoch(e)):
             # a tester 20/12: in an EVO event the roads are closed and there is no traffic: no fine, no licence
             # points, no wanted star (the event's exit can come in after the fine: the recompute then pays it back)
             s["fines_voided"] = s.get("fines_voided", 0) + 1
@@ -4126,12 +4692,17 @@ def compute(entries, c, names=None, now=None, trace=None):
             # -- police2 --
             rp_void_of[e["sig"]] = "event"      # K46 (1): P2's fine_voided reads it
             # -- police2 --
+        # -- missions --
+        elif t == "rp_fine" and ms_first_flash(e, p, s, ts):
+            pass                                # the day's first flash: a warning, no money, no points, no star
+        # -- missions --
         # -- police2 --
         elif t == "rp_fine" and po is not None and rp_waive62(e, p, s, ts):
             pass                                # K46 (2) the session's warning, (3) the plate void: no money, no star
         # -- police2 --
         elif t == "rp_fine":
             money, pts = e["money"], max(0, _int(e.get("points")))
+            ms_dirty(s, _rp_hit_epoch(e))       # -- missions --
             s["fines_n"] += 1
             s["fines_money"] += money
             s["fines"].append({"t": tt, "wanted": max(0, _int(e.get("wanted"))), "cam": e["cam_id"]})
@@ -4164,6 +4735,9 @@ def compute(entries, c, names=None, now=None, trace=None):
                                   **({"price": round(float(e["price"]), 3), "price_at": str(e.get("price_at") or "")[:60]}
                                      if real else {})})
             del s["fuel_log"][:-RP_KEEP_LOG]
+            # -- first day --
+            first_day(p, "fuel", ts)
+            # -- first day --
             if isinstance(e.get("x"), (int, float)) and isinstance(e.get("z"), (int, float)):
                 spots = rp_fold_state["spots"]
                 spots.append({"x": e["x"], "z": e["z"], "litres": litres, "at": ts, "at_station": e.get("at_station") is True,
@@ -4194,12 +4768,17 @@ def compute(entries, c, names=None, now=None, trace=None):
             qs["busted_n"] += 1
             qs["busted_money"] += fine
             qs["busted"].append(tt)
+            ms_dirty(qs, tt)                    # -- missions --
             del qs["busted"][:-RP_KEEP_LOG]
             rest = rp_charge(q, qs, ts, f'pulled over by {p["driver"]}: fine {_money(c, fine)}'
                              + (f", {pts} licence point{'' if pts == 1 else 's'}" if pts else ""), "Police", fine)
             if pts:
                 rp_licence(qs, day, "bust", pts)
             rp_fold_state["fined"].add(target)
+            # -- police stops --
+            if stm is not None:
+                stm.busted(qs, e["sid"], tt)    # an arrest can be rated too
+            # -- police stops --
             # review 20/12: the officer's share of what the target could actually pay (debt pays the officer nothing)
             share = rp_bust_share(e["officer_pay"], fine, fine - rest)
             s["busts_n"] += 1
@@ -4220,12 +4799,31 @@ def compute(entries, c, names=None, now=None, trace=None):
         elif t == "rp_plate":                   # K53: a plate check (2.10 P); never bust_days or bust_pairs
             rp_plate_fold(e, p, s, ts, tt, day)
         # -- police2 --
+        # -- police stops --
+        elif t == "rp_stop":
+            rp_stop_fold(e, p, s, ts, tt, day)
+        # -- police stops --
+        # -- stars --
+        elif t == "rp_stars":                   # paid off: the fines so far give no star any more (as after a bust)
+            s["cleared"] = tt
+            sd = s.setdefault("stars_days", {})
+            sd[day] = sd.get(day, 0) + 1
+            for k in [k for k in sd if k < day][:-7]:
+                del sd[k]
+            s["stars_last"] = {"at": ts[:19], "t": int(tt), "stars": _int(e.get("stars")), "fee": e["fee"]}
+            pay(p, ts, f'stars paid off at the {str(e.get("place") or e["station"])[:30]} police station', "Fines",
+                -e["fee"], 0, public=False)
+        # -- stars --
 
     def fold(e):
         nonlocal cur_day, medal_auto, medal_today, cur_week, cur_week_end, cur_late
         if open_bets or open_club or open_backs:
             expire(_epoch(e["ts"]))
         touched.clear()                 # bet refunds of expire() change no achievement counter
+        # -- first day --
+        if fday is not None:
+            fday.see(e)
+        # -- first day --
         t = e.get("type")
         day = e["ts"][:10]
         if day != cur_day:
@@ -4262,7 +4860,10 @@ def compute(entries, c, names=None, now=None, trace=None):
             n = paid_route.get((sid, route_key, day), 0)
             if n < cap_route:
                 paid_route[(sid, route_key, day)] = n + 1
-                money, xp = money + _int(fin["money"]), xp + _int(fin["xp"])
+                # -- missions --
+                fpct, fnth = (100, 0) if ms_at(day) is None else (_msm.repeat_pct(ms_at(day), n + 1), n + 1)
+                money, xp = money + _int(fin["money"]) * fpct // 100, xp + _int(fin["xp"])
+                # -- missions --
                 parts.append("finish")
             if mine is None:
                 money, xp = money + _int(new["money"]), xp + _int(new["xp"])
@@ -4293,6 +4894,10 @@ def compute(entries, c, names=None, now=None, trace=None):
             if bonus:
                 money += bonus
                 parts.append(sname + " bonus")
+            # -- missions --
+            if parts and parts[0] == "finish" and fpct < 100:       # the pay history says why it is less
+                parts[0] = _msm.finish_text(fpct, fnth)
+            # -- missions --
             pay(p, e["ts"], " + ".join(parts) or "finish (daily limit reached)", route, money, xp)
             # -- cars --
             if pieces is not None:              # CARS 3.1: the car of this finish, counted once it paid
@@ -4485,12 +5090,36 @@ def compute(entries, c, names=None, now=None, trace=None):
             wcheck(p, sid, cur_week, e["ts"])
         elif t in RP_KINDS:             # 2026-12-20 roleplay 6.0
             rp_fold(e, t, day)
+        # -- ring --
+        elif t in RING_KINDS:           # the price is in the entry: the money folds without the module too
+            try:
+                what = ring.fold(e) if ring is not None else None
+            except Exception:           # noqa: BLE001 - the money below never waits for the records
+                what = None
+                shared_errors[0] += 1
+            p = person(e["sid"], ts=e["ts"])
+            if _int(e.get("price")):
+                pay(p, e["ts"], what or "Nürburgring", "Nürburgring", -_int(e.get("price")), 0, public=False)
+        # -- ring --
+        # -- social --
+        elif t in SOC_KINDS:            # the amounts were decided at check time: booked as they stand
+            so, q = _mod62("evo_social"), people.get(e["to"])
+            if so is not None and q is not None and q["name_ts"] and e["to"] != e["sid"]:
+                p = person(e["sid"], ts=e["ts"])
+                touched.add(e["to"])
+                so.fold(e, p, q, _t_of(e), pay)
+        # -- social --
         elif t in LEDGER_ACTIONS:
             # -- challenges 2.0 --
             if t in C2_ALL:                     # C2 10.5 hook 12: the Book re-checks and folds its own kinds
                 _c2("fold", e)
                 return
             # -- challenges 2.0 --
+            # -- property --
+            if t in PROP_KINDS:
+                _pr("fold", e, _t_of(e))
+                return
+            # -- property --
             p = person(e["sid"], ts=e["ts"])
             if t == "buy_car":
                 # -- police2 --
@@ -4559,6 +5188,10 @@ def compute(entries, c, names=None, now=None, trace=None):
                 pay(p, e["ts"], f'released the {x.get("name") or e["car"]} from the impound', "Police", -fee, 0,
                     public=False)
             # -- police2 --
+            # -- condition --
+            elif t in COND_KINDS:               # the money side only: the condition book reads the entry after this fold
+                pay(p, e["ts"], str(e.get("note") or "car repair")[:120], "Garage", -_int(e["price"]), 0, public=False)
+            # -- condition --
             elif t == "starter_car":
                 p["cars"][e["car"]] = 0
                 p["starter"] = e["car"]
@@ -4598,6 +5231,7 @@ def compute(entries, c, names=None, now=None, trace=None):
                                       "state": "offered", "offered": e["ts"], "accepted": None, "ended": None, "winner": None,
                                       "race": "", "offered_t": _t_of(e), "accepted_t": None}
                 open_bets[e["bet"]] = b
+                exp_soon(b["offered_t"] + offer_s)
                 pay(p, e["ts"], f'offered a {_money(c, e["stake"])} race bet to {people[e["to"]]["driver"]}', "Bet", -_int(e["stake"]), 0, public=False)
             elif t in ("bet_accept", "bet_decline", "bet_cancel"):
                 b = bets.get(e["bet"])
@@ -4605,6 +5239,7 @@ def compute(entries, c, names=None, now=None, trace=None):
                     return
                 if t == "bet_accept":
                     b["state"], b["accepted"], b["accepted_t"] = "active", e["ts"], _t_of(e)
+                    exp_soon(b["accepted_t"] + window_s)
                     pay(p, e["ts"], f'accepted a {_money(c, b["stake"])} race bet from {people[b["from"]]["driver"]}',
                         "Bet", -b["stake"], 0, public=False)
                     recent.append({"at": e["ts"], "driver": p["driver"], "route": "Bet", "money": 0, "xp": 0,
@@ -4645,6 +5280,7 @@ def compute(entries, c, names=None, now=None, trace=None):
                                         "ended": None, "race": "", "pos": None, "of": None, "payout": 0, "pot": 0,
                                         "bonus": 0, "result": ""}
                 open_club[x["id"]] = x
+                exp_soon(x["entered_t"] + x["window_s"])
                 pay(p, e["ts"], f'entered the {x["name"]} club race', CLUB_ROUTE, -fee, 0, public=False)
                 recent.append({"at": e["ts"], "driver": p["driver"], "route": CLUB_ROUTE, "money": 0, "xp": 0,
                                "what": f'entered the {x["name"]} club race ({_money(c, fee)})'})
@@ -4669,6 +5305,7 @@ def compute(entries, c, names=None, now=None, trace=None):
                                         "ended": None, "race": "", "result": "", "why": "", "payout": 0, "pool": 0,
                                         "winner": "", "missed": None}
                 open_backs[b["id"]] = b
+                exp_soon(b["placed_t"] + b["window_s"])
                 # private: who backed whom is never public while it is open (the board shows only the total per driver);
                 # a winning back shows in the public recent pay after the race, like any payout
                 pay(p, e["ts"], f"backed {tname} to win their next race", BACK_ROUTE, -stake, 0, public=False)
@@ -4769,12 +5406,26 @@ def compute(entries, c, names=None, now=None, trace=None):
         p = people.get(sid)
         return bool(p is not None and po is not None and _po("fake_at", p, t))
 
+    # -- missions --
+    msb = c.get("missions")
+    _msm = _load62("evo_missions", isinstance(msb, dict) and bool(msb.get("changes")))      # None without a dated row
+    ms_memo = {}
+
+    def ms_at(day):
+        """evo_missions' rules of one day (cached), None before its first row."""
+        if _msm is None:
+            return None
+        if day not in ms_memo:
+            ms_memo[day] = _msm.at(c, day)
+        return ms_memo[day]
+    # -- missions --
+
     # -- cars --
     _carm = _load62("evo_cars", blk62["rent"].get("enabled") is True or bool(blk62["progress"].get("start")))
     rrules = _setup62("evo_cars", lambda: _carm.rent_rules(c)) if _carm is not None else None
     pieces = cmap = None
     if rrules is not None and "evo_cars" in need62:
-        pieces = _setup62("evo_cars", lambda: _carm.Pieces(entries, _t_of, _entry_ok))
+        pieces = _setup62("evo_cars", lambda: _carm.Pieces(entries if ck is None or ck.state is None else [], _t_of, _entry_ok))
         cmap = _setup62("evo_cars", lambda: _carm.car_map(sh, _car_aliases(c)))
 
     def _car_fault():
@@ -4784,6 +5435,7 @@ def compute(entries, c, names=None, now=None, trace=None):
         """CARS 1.4: the one resolved dealer car of sid near t (the app's pieces), else None."""
         if pieces is None or cmap is None:
             return None
+        asked[1].setdefault(sid, []).append(t)
         try:
             return pieces.at(sid, t, rrules["grace_s"], cmap, sh)
         except Exception:               # noqa: BLE001
@@ -4928,6 +5580,13 @@ def compute(entries, c, names=None, now=None, trace=None):
         lg = _pg("legend", rk)
         return lg.get("sid") if isinstance(lg, dict) else lg
 
+    rp_on_memo = {}                     # -- engine500 -- (part, day) -> is it on: the same config all compute long
+
+    def rp_on62(part, d):
+        if (part, d) not in rp_on_memo:
+            rp_on_memo[(part, d)] = rp_on(c, part, day=d)
+        return rp_on_memo[(part, d)]
+
     c2x = None
     if c2s and c2s.get("live"):
         c2x = _Ctx62(
@@ -4937,8 +5596,8 @@ def compute(entries, c, names=None, now=None, trace=None):
             pair_weight=lambda a, b, t, kind: pairs.weight(a, b, t, kind) if pairs is not None else _ShFraction(1),
             pair_event=lambda a, b, t, kind: pairs.event(a, b, t, kind) if pairs is not None else None,
             pay=pay, award=award, funded=lambda payer, recv, t: _pg("funded", payer, recv, t),
-            contracts_of=contracts_of, medal_times=medal_times, rp_on=lambda d: rp_on(c, day=d),
-            job_ok=lambda sid, d: bool(sid in people and rp_on(c, "jobs", day=d) and rp_tester_ok(c, people[sid])),
+            contracts_of=contracts_of, medal_times=medal_times, rp_on=lambda d: rp_on62(None, d),
+            job_ok=lambda sid, d: bool(sid in people and rp_on62("jobs", d) and rp_tester_ok(c, people[sid])),
             drift_days=lambda sid, d: _pg("drift_days", sid, d), act=None,
             event_done=lambda ev: _pg("event_done", ev), legend=lambda rk: legend62(rk),
             crews=lambda: cbook if cbook is not None and not cbook.failed else None, local_day=local_day,
@@ -4999,6 +5658,9 @@ def compute(entries, c, names=None, now=None, trace=None):
     _pom = _load62("evo_police2", bool(blk62["police2"].get("changes")))
     po = _setup62("evo_police2", lambda: _pom.settings(c)) if _pom is not None else None
     p2c = {"last": None}
+    # -- police stops --
+    stm = _load62("evo_stops", bool(_stops_rows(c)))     # None: no row, nothing of it
+    # -- police stops --
 
     def police2_closing(t):
         """2.10 S: at each row's from where plates goes off, every fitted plate's price comes back (private)."""
@@ -5021,32 +5683,218 @@ def compute(entries, c, names=None, now=None, trace=None):
                         sp[2] = f
     # -- police2 --
 
+    # -- condition --
+    cdm = _load62("evo_condition", "evo_condition" in need62)
+    cdf = _setup62("evo_condition", lambda: cdm.Fold(
+        c, lambda name: (_carm.resolve(cmap, sh, name) or {}).get("id", ""), car_at)) \
+        if cdm is not None and pieces is not None and cmap is not None else None
+
+    def _cd(method, *a):
+        """Every call into evo_condition: None while it is off; a fault counts as a shared one, never raised."""
+        if cdf is None:
+            return None
+        try:
+            return getattr(cdf, method)(*a)
+        except Exception:               # noqa: BLE001
+            shared_errors[0] += 1
+            return None
+    # -- condition --
+
+    # -- story --
+    story = None
+    if "evo_story" in need62:
+        ST = _load62("evo_story", True)
+
+        def story_stat(p, m):
+            """A story goal's career total: stat() plus the job km, the licence points and the driving days."""
+            if m == "job_km":
+                return sum(w[2] for w in ((p.get("rp") or {}).get("week") or {}).values())
+            if m == "licence_points":
+                return rp_stat(p, "clean_licence")
+            return len(p["days"]) if m == "drive_days" else stat(p, m)
+        story = _setup62("evo_story", lambda: ST.Fold(c, story_stat, lambda p: (p.get("rp") or {}).get("cells") or ()))
+
+    def story_do(ts, step):
+        """Before an entry (step False) / after it: pay the chapters it finished. Never raises, never skips an entry."""
+        try:
+            if not step:
+                return story.before(ts, people)
+            for sid in sorted(touched):
+                p = people[sid]
+                rows = story.step(sid, p, ts) if p["name_ts"] else ()
+                for o in rows:
+                    if o["title"] and o["title"] not in p["titles"]:
+                        p["titles"].append(o["title"])
+                    pay(p, ts, f'Box 7, chapter {o["n"]} done: {o["name"]}', "Story", o["money"], o["xp"], public=False)
+                    award(sid, "story Box 7", o["id"], ts, f'chapter {o["n"]} {o["name"]}', o["money"], o["xp"])
+                if rows and (defs or chdefs):
+                    ach_check(sid, ts)
+        except Exception:               # noqa: BLE001
+            shared_errors[0] += 1
+    # -- story --
+
+    # -- property --
+    # 2026-12-22: houses, businesses, crew headquarters. None while off: nothing below changes a byte then
+    prop = None
+    if "evo_property" in need62:
+        _prm = _load62("evo_property", True)
+        prop = _setup62("evo_property", lambda: _prm.Book(
+            c, people, crews, lambda p, ts, what, money, src: pay(p, ts, what, _prm.ROUTE, money, 0, public=False, src=src),
+            lambda n: _money(c, n)))
+
+    def _pr(method, *a):
+        """Every call into the property book: None while it is off; a fault counts as a shared one, never raised."""
+        if prop is None:
+            return
+        if method == "advance":         # an entry with a clock from the future never bills weeks that did not come yet
+            a = (min(a[0], now_t),)
+        elif method == "see":
+            a = (a[0], min(a[1], now_t))
+        try:
+            getattr(prop, method)(*a)
+        except Exception:               # noqa: BLE001
+            shared_errors[0] += 1
+    # -- property --
+
     # 2026-12-20 (6.2) 2.9: with every part off nothing in the loop reads an entry's own clock: skip parsing it
+    # -- ring --
+    _rm = _mod62("evo_ring") if isinstance(c.get("ring"), dict) else None
+    ring = _rm.Book() if _rm is not None else None
+    # -- ring --
+    # -- speed rules --
+    cruise = None                       # who cruised when (evo_speedrules.Windows); None = nobody ever did
+    if any(isinstance(x, dict) and x.get("type") == "rp_cruise" for x in entries):
+        srm = _rp_mod("evo_speedrules")
+        if srm is None:                 # without it, cruise driving would be paid: pause like a missing 6.2 module
+            raise RuntimeError("career paused: evo_speedrules")
+        cruise = srm.windows_of(entries, _entry_ok, _rp_hit_epoch)
+    # -- speed rules --
     live62 = cbook is not None or c2book is not None or po is not None or est is not None or pg is not None
+    live62 = live62 or prop is not None         # -- property --
     seen, max_seq = set(), 0
-    for e in sorted(entries, key=lambda x: (str(x.get("ts") or ""), _int(x.get("seq")), str(x.get("sig") or ""))
+    fold_ts = {"ts": ""}                # -- engine500 -- the last entry folded: a cruise line from before it changes the past
+    # -- engine500 -- the whole state of the fold between two entries. What only ever looks at the day being folded or
+    # later (paid today, driven today) goes in from that day on; what is made again from the config stays out.
+    st_maps = {"people": people, "best": best, "top2": top2, "bets": bets, "open_bets": open_bets, "cdays": cdays,
+               "last_seen": last_seen, "holder": holder, "wdefs": wdefs, "wlogs": wlogs, "wbase": wbase,
+               "last_race": last_race, "last_drag": last_drag, "deals": deals, "sp_past": sp_past, "sp_cool": sp_cool,
+               "club": club, "open_club": open_club, "backs": backs, "open_backs": open_backs, "crews": crews,
+               "crew_apps": crew_apps, "convoys": rp_fold_state["convoys"], "bj": rp_badge_memo["jobs"],
+               "bm": rp_badge_memo["map"], "sp_gf": sp_gf, "voids": rp_void_of, "ask_ev": asked[0], "ask_car": asked[1],
+               "p2c": p2c, "fold_ts": fold_ts}
+    st_days = {"route": paid_route, "pb": paid_pb, "rec": paid_rec, "races": paid_races, "drag": paid_drag,
+               "drag_vs": paid_drag_vs, "club": paid_club_bonus, "log": daylog, "sp_day": sp_day}     # (..., day) -> n
+    st_sets = {"touched": touched, "pending": crew_pending, "fined": rp_fold_state["fined"]}
+    st_lists = {"recent": recent, "club_results": club_results, "back_results": back_results, "befores": sp_befores,
+                "spots": rp_fold_state["spots"], "errors": shared_errors}
+    st_objs = {"est": (est, ("_r", "_day_of")), "pairs": (pairs, ("_r",)), "crews": (cbook, ("s", "crews", "people", "ctx")),
+               "c2": (c2book, ("s", "x", "_sorted")),
+               "pg": (pg, ("c", "people", "h", "est", "_dayf", "P")), "pieces": (pieces, ()),
+               # the features of 22/12: only what the lines made; rules, callbacks and the career's own dicts stay out.
+               # cruise is not here: it is made from all lines every time, blocks() sees to a late one
+               "fday": (fday, ("st",)), "cdf": (cdf, ("c", "resolve", "car_at", "_from", "_r")), "ring": (ring, ()),
+               "story": (story, ("c", "start", "_stat", "_cells")), "prop": (prop, ("x",))}
+
+    def state_get():
+        if set(rp_fold_state) - CKPT_FOLD_KEYS or set(rp_badge_memo) - CKPT_BADGE_KEYS:
+            raise RuntimeError("state no checkpoint knows of")
+        lo = min(cur_day, today)
+        st = {"maps": st_maps, "days": {k: {x: n for x, n in d.items() if x[-1] >= lo} for k, d in st_days.items()},
+              "signs": {x: n for x, n in sp_signs.items() if x[1] >= week_of(lo)} if lo else {}, "sets": st_sets,
+              "lists": st_lists, "events": rp_fold_state["events"].d, "counted": rp_badge_memo["counted"] is not None,
+              "objs": {k: None if o is None else {a: v for a, v in vars(o).items() if a not in skip}
+                       for k, (o, skip) in st_objs.items()},
+              "one": (medal_auto, medal_today, skipped, max_ledger_ts, max_seq, cur_day, cur_week, cur_week_end, cur_late,
+                      exp_at[0])}
+        return st, cur_day, (*({s: sorted(v) for s, v in d.items()} for d in asked), fold_ts["ts"])
+
+    def state_set(st):
+        nonlocal medal_auto, medal_today, skipped, max_ledger_ts, max_seq, cur_day, cur_week, cur_week_end, cur_late
+        for k, (o, _skip) in st_objs.items():
+            if (o is None) != (st["objs"][k] is None):
+                raise RuntimeError(f"checkpoint: {k}")
+            if o is not None:
+                vars(o).update(st["objs"][k])
+        for mine, got in ((st_maps, st["maps"]), (st_days, st["days"]), (st_sets, st["sets"])):
+            for k, d in mine.items():
+                d.clear()
+                d.update(got[k])
+        for k, d in st_lists.items():
+            d[:] = st["lists"][k]
+        sp_signs.clear()
+        sp_signs.update(st["signs"])
+        R = _rp_mod()
+        for p in people.values():       # the licences and the P2 states: plain rows in the file
+            lic = (p.get("rp") or {}).get("lic")
+            if lic is not None:
+                p["rp"]["lic"] = q = R.Licence.__new__(R.Licence)
+                vars(q).update(lic.v)
+                q.r = rp_rules(lic.day)
+        if pg is not None:
+            for sid, d in pg.D.items():
+                pg.D[sid] = q = PG._Drv.__new__(PG._Drv)
+                for a, v in d.v.items():
+                    setattr(q, a, v)
+        ev = rp_fold_state["events"]    # so far only the events of the new lines
+        new, ev.d, ev.top = ev.d, st["events"], {}
+        for sid, lst in new.items():
+            ev.d[sid] = sorted(ev.d.get(sid, []) + lst)
+        if pieces is not None:
+            pieces.add(ck.new, _t_of, _entry_ok)
+        if st["counted"]:
+            rp_badge_memo["counted"] = rp_counted(c)
+        (medal_auto, medal_today, skipped, max_ledger_ts, max_seq, cur_day, cur_week, cur_week_end, cur_late,
+         exp_at[0]) = st["one"]
+        skipped += ck.skipped
+        seen.update(ck.seen_sigs())
+
+    if ck is not None and ck.state is not None:
+        state_set(ck.state)
+    # -- engine500 --
+    for e in ck.walk(state_get) if ck is not None else sorted(entries, key=lambda x: (str(x.get("ts") or ""), _int(x.get("seq")), str(x.get("sig") or ""))
                     if isinstance(x, dict) else ("", 0, "")):
         if not _entry_ok(e):
             skipped += 1
+            if ck is not None:
+                ck.damaged()
             continue
         max_seq = max(max_seq, _int(e.get("seq")))
         sig = e.get("sig")
         if sig in seen:
             continue
         seen.add(sig)
+        fold_ts["ts"] = e["ts"][:19]    # -- engine500 --
         typ = e.get("type")             # 2026-12-20 (6.2) 2.1: the 6.2 ledger kinds count for max_ledger_ts too
         if typ in LEDGER_ACTIONS or typ in RP_KINDS or typ in CAR_KINDS or typ in P2_KINDS or typ == "admin_money":
             max_ledger_ts = max(max_ledger_ts, e["ts"][:19])
         if typ == "rp_tp":              # 6.1 (2026-12-20): teleports only name routes (learn_route_names): no fold at all
             continue
+        # -- speed rules --
+        if typ == "rp_cruise":
+            continue
+        if cruise is not None and typ in ("run", "race", "drag", "rp_job", "rp_course"):
+            t_e = _epoch(e["ts"])
+            e = cruise.strip(e, t_e if typ in ("run", "race", "drag") else _rp_hit_epoch(e),
+                             _epoch(race_start(e)) if typ == "race" else t_e)
+            if e is None:               # driven while cruising: no pay and no progress
+                continue
+        # -- speed rules --
         gf_snap(str(e["ts"])[:19])      # issue 3: grandfathering snapshots before this entry
         tt = _t_of(e) if live62 else None   # 2026-12-20 (6.2) 2.7: the canonical loop (every hook is a no-op while off)
         cur62["t"], cur62["day"] = tt, e["ts"][:10]
         crew2("advance", tt)            # crews2 hook 3: before the entry and outside its try; never raises
+        if story is not None:           # -- story --
+            story_do(e["ts"], False)
         try:
             _c2("advance", tt)          # C2: before fold, after crews2 (C2 X21)
             police2_closing(tt)         # 2.10 S: the plates-off refunds at each row's from
+            _pr("advance", tt)          # -- property --
             fold(e)
+            # -- condition --
+            if cdf is not None:
+                _cd("see", e, people.get(e.get("sid")), tt)
+            # -- condition --
+            _pr("see", e, tt)           # -- property --
             if crew_pending:            # crews: open applications may pass (or run out) with any entry
                 crew_tick(e["ts"], _t_of(e))
                 if crew_badges:         # 6.1: a "crew" badge for whoever the entry test just let in, at this entry
@@ -5071,13 +5919,18 @@ def compute(entries, c, names=None, now=None, trace=None):
                 for sid in sorted(set(paid) | set(crew2("drain_changed") or ()) | set(_c2("drain_changed") or ())):
                     if sid in people:   # K50: top-up XP and the books' facts stamp at this entry
                         ach_check(sid, e["ts"])
+            if story is not None:       # -- story --
+                story_do(e["ts"], True)
         except (KeyError, TypeError, ValueError, AttributeError):   # last resort: count it, keep every other wallet
             skipped += 1
+    if story is not None:               # -- story --: open for everybody when nothing came in since the start
+        story_do(now_ts(now), False)
     rp_fold_state["end"] = True         # 6.0: roleplay crew stats read "now" from here on
     cur62["t"], cur62["day"] = now_t, today     # 2026-12-20 (6.2) 2.7: the books catch up with the clock
     crew2("advance", now_t)
     _c2("advance", now_t)
     police2_closing(now_t)
+    _pr("advance", now_t)               # -- property --
     expire(now)
     if crew_pending:
         touched.clear()
@@ -5108,6 +5961,13 @@ def compute(entries, c, names=None, now=None, trace=None):
         nxt = rp_wanted_next(people, rp_fold_state["fined"], rp_rules(today), now)
         if nxt is not None:
             deadlines.append(nxt)
+    # -- stars --
+    if isinstance(c.get("stars"), dict):
+        ST = _mod62("evo_stars")
+        nxt = ST.starts_at(c, now) if ST is not None else None
+        if nxt is not None:
+            deadlines.append(nxt)
+    # -- stars --
     # -- crews 2.0 --
     nd = crew2("next_due", now)         # crews2 hook 8: trial ends, event starts, dormancy (never a future row's from)
     if nd:
@@ -5117,6 +5977,11 @@ def compute(entries, c, names=None, now=None, trace=None):
     if c2book is not None:              # C2: row closes, accept deadlines, starts and decisions (K45)
         deadlines.extend(d for d in (_c2("deadlines", now) or ()) if isinstance(d, (int, float)) and d > 0)
     # -- challenges 2.0 --
+    # -- story --
+    st_at = _story_start(c)             # the exports show the first chapter from the start on
+    if st_at is not None and st_at > now_t:
+        deadlines.append(st_at)
+    # -- story --
 
     drivers = []
     for sid, p in people.items():
@@ -5169,6 +6034,7 @@ def compute(entries, c, names=None, now=None, trace=None):
                        "items": wdefs.get(this_week) or []},
             "weekly_log": {sid: v for (sid, w), v in wlogs.items() if w == this_week},
             "rp_spots": rp_fold_state["spots"],
+            "cruise": cruise,                                   # -- speed rules -- never exported as it is
             "now": now, "sp_book": book(this_week), "deals": deals, "sp_past": sp_past, "sp_cool": sp_cool, "sp_gf": sp_gf,
             "sp_signs": {sid: n for (sid, w), n in sp_signs.items() if w == this_week},
             "club": club, "club_results": club_results, "backs": backs, "back_results": back_results, "back_cfg": bk,
@@ -5180,6 +6046,10 @@ def compute(entries, c, names=None, now=None, trace=None):
     if pg is not None:
         result["pg_health"] = {"errors": pg.errors(), "warnings": list(pg.P.get("warn") or [])}
     result["crew_book"] = cbook if cbook is not None and not cbook.failed else None
+    # -- condition --
+    if cdf is not None:
+        result["condition"] = cdf
+    # -- condition --
     if crews2_lost or (cbook is not None and cbook.failed):
         result["degraded"] = "crews"
         result["degraded_why"] = "evo_crews.py missing or broken" if crews2_lost else str(cbook.error or "")[:200]
@@ -5195,6 +6065,31 @@ def compute(entries, c, names=None, now=None, trace=None):
                 {n: v for n, v in seen_names.items() if _carm.resolve(cmap, sh, n) is None}, sh)
         except Exception:               # noqa: BLE001
             shared_errors[0] += 1
+    # -- first day --
+    if fday is not None:
+        result["first_day"] = fday
+    # -- first day --
+    # -- story --
+    if story is not None:
+        result["story"] = lambda sid: story.private(sid, people[sid])
+    # -- story --
+    # -- ring --
+    if ring is not None:
+        result["ring_book"] = ring
+    # -- ring --
+    # -- property --
+    if prop is not None:
+        result["property"] = prop
+    # -- property --
+    # -- showcase --
+    if (c.get("showcase") or {}).get("enabled") is True:       # driver pages (2026-12-22): who has one, their km
+        try:
+            scm, cm = _mod62("evo_showcase"), _mod62("evo_cars")
+            result["showcase"] = scm.state(entries, lambda t: week_of(local_day(t)), cm.clean_piece if cm else None)
+        except Exception as ex:         # noqa: BLE001 - no pages, never a career fault
+            result.pop("showcase", None)
+            print(f"career: driver pages left out: {type(ex).__name__}: {ex}"[:300])
+    # -- showcase --
     result["mods"] = _mod62_shas()
     result["shared_errors"] = shared_errors[0]
     return result
@@ -5297,6 +6192,8 @@ def export_doc(result, c, server=""):
                 if card["cells"]:                     # the rank table's own map % column (server.py _evo_driver_rp)
                     d["map_pct"], d["map_title"] = card["map_pct"], card["map_title"]
         doc["roleplay"] = rpx["rules"]
+        if rpx.get("stars"):                      # -- stars -- the guide's switch and prices
+            doc["stars"] = rpx["stars"]
         if rpx["explorers"] is not None:
             doc["explorers"] = rpx["explorers"]
         if rpx["jobs"] is not None:
@@ -5325,6 +6222,17 @@ def export_doc(result, c, server=""):
                     if sc:
                         d["scenes"] = sc
     # -- progression 2.0 --
+    # -- ring --
+    if result.get("ring_book") is not None and now is not None:
+        rd, rg = None, _mod62("evo_ring")
+        try:
+            rd = rg.public_doc(result["ring_book"], c, now, local_day(now), [(k, v["name"]) for k, v in shop(c)["classes"].items()],
+                           lambda s: (result["people"].get(s) or {}).get("name_ts") and result["people"][s]["driver"]) if rg else None
+        except Exception as ex:         # noqa: BLE001 - the career board goes on without the ring
+            print(f"career: ring block left out: {type(ex).__name__}")
+        if rd is not None:
+            doc["ring"] = rd
+    # -- ring --
     # -- police2 public switches -- 2026-12-20: the guide shows its police parts from career.police2 {warning, plates}
     pb2 = c.get("police2") if isinstance(c.get("police2"), dict) else {}
     if pb2.get("changes") and now is not None:
@@ -5333,6 +6241,26 @@ def export_doc(result, c, server=""):
         if ps2 is not None:
             r2 = pom2.at(ps2, now)
             doc["police2"] = {"warning": r2.get("warning") is True, "plates": r2.get("plates") is True}
+    # -- missions --
+    msr = _missions_at(c, result.get("today") or local_day(now))
+    msp = _mod62("evo_missions").public(msr) if msr is not None else None
+    if msp is not None:
+        doc["missions"] = msp
+    # -- missions --
+    # -- property --
+    if result.get("property") is not None:  # what is taken, and the places whose owner shows them (names only)
+        try:
+            pr = result["property"].public(c, float(result.get("now") or time.time()))
+        except Exception as ex:         # noqa: BLE001 - never without the rest of the export
+            pr = None
+            print(f"career: property left out of the export: {ex!r}"[:300])
+        if pr is not None:
+            doc["property"] = pr
+    # -- property --
+    # -- showcase --
+    if "showcase" in result:               # only the switch: the pages are in evo_private.json
+        doc["showcase"] = {"on": True}
+    # -- showcase --
     return doc
 
 
@@ -5764,6 +6692,8 @@ def contracts_private(result, sid):
                "best_today_ms": None, "my_best_ms": None}
         if x["type"] == "routes_count":
             row["goal"], row["progress"] = x["count"], min(x["count"], len(log["routes"]))
+        if x["type"] in ("jobs_day", "jobs_clean"):     # -- missions --
+            row["goal"], row["progress"] = x["count"], min(x["count"], log.get(x["type"], 0))
         if x["route_key"]:
             row["best_today_ms"] = log["routes"].get(x["route_key"])
             row["my_best_ms"] = (p["routes"].get(x["route_key"]) or {}).get("ms")
@@ -5920,6 +6850,44 @@ def shop_doc_ext(c, result):
     if rp_on(c, day=result.get("today")):  # 6.0 (E2E 20/12): today's merged roleplay rules for the drift app, so its job
         R = _rp_mod()                      # board uses the career's numbers and ids (server.py /api/evo-app/me passes it)
         doc["roleplay"] = {k: v for k, v in json.loads(json.dumps(R.rules(c, result["today"]))).items() if not k.startswith("_")}
+        # -- stars --
+        ST = _mod62("evo_stars")
+        sr = ST.rules(c, result["now"]) if ST is not None and rp_on(c, "cameras", result["today"]) else None
+        if sr:
+            doc["roleplay"]["stars"] = sr
+        # -- stars --
+        # -- speed rules --
+        srm = _rp_mod("evo_speedrules") if c.get("speed_rules") else None
+        sr = srm.rules_doc(c, result.get("now")) if srm is not None else None
+        if sr:                             # only while cruise is allowed: the app shows the switch then
+            doc["roleplay"]["speed_rules"] = sr
+        # -- speed rules --
+        # -- newjobs --
+        doc["roleplay"].pop("newjobs", None)        # nothing of it while off; every number while on
+        try:
+            if getattr(R, "NJ", None) is not None and R.NJ.is_on(c, result["today"]):
+                doc["roleplay"]["newjobs"] = R.NJ.public(c, result["today"])
+        except Exception:               # noqa: BLE001 - no special jobs, never a failed export
+            pass
+        # -- newjobs --
+        # -- missions --
+        doc["roleplay"].pop("trusted", None)
+        msr = _missions_at(c, result["today"])
+        tr = _mod62("evo_missions").trusted_block(msr) if msr is not None else None
+        if tr is not None:                 # the app makes the same trusted jobs from these numbers
+            doc["roleplay"]["trusted"] = tr
+        # -- missions --
+    # -- group jobs --
+    if isinstance(c.get("group_jobs"), dict) and c["group_jobs"].get("enabled") is True:
+        GJ = _mod62("evo_groups")          # the rules and today's board; worked out once a day, kept next to the ledger
+        try:
+            gj = None if GJ is None else GJ.board_doc(c, result["today"], lambda: rp_world(c), _rp_mtime(rp_paths(c)[0]),
+                                                      os.path.join(os.path.dirname(LEDGER), "group_jobs_board.json"))
+        except Exception:                  # noqa: BLE001 - a typing error in its config never stops the whole export
+            gj = None
+        if gj:
+            doc["group_jobs"] = gj
+    # -- group jobs --
     now = result.get("now")
     # -- cars --
     rb = c.get("rent") if isinstance(c.get("rent"), dict) else {}
@@ -5953,7 +6921,50 @@ def shop_doc_ext(c, result):
             if rd is not None:
                 doc["police2"] = rd
     # -- police2 --
+    # -- police stops --
+    if _stops_rows(c):
+        stm = _mod62("evo_stops")
+        rd = stm.rules_doc(stm.settings(c), float(now if now is not None else time.time())) if stm is not None else None
+        if rd is not None:
+            doc["police_stops"] = rd
+    # -- police stops --
+    # -- story --
+    if result.get("story") is not None:    # every text once, the drivers' blocks only name them
+        doc["story"] = _mod62("evo_story").catalog(c, _story_feats(c, result.get("today")))
+        doc["story_titles"] = (doc.get("story_titles") or []) + [
+            {"id": tid, "name": name, "chapter": n, "chapter_name": ch} for tid, name, n, ch in _story_titles(c)]
+    # -- story --
+    # -- social --
+    rd = _social_doc("rules_doc", c, now, c, now)
+    if rd is not None:                     # the limits the app shows, only while a part is open
+        doc["social"] = rd
+    # -- social --
     return doc
+
+
+# -- story --
+def _story_start(c):
+    """The epoch the story Box 7 counts from, None while it is off or its start is no good."""
+    b = c.get("story") if isinstance(c, dict) else None
+    return _dated62(b.get("start")) if isinstance(b, dict) and b.get("enabled") is True else None
+
+
+def _story_titles(c):
+    """[(id, name, chapter number, chapter name)]: titles the story gives, never sold; [] while it is off."""
+    ST = _mod62("evo_story") if _story_start(c) is not None else None
+    return ST.titles(c) if ST is not None else []
+
+
+def _story_feats(c, day):
+    """Which features the story's goals need are on that day (a goal whose feature is off says that it waits)."""
+    out = {"contracts": bool(contract_rules(c, day).get("enabled")), "crews": bool(crew_settings(c)["enabled"])}
+    blk = c.get("roleplay")
+    R = _rp_mod() if isinstance(blk, dict) and (blk.get("enabled") or blk.get("changes")) else None
+    r = R.rules(c, day) if R is not None else None
+    for k in ("jobs", "licence", "map"):
+        out[k] = bool(r is not None and R.is_on(r, k))
+    return out
+# -- story --
 
 
 # -- cars --
@@ -6011,6 +7022,7 @@ def private_doc(result, c):
     plates_on = _police2_ever(c, now, "plates")
     # -- police2 --
     PG = _mod62("evo_progress") if "progress" in result else None       # -- progression 2.0 --
+    soc_on = _social(c, now) is not None                                # -- social --
     c2b = result.get("c2_book")                                         # -- challenges 2.0 --
     out = {}
     for pos, d in enumerate(result["drivers"], 1):
@@ -6093,6 +7105,16 @@ def private_doc(result, c):
             if cv is not None:
                 me["challenges"] = cv
         # -- challenges 2.0 --
+        # -- ring --
+        if result.get("ring_book") is not None:
+            rv, rg = None, _mod62("evo_ring")
+            try:
+                rv = rg.private_doc(result["ring_book"], c, sid, now, local_day(now)) if rg is not None and now is not None else None
+            except Exception:           # noqa: BLE001 - the driver's own page goes on without the ring
+                pass
+            if rv is not None:
+                me["ring"] = rv
+        # -- ring --
         # -- police2 --
         if plates_on:                       # 2.4: once a plates row has ever been on
             fk = p["fake"]
@@ -6100,8 +7122,50 @@ def private_doc(result, c):
                             "impounded": [{"car": k, "name": x.get("name") or k, "at": x.get("at"), "fee": _int(x.get("fee"))}
                                           for k, x in sorted(p["impounded"].items())][:20]}
         # -- police2 --
+        # -- first day --
+        fv = result["first_day"].private(sid, result.get("today") or local_day(now)) if result.get("first_day") else None
+        if fv is not None:
+            me["first_day"] = fv
+        # -- first day --
+        # -- condition --
+        if result.get("condition") is not None:
+            try:
+                cv = result["condition"].private(sid, p, sh["cars"], float(now or time.time()))
+            except Exception:               # noqa: BLE001 - never the whole export for one block
+                cv = None
+            if cv is not None:
+                me["condition"] = cv
+        # -- condition --
+        # -- story --
+        if result.get("story") is not None:
+            me["story"] = result["story"](sid)
+        # -- story --
+        # -- social --
+        sv = _social_doc("private", c, now, c, p, now, result.get("today") or local_day(now)) if soc_on else None
+        if sv is not None:                  # how much this driver can send now, and why not
+            me["social"] = sv
+        # -- social --
+        # -- property --
+        if result.get("property") is not None:
+            try:
+                v = result["property"].private(sid, c, float(now or time.time()))
+            except Exception:           # noqa: BLE001 - never without the driver's own page
+                v = None
+            if v is not None:
+                me["property"] = v
+        # -- property --
     doc = {"updated": time.strftime("%Y-%m-%dT%H:%M:%S"), "shop": shop_doc_ext(c, result),
            "drivers": [d["driver"] for d in result["drivers"]], "players": out}
+    # -- showcase --
+    if "showcase" in result:                # the pages of the drivers who switched theirs on, and me.showcase
+        try:
+            doc["showcase"] = _showcase_pages(result, c, sh, rpx)
+            for d in result["drivers"]:
+                out[private_key(d["sid"])]["showcase"] = _mod62("evo_showcase").me(result, d["sid"])
+        except Exception as ex:             # noqa: BLE001
+            doc.pop("showcase", None)
+            print(f"career: driver pages left out: {type(ex).__name__}: {ex}"[:300])
+    # -- showcase --
     # -- challenges 2.0 --
     if c2b is not None:                     # the site's top-level list of live position events (never in the app)
         try:
@@ -6112,7 +7176,30 @@ def private_doc(result, c):
         if ev is not None:
             doc["ch_events"] = ev
     # -- challenges 2.0 --
+    # -- map editor --
+    M = _rp_mod("evo_mapedit")
+    try:
+        me_doc = M.export(HERE, c) if M is not None else None
+    except Exception:                       # noqa: BLE001 - the map edits never stop the export of everything else
+        me_doc = None
+    if me_doc is not None:                  # only once something was edited; the website serves it to the apps
+        doc["map_edits"] = me_doc
+    # -- map editor --
     return doc
+
+
+# -- showcase --
+def _showcase_pages(result, c, sh, rpx):
+    cb = _crew2_live(result)
+    testers = rp_testers(c)
+    return _mod62("evo_showcase").pages(result, c, types.SimpleNamespace(
+        week_of=week_of, week_add=week_add, week_label=week_label, epoch=_epoch, shop=sh,
+        police={a["id"] for a in result.get("ach_defs") or [] if a["metric"] in ACH_POLICE_METRICS},
+        crews2=cb is not None, crew_v2=lambda cr: cb.public_v2(cr, result["now"]) if cb is not None else {},
+        crew_jobs=lambda w, mem: 0 if testers else sum(
+            (((result["people"].get(s) or {}).get("rp") or {}).get("week") or {}).get(w, [0])[0] for s in mem),
+        rp=rpx["public"] if rpx else {}))
+# -- showcase --
 
 
 # -- packs (D6) --
@@ -6142,6 +7229,21 @@ def _police2_ever(c, now, key=None):
                 return True
     return False
 # -- police2 --
+
+
+# -- abuse --
+def _abuse_mod(c):
+    """evo_abuse while career_config.json "abuse" has a "from" date, else None (the rules are off)."""
+    a = c.get("abuse")
+    return _mod62("evo_abuse") if isinstance(a, dict) and a.get("from") else None
+
+
+def _abuse_flow(result, c, sid, base, other=None, stake=0):
+    """The weekly caps on money between drivers, at a new bet, back or club entry (never in the fold)."""
+    m = _abuse_mod(c)
+    if m is not None:
+        m.check_flow(result, c, sid, base["ts"], now_ts(base["t"] - 7 * 86400), base["t"], other, stake)
+# -- abuse --
 
 
 # ---------------------------------------------------------------- website actions (applied by the relay at home)
@@ -6200,6 +7302,20 @@ def check_action(result, c, sid, action, params, now=None):
     # "seq" keeps actions within one second in the order they were made; time_ns can repeat on Windows
     ns = max(time.time_ns(), result.get("max_seq", 0) + 1)
     base = {"sig": f"web|{action}|{sid}|{ts}|{ns}", "ts": ts, "seq": ns, "sid": sid, "t": round(t_now, 3)}
+    # -- property --
+    if action in PROP_KINDS and not result.get("degraded"):
+        prm = _mod62("evo_property")
+        if prm is None:
+            raise ValueError("houses and businesses are not open yet")
+        x, msg = prm.check(result.get("property"), c, sid, p, action, params, t_now)
+        return dict(base, type=action, **x), msg
+    if action == "car_repair" and result.get("property") is not None:     # car damage: at an owned garage, or at home
+        prm, spot = _mod62("evo_property"), None
+        if prm is not None:
+            params, spot = prm.repair_spot(result["property"], sid, params)
+        if spot:
+            base["at_prop"] = spot
+    # -- property --
     # 2026-12-20 (6.2) INTEGRATION_62 2.2: the new dispatch lines come first
     # -- crews 2.0 --
     if result.get("degraded") and action in LEDGER_ACTIONS and action not in C2_SYS:
@@ -6216,6 +7332,14 @@ def check_action(result, c, sid, action, params, now=None):
             raise ValueError("challenges are not open yet")
         return c2m.check(result.get("c2_book"), c, sid, p, action, params, base, t_now, result, on_nords=rp_on_nords)
     # -- challenges 2.0 --
+    # -- ring --
+    if action in RING_KINDS:
+        rg = _mod62("evo_ring")
+        if rg is None or result.get("ring_book") is None:
+            raise ValueError("the Nürburgring is not open yet")
+        return rg.check(result["ring_book"], c, sid, p["money"], action, params, base, lambda n: resolve_car(c, n),
+                        lambda n: _money(c, n), rp_on_nords)
+    # -- ring --
     # -- crews 2.0 --
     if action in CREW2_KINDS:           # crews2 F2 hook 13
         cm = _mod62("evo_crews")
@@ -6234,6 +7358,10 @@ def check_action(result, c, sid, action, params, now=None):
         return dict(base, type="rent_car", **x), \
             f'rented the {x["name"]} until midnight for {_money(c, x["price"])}: drive it for the realism bonus'
     # -- cars --
+    # -- social --
+    if action in SOC_KINDS:
+        return _social_check(result, c, sid, p, action, params, base, t_now)
+    # -- social --
     # -- progression 2.0 --
     if action == "prog_show":           # P2 hook 22
         PG = _mod62("evo_progress") if (c.get("progress") or {}).get("start") else None
@@ -6241,6 +7369,13 @@ def check_action(result, c, sid, action, params, now=None):
             raise ValueError("your profile opens later")
         return PG.check_show(c, sid, p, params, base, result, t_now)
     # -- progression 2.0 --
+    # -- showcase --
+    if action == "page_set":            # driver pages: no money; the module decides every refusal
+        scm = _mod62("evo_showcase")
+        if scm is None:
+            raise ValueError("driver pages are not open yet")
+        return scm.check(result, c, sid, p, params, base)
+    # -- showcase --
     # -- police2 --
     if action in POLICE2_KINDS:         # 2.10 F and I: the module decides every refusal
         pom = _mod62("evo_police2")
@@ -6258,6 +7393,15 @@ def check_action(result, c, sid, action, params, now=None):
         x = pom.check_release(p, r2, str(params.get("car") or ""))
         return dict(base, type="impound_release", **x), \
             f'the {x["name"]} is back in your garage: release fee {_money(c, x["fee"])}'
+    # -- condition --
+    if action in COND_KINDS:            # the module decides the price and every refusal
+        m = _mod62("evo_condition")
+        if m is None or result.get("condition") is None:
+            raise ValueError("car repairs are not open yet")
+        w = rp_world(c) if isinstance(params.get("spot"), dict) else None
+        x, msg = m.check(result["condition"], action, sid, p, sh["cars"], params, t_now, _rp_wget(w, "pois") if w else [])
+        return dict(base, type=action, **x), msg
+    # -- condition --
     if action in ("buy_car", "starter_car", "sell_car"):    # K52: an impounded model is released, not bought again
         imp = (p.get("impounded") or {}).get(str(params.get("car") or ""))
         if imp:
@@ -6350,6 +7494,7 @@ def check_action(result, c, sid, action, params, now=None):
         if sum(b["to"] == to for b in mine) + _int(c2to.get(to)) >= sh["bet"]["offers_per_pair_per_day"]:
             raise ValueError(f'you already offered {result["people"][to]["driver"]} '
                              f'{sh["bet"]["offers_per_pair_per_day"]} bets today: try again tomorrow')
+        _abuse_flow(result, c, sid, base, to, stake)     # -- abuse --
         bet = hashlib.sha256(base["sig"].encode()).hexdigest()[:10]
         return dict(base, type="bet_offer", bet=bet, to=to, stake=stake), \
             f'bet of {_money(c, stake)} offered to {result["people"][to]["driver"]}'
@@ -6371,6 +7516,7 @@ def check_action(result, c, sid, action, params, now=None):
             raise ValueError("that bet is no longer open")
         if p["money"] < b["stake"]:
             raise ValueError("not enough money for that stake")
+        _abuse_flow(result, c, sid, base, b["from"], b["stake"])     # -- abuse --
         return dict(base, type="bet_accept", bet=b["id"]), \
             f'bet accepted: the next race against {result["people"][b["from"]]["driver"]} that starts from now decides'
     if action in ("sponsor_sign", "sponsor_quit"):
@@ -6418,6 +7564,7 @@ def check_action(result, c, sid, action, params, now=None):
             raise ValueError(f'you can enter {n} club race{"" if n == 1 else "s"} a day: try again tomorrow')
         if p["money"] < lv["fee"]:
             raise ValueError(f'not enough money: the {lv["name"]} entry fee is {_money(c, lv["fee"])}')
+        _abuse_flow(result, c, sid, base)     # -- abuse --
         entry = hashlib.sha256(base["sig"].encode()).hexdigest()[:10]
         return dict(base, type="club_enter", entry=entry, level=lv["id"], name=lv["name"], fee=lv["fee"]), \
             f'entered the {lv["name"]} club race for {_money(c, lv["fee"])}: races that start from now on count'
@@ -6455,6 +7602,7 @@ def check_action(result, c, sid, action, params, now=None):
         if sum(b["placed"][:10] == ts[:10] for b in mine) >= bk["per_day"]:
             n = bk["per_day"]
             raise ValueError(f'you can back {n} time{"" if n == 1 else "s"} a day: try again tomorrow')
+        _abuse_flow(result, c, sid, base)     # -- abuse --
         back = hashlib.sha256(base["sig"].encode()).hexdigest()[:10]
         return dict(base, type="back", back=back, to=to, stake=stake), \
             (f'{_money(c, stake)} on {tname}. Their next race within {bk["window_s"] // 60} min decides')
@@ -6673,6 +7821,13 @@ def _rp_mod(name="evo_rp"):
                 except Exception:       # noqa: BLE001 - a broken copy must not take the career down
                     mod = None
         _RP_MODS[name] = mod
+        # -- newjobs --
+        if name == "evo_rp" and mod is not None:        # the special jobs hook themselves into evo_rp; without the
+            try:                                        # file (or with a broken one) there are none
+                importlib.import_module("evo_newjobs")
+            except Exception:           # noqa: BLE001
+                pass
+        # -- newjobs --
     return _RP_MODS[name]
 
 
@@ -6680,6 +7835,7 @@ def _rp_mod(name="evo_rp"):
 _MOD62 = {}                 # 2026-12-20 (6.2) name -> ((path, mtime_ns, size), module, sha12): loaded modules only
 _MOD62_LOGGED = {}          # name -> the failure last logged (a failed load is logged once per key, never cached)
 MOD62_NAMES = ("evo_cars", "evo_police2", "evo_crews", "evo_challenges", "evo_progress")     # K38 load order
+MOD62_NAMES += ("evo_stars",)         # -- stars --
 RP_WORLD62 = "rp_world_62.json"     # P2 8.2: the frozen world for old jobs, required with evo_progress
 PAUSE_ANSWER = "the career is paused for a moment: nothing was done, try again in a few minutes"    # K47, K48
 
@@ -6713,6 +7869,17 @@ def _mod62(name):
     _MOD62[name] = (key, mod, hashlib.sha256(src).hexdigest()[:12])
     _MOD62_LOGGED.pop(name, None)
     return mod
+
+
+# -- missions --
+def _missions_at(c, day):
+    """evo_missions' rules of one local day; None without a dated row that has started (the module is not loaded then)."""
+    blk = c.get("missions") if isinstance(c, dict) else None
+    if not isinstance(blk, dict) or not blk.get("changes"):
+        return None
+    m = _mod62("evo_missions")
+    return m.at(c, day) if m is not None else None
+# -- missions --
 
 
 def _mod62_log(name, key, msg):
@@ -6760,13 +7927,87 @@ def _required62(c, now):
         froms = [_dated62(r.get("from")) for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
         if any(f is not None and f <= n for f in froms):
             out.append("evo_police2")
+        # -- police stops --
+        rows = blk("police_stops").get("changes")
+        froms = [_dated62(r.get("from")) for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+        if any(f is not None and f <= n for f in froms):
+            out.append("evo_stops")
+        # -- police stops --
+        # -- property --
+        if started("property") and blk("property").get("enabled") is True:
+            out.append("evo_property")
+        # -- property --
         if started("challenges"):
             out.append("evo_challenges")
         if started("progress"):
             out.append("evo_progress")
+        # -- condition --
+        if started("condition") and blk("condition").get("enabled") is True:
+            out.append("evo_condition")
+        # -- condition --
+        # -- story --
+        st_at = _story_start(c)         # without the module the chapters already paid would be taken back
+        if st_at is not None and st_at <= n:
+            out.append("evo_story")
+        # -- story --
+        # -- social --
+        if any(f is not None and f <= n for f in (_dated62(x.get("from")) for x in blk("social").values()
+                                                  if isinstance(x, dict))):
+            out.append("evo_social")
+        # -- social --
+        # -- missions --
+        rows = blk("missions").get("changes")
+        froms = [_dated62(r.get("from")) for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+        if any(f is not None and f <= n for f in froms):
+            out.append("evo_missions")
+        # -- missions --
     except Exception:                   # noqa: BLE001 - paused() must never raise
         return out
     return out
+
+
+# -- social --
+def _social(c, now):
+    """evo_social while sending money or paid help is open at `now`, else None (then it is not even loaded)."""
+    b = c.get("social") if isinstance(c.get("social"), dict) else {}
+    if not any(isinstance(x, dict) and x.get("enabled") is True and x.get("from") for x in b.values()):
+        return None
+    m = _mod62("evo_social")
+    return m if m is not None and m.rules_doc(c, float(now or time.time())) else None
+
+
+def _social_doc(fn, c, now, *a):
+    """evo_social.<fn>(*a) for the export while a part is open. Only something to show: a fault never stops the export."""
+    try:
+        so = _social(c, now)
+        return getattr(so, fn)(*a) if so is not None else None
+    except Exception as ex:             # noqa: BLE001
+        _mod62_log("evo_social." + fn, repr(ex), f"evo_social.{fn} failed: {ex!r}")
+        return None
+
+
+def _social_check(result, c, sid, p, action, params, base, t_now):
+    """check_action for soc_send (a driver's action) and soc_help (the website's own item)."""
+    so = _social(c, t_now)
+    if so is None:
+        raise ValueError("this is not open yet")
+    day = base["ts"][:10]
+    if action == "soc_send":
+        to = _resolve_name(result, params.get("to"))
+        q = result["people"][to]
+        x = so.check_send(c, p, q, params.get("amount"), t_now, day)
+        return dict(base, type="soc_send", to=to, to_name=str(q["driver"])[:40], **x), \
+            f'{_money(c, x["amount"])} sent to {q["driver"]}' + (f' ({_money(c, x["fee"])} fee)' if x["fee"] else "")
+    tpk = str(params.get("target_pk") or "")
+    hits = [x for x, q in result["people"].items() if tpk and q.get("name_ts") and private_key(x) == tpk]
+    if len(hits) != 1:
+        raise ValueError("no career under that name")
+    q, R = result["people"][hits[0]], _rp_mod()
+    litre = _rp_num(R.rules(c, day)["fuel"].get("price_per_l"), 0) if R is not None and rp_on(c, "fuel", day) else 0
+    x = so.check_help(c, p, q, params, t_now, day, litre)
+    return dict(base, type="soc_help", to=hits[0], to_name=str(q["driver"])[:40], **x), \
+        f'you helped {q["driver"]}: {_money(c, x["pay"])}'
+# -- social --
 
 
 def _any62(c):
@@ -6939,6 +8180,18 @@ def rp_world(c):
         return w
 
 
+# -- map editor --
+def _map_edits(c):
+    """2026-12-22: (evo_mapedit, the edits doc), or (None, None): no module, switched off (map_edits.enabled false), no
+    edits, or a map that is only the raw dict. A broken file never gets here (evo_mapedit.load)."""
+    M = _rp_mod("evo_mapedit")
+    if M is None or not M.enabled(c) or _rp_mod("evo_world") is None:
+        return None, None
+    doc = M.load(HERE)[0]
+    return (M, doc) if doc["items"] else (None, None)
+# -- map editor --
+
+
 def rp_counted(c):
     """The counted road cells (eifel_cells.json next to the world file; the exports never need the 5 MB world)."""
     path = rp_paths(c)[1]
@@ -6989,7 +8242,35 @@ def _rp_of(p, make=False):
 def _rp_wanted(R, r, s, now):
     if not s or not s["fines"]:
         return 0
-    return R.wanted_level(s["fines"], now, r, since=s["busted"][-1] if s["busted"] else None)
+    return R.wanted_level(s["fines"], now, r, since=_rp_since(s))
+
+
+# -- stars --
+def _rp_since(s):
+    """Fines up to this moment give no star: the last bust, or the last time the stars were paid off (rp_stars)."""
+    bust, paid = s["busted"][-1] if s["busted"] else None, s.get("cleared")
+    return max(bust, paid) if bust is not None and paid is not None else bust if paid is None else paid
+
+
+def _stars_block(R, ST, r, sr, s, now, today):
+    """The private "stars" block: fades (when each star goes) while wanted, + the day's count and the last payment
+    while paying off is on. None = nothing to say (the export stays as it was)."""
+    if ST is None:
+        return None
+    out = {}
+    try:
+        fd = ST.fades(s["fines"], now, r, _rp_since(s), R.wanted_level) if s["fines"] else []
+    except Exception as ex:             # noqa: BLE001 - only a countdown: it never stops the export
+        _mod62_log("evo_stars", "fades", f"star countdown failed: {type(ex).__name__}: {ex}"[:300])
+        fd = []
+    if fd:
+        out["fades"] = fd
+    if sr is not None:
+        out["today"] = (s.get("stars_days") or {}).get(today, 0)
+        if s.get("stars_last"):
+            out["last"] = dict(s["stars_last"])
+    return out or None
+# -- stars --
 
 
 def _rp_lic(R, r, s, day):
@@ -7011,7 +8292,7 @@ def rp_wanted_next(people, sids, r, now):
         s = (people.get(sid) or {}).get("rp")
         if not s:
             continue
-        since = s["busted"][-1] if s["busted"] else None
+        since = _rp_since(s)            # -- stars --
         for f in s["fines"]:
             if since is not None and f["t"] <= since:
                 continue
@@ -7180,6 +8461,16 @@ def _rp_site_end(site, t_now):
     return min(t_now, max(t_now - RP_SITE_AT_MAX_S, _rp_num(site.get("at"), t_now)))
 
 
+# -- condition --
+def _job_times(e, t):
+    """(end, start) epochs of a job entry, as the fold reads them."""
+    ok = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)      # noqa: E731
+    te = float(e["t_end"]) if ok(e.get("t_end")) else t
+    t0 = e.get("t_start")
+    return te, float(t0) if ok(t0) and t0 <= te else te - max(0, _int(e.get("secs")))
+# -- condition --
+
+
 def rp_action(result, c, sid, p, action, params, base):
     """check_action for the roleplay kinds -> (ledger entry, message), ValueError otherwise. Every amount is decided
     here from evo_rp, the world file and this career; from the app only the drive itself is taken (secs, km, stars,
@@ -7201,9 +8492,31 @@ def rp_action(result, c, sid, p, action, params, base):
         raise ValueError("roleplay is not open yet")
     if not rp_tester_ok(c, p):          # tester release (the owner 2026-12-20)
         raise ValueError("roleplay is open for testers only for now")
+    # -- speed rules --
+    params = params if isinstance(params, dict) else {}
+    t_hit = min(base["t"], _rp_num(params.get("at"), base["t"]))     # when the website queued it, like the fold reads it
+    if action == "rp_course" and result.get("cruise") is not None and result["cruise"].at(sid, t_hit):
+        raise ValueError("cruise was on")
+    if action == "rp_cruise":           # before the Nords check: "off" also counts from a driver who just left
+        srm = _rp_mod("evo_speedrules")
+        if srm is None:
+            raise ValueError("cruise is not open yet")
+        on = params.get("on") is True
+        if on and rp_on_nords(sid, t_hit) is False:
+            raise ValueError("roleplay only counts on the ChilledDVS Eifel free roam (the Nords server)")
+        r0 = R.rules(c, day)
+        fields, msg = srm.check_cruise(result.get("cruise"), sid, on, c, t_hit, day,
+                                       _rp_wanted(R, r0, _rp_of(p) or _rp_new_state(), t_hit))
+        return dict(base, type="rp_cruise", **fields), msg
+    # -- speed rules --
     t_on = base["t"]                    # 2026-12-20 (6.1 r3, D8e): a job claim is judged where its drive ended (the
     if action == "rp_job" and isinstance(params, dict):      # website's stamp, bounded): it may be handed over after
         t_on = _rp_site_end(params.get("site"), t_on)       # the driver left; the other kinds: at processing time
+    # -- group jobs --
+    GJ = _mod62("evo_groups") if action == "rp_group" else None
+    if GJ is not None:                  # judged where the drive ended, like a job claim
+        t_on = GJ.drive_end(params, t_on)
+    # -- group jobs --
     if rp_on_nords(sid, t_on) is False:     # 2026-12-20 hotfix (6.0 review ZC-01)
         raise ValueError("roleplay only counts on the ChilledDVS Eifel free roam (the Nords server)")
     r = R.rules(c, day)
@@ -7211,6 +8524,14 @@ def rp_action(result, c, sid, p, action, params, base):
     t_now = base["t"]
     params = params if isinstance(params, dict) else {}
     lic_on = R.is_on(r, "licence")
+    # -- group jobs --
+    if action == "rp_group":
+        if GJ is None:
+            raise ValueError("group jobs are not open yet")
+        return GJ.engine_check({"money": _money, "on_nords": rp_on_nords, "world": rp_world, "key": private_key,
+                                "locked": lic_on and _rp_lic(R, r, s, day)["suspended"] and _locks62(c, day)},
+                               result, c, sid, params, base, s)
+    # -- group jobs --
     if action == "rp_cells":
         if not R.is_on(r, "map"):
             raise ValueError("map driven is not open yet")
@@ -7266,6 +8587,14 @@ def rp_action(result, c, sid, p, action, params, base):
         if world is None:
             raise ValueError("the map is not on the career server yet: try again later")
         job = R.job_by_id(world, c, jid, R.driver_key_for(private_key(sid)))
+        # -- missions --
+        pay_rules, msm = c, None
+        if not job:                             # a trusted job? (its own board, numbers and lock)
+            msr = _missions_at(c, pj["day"])
+            msm = _mod62("evo_missions") if msr is not None else None
+            if msm is not None:
+                job, pay_rules = msm.trusted_by_id(R, world, c, msm.trusted_block(msr), jid, R.driver_key_for(private_key(sid)))
+        # -- missions --
         if not job:
             raise ValueError("that job is not on your board")
         secs = _int(params.get("secs"), 0)
@@ -7286,6 +8615,17 @@ def rp_action(result, c, sid, p, action, params, base):
         if site is not None:                   # the drive as the website saw it (its clock, its seconds)
             t_end = _rp_site_end(site, t_now)  # 6.1 r3: the same bounded end the Nords gate judged above
             t_start = t_end - max(0.0, min(float(secs), _rp_num(site.get("secs"), 0.0)))
+        # -- speed rules --
+        if result.get("cruise") is not None and result["cruise"].job_blocked(sid, t_start, t_end):
+            raise ValueError("job not paid: cruise was on")
+        # -- speed rules --
+        # -- missions --
+        if job.get("trusted"):
+            if not msm.open_at(s.get("clean"), msr, t_start):
+                raise ValueError(msm.refuse_text(msm.app_card({"clean": msm.card(s.get("clean"), msr, s["jobs"], day)})))
+            if msm.trusted_today(s["jobs"], job["day"]) >= msr["clean"]["per_day"]:
+                raise ValueError("no more trusted jobs today: new ones tomorrow")
+        # -- missions --
         if not R.job_open(job, t_start, r, slack_s=RP_TAXI_SLACK_S):
             raise ValueError("that fare is only driven at night" if job.get("night") else "that fare is only driven by day")
         for o in s["jobs"].values():           # one job at a time: claims are bound to the wall clock
@@ -7299,33 +8639,72 @@ def rp_action(result, c, sid, p, action, params, base):
                                  f"Keep the app running while you drive")
             if secs < seen_s * RP_FEED_SECS_PCT / 100.0 - 30:
                 raise ValueError("job not paid: the drive took longer than the time that was sent")
+            # -- abuse --
+            am = _abuse_mod(c)                 # driven from the pickup to the last stop, not just anywhere
+            if am is not None:
+                am.check_place(job, site, c, base["ts"])
+            # -- abuse --
         chain = R.chain_count([(j["t_start"], j["t_end"]) for j in s["jobs"].values()], t_start, r)
         res.update(chain=chain, convoy_finishers=1)
-        bd = R.pay_breakdown(job, res, c)
+        # -- newjobs --
+        nj = getattr(R, "NJ", None)
+        nj = nj if nj is not None and nj.is_trade(job) else None
+        if nj:
+            nj_set = nj.settings(c, day)
+            res["trade_done"] = nj.paid_count(s["jobs"], job["kind"])       # the career's own count sets the level
+        # -- newjobs --
+        bd = R.pay_breakdown(job, res, pay_rules)       # -- missions -- (= c but for a trusted job)
         cap, n_today = _int(r["jobs"].get("daily_cap"), 25), s["job_days"].get(day, 0)
         capped = n_today >= cap
-        parts = []
+        # -- newjobs --
+        cap_word = ""
+        if nj and not capped:
+            if nj.paid_today(s["jobs"], day) >= _int(nj_set.get("daily_cap"), 10):
+                capped, cap, cap_word = True, _int(nj_set.get("daily_cap"), 10), " special"
+        # -- newjobs --
+        parts = ["trusted job"] if job.get("trusted") else []       # -- missions --
         if bd["time_bonus"]:
             parts.append(f"time bonus {_money(c, bd['time_bonus'])}")
-        if job["kind"] == "taxi":
+        if job["kind"] == "taxi" or (nj and stars):             # -- newjobs --
             parts.append(_pl(stars, "star") + (f" {'+' if bd['stars'] > 0 else '-'}{_money(c, abs(bd['stars']))}"
                                                  if bd["stars"] else ""))
         if bd["chain"]:
             parts.append(f"shift chain of {chain} {_money(c, bd['chain'])}")
+        if nj and bd["level"]:                                  # -- newjobs --
+            parts.append(f"level {nj.level_of(res['trade_done'], nj_set)[0]} {_money(c, bd['level'])}")
         entry = dict(base, type="rp_job", job_id=jid, kind=job["kind"], day=job["day"], title=str(job["title"])[:90],
                      secs=secs, km=None if res["km"] is None else round(res["km"], 2), stars=stars, events=res["events"],
                      route_km=job["route_km"], base=bd["base"], chain=chain, pay=0 if capped else bd["total"],
                      note=", ".join(parts))
+        # -- missions --
+        if job.get("trusted"):
+            entry["trusted"] = True
+        # -- missions --
         if site is not None:                   # where the drive sits in time (the fold's chain / convoy / overlap)
             entry.update(t_end=round(t_end, 3), t_start=round(t_start, 3), seen_km=round(_rp_num(site.get("km"), 0.0), 2))
+        if cap_word:                            # -- newjobs -- over the special cap: no XP and no goals either
+            entry.update(nj_cap=True, note="")
         # -- progression 2.0 --
         if (c.get("progress") or {}).get("start"):   # P2 hook 18: the job's villages and time bonus for P2's terms
             entry["villages"] = sorted({str(x.get("village"))[:60] for x in [job.get("pickup")] + list(job.get("drops") or ())
                                         if isinstance(x, dict) and x.get("village")})[:12]
             entry["tb"] = _int(bd.get("time_bonus"))
         # -- progression 2.0 --
-        msg = (f"job done, but that is {cap} paid jobs today: no pay for this one" if capped else
+        msg = (f"job done, but that is {cap} paid{cap_word} jobs today: no pay for this one" if capped else
                f"{job['title']}: {_money(c, bd['total'])}" + (f" ({entry['note']})" if parts else ""))
+        # -- condition --
+        if result.get("condition") is not None and not capped:      # the fold decides; said here as it stands now
+            cut, why = result["condition"].job_cut(sid, p, *_job_times(entry, t_now))
+            if cut:
+                msg = (f"{job['title']}: {_money(c, bd['total'] - int(bd['total'] * cut / 100))} "
+                       f"({', '.join(x for x in (entry['note'], _mod62('evo_condition').job_note(cut, why)) if x)})")
+        # -- condition --
+        # -- newjobs --
+        if nj and not capped:
+            up = nj.level_of(res["trade_done"] + 1, nj_set)[0]
+            if up > nj.level_of(res["trade_done"], nj_set)[0]:
+                msg += f"; {nj.WORDS[job['kind']]} level {up} reached"
+        # -- newjobs --
         group = re.sub(r"\s+", "", str(params.get("group") or "")).upper()
         if job["kind"] == "convoy" and R.valid_group_code(group):
             bonus = R.pay_breakdown(job, dict(res, convoy_finishers=99), c)["convoy"]
@@ -7360,6 +8739,16 @@ def rp_action(result, c, sid, p, action, params, base):
             tol = _rp_num(r["cameras"].get("tolerance_kmh"), 5)
         else:
             raise ValueError("a camera is fixed or average")
+        # -- map editor --
+        M, edits = _map_edits(c)            # 2026-12-22: the owner's own cameras, limits, hours (evo_mapedit)
+        if edits is not None:
+            if kind == "fixed":
+                cam, shown = M.fine_camera(edits, cam_id, _int(params.get("rev"), 0), cam, t_now)
+                if cam is not None and limit == shown:
+                    limit = _int(cam.get("limit"))      # an older app shows the map file's limit: the higher one counts
+            elif cam is not None and M.section_off(world, edits, cam):
+                raise ValueError("that average check is off: the road is closed or has another limit")
+        # -- map editor --
         if cam is None:
             raise ValueError("unknown camera")
         if _int(cam.get("limit")) <= 0 or limit != _int(cam.get("limit")):
@@ -7376,6 +8765,15 @@ def rp_action(result, c, sid, p, action, params, base):
             entry["village"] = str(cam["village"])[:40]
         # -- police2 --
         waived = _police2_stamp(c, sid, p, s, entry, params, t_now)     # 2.10 W.5, F.2; the fold decides (K46)
+        # -- missions --
+        hit_day = local_day(t_now)
+        if (_missions_at(c, hit_day) or {}).get("first_flash"):     # one warning a day instead of police2's a session
+            if hit_day not in s.get("flash_days", ()):
+                what = "Average speed check" if kind == "average" else "Speed camera"
+                return entry, f"{what}: {speed:g} km/h where {limit} is allowed. Warning, no fine (first flash today)."
+            if waived == "warning":
+                waived = None
+        # -- missions --
         if waived:
             what = "Average speed check" if kind == "average" else "Speed camera"
             return entry, (f"{what}: {speed:g} km/h where {limit} is allowed. "
@@ -7463,6 +8861,14 @@ def rp_action(result, c, sid, p, action, params, base):
         return dict(base, type="rp_course", fee=fee, course_id=str(course.get("id") or ""), secs=secs, events=events), \
             f"driving course passed: your licence is back to {max(restore, 0 if lic['suspended'] else lic['points'])} " \
             f"points ({_money(c, fee)})"
+    # -- condition --
+    if action == "rp_hit":              # hard hits the app saw: no money, evo_condition's own switch
+        m = _mod62("evo_condition") if result.get("condition") is not None else None
+        if m is None:
+            raise ValueError("hits do not count")
+        rows = m.check_hits(result["condition"], params, t_now)
+        return dict(base, type="rp_hit", hits=rows), f"{_pl(len(rows), 'hard hit')} noted"
+    # -- condition --
     if action == "rp_bust":
         if not R.is_on(r, "police"):
             raise ValueError("police duty is not open yet")
@@ -7534,6 +8940,54 @@ def rp_action(result, c, sid, p, action, params, base):
         share = rp_bust_share(d["officer_pay"], d["fine"], max(0, min(q["money"], d["fine"])))
         return entry, f"Plate check: {tname}'s plate was fake. Car impounded. Your share: {_money(c, share)}."
     # -- police2 --
+    # -- police stops --
+    if action == "rp_stop":             # 2026-12-21 (evo_stops): the website saw the stop; the career decides the money
+        stm = _mod62("evo_stops") if _stops_rows(c) else None
+        sr = stm.at(stm.settings(c), t_now) if stm is not None else None
+        if sr is None or not sr["enabled"] or not R.is_on(r, "police"):
+            raise ValueError("police stops are not open yet")
+        act, target, q = str(params.get("act") or ""), None, None
+        stars = _rp_wanted(R, r, s, t_now)
+        if act not in ("turnin", "rate"):   # the officer's own rules, as for a bust
+            suspended = lic_on and _rp_lic(R, r, s, day)["suspended"] and _locks62(c, day)
+            ok, why = R.police_eligible(r, suspended, stars, p["xp"])
+            if not ok:
+                raise ValueError(why)
+        if act != "turnin":
+            tpk = str(params.get("target_pk") or "")
+            hits = [x for x, y in result["people"].items() if tpk and y.get("name_ts") and private_key(x) == tpk]
+            if len(hits) != 1 or hits[0] == sid or not rp_tester_ok(c, result["people"][hits[0]]):
+                raise ValueError("this driver is not in roleplay")
+            target, q = hits[0], result["people"][hits[0]]
+        d = stm.check(sr, act, params, day, t_now, s, _rp_of(q) if q else None, target, q["xp"] if q else 0, stars,
+                      lambda n: R.bust_amounts(n, r))
+        if not lic_on and "points" in d:
+            d["points"] = 0
+        entry = dict(base, type="rp_stop", act=act, **d)
+        name = ""
+        if q:
+            name = str(q["driver"])[:40]
+            entry.update(target=target, target_name=name)
+        paid = f" {_money(c, d['pay'])} for you." if d.get("pay") else ""
+        return entry, {"warn": f"Police stop: {name} got a warning.{paid}",
+                       "letgo": f"Police stop: {name} may drive on.{paid}",
+                       "fine": f"Police stop: {name} pays {_money(c, d.get('fine', 0))}.{paid}",
+                       "fled": f"{name} drove off: {_pl(d.get('stars', 0), 'more star')}.",
+                       "turnin": f"You turned yourself in: {_money(c, d.get('fine', 0))}. Your stars are gone.",
+                       "rate": "Thanks: your rating is in."}[act]
+    # -- police stops --
+    # -- stars --
+    if action == "rp_stars":            # the website saw the car parked at the station, nobody chasing (site_check)
+        ST = _mod62("evo_stars")
+        if ST is None:
+            raise ValueError("paying off stars is not open yet")
+        sr = ST.rules(c, t_now) if R.is_on(r, "cameras") else None
+        stars = _rp_wanted(R, r, s, t_now)
+        fee, st = ST.decide(sr, _int(params.get("stars")), stars, params.get("station"),
+                            (s.get("stars_days") or {}).get(day, 0), p["money"], lambda n: _money(c, n))
+        return dict(base, type="rp_stars", station=st["id"], place=st["name"], stars=stars, fee=fee), \
+            f"{_money(c, fee)} paid at the {st['name']} police station: your stars are gone"
+    # -- stars --
     raise ValueError("unknown action")
 
 
@@ -7678,6 +9132,18 @@ def rp_exports(result, c):
     locks = _locks62(c, today) if p2_live else True
     # -- progression 2.0 --
     p2rows = _police2_ever(c, now)          # -- police2 -- 2.4: the new rp keys once a police2 row is on
+    # -- police stops --
+    stm = _mod62("evo_stops") if _stops_rows(c) else None
+    stop_r = stm.rules_doc(stm.settings(c), float(now if now is not None else time.time())) if stm is not None else None
+    # -- police stops --
+    ST = _mod62("evo_stars")                # -- stars --
+    sr = ST.rules(c, now) if ST is not None and on["cameras"] else None     # -- stars --
+    nj = getattr(R, "NJ", None)             # -- newjobs --
+    try:
+        nj_set = nj.settings(r) if nj is not None and nj.is_on(r) else None
+    except Exception:                   # noqa: BLE001 - a broken block leaves the key out, never fails the export
+        nj_set = None
+    msr = _missions_at(c, today)            # -- missions --
     for d in result["drivers"]:
         sid = d["sid"]
         p = result["people"][sid]
@@ -7723,12 +9189,34 @@ def rp_exports(result, c):
                        "earned": st["bust_money"], "recent": st["bust_log"][::-1], "busted": st["busted_n"],
                        "busted_paid": st["busted_money"],
                        # review 20/12: the app counts its own fines only after this (a bust clears the stars)
-                       "busted_last": int(st["busted"][-1]) if st["busted"] else None}}
+                       # -- stars -- or paid off: every app version from 6.1 on then forgets its own fines too
+                       "busted_last": int(_rp_since(st)) if _rp_since(st) is not None else None}}
+        # -- stars --
+        sb = _stars_block(R, ST, r, sr, st, now, today)
+        if sb:
+            priv[sid]["stars"] = sb
+        # -- stars --
+        # -- newjobs --
+        if nj_set is not None:
+            priv[sid]["trades"] = nj.card(st["jobs"], nj_set, today)
+        # -- newjobs --
+        # -- missions --
+        if msr is not None:
+            cl = _mod62("evo_missions").card(st.get("clean"), msr, st["jobs"], today)
+            if cl is not None:
+                priv[sid]["clean"] = cl
+            if msr["first_flash"]:
+                priv[sid]["fines"].update(warned=st.get("fines_warned", 0))
+        # -- missions --
         # -- police2 --
         if p2rows:                          # K51: counts and the plate checks, private only
             priv[sid]["fines"].update(warned=st.get("fines_warned", 0), plated=st.get("fines_plated", 0))
             priv[sid]["police"]["plates"] = [dict(x) for x in (st.get("plate_log") or [])[::-1][:RP_KEEP_LOG]]
         # -- police2 --
+        # -- police stops --
+        if stop_r is not None:
+            priv[sid]["police"]["stops"] = stm.mine(st, today, stop_r)
+        # -- police stops --
         if s is None:
             continue
         pub[sid] = {"map_pct": pct, "map_title": tier["title"], "cells": len(mine), "jobs": st["jobs_n"],
@@ -7742,6 +9230,7 @@ def rp_exports(result, c):
     explorers.sort(key=lambda x: (-x["cells"], x["driver"].lower()))
     earners.sort(key=lambda x: (-x["earned"], -x["jobs"], x["driver"].lower()))
     out = {"private": priv, "public": pub, "rules": rp_rules_doc(c, r, on, total),
+           **({"stars": sr} if sr else {}),         # -- stars --
            "explorers": {"total": total, "drivers": explorers[:RP_TOP]} if on["map"] else None,
            "jobs": {"week": week_label(week), "from": week, "drivers": earners[:RP_TOP]} if on["jobs"] else None}
     result["_rp_exports"] = out
@@ -7840,6 +9329,11 @@ def clock_due(now=None):
 
 
 def _export(result, c, server=""):
+    with _no_gc():                      # -- engine500 --
+        _export_files(result, c, server)
+
+
+def _export_files(result, c, server=""):
     _save_if_changed(EXPORT, export_doc(result, c, server))
     _save_if_changed(PRIVATE, private_doc(result, c), private=True)
     if rp_on(c, day=result.get("today")):     # 6.0, home only: the relay pushes evo_private.json, never this
@@ -7948,7 +9442,7 @@ def _update(events, names, server, log, extra):
     global _SEEN
     names = _merged_names(names)        # 6.1: an older freeroam_board.py passes config.json's names only
     if _SEEN is None:
-        _SEEN = {e.get("sig") for e in read_jsonl(JOURNAL)} | {e.get("sig") for e in read_jsonl(LEDGER)}
+        _SEEN = {e.get("sig") for e in all_entries()}       # -- engine500 -- (parsed once, recompute uses it again)
     stamp = now_ts()
     new = []
     for ev in events or []:

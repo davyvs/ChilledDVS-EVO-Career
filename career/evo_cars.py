@@ -445,6 +445,12 @@ class Pieces:
     sig, per Steam ID sorted by "from". `entries` is the ledger, `t_of(e)` the entry clock, `ok(e)` _entry_ok."""
 
     def __init__(self, entries, t_of, ok):
+        self._rows, self._froms, self._keys = {}, {}, {}
+        self.n = 0
+        self.add(entries, t_of, ok)
+
+    def add(self, entries, t_of, ok):
+        """-- engine500 -- the pieces of more car_use entries (none of them known here yet: the caller checks)."""
         seen, rows, good = set(), {}, []
         for e in entries or []:
             if not isinstance(e, dict) or e.get("type") != "car_use":
@@ -468,13 +474,12 @@ class Pieces:
                 q = clean_piece(x)
                 if q is not None:
                     rows.setdefault(sid, []).append((q["from"], q["to"], q["car"], q["id"]))
-        self._rows, self._froms, self._keys = {}, {}, {}
-        self.n = 0
         for sid, lst in rows.items():
+            self.n += len(lst)
+            lst = self._rows.get(sid, []) + lst
             lst.sort()
             self._rows[sid] = lst
             self._froms[sid] = [g[0] for g in lst]
-            self.n += len(lst)
 
     def _key(self, name):
         k = self._keys.get(name)

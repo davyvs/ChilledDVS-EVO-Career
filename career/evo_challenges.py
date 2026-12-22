@@ -13,6 +13,7 @@ Pure and deterministic: stdlib only, no file or network I/O (the `__main__ --rep
 off-hours), no clock reads (every time is passed in; `now` only in the last advance and in the exports). The engine
 loads it with _mod62("evo_challenges") and calls the Book only through its _c2 wrapper (C2 1.8).
 """
+import array
 import bisect
 import collections
 import datetime
@@ -874,9 +875,13 @@ class Book:
         self.picks = {}                 # (sid, day) -> [pick rows]
         self.rotd = {}                  # day -> the Route of the Day board
         self.goals = {}                 # week -> the Together goal
-        self.rv = {}                    # (a, b) a < b -> {"ev": [(t, kind, winner, w, day)], running window sums}
-        self.rv_by = {}                 # sid -> set of partners
+        # -- engine500 -- the raw rival events moved from one list per pair to four columns per driver: a pass on a busy
+        # route makes one event per driver passed, which is most of a big career's memory
+        self.rv = {}                    # (a, b) a < b -> {"h": pair hash, "ev": [(t, "duel", winner, w, day)]}
+        self.rv_log = {}                # sid -> [times, other (index in rv_ids), weight, 1 won / 2 lost / 0 neither]
+        self.rv_ids, self.rv_ix = [], {}            # index -> sid, sid -> index
         self.rv_last = {}               # sid -> time of the last rival event
+        self._sorted = None             # -- engine500 -- (result, now, rows, {key: sorted rows}) of the last private()
         self.rvt = {}                   # sid -> the running 30-day table of rivals() (per compute)
         self.laur = {}                  # sid -> [laurel]
         self.facts = {}                 # sid -> {fact id: n}
@@ -884,6 +889,7 @@ class Book:
         self.money = {}                 # sid -> {minted, won, refunded, held, funded_paid}
         self.cap = {}                   # cap key -> n or euros
         self.flows = {}                 # (payer, receiver) -> [(t, euros)]
+        self.flow_from, self.flow_to = {}, {}       # -- engine500 -- receiver -> payers, payer -> receivers
         self.infl = {}                  # sid -> {"played": Fraction, "tried_mine": n, "funded_paid": euros}
         self.infl_ev = {}               # maker sid -> [(t, entrant, weight)] for the 30-day maker credit
         self.my_hist = {}               # sid -> [history rows]
@@ -1197,8 +1203,9 @@ class Book:
 
     def _recv_net(self, b, t):
         lo = t - WEEK_S
-        got = sum(x for (pa, rc), lst in self.flows.items() if rc == b for tt, x in lst if lo < tt <= t)
-        gave = sum(x for (pa, rc), lst in self.flows.items() if pa == b for tt, x in lst if lo < tt <= t)
+        # -- engine500 -- only this driver's own payers and receivers, not every pair of the server
+        got = sum(x for pa in self.flow_from.get(b, ()) for tt, x in self.flows[(pa, b)] if lo < tt <= t)
+        gave = sum(x for rc in self.flow_to.get(b, ()) for tt, x in self.flows[(b, rc)] if lo < tt <= t)
         return got - gave
 
     def _player_ok(self, payer, recv, amount, t, count_win=True):
@@ -1223,6 +1230,8 @@ class Book:
                 self.cap[("wins_p", payer, recv, day)] = self.cap.get(("wins_p", payer, recv, day), 0) + 1
         if payer and payer != recv and amount > 0:
             self.flows.setdefault((payer, recv), []).append((t, int(amount)))
+            self.flow_from.setdefault(recv, {})[payer] = None       # -- engine500 --
+            self.flow_to.setdefault(payer, {})[recv] = None
             fn = getattr(self.x, "funded", None)
             if callable(fn):
                 fn(payer, recv, t)
@@ -1800,20 +1809,34 @@ class Book:
         key = (a, b) if a < b else (b, a)
         st = self.rv.get(key)
         if st is None:
-            st = self.rv[key] = {"ev": [], "duels": set(), "h": _sha("rival|" + key[0] + "|" + key[1])}
-        day = self._dayof(t) if kind == "duel" else None
+            st = self.rv[key] = {"h": _sha("rival|" + key[0] + "|" + key[1])}
+            for me, o in ((a, b), (b, a)):
+                if me not in self.rv_ix:
+                    self.rv_ix[me] = len(self.rv_ids)
+                    self.rv_ids.append(me)
         if kind == "duel":
-            if day in st["duels"]:
+            day = self._dayof(t)
+            ev = st.setdefault("ev", [])
+            if any(x[4] == day for x in ev):
                 return False                    # REVIEW_62 #31: one decided duel per pair per day counts
-            st["duels"].add(day)
-        ev = st["ev"]
-        ev.append((t, kind, winner, w, day))
+            ev.append((t, kind, winner, w, day))
         keep = self._rv_keep
-        if ev[0][0] < t - keep - 7 * DAY_S:     # bounded memory: the longest window any dated row can ask for
-            del ev[:bisect.bisect_left(ev, (t - keep,))]
-        self.rv_by.setdefault(a, set()).add(b)
-        self.rv_by.setdefault(b, set()).add(a)
         for me, o in ((a, b), (b, a)):
+            lg = self.rv_log.get(me)
+            if lg is None:
+                lg = self.rv_log[me] = [array.array("d"), array.array("i"), array.array("b"), array.array("b")]
+            tt, res = lg[0], 1 if winner == me else 2 if winner == o else 0
+            if tt and tt[0] < t - keep - 7 * DAY_S:     # bounded memory: the longest window any dated row can ask for
+                k = bisect.bisect_left(tt, t - keep)
+                for col in lg:
+                    del col[:k]
+                if me in self.rvt:
+                    self.rvt[me]["i"] -= k
+                    if self.rvt[me]["i"] < 0:
+                        self.rvt.pop(me)
+            i = len(tt) if not tt or t >= tt[-1] else bisect.bisect_right(tt, t)
+            for col, v in zip(lg, (t, self.rv_ix[o], w, res)):
+                col.insert(i, v)
             if self.rv_last.get(me, 0.0) < t:
                 self.rv_last[me] = t
             tb = self.rvt.get(me)
@@ -1823,60 +1846,59 @@ class Book:
                 self.rvt.pop(me, None)          # an event before the table's time: rebuilt at the next query
                 continue
             tb["top"] = t
-            tb["dq"].append((t, o, w, winner))
             v = tb["sc"].get(o)
             if v is None:
                 v = tb["sc"][o] = [0, 0, 0, t, 0, st["h"]]
             v[0] += w
-            v[1] += winner == me
-            v[2] += winner == o
+            v[1] += res == 1
+            v[2] += res == 2
             v[3] = t
             v[4] += 1
         return True
 
     def _rv_at(self, sid, t, D):
-        """sid's table moved to t: {"sc": {other: [score, wins, losses, last t, events, pair hash]}} over (t - D, t].
-        None when t is before an event already in it (the caller then scans the raw events)."""
+        """sid's table moved to t: {"sc": {other: [score, wins, losses, last t, events, pair hash]}} over (t - D, t],
+        "i" = the first row of the driver's columns in it. None when t is before an event already in it (the caller
+        then scans the raw events)."""
         tb = self.rvt.get(sid)
+        lg, ids = self.rv_log.get(sid) or ((), (), (), ()), self.rv_ids
+        tt, oo, ww, rr = lg
+        lo = t - D
         if tb is not None and tb["D"] == D and t >= tb["top"]:
-            lo = t - D
-            dq, sc = tb["dq"], tb["sc"]
-            while dq and dq[0][0] <= lo:
-                tt, o, wt, win = dq.popleft()
+            i, sc, n = tb["i"], tb["sc"], len(tt)
+            while i < n and tt[i] <= lo:
+                o = ids[oo[i]]
                 v = sc[o]
                 v[4] -= 1
                 if v[4] <= 0:
                     del sc[o]
                 else:
-                    v[0] -= wt
-                    v[1] -= win == sid
-                    v[2] -= win == o
-            tb["top"] = t
+                    v[0] -= ww[i]
+                    v[1] -= rr[i] == 1
+                    v[2] -= rr[i] == 2
+                i += 1
+            tb["i"], tb["top"] = i, t
             return tb
         if self.rv_last.get(sid, 0.0) > t:
             return None
-        lo = t - D
-        evs = []
-        for o in self.rv_by.get(sid, ()):
-            key = (sid, o) if sid < o else (o, sid)
-            st = self.rv[key]
-            pev = st["ev"]
-            for i in range(bisect.bisect_right(pev, (lo, "\uffff")), len(pev)):
-                tt, kind, win, wt, d = pev[i]
-                if tt > lo:
-                    evs.append((tt, o, wt, win, st["h"]))
-        evs.sort(key=lambda x: (x[0], x[1]))
-        sc = {}
-        for tt, o, wt, win, h in evs:
-            v = sc.get(o)
+        i, by = bisect.bisect_right(tt, lo), {}
+        for x, k, wt, res in zip(tt[i:], oo[i:], ww[i:], rr[i:]):
+            v = by.get(k)
             if v is None:
-                v = sc[o] = [0, 0, 0, tt, 0, h]
+                v = by[k] = [0, 0, 0, x, 0, ""]
             v[0] += wt
-            v[1] += win == sid
-            v[2] += win == o
-            v[3] = tt
+            if res == 1:
+                v[1] += 1
+            elif res:
+                v[2] += 1
+            v[3] = x
             v[4] += 1
-        tb = self.rvt[sid] = {"D": D, "top": t, "sc": sc, "dq": collections.deque(x[:4] for x in evs)}
+        sc = {}
+        for k, v in by.items():
+            o = ids[k]
+            v[5] = self.rv[(sid, o) if sid < o else (o, sid)]["h"]
+            sc[o] = v
+        tb = self.rvt[sid] = {"D": D, "top": t, "sc": sc, "i": i}
         return tb
 
     def rivals(self, sid, t=None):
@@ -1890,7 +1912,7 @@ class Book:
         tb = self._rv_at(sid, t, D)
         if tb is None:
             return self._rivals_scan(sid, t, r)
-        cands = sorted((-v[0], v[5], o) for o, v in tb["sc"].items() if v[0] >= need)
+        cands = sorted([(-v[0], v[5], o) for o, v in tb["sc"].items() if v[0] >= need])
         out = []
         for _, _, o in cands:
             if len(out) >= r["max"]:
@@ -1903,22 +1925,16 @@ class Book:
     def _rivals_scan(self, sid, t, r):
         """rivals() from the raw events (a query before the table's time; rare)."""
         lo = t - r["days"] * DAY_S
-        out = []
-        for o in sorted(self.rv_by.get(sid, ())):
-            if not self._pref(o, "rivals", t):
-                continue
-            key = (sid, o) if sid < o else (o, sid)
-            score = w = l = 0
-            last = None
-            for tt, kind, win, wt, d in self.rv[key]["ev"]:
-                if lo < tt <= t:
-                    score += wt
-                    last = tt
-                    if win == sid:
-                        w += 1
-                    elif win == o:
-                        l += 1
-            if score >= r["min_score"] and last is not None:
+        out, sc = [], {}
+        for tt, k, wt, res in zip(*(self.rv_log.get(sid) or ((), (), (), ()))):
+            if lo < tt <= t:
+                v = sc.setdefault(self.rv_ids[k], [0, 0, 0, None])
+                v[0] += wt
+                v[1] += res == 1
+                v[2] += res == 2
+                v[3] = tt
+        for o, (score, w, l, last) in sorted(sc.items()):
+            if score >= r["min_score"] and self._pref(o, "rivals", t):
                 out.append((o, score, w, l, last))
         out.sort(key=lambda x: (-x[1], self.rv[(sid, x[0]) if sid < x[0] else (x[0], sid)]["h"]))
         return out[:r["max"]]
@@ -3882,6 +3898,15 @@ class Book:
                 doc["recent"].pop()
         return doc
 
+    def _rows_by(self, key, result, now):
+        """-- engine500 -- the rows sorted by (key, id): once per export instead of six times per driver."""
+        m = self._sorted
+        if m is None or not isinstance(result, dict) or m[0] is not result or m[1] != now or m[2] != len(self.rows):
+            m = self._sorted = (result, now, len(self.rows), {})
+        if key not in m[3]:
+            m[3][key] = sorted(self.rows.values(), key=lambda r: (r[key], r["id"]))
+        return m[3][key]
+
     def private(self, sid, result, now):
         """me.challenges for one driver (10.7), or None while C2 is not live. At most 6 KB."""
         now = _num(now)
@@ -3906,7 +3931,7 @@ class Book:
             doc["picks"] = [{k: p[k] for k in ("id", "cat", "tpl", "title", "route_key", "target_ms", "count", "prog",
                                                 "done", "pays")} for p in rows[:2]]
         mine = []
-        for row in sorted(self.rows.values(), key=lambda r: (r["to"], r["id"])):
+        for row in self._rows_by("to", result, now):
             role = None
             if row["owner"] in ("player", "crew") and row.get("maker") == sid:
                 role = "maker"
@@ -3930,7 +3955,7 @@ class Book:
                          "can": can, "eligible": elig})
         doc["mine"] = mine[:12]
         pers = []
-        for row in sorted(self.rows.values(), key=lambda r: (r["to"], r["id"])):
+        for row in self._rows_by("to", result, now):
             if row["fmt"] == "answer" and row.get("for") == sid:
                 pers.append({"id": row["id"], "fmt": "answer", "title": row["title"], "route_key": row["terms"]["route"],
                              "route": self._rname(row["terms"]["route"]), "target_ms": row["terms"]["target_ms"],
@@ -3940,7 +3965,7 @@ class Book:
                              "route_key": row["terms"]["route"], "route": self._rname(row["terms"]["route"]),
                              "target_ms": row["terms"]["target_ms"], "ends": _hm_of(row["to"]),
                              "by": self._shown(row["by"], now)})
-        for row in sorted(self.rows.values(), key=lambda r: (r["to"], r["id"])):
+        for row in self._rows_by("to", result, now):
             if row["fmt"] != "bounty" or row.get("prev") == sid or row.get("by") == sid or len(pers) >= 2:
                 continue                        # contenders within contender_pct (105 %) of the target
             own = self.bests.get((sid, row["terms"]["route"]))
@@ -3951,7 +3976,7 @@ class Book:
         doc["personal"] = pers[:2]
         inv = []
         sc = self._scope(sid, now) if self._cb() is not None else None
-        for row in sorted(self.rows.values(), key=lambda r: (r["made_t"], r["id"])):
+        for row in self._rows_by("made_t", result, now):
             if row["fmt"] == "duel" and row["state"] == "offered" and row.get("to_sid") == sid:
                 inv.append({"id": row["id"], "fmt": "duel", "title": row["title"], "from": self._shown(row["maker"], now),
                             "stake": int(row.get("stake") or 0), "route": self._rname(row["terms"].get("route") or ""),
@@ -3969,7 +3994,7 @@ class Book:
             it["by"] = it["from"]
         doc["invites"] = inv[:5]
         going, crew_ev = [], []
-        for row in sorted(self.rows.values(), key=lambda r: (r["from"], r["id"])):
+        for row in self._rows_by("from", result, now):
             if row["owner"] != "crew":
                 continue
             rs = (self.rsvp.get(row["id"]) or {}).get(sid)
@@ -4012,7 +4037,7 @@ class Book:
                          "duels_left_today": max(0, r["duel"]["offers_day"] - duels_today),
                          "recv_net_left": max(0, r["recv_net_7d"] - self._recv_net(sid, now))}
         pts = []
-        for row in sorted(self.rows.values(), key=lambda r: (r["to"], r["id"])):
+        for row in self._rows_by("to", result, now):
             if row["fmt"] == "bounty":
                 pt = self._point(row["terms"]["route"])
                 if pt:

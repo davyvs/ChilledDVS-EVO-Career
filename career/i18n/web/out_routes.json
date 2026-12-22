@@ -1,0 +1,18 @@
+{
+ "{0} to {1}, {2} km": "De {0} a {1}, {2} km",
+ "{0} to {1}, {2} km (Race)": "De {0} a {1}, {2} km (carrera)",
+ "{0} to {1}, {2} km (Time Attack)": "De {0} a {1}, {2} km (contrarreloj)",
+ "{0} to {1}, {2} km ({3})": "De {0} a {1}, {2} km ({3})",
+ "Around {0}, {1} km": "Alrededor de {0}, {1} km",
+ "Around {0}, {1} km (Race)": "Alrededor de {0}, {1} km (carrera)",
+ "Around {0}, {1} km (Time Attack)": "Alrededor de {0}, {1} km (contrarreloj)",
+ "Around {0}": "Alrededor de {0}",
+ "Time Attack from {0} to {1}": "Contrarreloj de {0} a {1}",
+ "Race from {0} to {1}": "Carrera de {0} a {1}",
+ "Time Attack from {0}": "Contrarreloj desde {0}",
+ "Race from {0}": "Carrera desde {0}",
+ "Checkpoint from {0} to {1}": "Puntos de control de {0} a {1}",
+ "Drift from {0} to {1}": "Drift de {0} a {1}",
+ "Checkpoint from {0}": "Puntos de control desde {0}",
+ "Drift from {0}": "Drift desde {0}"
+}

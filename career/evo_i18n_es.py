@@ -4,14 +4,14 @@ translated batches; fix a line here and in i18n/out, or run merge.py again."""
 TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            '  (RED LIGHT)': '  (LUZ ROJA)',
            ' (F7 > Settings)': ' (F7 > Ajustes)',
-           " (This session's count: the career has the real one.)": ' (Cuenta de esta sesión: la real la tiene la '
-                                                                    'carrera.)',
+           " (This session's count: the career has the real one.)": ' (Cuenta de esta sesión: la buena la lleva el '
+                                                                    'servidor.)',
            ' (a rental does not count)': ' (un alquiler no cuenta)',
            ' (application accepted)': ' (solicitud aceptada)',
            ' (comes with daily contracts)': ' (llega con los contratos diarios)',
            ' (comes with medal times)': ' (llega con los tiempos de medalla)',
            ' (crew convoy +': ' (convoy de banda +',
-           ' (held: sign in again, F7 > Settings)': ' (retenido: inicia sesión otra vez, F7 > Ajustes)',
+           ' (held: sign in again, F7 > Settings)': ' (en espera: vuelve a iniciar sesión, F7 > Ajustes)',
            ' (invited and applying: Leader tools)': ' (invitados y solicitudes: Herramientas de líder)',
            ' (no tag)': ' (sin tag)',
            ' (passed the entry test)': ' (prueba de entrada superada)',
@@ -19,21 +19,22 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            ' (result only: ': ' (solo resultado: ',
            ' (sending again soon)': ' (se reenvía pronto)',
            ' (the member who joined first).': ' (el miembro más antiguo).',
-           ' A DNF loses; both DNF = money back.': ' Un DNF pierde; los dos DNF = se devuelve el dinero.',
-           " A time test means beating the slowest member's best on that route.": ' Una prueba de tiempo es batir el '
-                                                                                  'mejor tiempo del miembro más '
-                                                                                  'lento en esa ruta.',
+           ' A DNF loses; both DNF = money back.': ' Si abandonas, pierdes; si abandonáis los dos, se devuelve el '
+                                                   'dinero.',
+           " A time test means beating the slowest member's best on that route.": ' En una prueba de tiempo hay que '
+                                                                                  'batir la mejor marca del miembro '
+                                                                                  'más lento en esa ruta.',
            " Coming back later goes by the crew's rules (an open place, an invite or its test).": ' Para volver se '
                                                                                                   'siguen las normas '
                                                                                                   'de la banda '
                                                                                                   '(hueco libre, '
                                                                                                   'invitación o su '
                                                                                                   'prueba).',
-           ' It is full: a place must be free too.': ' Está llena: también tiene que quedar una plaza libre.',
+           ' It is full: a place must be free too.': ' Está llena: además tiene que quedar una plaza libre.',
            ' One crew at a time.': ' Una banda a la vez.',
            ' Switch them on in F7 > Settings.': ' Actívalas en F7 > Ajustes.',
            ' already has an open bet': ' ya tiene una apuesta abierta',
-           ' also pays the medals below it': ' directo también paga las medallas inferiores',
+           ' also pays the medals below it': ' directo paga también las medallas inferiores',
            ' and a place is free': ' y haya plaza libre',
            ' as Trial': ' en Prueba',
            ' in cars': ' en coches',
@@ -43,7 +44,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            ' · Realism rules: ': ' · Normas de realismo: ',
            ' · all': ' · todos',
            ' · any finish passes': ' · basta con terminar',
-           ' · any one': ' · uno cualquiera',
+           ' · any one': ' · con uno basta',
            ' · away': ' · ausente',
            ' · done': ' · hecho',
            ' · no route times yet': ' · aún sin tiempos de ruta',
@@ -58,13 +59,19 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            '(demo) would open chilleddvs.com/evo/me': '(demo) abriría chilleddvs.com/evo/me',
            '(nobody else has the app open here)': '(nadie más tiene la app abierta aquí)',
            '+ More': '+ Más',
-           '+€100 on every race finish against players': '+€100 por cada carrera acabada contra jugadores',
-           '+€300 on every new medal': '+€300 por cada medalla nueva',
-           '+€50 on every Time Attack finish': '+€50 por cada contrarreloj acabada',
-           '+€50 per paid route finish': '+€50 por cada ruta pagada acabada',
+           '+€100 on every race finish against players': '+100 € por cada carrera terminada contra jugadores',
+           '+€300 on every new medal': '+300 € por cada medalla nueva',
+           '+€50 on every Time Attack finish': '+50 € por cada contrarreloj terminada',
+           '+€50 per paid route finish': '+50 € por cada ruta pagada que termines',
            ', car impounded': ', coche al depósito',
            ', then ': ', luego ',
+           '1 bet for you': '1 apuesta para ti',
+           '1 car': '1 coche',
+           '1 car in your collection': '1 coche en tu colección',
            '1 day': '1 día',
+           '1 entered': '1 inscrito',
+           '1 laurel': '1 laurel',
+           '1 new': '1 nueva',
            '1 to 10 winners': 'de 1 a 10 ganadores',
            '1 to 8 letters, digits, spaces or dashes. Shown on the career board and your card.': 'De 1 a 8 letras, '
                                                                                                  'cifras, espacios o '
@@ -77,14 +84,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            '3 days': '3 días',
            '5 drag wins': '5 victorias de drag',
            '5 routes': '5 rutas',
-           '5 signed drift runs today': '5 runs de drift firmados hoy',
+           '5 signed drift runs today': '5 pasadas de drift registradas hoy',
            '5-star taxi rides': 'viajes en taxi de 5 estrellas',
            '7 days': '7 días',
-           ': a straight ': ': un ',
+           ': a straight ': ': directo al ',
            ': press Sign in with Steam again.': ': pulsa otra vez Iniciar sesión con Steam.',
-           ': stake back': ': apuesta devuelta',
-           ': the career checks it and takes the fee': ': la carrera lo revisa y cobra la tasa',
-           ': the career checks the name is free': ': la carrera comprueba que el nombre esté libre',
+           ': stake back': ': recuperas la apuesta',
+           ': the career checks it and takes the fee': ': el servidor lo comprueba y cobra la tasa',
+           ': the career checks the name is free': ': el servidor comprueba que el nombre esté libre',
            ': you lead it. Anyone can join until you change who can join': ': la lideras tú. Cualquiera puede entrar '
                                                                            'hasta que cambies quién entra',
            ': you were its last member, so the crew is closed': ': eras el último miembro, así que la banda se '
@@ -116,12 +123,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                              'coche '
                                                                                                                                              'propio.',
            'A challenge': 'Un reto',
-           'A chef going home after closing time.': 'Un cocinero que vuelve a casa tras cerrar.',
+           'A chef going home after closing time.': 'Un cocinero que vuelve a casa después de cerrar.',
            'A convoy today': 'Un convoy hoy',
-           'A cool box with medicine. Quick, but keep it steady.': 'Nevera con medicinas. Rápido, pero sin sustos.',
+           'A cool box with medicine. Quick, but keep it steady.': 'Una nevera con medicinas. Rápido, pero sin '
+                                                                   'sustos.',
            'A couple on a weekend trip, two suitcases in the boot.': 'Una pareja de finde, dos maletas en el '
                                                                      'maletero.',
-           'A crew name has at least 3 characters': 'El nombre de banda tiene al menos 3 caracteres',
+           'A crew name has at least 3 characters': 'El nombre de la banda necesita al menos 3 caracteres',
            'A day pass pays back after about ': 'Un pase de día se amortiza tras unos ',
            'A full load of tyres for a track day. Stay together.': 'Neumáticos para un track day. Id juntos.',
            'A grandmother visiting family, in no hurry at all.': 'Una abuela de visita, sin ninguna prisa.',
@@ -131,7 +139,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                  'pueblo.',
            "A name is 3 to 24 letters, digits, spaces or ' & . ! -": 'Un nombre tiene de 3 a 24 letras, cifras, '
                                                                      "espacios o ' & . ! -",
-           "A name is 3 to 24 letters, digits, spaces or ' & . ! - (a letter or digit first); the tag is up to 4 letters or digits and can stay empty. You lead the crew and it starts open: anyone can join until you change who can join. The career checks that the name and tag are free.": 'Un '
+           "A name is 3 to 24 letters, digits, spaces or ' & . ! - (a letter or digit first); the tag is up to 4 letters or digits and can stay empty. You lead the crew and it starts open: anyone can join until you change who can join. The career checks that the name and tag are free.": 'El '
                                                                                                                                                                                                                                                                                                 'nombre '
                                                                                                                                                                                                                                                                                                 'tiene '
                                                                                                                                                                                                                                                                                                 'de '
@@ -152,18 +160,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                                                 'letra '
                                                                                                                                                                                                                                                                                                 'o '
                                                                                                                                                                                                                                                                                                 'cifra); '
-                                                                                                                                                                                                                                                                                                'la '
-                                                                                                                                                                                                                                                                                                'etiqueta '
-                                                                                                                                                                                                                                                                                                'tiene '
+                                                                                                                                                                                                                                                                                                'el '
+                                                                                                                                                                                                                                                                                                'tag, '
                                                                                                                                                                                                                                                                                                 'hasta '
                                                                                                                                                                                                                                                                                                 '4 '
                                                                                                                                                                                                                                                                                                 'letras '
                                                                                                                                                                                                                                                                                                 'o '
-                                                                                                                                                                                                                                                                                                'cifras '
+                                                                                                                                                                                                                                                                                                'cifras, '
                                                                                                                                                                                                                                                                                                 'y '
                                                                                                                                                                                                                                                                                                 'puede '
                                                                                                                                                                                                                                                                                                 'quedar '
-                                                                                                                                                                                                                                                                                                'vacía. '
+                                                                                                                                                                                                                                                                                                'vacío. '
                                                                                                                                                                                                                                                                                                 'Tú '
                                                                                                                                                                                                                                                                                                 'lideras '
                                                                                                                                                                                                                                                                                                 'la '
@@ -171,50 +178,50 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                                                 'y '
                                                                                                                                                                                                                                                                                                 'empieza '
                                                                                                                                                                                                                                                                                                 'abierta: '
-                                                                                                                                                                                                                                                                                                'cualquiera '
                                                                                                                                                                                                                                                                                                 'entra '
+                                                                                                                                                                                                                                                                                                'cualquiera '
                                                                                                                                                                                                                                                                                                 'hasta '
                                                                                                                                                                                                                                                                                                 'que '
                                                                                                                                                                                                                                                                                                 'cambies '
                                                                                                                                                                                                                                                                                                 'quién '
                                                                                                                                                                                                                                                                                                 'puede '
-                                                                                                                                                                                                                                                                                                'unirse. '
-                                                                                                                                                                                                                                                                                                'La '
-                                                                                                                                                                                                                                                                                                'carrera '
+                                                                                                                                                                                                                                                                                                'entrar. '
+                                                                                                                                                                                                                                                                                                'El '
+                                                                                                                                                                                                                                                                                                'servidor '
                                                                                                                                                                                                                                                                                                 'comprueba '
                                                                                                                                                                                                                                                                                                 'que '
                                                                                                                                                                                                                                                                                                 'el '
                                                                                                                                                                                                                                                                                                 'nombre '
                                                                                                                                                                                                                                                                                                 'y '
-                                                                                                                                                                                                                                                                                                'la '
-                                                                                                                                                                                                                                                                                                'etiqueta '
+                                                                                                                                                                                                                                                                                                'el '
+                                                                                                                                                                                                                                                                                                'tag '
                                                                                                                                                                                                                                                                                                 'estén '
                                                                                                                                                                                                                                                                                                 'libres.',
-           'A nurse after a late shift, half asleep in the back.': 'Una enfermera tras el turno, medio dormida '
-                                                                   'detrás.',
-           'A photographer chasing the light over the hills.': 'Un fotógrafo persiguiendo la luz en las colinas.',
+           'A nurse after a late shift, half asleep in the back.': 'Una enfermera tras el turno de noche, medio '
+                                                                   'dormida detrás.',
+           'A photographer chasing the light over the hills.': 'Una fotógrafa en busca de la luz sobre las colinas.',
            'A roastery that likes drivers who see a lot of road.': 'Un tostadero para pilotos que hacen muchos '
                                                                    'kilómetros.',
            'A set of wheels for a car stuck on a lift.': 'Ruedas para un coche atascado en el elevador.',
            'A stack of lunch boxes for people who forgot theirs.': 'Tuppers para los que se dejaron el suyo.',
-           'A tag is up to 4 letters or digits': 'La etiqueta tiene hasta 4 letras o cifras',
+           'A tag is up to 4 letters or digits': 'El tag tiene hasta 4 letras o cifras',
            'A taxi ride today': 'Un viaje de taxi hoy',
            'A track-day fan who talks about lap times the whole way.': 'Un fan de los track days que no para de '
                                                                        'hablar de tiempos.',
-           'AC EVO cut it at 32 bytes, so its last letter is left out': 'AC EVO lo cortó en 32 bytes, así que falta '
-                                                                        'la última letra',
+           'AC EVO cut it at 32 bytes, so its last letter is left out': 'AC EVO lo cortó a los 32 bytes, así que '
+                                                                        'falta la última letra',
            'Accent colour': 'Color de acento',
            'Accept': 'Aceptar',
            'Accept a challenge': 'Aceptar un reto',
            'Accept bet': 'Aceptar apuesta',
-           'Accepted: open a new race lobby together': 'Aceptada: abrid juntos una sala de carrera nueva',
+           'Accepted: open a new race lobby together': 'Aceptada: abrid juntos un lobby de carrera nuevo',
            'Achievement': 'Logro',
            'Actions': 'Acciones',
            'Activities': 'Actividades',
            'Add to a bounty': 'Sumar a una recompensa',
            'Against the Clock': 'Contra el crono',
            'All': 'Todas',
-           'All medals on this route': 'Todas las medallas en esta ruta',
+           'All medals on this route': 'Ya tienes todas las medallas de esta ruta',
            'All of them': 'Todos',
            'An entry test without requirements yet.': 'Prueba de acceso aún sin requisitos.',
            'An invite skips the entry test. Ignore it and it runs out by itself.': 'Una invitación se salta la '
@@ -227,34 +234,34 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                              'la '
                                                                                                                                              'prueba; '
                                                                                                                                              'si '
-                                                                                                                                             'se '
+                                                                                                                                             'la '
                                                                                                                                              'ignora, '
                                                                                                                                              'caduca '
                                                                                                                                              'sola. '
                                                                                                                                              'Se '
-                                                                                                                                             'une '
-                                                                                                                                             'desde '
+                                                                                                                                             'acepta '
+                                                                                                                                             'en '
                                                                                                                                              'Banda '
                                                                                                                                              '> '
-                                                                                                                                             'Invitaciones '
+                                                                                                                                             'Invitaciones, '
                                                                                                                                              'en '
                                                                                                                                              'la '
-                                                                                                                                             'app '
+                                                                                                                                             'app, '
                                                                                                                                              'o '
                                                                                                                                              'en '
                                                                                                                                              'su '
                                                                                                                                              'página.',
            'An open crew: you join at once.': 'Banda abierta: entras al momento.',
            'Answer application': 'Responder solicitud',
-           'Answer back': 'Responde',
+           'Answer back': 'Contraatacar',
            'Answered': 'Respondido',
            'Any': 'Cualquiera',
-           'Any one': 'Uno cualquiera',
+           'Any one': 'Con uno basta',
            'Anyone': 'Cualquiera',
            'Anyone joins at once while there is a free place.': 'Cualquiera entra al momento si hay plaza libre.',
            'Apex Hunter': 'Cazavértices',
            'App sign-in is not on yet': 'El inicio de sesión en la app aún no está activo',
-           'App sign-in not on yet': 'Inicio de sesión en la app aún no activo',
+           'App sign-in not on yet': 'El inicio de sesión en la app aún no está activo',
            'App version': 'Versión de la app',
            'Applicants join by themselves the moment they pass and a place is free: nothing to approve.': 'Los '
                                                                                                           'aspirantes '
@@ -263,11 +270,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                           'cuanto '
                                                                                                           'aprueban '
                                                                                                           'y hay '
-                                                                                                          'hueco: '
-                                                                                                          'nada que '
+                                                                                                          'hueco: no '
+                                                                                                          'hay nada '
+                                                                                                          'que '
                                                                                                           'aprobar.',
            'Applications': 'Solicitudes',
-           'Applied': 'Solicitado',
+           'Applied': 'Solicitud enviada',
            'Apply': 'Solicitar',
            'Apply to a crew with an entry test in Find a crew: you join by yourself the moment a run makes you pass.': 'Solicita '
                                                                                                                        'entrar '
@@ -285,56 +293,52 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                        'solo '
                                                                                                                        'en '
                                                                                                                        'cuanto '
-                                                                                                                       'una '
-                                                                                                                       'vuelta '
-                                                                                                                       'te '
-                                                                                                                       'haga '
-                                                                                                                       'aprobar.',
-           'Apr': 'Abr',
+                                                                                                                       'superes '
+                                                                                                                       'la '
+                                                                                                                       'prueba.',
            'Arrival': 'Llegada',
-           'Arrive at your destination': 'Has llegado a tu destino',
+           'Arrive at your destination': 'Llegas a tu destino',
            'Attempts': 'Intentos',
-           'Aug': 'Ago',
            'Automatic': 'Automático',
            'Average speed check': 'Radar de tramo',
-           'BACK A DRIVER': 'RESPALDA A UN PILOTO',
-           'BORROWED · standard pay': 'PRESTADO · paga estándar',
+           'BACK A DRIVER': 'APUESTA POR UN PILOTO',
+           'BORROWED · standard pay': 'PRESTADO · pago normal',
            'BORROWED · standard pay · free starter: F7': 'PRESTADO · pago normal · coche inicial gratis: F7',
            'BUY ANOTHER CAR': 'COMPRA OTRO COCHE',
            'BUY OR RENT A CAR': 'COMPRA O ALQUILA UN COCHE',
            'Back': 'Atrás',
            'Back a driver': 'Apostar por un piloto',
-           'Backs drivers who race other drivers, wheel to wheel.': 'Apoya a pilotos que corren rueda con rueda.',
+           'Backs drivers who race other drivers, wheel to wheel.': 'Apoya a los pilotos que corren rueda con rueda.',
            'Badge: Explorer': 'Insignia: Explorador',
            'Badges': 'Insignias',
            'Badges show here once the server sends them.': 'Las insignias salen aquí cuando el servidor las envíe.',
            'Badges to earn': 'Insignias por ganar',
-           'Bear left': 'Ciñéte a la izquierda',
-           'Bear right': 'Ciñéte a la derecha',
+           'Bear left': 'Gira un poco a la izquierda',
+           'Bear right': 'Gira un poco a la derecha',
            'Beat 2:31.400 on Quiddelbach Sprint': 'Baja de 2:31.400 en Quiddelbach Sprint',
-           'Beat the Pack': 'Supera al grupo',
+           'Beat the Pack': 'Por delante del pelotón',
            'Beat the time, get the medal. Each medal pays once per route.': 'Supera el tiempo, gana la medalla. Cada '
                                                                             'medalla paga una vez por ruta.',
-           'Beat your own best time 10 times': 'Supera tu mejor tiempo 10 veces',
-           'Beat your own best time 8 times': 'Mejora tu mejor tiempo 8 veces',
-           'Beat your own best time twice': 'Mejora tu mejor tiempo dos veces',
-           'Benchmark': 'Referente',
+           'Beat your own best time 10 times': 'Mejora 10 veces tu mejor tiempo',
+           'Beat your own best time 8 times': 'Mejora 8 veces tu mejor tiempo',
+           'Beat your own best time twice': 'Mejora dos veces tu mejor tiempo',
+           'Benchmark': 'Referencia',
            'Bet': 'Apuesta',
            'Bets': 'Apuestas',
            'Big Spender': 'Derrochador',
            'Borrowed car: normal pay. Make it your free starter car in F7 > Garage.': 'Coche prestado: pago normal. '
                                                                                       'Hazlo tu coche inicial gratis '
                                                                                       'en F7 > Garaje.',
-           'Both of you must drive in the window, or both get the stake back. ': 'Los dos tenéis que correr a '
-                                                                                 'tiempo, o los dos recuperáis la '
-                                                                                 'apuesta. ',
-           'Both of you must drive, or both get the stake back. ': 'Los dos tenéis que correr, o los dos recuperáis '
-                                                                   'la apuesta. ',
+           'Both of you must drive in the window, or both get the stake back. ': 'Tenéis que correr los dos dentro '
+                                                                                 'del plazo; si no, cada uno '
+                                                                                 'recupera su apuesta. ',
+           'Both of you must drive, or both get the stake back. ': 'Tenéis que correr los dos; si no, cada uno '
+                                                                   'recupera su apuesta. ',
            'Bought BMW M2 Coupe': 'Comprado BMW M2 Coupe',
-           'Bought titles are yours for good and shown at once.': 'Los títulos comprados son tuyos para siempre y se '
-                                                                  'muestran ya.',
+           'Bought titles are yours for good and shown at once.': 'Los títulos que compras son tuyos para siempre y '
+                                                                  'se muestran al momento.',
            'Bouquets for a birthday party.': 'Ramos para un cumpleaños.',
-           'Bracket Racer': 'Corredor de bracket',
+           'Bracket Racer': 'Piloto de bracket',
            'Brake pads and a gearbox mount, needed yesterday.': 'Pastillas de freno y un soporte de caja, para ayer.',
            'Bread rolls for the breakfast tables.': 'Panecillos para los desayunos.',
            'Business': 'Negocios',
@@ -352,20 +356,19 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                      'colección, '
                                                                                                                                                      'títulos '
                                                                                                                                                      'y '
-                                                                                                                                                     'una '
                                                                                                                                                      'matrícula, '
-                                                                                                                                                     'apuesta '
-                                                                                                                                                     'en '
+                                                                                                                                                     'juégate '
                                                                                                                                                      'una '
                                                                                                                                                      'carrera '
                                                                                                                                                      'o '
-                                                                                                                                                     'respalda '
-                                                                                                                                                     'a '
+                                                                                                                                                     'apuesta '
+                                                                                                                                                     'por '
                                                                                                                                                      'un '
                                                                                                                                                      'piloto: '
                                                                                                                                                      'aquí '
                                                                                                                                                      '(con '
-                                                                                                                                                     'sesión) '
+                                                                                                                                                     'sesión '
+                                                                                                                                                     'iniciada) '
                                                                                                                                                      'o '
                                                                                                                                                      'en '
                                                                                                                                                      'chilleddvs.com/evo/me.',
@@ -376,17 +379,18 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                          'títulos '
                                                                                                                                          'y '
                                                                                                                                          'matrícula, '
-                                                                                                                                         'apuesta '
-                                                                                                                                         'en '
+                                                                                                                                         'juégate '
                                                                                                                                          'una '
                                                                                                                                          'carrera '
                                                                                                                                          'o '
+                                                                                                                                         'apuesta '
                                                                                                                                          'por '
                                                                                                                                          'un '
                                                                                                                                          'piloto: '
                                                                                                                                          'aquí '
                                                                                                                                          '(con '
-                                                                                                                                         'sesión) '
+                                                                                                                                         'sesión '
+                                                                                                                                         'iniciada) '
                                                                                                                                          'o '
                                                                                                                                          'en '
                                                                                                                                          'chilleddvs.com/evo/me.',
@@ -394,19 +398,18 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Buying in the app is not switched on yet: use chilleddvs.com/evo/me': 'Comprar en la app aún no está '
                                                                                   'activo: usa chilleddvs.com/evo/me',
            'CAR NOT RECOGNISED · standard pay': 'COCHE NO RECONOCIDO · pago normal',
-           'CAREER BOARD': 'CLASIFICACIÓN DE CARRERA',
-           'CAREER ON: your EVO Career (rank, wallet, payouts) from chilleddvs.com, updated about once a minute while you are on a ChilledDVS EVO server.': 'CARRERA '
-                                                                                                                                                            'ON: '
+           'CAREER BOARD': 'CLASIFICACIÓN GENERAL',
+           'CAREER ON: your EVO Career (rank, wallet, payouts) from chilleddvs.com, updated about once a minute while you are on a ChilledDVS EVO server.': 'EVO '
+                                                                                                                                                            'CAREER '
+                                                                                                                                                            'ACTIVADA: '
                                                                                                                                                             'tu '
-                                                                                                                                                            'EVO '
-                                                                                                                                                            'Career '
-                                                                                                                                                            '(rango, '
-                                                                                                                                                            'cartera, '
-                                                                                                                                                            'pagos) '
-                                                                                                                                                            'desde '
+                                                                                                                                                            'rango, '
+                                                                                                                                                            'cartera '
+                                                                                                                                                            'y '
+                                                                                                                                                            'pagos '
+                                                                                                                                                            'de '
                                                                                                                                                             'chilleddvs.com, '
-                                                                                                                                                            'se '
-                                                                                                                                                            'actualiza '
+                                                                                                                                                            'actualizados '
                                                                                                                                                             'cada '
                                                                                                                                                             'minuto '
                                                                                                                                                             'más '
@@ -424,12 +427,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'CHAPTER REWARD': 'PREMIO DEL CAPÍTULO',
            'CONVOY CODE': 'CÓDIGO DE CONVOY',
            'CREW INVITES': 'INVITACIONES DE BANDA',
-           'CREW NAME  (3 to 24)': 'NOMBRE DE BANDA  (3 a 24)',
+           'CREW NAME  (3 to 24)': 'NOMBRE DE LA BANDA  (3 a 24)',
            'CREW REP': 'REP DE BANDA',
            'Cadet': 'Cadete',
-           'Cake boxes stacked two high. Drive like it matters.': 'Cajas de tarta apiladas. Conduce con cabeza.',
+           'Cake boxes stacked two high. Drive like it matters.': 'Cajas de tartas, unas encima de otras. Conduce '
+                                                                  'con cuidado.',
            'Called It': 'Lo sabía',
-           "Cameras can't read it. No realism bonus. Police can still check it.": 'Los radares no la leen. Sin extra '
+           "Cameras can't read it. No realism bonus. Police can still check it.": 'Los radares no la leen. Sin bonus '
                                                                                   'de realismo. La policía sí puede '
                                                                                   'comprobarla.',
            "Can't go": 'No puedo ir',
@@ -445,26 +449,27 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Car': 'Coche',
            'Car Flipper': 'Compraventa',
            'Car culture & meets': 'Cultura del motor y quedadas',
-           'Car dirty: stop 20 s at a fuel station to wash it': 'Coche sucio: para 20 s en una gasolinera para '
+           'Car dirty: stop 20 s at a fuel station to wash it': 'Coche sucio: párate 20 s en una gasolinera para '
                                                                 'lavarlo',
            'Car driven': 'Coche conducido',
            'Car not recognised': 'Coche no reconocido',
            'Car parts': 'Recambios',
            'Car washed. Clean again.': 'Coche lavado. Limpio otra vez.',
            'Car washed: clean again': 'Coche lavado: limpio otra vez',
-           'Card: ': 'Tarjeta: ',
-           'Career': 'Carrera',
-           'Career data not available right now': 'Datos de carrera no disponibles ahora',
-           'Career off': 'Carrera desactivada',
+           'Card: ': 'Ficha: ',
+           'Career': 'EVO Career',
+           'Career data not available right now': 'Los datos de la EVO Career no están disponibles ahora',
+           'Career off': 'EVO Career desactivada',
            'Cars': 'Coches',
            'Cars & collecting': 'Coches y colección',
            'Cars driven': 'Coches conducidos',
-           'Cars you own or rent earn the realism bonus while the app sees you drive them; every other car is free to drive (standard pay).': 'Los '
-                                                                                                                                              'coches '
-                                                                                                                                              'tuyos '
+           'Cars you own or rent earn the realism bonus while the app sees you drive them; every other car is free to drive (standard pay).': 'Con '
+                                                                                                                                              'un '
+                                                                                                                                              'coche '
+                                                                                                                                              'tuyo '
                                                                                                                                               'o '
-                                                                                                                                              'alquilados '
-                                                                                                                                              'dan '
+                                                                                                                                              'alquilado '
+                                                                                                                                              'ganas '
                                                                                                                                               'el '
                                                                                                                                               'bonus '
                                                                                                                                               'de '
@@ -474,15 +479,16 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                               'app '
                                                                                                                                               'te '
                                                                                                                                               've '
-                                                                                                                                              'conducirlos; '
+                                                                                                                                              'conducirlo; '
                                                                                                                                               'los '
                                                                                                                                               'demás '
-                                                                                                                                              'son '
+                                                                                                                                              'se '
+                                                                                                                                              'conducen '
                                                                                                                                               'gratis '
                                                                                                                                               '(pago '
                                                                                                                                               'normal).',
            'Challenge': 'Retar',
-           'Challenge picks': 'Elecciones del reto',
+           'Challenge picks': 'Propuestas de retos',
            'Challenges': 'Retos',
            'Challenges you make, enter or are invited to show here, with the events you said you are going to.': 'Aquí '
                                                                                                                  'salen '
@@ -510,14 +516,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Change rank': 'Cambiar rango',
            'Change rules': 'Cambiar normas',
            'Chapter goals tick off by themselves a minute or two after you finish.': 'Los objetivos del capítulo se '
-                                                                                     'marcan solos un par de minutos '
+                                                                                     'marcan solos uno o dos minutos '
                                                                                      'después de terminar.',
            'Chapters': 'Capítulos',
-           'Chapters, badges and your pay history': 'Capítulos, insignias y tu historial de pagos',
+           'Chapters, badges and your pay history': 'Capítulos, insignias e historial de pagos',
            'Chasing Tenths': 'A por las décimas',
-           'Check in': 'Registrarse',
+           'Check in': 'Hacer check-in',
            'Check plate': 'Ver matrícula',
-           'Checkpoint ahead.': 'Control delante.',
+           'Checkpoint ahead.': 'Punto de control delante.',
            'ChilledDVS Drift is already running (look for its other window). This one closes in 10 s, or press Enter.': 'ChilledDVS '
                                                                                                                         'Drift '
                                                                                                                         'ya '
@@ -534,7 +540,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                         '10 '
                                                                                                                         's, '
                                                                                                                         'o '
-                                                                                                                        'pulsa '
+                                                                                                                        'al '
+                                                                                                                        'pulsar '
                                                                                                                         'Enter.',
            'Choose what your card shows': 'Elige qué muestra tu tarjeta',
            'Claim your free starter car': 'Reclama tu coche inicial gratis',
@@ -566,40 +573,46 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                'pilotos, '
                                                                                                                                                                                                                                                                'una '
                                                                                                                                                                                                                                                                'carrera, '
+                                                                                                                                                                                                                                                               'y '
                                                                                                                                                                                                                                                                'el '
                                                                                                                                                                                                                                                                'ganador '
                                                                                                                                                                                                                                                                'se '
                                                                                                                                                                                                                                                                'lleva '
-                                                                                                                                                                                                                                                               'ambas '
+                                                                                                                                                                                                                                                               'las '
+                                                                                                                                                                                                                                                               'dos '
                                                                                                                                                                                                                                                                'apuestas. '
-                                                                                                                                                                                                                                                               'Respaldar: '
+                                                                                                                                                                                                                                                               'Apostar '
+                                                                                                                                                                                                                                                               'por '
+                                                                                                                                                                                                                                                               'un '
+                                                                                                                                                                                                                                                               'piloto: '
                                                                                                                                                                                                                                                                'todo '
                                                                                                                                                                                                                                                                'el '
                                                                                                                                                                                                                                                                'dinero '
                                                                                                                                                                                                                                                                'de '
                                                                                                                                                                                                                                                                'una '
                                                                                                                                                                                                                                                                'carrera '
-                                                                                                                                                                                                                                                               'es '
+                                                                                                                                                                                                                                                               'forma '
                                                                                                                                                                                                                                                                'un '
                                                                                                                                                                                                                                                                'bote '
                                                                                                                                                                                                                                                                'para '
                                                                                                                                                                                                                                                                'quienes '
-                                                                                                                                                                                                                                                               'respaldaron '
-                                                                                                                                                                                                                                                               'al '
+                                                                                                                                                                                                                                                               'apostaron '
+                                                                                                                                                                                                                                                               'por '
+                                                                                                                                                                                                                                                               'el '
                                                                                                                                                                                                                                                                'ganador. '
                                                                                                                                                                                                                                                                'Solo '
-                                                                                                                                                                                                                                                               'cuenta '
-                                                                                                                                                                                                                                                               'una '
-                                                                                                                                                                                                                                                               'carrera '
+                                                                                                                                                                                                                                                               'cuentan '
+                                                                                                                                                                                                                                                               'las '
+                                                                                                                                                                                                                                                               'carreras '
                                                                                                                                                                                                                                                                'que '
-                                                                                                                                                                                                                                                               'empiece '
+                                                                                                                                                                                                                                                               'empiecen '
                                                                                                                                                                                                                                                                'después.',
            'Club races': 'Carreras de club',
            'Club races are not switched on yet': 'Las carreras de club aún no están activas',
            'Club races, race bets and sponsor deals': 'Carreras de club, apuestas y contratos de patrocinio',
-           'Club races, race bets, backing drivers and sponsor deals': 'Carreras de club, apuestas, respaldar '
-                                                                       'pilotos y contratos de patrocinio',
-           'Co-hosting': 'Coorganizando',
+           'Club races, race bets, backing drivers and sponsor deals': 'Carreras de club, apuestas y contratos de '
+                                                                       'patrocinio',
+           'Co-hosting': 'Organizáis juntos',
            'Collector': 'Coleccionista',
            'Comes back to you': 'Vuelve a ti',
            'Coming Back': 'De vuelta',
@@ -612,45 +625,47 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Contract: Finish Adenau Climb in 2:40.000': 'Contrato: acaba Adenau Climb en 2:40.000',
            'Contract: Finish Hatzenbach Sprint': 'Contrato: acaba Hatzenbach Sprint',
            'Contracts': 'Contratos',
-           'Contracts & weekly': 'Contratos y semanal',
-           'Contracts and weekly challenges pay automatically from the server log; medals pay once per route.': 'Contratos '
+           'Contracts & weekly': 'Contratos y retos semanales',
+           'Contracts and weekly challenges pay automatically from the server log; medals pay once per route.': 'Los '
+                                                                                                                'contratos '
                                                                                                                 'y '
+                                                                                                                'los '
                                                                                                                 'retos '
                                                                                                                 'semanales '
+                                                                                                                'se '
                                                                                                                 'pagan '
                                                                                                                 'solos '
-                                                                                                                'desde '
+                                                                                                                'según '
                                                                                                                 'el '
                                                                                                                 'registro '
                                                                                                                 'del '
                                                                                                                 'servidor; '
                                                                                                                 'las '
-                                                                                                                'medallas '
-                                                                                                                'pagan '
+                                                                                                                'medallas, '
                                                                                                                 'una '
                                                                                                                 'vez '
                                                                                                                 'por '
                                                                                                                 'ruta.',
            'Could not save the setting: it is back to before at the next start': 'No se pudo guardar el ajuste: '
-                                                                                 'volverá a como estaba al próximo '
-                                                                                 'inicio',
-           'Could not save the setting: roleplay stays ': 'No se pudo guardar el ajuste: roleplay sigue ',
-           "Could not sign out: this PC's sign-in file could not be deleted": 'No se pudo cerrar sesión: no se pudo '
-                                                                              'borrar el archivo de sesión de este '
-                                                                              'PC',
-           'Count': 'Cuántas',
+                                                                                 'volverá a estar como antes al '
+                                                                                 'reiniciar',
+           'Could not save the setting: roleplay stays ': 'No se pudo guardar el ajuste: el roleplay sigue ',
+           "Could not sign out: this PC's sign-in file could not be deleted": 'No se pudo cerrar la sesión: no se '
+                                                                              'pudo borrar el archivo de sesión de '
+                                                                              'este PC',
+           'Count': 'Recuento',
            'Courier': 'Mensajero',
            'Course failed.': 'Curso suspendido.',
            'Course finished': 'Curso terminado',
            'Course finished.': 'Curso terminado.',
-           'Course on: follow the route': 'Curso activo: sigue la ruta',
+           'Course on: follow the route': 'Curso en marcha: sigue la ruta',
            'Crates of drinks for the weekend.': 'Cajas de bebidas para el finde.',
            'Crew': 'Banda',
            'Crew challenge': 'Reto de banda',
            'Crew emblem': 'Emblema de banda',
            'Crew event': 'Evento de banda',
            'Crew goal': 'Meta de banda',
-           'Crew match': 'Choque de bandas',
+           'Crew match': 'Duelo de bandas',
            'Crew meets and races show here. Make one at chilleddvs.com/evo/me.': 'Aquí salen las quedadas y carreras '
                                                                                  'de tu banda. Crea una en '
                                                                                  'chilleddvs.com/evo/me.',
@@ -659,23 +674,23 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Crew rules': 'Normas de la banda',
            'Crew settings': 'Ajustes de banda',
            'Crew text': 'Texto de banda',
-           'Crewmate rings': 'Anillos de compañeros de banda',
+           'Crewmate rings': 'Círculos de tus compañeros de banda',
            'Crews': 'Bandas',
            'Crews are not switched on yet': 'Las bandas aún no están activas',
            'Cruise': 'Paseo',
            'Cups': 'Copas',
-           'Curator': 'Coleccionista',
+           'Curator': 'Conservador',
            'Cut timber for a barn repair. Slow and steady as a group.': 'Madera para arreglar un granero. Despacio y '
-                                                                        'en grupo.',
-           'DRAG ON, solo timer off (F7 > Settings > Drag timer). ': 'DRAG ON, crono en solitario off (F7 > Ajustes '
-                                                                     '> Cronómetro de drag). ',
+                                                                        'todos juntos.',
+           'DRAG ON, solo timer off (F7 > Settings > Drag timer). ': 'DRAG ACTIVADO, crono en solitario apagado (F7 '
+                                                                     '> Ajustes > Crono de drag). ',
            'DRIVERS NEAR YOU': 'PILOTOS CERCA',
            'DRIVING COURSE': 'CURSO DE CONDUCCIÓN',
            'Day pass taken off': 'Descuento del pase diario',
            'Dealer': 'Concesionario',
            'Dealmaker': 'Negociador',
-           'Dec': 'Dic',
            'Decided by': 'Lo decide',
+           'Decided by the server log.': 'Decide el registro del servidor.',
            'Decline': 'Rechazar',
            'Decline a challenge': 'Rechazar un reto',
            'Decline bet': 'Rechazar apuesta',
@@ -689,25 +704,26 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Destination': 'Destino',
            'Dim the game behind the menu': 'Oscurecer el juego tras el menú',
            'Dinner orders, still warm. Smooth on the brakes.': 'Cenas aún calientes. Suave con los frenos.',
-           'Dispatcher': 'Despachador',
+           'Dispatcher': 'Jefe de tráfico',
            "Don't want roleplay? F7 > Settings > Turn roleplay off.": '¿No quieres roleplay? F7 > Ajustes > '
                                                                       'Desactivar roleplay.',
            'Done': 'Hecho',
            'Drag duel win vs Kai.R': 'Duelo de drag ganado vs Kai.R',
            'Drag me into a corner, then lock it in F7 > Driver > Settings': 'Arrástrame a una esquina y fíjalo en F7 '
                                                                             '> Piloto > Ajustes',
-           'Drag timer': 'Cronómetro de drag',
+           'Drag timer': 'Crono de drag',
            'Drift Icon': 'Icono del drift',
-           'Drift runs': 'Tandas de drift',
+           'Drift runs': 'Pasadas de drift',
            'Drift session': 'Sesión de drift',
            'Drive': 'Conducir',
-           'Drive 7 days in a row without a DNF in a race': 'Conduce 7 días seguidos sin un DNF en carrera',
+           'Drive 7 days in a row without a DNF in a race': 'Conduce 7 días seguidos sin abandonar ninguna carrera',
            'Drive a convoy with 2-3 friends for a bonus. One makes a code, the rest join.': 'Haz un convoy con 2-3 '
                                                                                             'amigos y gana un extra. '
                                                                                             'Uno crea un código, el '
                                                                                             'resto se une.',
-           'Drive a free-roam route on the Nords server: every finish pays.': 'Conduce una ruta free roam en el '
-                                                                              'servidor Nords: cada llegada paga.',
+           'Drive a free-roam route on the Nords server: every finish pays.': 'Haz una ruta free roam en el servidor '
+                                                                              'Nords: cada vez que la terminas, '
+                                                                              'cobras.',
            'Drive in EVO first: the activity is placed where your car is.': 'Conduce en EVO primero: la actividad se '
                                                                             'pone donde está tu coche.',
            'Drive on 2 different days': 'Conduce en 2 días distintos',
@@ -719,13 +735,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Drive on the Nords free roam with Share my drive on: the server links the car you drive.': 'Conduce en '
                                                                                                        'el free roam '
                                                                                                        'de Nords con '
-                                                                                                       'Share my '
-                                                                                                       'drive '
+                                                                                                       'Compartir mi '
+                                                                                                       'conducción '
                                                                                                        'activado: el '
                                                                                                        'servidor '
-                                                                                                       'vincula tu '
-                                                                                                       'coche.',
-           'Drive to read the tank': 'Conduce para leer el depósito',
+                                                                                                       'vincula el '
+                                                                                                       'coche que '
+                                                                                                       'llevas.',
+           'Drive to read the tank': 'Conduce para ver el depósito',
            'Drive to the start': 'Ve a la salida',
            'Drive up to a driver: the ones within 100 m show here.': 'Acércate a un piloto: los que están a menos de '
                                                                      '100 m salen aquí.',
@@ -742,7 +759,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Duty & wanted': 'Servicio y buscados',
            'EVO Driver': 'Piloto EVO',
            'EVO amber': 'Ámbar EVO',
-           'Each driver you beat in a race': 'Cada piloto que ganas en carrera',
+           'Each driver you beat in a race': 'Por cada piloto al que ganas en una carrera',
            'Earn 2 silver medals': 'Gana 2 medallas de plata',
            'Earn a bronze medal': 'Consigue una medalla de bronce',
            'Earn a bronze medal on any route': 'Gana una medalla de bronce en cualquier ruta',
@@ -757,31 +774,31 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Eifel Atlas': 'Atlas del Eifel',
            'Eifel Resident': 'Vecino del Eifel',
            'Elite': 'Élite',
-           'End deal': 'Romper contrato',
-           'End sponsor deal': 'Romper patrocinio',
+           'End deal': 'Romper el contrato',
+           'End sponsor deal': 'Romper el patrocinio',
            'End the name with a letter, a digit, ! or .': 'Acaba el nombre con letra, cifra, ! o .',
            'Ends': 'Acaba',
            'Ends ': 'Acaba ',
-           'Enter': 'Entrar',
-           'Enter (result only)': 'Entrar (solo resultado)',
+           'Enter': 'Participar',
+           'Enter (result only)': 'Participar (solo resultado)',
            'Enter a challenge': 'Apuntarse a un reto',
-           'Enter a club race': 'Entra en una carrera de club',
+           'Enter a club race': 'Apúntate a una carrera de club',
            'Enter club race': 'Apuntarse a carrera de club',
            'Entered now': 'Inscritos ahora',
-           'Entering is free. Your runs on the route count from now; the server log decides.': 'Entrar es gratis. '
-                                                                                               'Tus pasadas por la '
-                                                                                               'ruta cuentan desde '
-                                                                                               'ya; decide el '
-                                                                                               'registro del '
+           'Entering is free. Your runs on the route count from now; the server log decides.': 'Participar es '
+                                                                                               'gratis. Cuenta lo '
+                                                                                               'que hagas en la ruta '
+                                                                                               'desde ahora; decide '
+                                                                                               'el registro del '
                                                                                                'servidor.',
            'Enthusiast': 'Aficionado',
-           'Entry': 'Inicio',
+           'Entry': 'Inscripción',
            'Entry fee': 'Inscripción',
            'Entry test': 'Prueba de acceso',
            'Event': 'Evento',
-           'Event attended': 'Evento asistido',
+           'Event attended': 'Evento al que fuiste',
            'Events and challenges': 'Eventos y retos',
-           'Events held': 'Eventos hechos',
+           'Events held': 'Eventos celebrados',
            'Every Corner': 'Cada curva',
            'Every route has a bronze, silver and gold time. Beat it and the medal is yours for good. Each medal pays once.': 'Cada '
                                                                                                                              'ruta '
@@ -812,7 +829,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                 'medalla paga una '
                                                                                                 'vez por ruta.',
            'Everyone': 'Todos',
-           'Everything is running: drive, take jobs, mind the cameras.': 'Todo en marcha: conduce, coge trabajos, '
+           'Everything is running: drive, take jobs, mind the cameras.': 'Todo en marcha: conduce, coge trabajos y '
                                                                          'ojo con los radares.',
            'Ew. This car is dirty.': 'Puaj. Este coche está sucio.',
            'Exploration': 'Exploración',
@@ -846,7 +863,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                    'drag.',
            'Faster': 'Más rápido',
            'Fastest wins': 'Gana el más rápido',
-           'Fee back': 'Te devolvemos',
+           'Fee back': 'Inscripción devuelta',
            'Filters, oil and a box of bolts for the workshop.': 'Filtros, aceite y tornillos para el taller.',
            'Find': 'Buscar',
            'Find a crew': 'Buscar banda',
@@ -873,14 +890,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                       'ruta free '
                                                                                                       'roam en el '
                                                                                                       'servidor '
-                                                                                                      'Nords: tu '
-                                                                                                      'carrera '
+                                                                                                      'Nords: tu EVO '
+                                                                                                      'Career '
                                                                                                       'empieza con '
                                                                                                       'la primera '
-                                                                                                      'llegada.',
+                                                                                                      'que termines.',
            'Finish a race against 2 or more drivers': 'Termina una carrera contra 2 o más pilotos',
            'Finish a race against another player': 'Acaba una carrera contra otro jugador',
-           'Finish a route between 2 and 5 at night': 'Acaba una ruta entre las 2 y las 5 de la noche',
+           'Finish a route between 2 and 5 at night': 'Termina una ruta entre las 2 y las 5 de la madrugada',
            'Finish a route first': 'Termina antes una ruta',
            'Finish any free-roam route': 'Termina cualquier ruta free roam',
            'Finish any route': 'Termina cualquier ruta',
@@ -895,28 +912,30 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                        'roam '
                                                                                                                                                                                        'de '
                                                                                                                                                                                        'Nords: '
+                                                                                                                                                                                       'pagan '
                                                                                                                                                                                        'la '
                                                                                                                                                                                        'primera '
-                                                                                                                                                                                       'llegada, '
-                                                                                                                                                                                       'mejores '
-                                                                                                                                                                                       'marcas, '
-                                                                                                                                                                                       'récords '
-                                                                                                                                                                                       'de '
-                                                                                                                                                                                       'ruta, '
+                                                                                                                                                                                       'vez, '
+                                                                                                                                                                                       'las '
+                                                                                                                                                                                       'marcas '
+                                                                                                                                                                                       'personales, '
+                                                                                                                                                                                       'los '
+                                                                                                                                                                                       'récords, '
+                                                                                                                                                                                       'los '
                                                                                                                                                                                        'contratos '
                                                                                                                                                                                        'y '
+                                                                                                                                                                                       'las '
                                                                                                                                                                                        'carreras '
                                                                                                                                                                                        'contra '
-                                                                                                                                                                                       'jugadores '
-                                                                                                                                                                                       'pagan. '
+                                                                                                                                                                                       'jugadores. '
                                                                                                                                                                                        'El '
                                                                                                                                                                                        'registro '
                                                                                                                                                                                        'del '
                                                                                                                                                                                        'servidor '
-                                                                                                                                                                                       'es '
-                                                                                                                                                                                       'el '
+                                                                                                                                                                                       'hace '
+                                                                                                                                                                                       'de '
                                                                                                                                                                                        'árbitro.',
-           'Finishes': 'Llegadas',
+           'Finishes': 'Veces terminada',
            'First Finish': 'Primera llegada',
            'First Gear': 'Primera marcha',
            'First Win': 'Primera victoria',
@@ -973,7 +992,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Friday': 'Viernes',
            'From any crew': 'De cualquier banda',
            'From nobody': 'De nadie',
-           'From rank Local: 230/300 XP': 'Desde rango Local: 230/300 XP',
+           'From rank Local: 230/300 XP': 'Desde el rango Local: 230/300 XP',
            'Front Runner': 'Puntero',
            'Fuel': 'Gasolina',
            'Fuel prices: Tankerkoenig.de / MTS-K (CC BY 4.0)': 'Precios: Tankerkoenig.de / MTS-K (CC BY 4.0)',
@@ -994,13 +1013,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Go on duty first': 'Ponte de servicio primero',
            'Goals tick off by themselves from the server log, a minute or two after you finish.': 'Los objetivos se '
                                                                                                   'marcan solos '
-                                                                                                  'desde el registro '
-                                                                                                  'del servidor, un '
-                                                                                                  'par de minutos '
+                                                                                                  'según el registro '
+                                                                                                  'del servidor, uno '
+                                                                                                  'o dos minutos '
                                                                                                   'después de '
                                                                                                   'terminar.',
            'Going': 'Voy',
-           'Going to an event / Check in': 'Ir a un evento / Check-in',
+           'Going to an event / Check in': 'Voy a un evento / Check-in',
            'Gold on 5 routes': 'Oro en 5 rutas',
            'Green Hell Regular': 'Fijo del Infierno Verde',
            'Green Light': 'Luz verde',
@@ -1012,7 +1031,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'HUD size': 'Tamaño del HUD',
            'HUD unlocked: close the menu and drag it': 'HUD desbloqueado: cierra el menú y arrástralo',
            'Half drawn': 'Medio dibujado',
-           'Hand it over': 'Entregarla',
+           'Hand it over': 'Cederla',
            'Have 5 cars in your garage at the same time': 'Ten 5 coches en tu garaje a la vez',
            'Have a car of every class in your garage at the same time': 'Ten un coche de cada clase en tu garaje a '
                                                                         'la vez',
@@ -1038,14 +1057,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'INVITE A DRIVER': 'INVITA A UN PILOTO',
            'In 1 hour': 'En 1 hora',
            'In 2 hours': 'En 2 horas',
-           'In 300 metres, turn left. Speed camera ahead.': 'En 300 metros, gira a la izquierda. Radar delante.',
+           'In 300 metres, turn left. Speed camera ahead.': 'En 300 metros, gira a la izquierda. Radar más adelante.',
            'Invite': 'Invitar',
            'Invite lasts': 'La invitación dura',
            'Invite only': 'Solo invitación',
            'Invite to crew': 'Invitar a la banda',
            'Invite until': 'Invitación hasta',
            'Invited': 'Invitados',
-           'Invited by': 'Invitado por',
+           'Invited by': 'Te invita',
            'Invited drivers': 'Pilotos invitados',
            'Invites': 'Invitaciones',
            'Invites & application': 'Invitaciones y solicitud',
@@ -1055,7 +1074,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                'quien lo gane. Si '
                                                                                                'nadie lo gana, '
                                                                                                'vuelve a ti.',
-           'It is destroyed. No refund.': 'Se destruye. Sin reembolso.',
+           'It is destroyed. No refund.': 'Se destruye y no se devuelve el dinero.',
            'It needs a car you own or rented, and the app with “Realism rules” on.': 'Necesitas un coche tuyo o '
                                                                                      'alquilado, y la app con '
                                                                                      '“Normas de realismo” '
@@ -1063,7 +1082,6 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'JOB DONE': 'TRABAJO HECHO',
            'JOB ENDED': 'TRABAJO TERMINADO',
            'JOIN OR FOUND A CREW': 'ÚNETE O FUNDA UNA BANDA',
-           'Jan': 'Ene',
            'Job': 'Trabajo',
            'Job cancelled': 'Trabajo cancelado',
            'Job cancelled.': 'Trabajo cancelado.',
@@ -1075,9 +1093,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Jobs and GPS are under Drive, police duty under Police.': 'Trabajos y GPS en Conducir; servicio en '
                                                                       'Policía.',
            'Jobs key': 'Clave de trabajos',
-           'Join': 'Unirse',
-           'Join a crew from Find a crew, take an invite, or found your own on My crew: all here in the game.': 'Únete '
-                                                                                                                'a '
+           'Join': 'Entrar',
+           'Join a crew from Find a crew, take an invite, or found your own on My crew: all here in the game.': 'Entra '
+                                                                                                                'en '
                                                                                                                 'una '
                                                                                                                 'banda '
                                                                                                                 'desde '
@@ -1094,12 +1112,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                 'Mi '
                                                                                                                 'banda: '
                                                                                                                 'todo '
-                                                                                                                'aquí '
-                                                                                                                'en '
-                                                                                                                'el '
+                                                                                                                'sin '
+                                                                                                                'salir '
+                                                                                                                'del '
                                                                                                                 'juego.',
-           'Join code': 'Unirse con código',
-           'Join crew': 'Unirse a banda',
+           'Join code': 'Entrar con código',
+           'Join crew': 'Entrar en la banda',
            'Keep left': 'Mantente a la izquierda',
            'Keep right': 'Mantente a la derecha',
            'Keep straight on': 'Sigue recto',
@@ -1135,6 +1153,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'LICENCE COURSE': 'CURSO DE CARNÉ',
            'LOOK': 'ASPECTO',
            'Language': 'Idioma',
+           'Last': 'Último',
            'Last guests leaving the pub. Please, no hard braking.': 'Últimos clientes del pub. Nada de frenazos, '
                                                                     'porfa.',
            'Last pools': 'Últimos botes',
@@ -1145,7 +1164,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Leave club race': 'Salir de carrera de club',
            'Leave crew': 'Salir de la banda',
            'Leave the crew': 'Dejar la banda',
-           'Leave · fee back': 'Salir · te devolvemos la inscripción',
+           'Leave · fee back': 'Salir · recuperas la inscripción',
            'Legend': 'Leyenda',
            'Legend of the Eifel': 'Leyenda del Eifel',
            'Legendary': 'Legendaria',
@@ -1153,8 +1172,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Less of': 'Menos de',
            'Let crews find me as a driver': 'Dejar que las bandas me encuentren',
            'Licence': 'Carné',
-           'Licence at 0 points: standard pay, no licence part.': 'Carné a 0 puntos: paga estándar, sin parte de '
-                                                                  'carné.',
+           'Licence at 0 points: standard pay, no licence part.': 'Carné a 0 puntos: pierdes la parte del carné en '
+                                                                  'el bonus.',
            'Licence course': 'Curso de carné',
            'Licence course cancelled': 'Curso de carné cancelado',
            'Licence course passed.': 'Curso de carné aprobado.',
@@ -1163,12 +1182,15 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Lights and stage parts for an open-air concert.': 'Luces y escenario para un concierto al aire libre.',
            'Live': 'En vivo',
            'Loaded': 'Cargado',
-           'Loading the Eifel map...': 'Cargando el mapa de Eifel...',
+           'Loading the Eifel map...': 'Cargando el mapa del Eifel...',
            'Local Knowledge': 'Conocimiento local',
            'Local Legend: ': 'Leyenda local: ',
-           'Locals say every hill out here has a mind of its own. Learn a few routes until the corners stop surprising you.': 'Dicen '
-                                                                                                                              'que '
+           'Locals say every hill out here has a mind of its own. Learn a few routes until the corners stop surprising you.': 'La '
+                                                                                                                              'gente '
+                                                                                                                              'de '
                                                                                                                               'aquí '
+                                                                                                                              'dice '
+                                                                                                                              'que '
                                                                                                                               'cada '
                                                                                                                               'colina '
                                                                                                                               'tiene '
@@ -1181,9 +1203,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                               'que '
                                                                                                                               'las '
                                                                                                                               'curvas '
-                                                                                                                              'no '
-                                                                                                                              'te '
-                                                                                                                              'sorprendan.',
+                                                                                                                              'dejen '
+                                                                                                                              'de '
+                                                                                                                              'sorprenderte.',
            'Look': 'Aspecto',
            'Low fuel': 'Poca gasolina',
            'Low fuel.': 'Poca gasolina.',
@@ -1194,14 +1216,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Make Founder': 'Hacer Fundador',
            'Make a challenge': 'Crear un reto',
            'Make it': 'Crear',
-           "Making today's board…": 'Creando el tablón de hoy…',
+           "Making today's board…": 'Preparando los trabajos de hoy…',
            'Map': 'Mapa',
            'Map data (c) OpenStreetMap contributors, ODbL': 'Datos del mapa (c) colaboradores de OpenStreetMap, ODbL',
            'Map data © OpenStreetMap contributors (ODbL)': 'Datos del mapa © colaboradores de OpenStreetMap (ODbL)',
            'Map driven': 'Mapa recorrido',
            'Map squares': 'Casillas del mapa',
-           'Map stations are close, not exact. Any refill counts.': 'Las gasolineras del mapa son aproximadas. '
-                                                                    'Cualquier repostaje cuenta.',
+           'Map stations are close, not exact. Any refill counts.': 'Las gasolineras del mapa son aproximadas. Vale '
+                                                                    'cualquier repostaje.',
            'Map view': 'Vista del mapa',
            'Medal': 'Medalla',
            'Medal hunters run on our oil.': 'Los cazamedallas usan nuestro aceite.',
@@ -1210,7 +1232,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Medal times: not switched on yet': 'Tiempos de medalla: aún no activos',
            'Medals': 'Medallas',
            'Meet': 'Quedada',
-           'Meet Goer': 'Habitual de quedadas',
+           'Meet Goer': 'Fijo en las quedadas',
            'Meets': 'Quedadas',
            'Meets & organizing': 'Quedadas y organización',
            'Member': 'Miembro',
@@ -1227,7 +1249,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'More of': 'Más de',
            'Motorsport': 'Automovilismo',
            'Move the HUD': 'Mover el HUD',
-           'My backs': 'Mis respaldos',
+           'My backs': 'Mis apuestas por pilotos',
            'My bets': 'Mis apuestas',
            'My cars': 'Mis coches',
            'My crew': 'Mi banda',
@@ -1237,11 +1259,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'My page on chilleddvs.com': 'Mi página en chilleddvs.com',
            'NEAREST PETROL STATION': 'GASOLINERA MÁS CERCANA',
            'NEW BET': 'NUEVA APUESTA',
-           'NEW leaderboard PB! ': '¡NUEVO PB en la clasificación! ',
+           'NEW leaderboard PB! ': '¡Tu mejor marca en la clasificación! ',
            'NEXT ACTIVITY': 'PRÓXIMA ACTIVIDAD',
            'NEXT UP': 'LO SIGUIENTE',
            'NO CAR': 'SIN COCHE',
-           'NO CAREER YET': 'AÚN SIN CARRERA',
+           'NO CAREER YET': 'AÚN SIN EVO CAREER',
            'NO CREW YET': 'AÚN SIN BANDA',
            'NO JOB': 'SIN TRABAJO',
            'NOT YET': 'AÚN NO',
@@ -1276,22 +1298,21 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Next level': 'Siguiente nivel',
            'Night Owl': 'Búho nocturno',
            'Night Shift': 'Turno de noche',
-           'Night fare': 'Carrera nocturna',
+           'Night fare': 'Taxi de noche',
            'No activities yet': 'Aún no hay actividades',
            'No application': 'Sin solicitud',
            'No applications waiting.': 'No hay solicitudes en espera.',
            'No badges yet': 'Aún no hay insignias',
            'No button to join: a run that makes you pass (and a free place) is enough.': 'No hay botón para entrar: '
-                                                                                         'basta con una vuelta que '
-                                                                                         'te haga aprobar (y una '
-                                                                                         'plaza libre).',
+                                                                                         'basta con superar la '
+                                                                                         'prueba (y que haya plaza).',
            'No car linked yet': 'Aún no hay coche vinculado',
-           'No career data': 'Sin datos de carrera',
-           'No career for this token yet': 'Aún no hay carrera para este token',
-           'No career yet': 'Aún sin carrera',
-           'No career yet: finish a free-roam route on the Nords server.': 'Aún sin carrera: termina una ruta free '
-                                                                           'roam en el servidor Nords.',
-           'No career yet: finish a route on Nords': 'Aún sin carrera: termina una ruta en Nords',
+           'No career data': 'Sin datos de la EVO Career',
+           'No career for this token yet': 'Este token aún no tiene EVO Career',
+           'No career yet': 'Aún sin EVO Career',
+           'No career yet: finish a free-roam route on the Nords server.': 'Aún sin EVO Career: termina una ruta '
+                                                                           'free roam en el servidor Nords.',
+           'No career yet: finish a route on Nords': 'Aún sin EVO Career: termina una ruta en Nords',
            'No chapters yet': 'Aún no hay capítulos',
            'No contracts today': 'Hoy no hay contratos',
            'No course on this map yet.': 'Aún no hay curso en este mapa.',
@@ -1300,21 +1321,22 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'No fines': 'Sin multas',
            'No invites right now.': 'Ahora no tienes invitaciones.',
            'No jobs and no police duty until you pass the driving course (right).': 'Sin trabajos ni servicio de '
-                                                                                    'policía hasta aprobar el curso '
-                                                                                    '(derecha).',
+                                                                                    'policía hasta que apruebes el '
+                                                                                    'curso (a la derecha).',
            'No jobs of this kind today': 'Hoy no hay trabajos de este tipo',
            'No medal times yet': 'Aún sin tiempos de medalla',
-           "No more this week (duels: today): the career's limit.": 'No más esta semana (duelos: hoy): límite de la '
-                                                                    'carrera.',
+           "No more this week (duels: today): the career's limit.": 'No puedes más esta semana (duelos: hoy): es el '
+                                                                    'límite.',
            'No offers right now.': 'Ahora no hay ofertas.',
            'No open bets.': 'No hay apuestas abiertas.',
            'No open invites.': 'No hay invitaciones abiertas.',
            'No other crews listed': 'No hay otras bandas',
            'No other crews yet': 'Aún no hay otras bandas',
            'No password. We only see your public Steam ID.': 'Sin contraseña. Solo vemos tu Steam ID público.',
-           'No picks today.': 'Hoy no hay retos.',
-           'No police duty: Realism rules are off (F7 > Settings)': 'Sin servicio de policía: normas de realismo '
-                                                                    'desactivadas (F7 > Ajustes)',
+           'No picks today.': 'Hoy no hay propuestas.',
+           'No police duty: Realism rules are off (F7 > Settings)': 'Sin servicio de policía: las normas de realismo '
+                                                                    'están desactivadas (F7 > Ajustes)',
+           'No race?': '¿No hay carrera?',
            'No recent opponents yet: offer a duel on chilleddvs.com/evo/me.': 'Aún no hay rivales recientes: ofrece '
                                                                               'un duelo en chilleddvs.com/evo/me.',
            'No requirements to show.': 'No hay requisitos.',
@@ -1331,26 +1353,27 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'No route: F7 > Drive > GPS or a job': 'Sin ruta: F7 > Conducir > GPS o un trabajo',
            'No routes with medal times yet.': 'Aún no hay rutas con tiempos de medalla.',
            'No scenes yet': 'Aún no hay escenas',
-           'No signings left this week: again on Monday': 'No quedan fichajes esta semana: de nuevo el lunes',
+           'No signings left this week: again on Monday': 'No te quedan firmas esta semana: el lunes, más',
            'No sponsor': 'Sin patrocinador',
            'No title shown': 'Sin título visible',
            'No title yet': 'Aún sin título',
            'Nobody': 'Nadie',
            'Nobody invited right now.': 'Nadie invitado ahora.',
            'Nobody is applying right now.': 'Ahora nadie lo está solicitando.',
-           'Nobody is backed right now.': 'Ahora nadie está respaldado.',
+           'Nobody is backed right now.': 'Ahora nadie ha apostado por ningún piloto.',
            'Nobody is wanted right now': 'Ahora no hay nadie buscado',
            'Nobody near you': 'No hay nadie cerca',
            'None': 'Ninguno',
-           'None on the roads driven in EVO near you': 'Ninguna cerca en las carreteras de EVO',
-           'None yet: fill up at a petrol station in the game.': 'Aún ninguno: reposta en una gasolinera del juego.',
+           'None on the roads driven in EVO near you': 'Ninguna cerca, en las carreteras que hay en EVO',
+           'None yet: fill up at a petrol station in the game.': 'Aún no has repostado: hazlo en una gasolinera del '
+                                                                 'juego.',
            "None yet: race a duel or beat someone's time.": 'Nada aún: corre un duelo o bate el tiempo de alguien.',
            'None. Keep it that way: the HUD warns you 300 m before a camera (further at speed).': 'Ninguna. Sigue '
                                                                                                   'así: el HUD avisa '
                                                                                                   '300 m antes de un '
                                                                                                   'radar (más si vas '
                                                                                                   'rápido).',
-           'Nords · no career for this token yet': 'Nords · aún no hay carrera para este token',
+           'Nords · no career for this token yet': 'Nords · este token aún no tiene EVO Career',
            'Nords · public card (sign-in ': 'Nords · ficha pública (sesión ',
            'Nords · public card only': 'Nords · solo ficha pública',
            'Nords · sign-in refused': 'Nords · inicio de sesión rechazado',
@@ -1395,8 +1418,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                               'normas, '
                                                                                                               'emblema, '
                                                                                                               'títulos, '
-                                                                                                              'opciones '
-                                                                                                              'y la '
+                                                                                                              'interruptores '
+                                                                                                              'y '
                                                                                                               'prueba.',
            'On duty': 'De servicio',
            'On duty: wanted drivers show on your map in red': 'De servicio: los buscados salen en rojo en tu mapa',
@@ -1406,12 +1429,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'One moment: the roads, places and fuel stations of the Eifel load in the background.': 'Un momento: las '
                                                                                                    'carreteras, '
                                                                                                    'lugares y '
-                                                                                                   'gasolineras de '
+                                                                                                   'gasolineras del '
                                                                                                    'Eifel cargan de '
                                                                                                    'fondo.',
            'Only drivers its leader invites can join.': 'Solo entran los pilotos que invite su líder.',
            'Only these drivers count for your crew in this versus.': 'Solo estos pilotos cuentan para tu banda en '
-                                                                     'este versus.',
+                                                                     'este duelo.',
            'Only while no other driver is entered at your level.': 'Solo si no hay otro piloto inscrito en tu nivel.',
            'Open': 'Abierta',
            'Open 20 new map cells': 'Abre 20 casillas de mapa nuevas',
@@ -1422,13 +1445,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                     'que ya estaba '
                                                                                                     'abierto no '
                                                                                                     'cuenta.',
-           'Open challenges, bounties and records to beat are on chilleddvs.com (Leaderboards > Career). Your own offers and entries are under Mine.': 'Retos '
+           'Open challenges, bounties and records to beat are on chilleddvs.com (Leaderboards > Career). Your own offers and entries are under Mine.': 'Los '
+                                                                                                                                                       'retos '
                                                                                                                                                        'abiertos, '
+                                                                                                                                                       'las '
                                                                                                                                                        'recompensas '
                                                                                                                                                        'y '
+                                                                                                                                                       'los '
                                                                                                                                                        'récords '
-                                                                                                                                                       'a '
+                                                                                                                                                       'por '
                                                                                                                                                        'batir '
+                                                                                                                                                       'están '
                                                                                                                                                        'en '
                                                                                                                                                        'chilleddvs.com '
                                                                                                                                                        '(Leaderboards '
@@ -1437,17 +1464,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                        'Tus '
                                                                                                                                                        'ofertas '
                                                                                                                                                        'e '
-                                                                                                                                                       'inscripciones '
-                                                                                                                                                       'están '
+                                                                                                                                                       'inscripciones, '
                                                                                                                                                        'en '
                                                                                                                                                        'Míos.',
            'Open crews show here. One crew at a time.': 'Aquí salen las bandas abiertas. Una banda a la vez.',
            'Open the page again': 'Abrir la página otra vez',
            'Open: anyone joins at once while there is a free place.': 'Abierta: cualquiera entra al momento si hay '
                                                                       'hueco.',
-           'Opened chilleddvs.com/evo/me in your web browser (Steam login there).': 'Abierto chilleddvs.com/evo/me '
-                                                                                    'en tu navegador (inicia sesión '
-                                                                                    'con Steam allí).',
+           'Opened chilleddvs.com/evo/me in your web browser (Steam login there).': 'He abierto '
+                                                                                    'chilleddvs.com/evo/me en tu '
+                                                                                    'navegador (inicia sesión con '
+                                                                                    'Steam allí).',
            'Opens Monday 21 Dec': 'Abre el lunes 21 dic',
            'Organizer': 'Organizador',
            'Other drivers see this on your public page. Change it any time.': 'Otros pilotos lo ven en tu página '
@@ -1461,12 +1488,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                          'otro es gratis, pago '
                                                                                          'normal.',
            'POLICE DUTY': 'SERVICIO DE POLICÍA',
-           'Pace Setter': 'Marcador de ritmo',
-           'Pass': 'Pasar',
+           'Pace Setter': 'Marca el ritmo',
+           'Pass': 'Aprobar',
            'Passenger': 'Pasajero',
            'Passenger on board': 'Pasajero a bordo',
            'Passengers': 'Pasajeros',
-           'Pathfinder': 'Explorador',
+           'Pathfinder': 'Abrecaminos',
            'Patron': 'Mecenas',
            'Pay an entry fee, race on the server in the next two hours, and the top finishers share the pool.': 'Paga '
                                                                                                                 'la '
@@ -1482,13 +1509,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                 'horas '
                                                                                                                 'y '
                                                                                                                 'los '
-                                                                                                                'mejores '
+                                                                                                                'primeros '
                                                                                                                 'se '
                                                                                                                 'reparten '
                                                                                                                 'el '
                                                                                                                 'bote.',
            'Pay history': 'Historial de pagos',
-           'Pays for steady drivers who bring the car home.': 'Paga a pilotos constantes que traen el coche entero.',
+           'Pays for steady drivers who bring the car home.': 'Paga a pilotos constantes que llegan con el coche '
+                                                              'entero.',
            'People at the fuel stop start to nod when you roll in. Take on the daily jobs and put your own mark on the car.': 'En '
                                                                                                                               'la '
                                                                                                                               'gasolinera '
@@ -1507,50 +1535,52 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                               'toque '
                                                                                                                               'al '
                                                                                                                               'coche.',
-           'Personal best': 'Mejor personal',
-           'Personal best on a route': 'Mejor marca en una ruta',
+           'Personal best': 'Marca personal',
+           'Personal best on a route': 'Marca personal en una ruta',
            'Petrol station': 'Gasolinera',
            'Pharmacy order': 'Pedido de farmacia',
            'Photo Finish': 'Foto finish',
-           'Pick a crew roster': 'Elegir alineación de banda',
+           'Pick a crew roster': 'Elegir la alineación de la banda',
            'Pick a driver in the list first.': 'Elige antes un piloto de la lista.',
-           'Pick new rules above, then Save: the career checks them and says what happened.': 'Elige normas nuevas '
-                                                                                              'arriba y luego '
-                                                                                              'Guardar: la carrera '
-                                                                                              'las revisa y te dice '
-                                                                                              'qué pasó.',
-           'Picks are practice goals: they pay XP, never money. The career keeps your choice for the next picks.': 'Los '
-                                                                                                                   'retos '
+           'Pick new rules above, then Save: the career checks them and says what happened.': 'Elige las normas '
+                                                                                              'arriba y pulsa '
+                                                                                              'Guardar: el servidor '
+                                                                                              'las comprueba y te '
+                                                                                              'dice qué ha pasado.',
+           'Picks are practice goals: they pay XP, never money. The career keeps your choice for the next picks.': 'Las '
+                                                                                                                   'propuestas '
+                                                                                                                   'son '
+                                                                                                                   'objetivos '
                                                                                                                    'de '
-                                                                                                                   'práctica '
+                                                                                                                   'práctica: '
                                                                                                                    'dan '
                                                                                                                    'XP, '
                                                                                                                    'nunca '
                                                                                                                    'dinero. '
-                                                                                                                   'La '
-                                                                                                                   'carrera '
-                                                                                                                   'guarda '
-                                                                                                                   'tu '
+                                                                                                                   'Tu '
                                                                                                                    'elección '
+                                                                                                                   'se '
+                                                                                                                   'guarda '
                                                                                                                    'para '
-                                                                                                                   'los '
+                                                                                                                   'las '
                                                                                                                    'siguientes.',
            'Pickup': 'Recogida',
            'Pioneer laurels': 'laureles de pionero',
            'Place': 'Lugar',
-           'Place, start and length cannot change later. Cancel and make a new one instead.': 'Lugar, inicio y '
-                                                                                              'duración no se pueden '
-                                                                                              'cambiar. Cancela y '
-                                                                                              'crea otra.',
+           'Place, start and length cannot change later. Cancel and make a new one instead.': 'El lugar, el inicio y '
+                                                                                              'la duración no se '
+                                                                                              'pueden cambiar. '
+                                                                                              'Cancélalo y crea '
+                                                                                              'otro.',
            'Placed where your car is now.': 'Se pone donde está tu coche ahora.',
-           'Plants in pots, sliding around if you let them.': 'Macetas que se deslizan si las dejas.',
+           'Plants in pots, sliding around if you let them.': 'Macetas que se deslizan a la mínima.',
            'Plate': 'Matrícula',
            'Plate check': 'Control de matrícula',
            'Plate check: chilleddvs.com unreachable': 'Control de matrícula: chilleddvs.com no responde',
            'Players': 'Jugadores',
            'Points': 'Puntos',
            'Police': 'Policía',
-           'Police bust': 'Detenido por la policía',
+           'Police bust': 'Detención policial',
            'Police duty': 'Servicio de policía',
            'Police duty ended.': 'Servicio de policía terminado.',
            'Police duty off': 'Fuera de servicio',
@@ -1563,25 +1593,26 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Presence': 'Presencia',
            'Price': 'Precio',
            'Prize': 'Premio',
-           'Prize held now': 'Premio retenido ya',
+           'Prize held now': 'Premio que se retiene ahora',
            'Profile': 'Perfil',
            'Progress': 'Progreso',
            'Promote': 'Ascender',
+           'Public driver page': 'Página pública de piloto',
            'Pursuit Unit': 'Unidad de persecución',
-           'Put it on the calendar': 'Ponlo en el calendario',
+           'Put it on the calendar': 'Ponerlo en el calendario',
            'Quick off the line or not at all.': 'Salida rápida o nada.',
            'REALISM BONUS': 'BONUS DE REALISMO',
            'RECENT REFUELS': 'ÚLTIMOS REPOSTAJES',
            'RED LIGHT': 'LUZ ROJA',
-           'RED LIGHT — jumped the start': 'LUZ ROJA — salida anticipada',
-           'ROLEPLAY OVERLAY': 'OVERLAY ROLEPLAY',
+           'RED LIGHT — jumped the start': 'LUZ ROJA — te has adelantado',
+           'ROLEPLAY OVERLAY': 'OVERLAY DE ROLEPLAY',
            'ROLEPLAY PAUSED': 'ROLEPLAY EN PAUSA',
            'Race': 'Carreras',
            'Race win (2 drivers beaten)': 'Carrera ganada (2 pilotos batidos)',
            'Racer': 'Piloto',
            'Races': 'Carreras',
            'Races, bets & sponsors': 'Carreras, apuestas y patrocinadores',
-           'Races, bets, backs': 'Carreras, apuestas, respaldos',
+           'Races, bets, backs': 'Carreras y apuestas',
            'Racing': 'Carreras',
            'Racing red': 'Rojo racing',
            'Rank: Club Racer': 'Rango: Club Racer',
@@ -1599,8 +1630,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Realism': 'Realismo',
            'Realism bonus': 'Bonus de realismo',
            'Realism rules': 'Normas de realismo',
-           'Realism rules are off': 'Las normas de realismo están apagadas',
-           'Realism rules off (F7 > Settings)': 'Normas de realismo apagadas (F7 > Ajustes)',
+           'Realism rules are off': 'Las normas de realismo están desactivadas',
+           'Realism rules off (F7 > Settings)': 'Normas de realismo desactivadas (F7 > Ajustes)',
            'Realism rules off: no cameras or fuel, no jobs or police duty, and no realism bonus. Scenes, events and the car link still count.': 'Normas '
                                                                                                                                                 'de '
                                                                                                                                                 'realismo '
@@ -1629,9 +1660,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                 'coche '
                                                                                                                                                 'siguen '
                                                                                                                                                 'contando.',
-           'Realism rules off: no cameras, fuel, jobs, police or realism bonus.': 'Normas de realismo off: sin '
-                                                                                  'radares, gasolina, trabajos, '
-                                                                                  'policía ni bonus.',
+           'Realism rules off: no cameras, fuel, jobs, police or realism bonus.': 'Sin normas de realismo: ni '
+                                                                                  'radares, ni gasolina, ni '
+                                                                                  'trabajos, ni policía, ni bonus.',
            'Recalculating.': 'Recalculando.',
            'Record': 'Récord',
            'Record Breaker': 'Rompe récords',
@@ -1650,11 +1681,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Rename crew': 'Renombrar banda',
            'Renowned': 'Famosa',
            'Rent': 'Alquilar',
-           'Rent a car for today': 'Alquilar coche para hoy',
+           'Rent a car for today': 'Alquila un coche para hoy',
            'Rental': 'Alquiler',
            'Rep grows from events, showing up and challenges.': 'La rep sube con eventos, asistencia y retos.',
            'Rep is not counted yet': 'La rep aún no se cuenta',
-           'Report crew': 'Denunciar banda',
+           'Report crew': 'Denunciar la banda',
            'Requirements met': 'Requisitos cumplidos',
            'Requirements only count with an entry test. An invite always works and skips the test.': 'Los requisitos '
                                                                                                      'solo cuentan '
@@ -1662,14 +1693,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                      'acceso. Una '
                                                                                                      'invitación '
                                                                                                      'siempre vale y '
-                                                                                                     'se salta la '
-                                                                                                     'prueba.',
+                                                                                                     'se la salta.',
            'Respected': 'Respetada',
            'Results': 'Resultados',
            'Retaken': 'Recuperado',
            'Reward paid. Every goal still counts for your badges.': 'Premio pagado. Cada objetivo sigue contando '
                                                                     'para tus insignias.',
-           'Ring Legend': 'Leyenda del Ring',
            'Rival picks': 'Retos de rivales',
            'Rivals': 'Rivales',
            'Road Scholar': 'Sabio del asfalto',
@@ -1682,7 +1711,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Route': 'Ruta',
            'Route Collector': 'Coleccionista de rutas',
            'Route Pro': 'Pro de rutas',
-           'Route finish': 'Ruta acabada',
+           'Route finish': 'Ruta terminada',
            'Route of the Day': 'Ruta del día',
            'Route record taken': 'Récord de ruta conseguido',
            'Route there': 'Ruta hasta allí',
@@ -1695,16 +1724,16 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'SIGN-IN': 'INICIAR SESIÓN',
            'SPEED CAMERA FINES': 'MULTAS DE RADAR',
            'START AN ACTIVITY HERE': 'EMPIEZA UNA ACTIVIDAD AQUÍ',
-           'Same contracts for every driver; they pay automatically from the server log.': 'Mismos contratos para '
-                                                                                           'todos; pagan solos desde '
-                                                                                           'el registro del '
-                                                                                           'servidor.',
+           'Same contracts for every driver; they pay automatically from the server log.': 'Los mismos contratos '
+                                                                                           'para todos; se pagan '
+                                                                                           'solos según el registro '
+                                                                                           'del servidor.',
            'Saturday': 'Sábado',
            'Save': 'Guardar',
-           'Save picks': 'Guardar retos',
+           'Save picks': 'Guardar propuestas',
            'Save rules': 'Guardar normas',
            'Save the card': 'Guardar ficha',
-           'Save the roster': 'Guardar plantilla',
+           'Save the roster': 'Guardar alineación',
            'Scenes': 'Escenas',
            'Search': 'Buscar',
            'Search a village, fuel station or place': 'Busca un pueblo, gasolinera o lugar',
@@ -1713,7 +1742,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Sell 3 cars': 'Vende 3 coches',
            'Sell car': 'Vender coche',
            'Send my position at events I joined': 'Enviar mi posición en eventos a los que me uní',
-           'Set 5 personal bests': 'Logra 5 mejores marcas',
+           'Set 5 personal bests': 'Consigue 5 marcas personales',
            'Set your own number plate': 'Pon tu propia matrícula',
            'Settings': 'Ajustes',
            'Settings are saved on this PC by themselves: there is no config file to edit.': 'Los ajustes se guardan '
@@ -1721,9 +1750,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                             'hay archivo de '
                                                                                             'configuración que '
                                                                                             'editar.',
-           'Share my drive': 'Compartir mi ruta',
-           'Share my drive is off': 'Compartir mi ruta está apagado',
-           'Share my drive is off (F7 > Settings)': 'Compartir mi ruta está apagado (F7 > Ajustes)',
+           'Share my drive': 'Compartir mi conducción',
+           'Share my drive is off': 'Compartir mi conducción está desactivado',
+           'Share my drive is off (F7 > Settings)': 'Compartir mi conducción está desactivado (F7 > Ajustes)',
            'Share my drive is off: no jobs, fuel, licence, police or map driven (only your position near an event you joined, while that setting is on). Switch it on in F7 > Settings.': 'Compartir '
                                                                                                                                                                                           'mi '
                                                                                                                                                                                           'conducción '
@@ -1769,8 +1798,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Show no title': 'No mostrar título',
            'Show route': 'Ver ruta',
            'Show title': 'Mostrar título',
-           'Shown for a day after it ended. Apply again from Find a crew.': 'Se ve un día tras acabar. Vuelve a '
-                                                                            'solicitarlo desde Buscar banda.',
+           'Shown for a day after it ended. Apply again from Find a crew.': 'Se ve durante un día. Puedes volver a '
+                                                                            'solicitarlo en Buscar banda.',
            'Sideways': 'De lado',
            'Sign': 'Firmar',
            'Sign a sponsor deal: a weekly bonus when you meet its terms.': 'Firma un contrato de patrocinio: un '
@@ -1804,17 +1833,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Signing in…': 'Iniciando sesión…',
            'Signs left this week': 'Firmas que te quedan esta semana',
            'Silver or better on 5 routes': 'Plata o mejor en 5 rutas',
-           'Slow down, I want to arrive alive': 'Frena, que quiero llegar vivo',
+           'Slow down, I want to arrive alive': '¡Frena, que quiero llegar vivo!',
            'Small card position': 'Posición de la ficha pequeña',
            'Smooth Operator': 'Fino al volante',
            'Solo': 'Solo',
            "Sorted by the crews' total XP. Full and invite-only crews take new drivers by invite.": 'Ordenadas por '
-                                                                                                    'XP total. Las '
-                                                                                                    'bandas llenas o '
-                                                                                                    'solo por '
-                                                                                                    'invitación '
-                                                                                                    'aceptan pilotos '
-                                                                                                    'con invitación.',
+                                                                                                    'XP total. En '
+                                                                                                    'las bandas '
+                                                                                                    'llenas o de '
+                                                                                                    'solo invitación '
+                                                                                                    'se entra con '
+                                                                                                    'invitación.',
            'Soup in the boot. Corners are the enemy.': 'Sopa en el maletero. Las curvas son el enemigo.',
            'Speed': 'Velocidad',
            'Speed camera': 'Radar',
@@ -1825,11 +1854,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                'dinero '
                                                                                                                                                'y '
                                                                                                                                                'puntos; '
-                                                                                                                                               'los '
-                                                                                                                                               'graves '
+                                                                                                                                               'si '
                                                                                                                                                'te '
-                                                                                                                                               'hacen '
-                                                                                                                                               'buscado '
+                                                                                                                                               'pasas '
+                                                                                                                                               'mucho, '
+                                                                                                                                               'te '
+                                                                                                                                               'buscan '
                                                                                                                                                'y '
                                                                                                                                                'la '
                                                                                                                                                'policía '
@@ -1852,11 +1882,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Sprint Race': 'Carrera sprint',
            'Stage parts': 'Escenario',
            'Stake': 'Apuesta',
-           'Stake held now': 'Apuesta retenida ya',
+           'Stake held now': 'Apuesta que se retiene ahora',
            'Start a drift session': 'Crear sesión de drift',
            'Start a meet': 'Crear quedada',
-           'Start a meet or drift session here, where your car is.': 'Empieza una quedada o sesión de drift aquí, '
-                                                                     'donde está tu coche.',
+           'Start a meet or drift session here, where your car is.': 'Empieza aquí una quedada o una sesión de '
+                                                                     'drift, donde está tu coche.',
            'Start here': 'Empezar aquí',
            'Start one': 'Empezar una',
            'Start the course': 'Empezar el curso',
@@ -1866,30 +1896,32 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Stop here to load': 'Para aquí para cargar',
            'Stop here to unload': 'Para aquí para descargar',
            'Stop next to a driver to check their plate. A fake plate: their car goes to the impound and you get the bust share.': 'Para '
-                                                                                                                                  'junto '
-                                                                                                                                  'a '
+                                                                                                                                  'al '
+                                                                                                                                  'lado '
+                                                                                                                                  'de '
                                                                                                                                   'un '
                                                                                                                                   'piloto '
-                                                                                                                                  'para '
-                                                                                                                                  'revisar '
+                                                                                                                                  'y '
+                                                                                                                                  'comprueba '
                                                                                                                                   'su '
                                                                                                                                   'matrícula. '
                                                                                                                                   'Si '
                                                                                                                                   'es '
-                                                                                                                                  'falsa: '
+                                                                                                                                  'falsa, '
                                                                                                                                   'su '
                                                                                                                                   'coche '
                                                                                                                                   'va '
                                                                                                                                   'al '
                                                                                                                                   'depósito '
                                                                                                                                   'y '
+                                                                                                                                  'tú '
                                                                                                                                   'te '
                                                                                                                                   'llevas '
                                                                                                                                   'tu '
                                                                                                                                   'parte.',
            'Stop next to them': 'Para a su lado',
-           'Stop to let them out': 'Para para que bajen',
-           'Stopped at the stop: hold still a moment': 'En la parada: quédate quieto un momento',
+           'Stop to let them out': 'Para, que se bajan',
+           'Stopped at the stop: hold still a moment': 'En la parada: no te muevas un momento',
            'Stopwatches come out in the car park. The club only looks twice at drivers who hold a pace on more than one road.': 'Salen '
                                                                                                                                 'los '
                                                                                                                                 'cronos '
@@ -1925,9 +1957,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'THE END, FOR NOW': 'FIN, POR AHORA',
            'THIS CAR': 'ESTE COCHE',
            'THIS WEEK': 'ESTA SEMANA',
-           'TO BEAT': 'A SUPERAR',
+           'TO BEAT': 'POR BATIR',
            'Table flowers for a wedding dinner.': 'Centros de mesa para una boda.',
-           'Take a route record': 'Logra un récord de ruta',
+           'Take a route record': 'Consigue un récord de ruta',
            'Take a route record from another driver': 'Quítale un récord de ruta a otro piloto',
            'Take a route record from someone else': 'Quítale a otro un récord de ruta',
            'Take it': 'Llévatelo',
@@ -1939,13 +1971,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Tandem Ready': 'Listo para tándem',
            'Tank filled.': 'Depósito lleno.',
            'Target': 'Objetivo',
-           'Team up with other drivers on the career board. Crews start when the server switches them on.': 'Únete a '
+           'Team up with other drivers on the career board. Crews start when the server switches them on.': 'Júntate '
+                                                                                                            'con '
                                                                                                             'otros '
                                                                                                             'pilotos '
                                                                                                             'en la '
                                                                                                             'clasificación '
-                                                                                                            'de '
-                                                                                                            'carrera. '
+                                                                                                            'general. '
                                                                                                             'Las '
                                                                                                             'bandas '
                                                                                                             'empiezan '
@@ -1978,28 +2010,29 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                               'cobras '
                                                                                                                               'lo '
                                                                                                                               'normal.',
-           'The Eifel map is loading': 'Cargando el mapa de Eifel',
+           'The Eifel map is loading': 'Cargando el mapa del Eifel',
            'The Founder runs the crew from now on; only they can hand it back.': 'El Fundador lleva la banda desde '
-                                                                                 'ya; solo él puede devolverla.',
+                                                                                 'ahora; solo él puede devolvértela.',
            'The camera could not read your plate.': 'El radar no pudo leer tu matrícula.',
-           'The career cancels it while nobody has entered and pays back what it held.': 'La carrera lo cancela si '
-                                                                                         'nadie ha entrado y '
-                                                                                         'devuelve lo retenido.',
-           "The career checks the crew's rules and says what happened.": 'La carrera revisa las normas de la banda y '
-                                                                         'te dice qué pasó.',
-           'The career checks the rules and holds the money now; the server log decides who wins.': 'La carrera '
+           'The career cancels it while nobody has entered and pays back what it held.': 'Se cancela si nadie se ha '
+                                                                                         'apuntado, y recuperas lo '
+                                                                                         'retenido.',
+           "The career checks the crew's rules and says what happened.": 'El servidor comprueba las normas de la '
+                                                                         'banda y te dice qué ha pasado.',
+           'The career checks the rules and holds the money now; the server log decides who wins.': 'El servidor '
                                                                                                     'comprueba las '
                                                                                                     'normas y '
                                                                                                     'retiene el '
-                                                                                                    'dinero; el '
+                                                                                                    'dinero ahora; '
+                                                                                                    'quién gana lo '
+                                                                                                    'decide el '
                                                                                                     'registro del '
-                                                                                                    'servidor decide '
-                                                                                                    'quién gana.',
-           'The career did not pay that job.': 'La carrera no pagó ese trabajo.',
-           'The career on chilleddvs.com switches each roleplay part on by itself.': 'La carrera en chilleddvs.com '
-                                                                                     'activa cada parte del roleplay '
-                                                                                     'sola.',
-           'The career refused it.': 'La carrera lo rechazó.',
+                                                                                                    'servidor.',
+           'The career did not pay that job.': 'Ese trabajo no se ha pagado.',
+           'The career on chilleddvs.com switches each roleplay part on by itself.': 'chilleddvs.com va activando '
+                                                                                     'cada parte del roleplay por su '
+                                                                                     'cuenta.',
+           'The career refused it.': 'El servidor lo ha rechazado.',
            'The chapters show here once the server sends them.': 'Los capítulos salen aquí cuando el servidor los '
                                                                  'envíe.',
            'The daily contracts start with the first route of the day.': 'Los contratos diarios empiezan con la '
@@ -2007,11 +2040,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'The driver list comes with in-app actions; until then offer bets on chilleddvs.com/evo/me.': 'La lista '
                                                                                                          'de pilotos '
                                                                                                          'llegará '
-                                                                                                         'con '
-                                                                                                         'acciones '
-                                                                                                         'en la app; '
-                                                                                                         'hasta '
-                                                                                                         'entonces '
+                                                                                                         'cuando se '
+                                                                                                         'pueda '
+                                                                                                         'apostar '
+                                                                                                         'desde la '
+                                                                                                         'app; hasta '
+                                                                                                         'entonces, '
                                                                                                          'ofrece '
                                                                                                          'apuestas '
                                                                                                          'en '
@@ -2122,10 +2156,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'The website is not answering': 'La web no responde',
            'They are out at once and can only come back with an invite from you. Nothing is paid.': 'Sale al momento '
                                                                                                     'y solo puede '
-                                                                                                    'volver con una '
-                                                                                                    'invitación '
-                                                                                                    'tuya. No se '
-                                                                                                    'paga nada.',
+                                                                                                    'volver si le '
+                                                                                                    'invitas tú. No '
+                                                                                                    'se paga nada.',
            'They leave the crew at once and can join again later.': 'Sale de la banda ya y puede volver más tarde.',
            'This cannot be undone: buying it again costs the full price.': 'No se puede deshacer: recomprarlo cuesta '
                                                                            'el precio completo.',
@@ -2140,9 +2173,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                              'otra '
                                                                                                              'vez de '
                                                                                                              'chilleddvs.com/evo/guide',
-           'This page is yours only': 'Esta página es solo tuya',
+           'This page is yours only': 'Esta página solo la ves tú',
            'This week': 'Esta semana',
-           "This week's challenges show here.": 'Los retos de esta semana salen aquí.',
+           "This week's challenges show here.": 'Aquí salen los retos de esta semana.',
            'Thursday': 'Jueves',
            'Timber': 'Madera',
            'Time': 'Tiempo',
@@ -2156,29 +2189,28 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Together': 'Juntos',
            'Together ': 'Juntos ',
            'Together pays when the goal is reached': 'Juntos paga al llegar al objetivo',
-           'Together weeks': 'semanas Together',
+           'Together weeks': 'semanas de Juntos',
            'Together: ': 'Juntos: ',
            'Tomorrow 20:00': 'Mañana 20:00',
            'Tonight 20-23': 'Esta noche 20-23',
            'Too fast!': '¡Demasiado rápido!',
            'Tools': 'Herramientas',
-           'Tour': 'Ruta',
-           'Tourist': 'Turista',
+           'Tour': 'Rutas',
            'Trays of morning pastries. Nobody wants a squashed one.': 'Bandejas de bollos. Nadie quiere uno '
                                                                       'aplastado.',
            'Trial': 'Prueba',
            'Trial lasts 0, 3, 7 or 14 days': 'la Prueba dura 0, 3, 7 o 14 días',
            'Try: ': 'Prueba: ',
            'Tuesday': 'Martes',
-           'Tune picks': 'Ajustar retos',
-           'Tune your picks': 'Ajusta tus retos',
+           'Tune picks': 'Ajustar propuestas',
+           'Tune your picks': 'Ajusta tus propuestas',
            'Tuning & builds': 'Tuning y proyectos',
            'Turn left': 'Gira a la izquierda',
            'Turn right': 'Gira a la derecha',
-           'Two friends after a long dinner, singing quietly.': 'Dos amigos tras una cena larga, cantando bajito.',
+           'Two friends after a long dinner, singing quietly.': 'Dos amigos tras una larga cena, cantando bajito.',
            'Type a name for your crew': 'Escribe un nombre para tu banda',
-           "Type a village (Adenau), 'fuel' or a place (bakery, hotel).": "Escribe un pueblo (Adenau), 'fuel' o un "
-                                                                          'lugar (bakery, hotel).',
+           "Type a village (Adenau), 'fuel' or a place (bakery, hotel).": "Escribe un pueblo (Adenau), 'fuel' "
+                                                                          '(gasolinera) o un sitio (bakery, hotel).',
            "Type this code on chilleddvs.com/evo/link. Didn't ask for it? Ignore it.": 'Escribe este código en '
                                                                                        'chilleddvs.com/evo/link. ¿No '
                                                                                        'lo has pedido? Ignóralo.',
@@ -2187,6 +2219,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Tyres for drivers who know every apex of the valley.': 'Neumáticos para pilotos que conocen cada vértice '
                                                                    'del valle.',
            'Unclaimed money': 'Dinero sin reclamar',
+           'Unclaimed money comes back to you.': 'El dinero que nadie gane vuelve a ti.',
            'Undo': 'Deshacer',
            'Unknown driver': 'Piloto desconocido',
            'Update the app: jobs cannot be paid (chilleddvs.com/evo/guide)': 'Actualiza la app: no se pueden pagar '
@@ -2201,7 +2234,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Voice, HUD, live map': 'Voz, HUD, mapa en vivo',
            'WANTED DRIVERS': 'PILOTOS BUSCADOS',
            'WHAT YOU CAN DO': 'LO QUE SABES HACER',
-           'WHAT YOU LEAVE': 'TU LEGADO',
+           'WHAT YOU LEAVE': 'LO QUE DEJAS',
            'WHAT YOU OWN (only you see this)': 'LO QUE TIENES (solo lo ves tú)',
            'WHO CAN JOIN': 'QUIÉN PUEDE ENTRAR',
            'WHO YOU ARE': 'QUIÉN ERES',
@@ -2250,8 +2283,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                          'sale '
                                                                                                                                          'a '
                                                                                                                                          'correr. '
-                                                                                                                                         'Ponte '
-                                                                                                                                         'contra '
+                                                                                                                                         'Mídete '
+                                                                                                                                         'con '
                                                                                                                                          'pilotos '
                                                                                                                                          'reales, '
                                                                                                                                          'llega '
@@ -2260,11 +2293,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                          'y '
                                                                                                                                          'luego '
                                                                                                                                          'llega '
+                                                                                                                                         'el '
                                                                                                                                          'primero.',
            'Who': 'Quién',
            'Who can enter': 'Quién puede entrar',
-           'Who can join': 'Quién puede unirse',
-           'Whoa! My coffee is on the floor': '¡Ey! Mi café está en el suelo',
+           'Who can join': 'Quién puede entrar',
+           'Whoa! My coffee is on the floor': '¡Eh! ¡Que se me ha caído el café!',
            'Win 10 races against other players': 'Gana 10 carreras contra otros jugadores',
            'Win 25 drag duels': 'Gana 25 duelos de drag',
            'Win 3 races or drag duels': 'Gana 3 carreras o duelos de drag',
@@ -2279,16 +2313,19 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Win a race with 3 or more drivers behind you': 'Gana una carrera con 3 o más pilotos detrás',
            'Winner': 'Ganador',
            'Winner takes': 'El ganador se lleva',
-           'With others': 'Con otros',
+           "Winner's backers share the pot.": 'Quienes apuestan por el ganador se reparten el bote.',
+           'With others': 'En grupo',
            'With roleplay off the server cannot see your car: every car pays standard (no realism bonus).': 'Con el '
                                                                                                             'roleplay '
-                                                                                                            'off el '
+                                                                                                            'desactivado, '
+                                                                                                            'el '
                                                                                                             'servidor '
                                                                                                             'no ve '
                                                                                                             'tu '
                                                                                                             'coche: '
                                                                                                             'todos '
-                                                                                                            'pagan '
+                                                                                                            'dan el '
+                                                                                                            'pago '
                                                                                                             'normal '
                                                                                                             '(sin '
                                                                                                             'bonus '
@@ -2319,8 +2356,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'YOUR TANK (IN GAME)': 'TU DEPÓSITO (EN EL JUEGO)',
            'Yes': 'Sí',
            'You': 'Tú',
-           'You & story': 'Tú e historia',
-           'You add': 'Tú pones',
+           'You & story': 'Tú y tu historia',
+           'You add': 'Pones',
            'You are': 'Eres',
            'You are its last member: leaving closes the crew.': 'Eres el último miembro: si te vas, la banda se '
                                                                 'cierra.',
@@ -2331,30 +2368,34 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'You are out of fuel.': 'Te has quedado sin gasolina.',
            'You become': 'Tú pasas a',
            'You can go on duty': 'Puedes ponerte de servicio',
-           'You do not pass its entry test yet': 'Aún no pasas su prueba de acceso',
-           'You get': 'Recibes',
+           'You do not pass its entry test yet': 'Aún no superas su prueba de acceso',
+           'You get': 'Recuperas',
+           'You get your money back.': 'Recuperas tu dinero.',
            'You have arrived.': 'Has llegado.',
-           'You have not backed anybody yet.': 'Aún no has respaldado a nadie.',
+           'You have not backed anybody yet.': 'Aún no has apostado por nadie.',
            'You lead this crew: its rules and invites are under Leader tools; Remove on My crew takes a member out.': 'Lideras '
                                                                                                                       'esta '
                                                                                                                       'banda: '
+                                                                                                                      'las '
                                                                                                                       'normas '
-                                                                                                                      'e '
+                                                                                                                      'y '
+                                                                                                                      'las '
                                                                                                                       'invitaciones '
                                                                                                                       'están '
                                                                                                                       'en '
                                                                                                                       'Herramientas '
                                                                                                                       'de '
                                                                                                                       'líder; '
-                                                                                                                      'Quitar '
+                                                                                                                      'con '
+                                                                                                                      'Quitar, '
                                                                                                                       'en '
                                                                                                                       'Mi '
-                                                                                                                      'banda '
-                                                                                                                      'echa '
+                                                                                                                      'banda, '
+                                                                                                                      'echas '
                                                                                                                       'a '
                                                                                                                       'un '
                                                                                                                       'miembro.',
-           'You meet its entry test: you join at once.': 'Pasas su prueba de acceso: entras al momento.',
+           'You meet its entry test: you join at once.': 'Superas su prueba de acceso: entras al momento.',
            'You need all of them.': 'Los necesitas todos.',
            'You need any one of them.': 'Te basta con uno.',
            'You need it.': 'Lo necesitas.',
@@ -2368,7 +2409,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                        'cobrar, '
                                                                                                        'comprar, '
                                                                                                        'apostar y '
-                                                                                                       'entrar en '
+                                                                                                       'apuntarte a '
                                                                                                        'carreras.',
            'Your EVO Career': 'Tu EVO Career',
            'Your application': 'Tu solicitud',
@@ -2388,10 +2429,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            "Your browser opens: sign in with Steam and type the code. That's it.": 'Se abre tu navegador: inicia '
                                                                                    'sesión con Steam y escribe el '
                                                                                    'código. Y listo.',
-           'Your browser shows chilleddvs.com/evo/link: sign in with Steam there, type the code above (no dash needed) and press Link this app. The app signs in by itself and restarts once. Did not ask for it? Do not type it anywhere.': 'Tu '
-                                                                                                                                                                                                                                             'navegador '
+           'Your browser shows chilleddvs.com/evo/link: sign in with Steam there, type the code above (no dash needed) and press Link this app. The app signs in by itself and restarts once. Did not ask for it? Do not type it anywhere.': 'Se '
                                                                                                                                                                                                                                              'abre '
-                                                                                                                                                                                                                                             'chilleddvs.com/evo/link: '
+                                                                                                                                                                                                                                             'chilleddvs.com/evo/link '
+                                                                                                                                                                                                                                             'en '
+                                                                                                                                                                                                                                             'tu '
+                                                                                                                                                                                                                                             'navegador: '
                                                                                                                                                                                                                                              'inicia '
                                                                                                                                                                                                                                              'sesión '
                                                                                                                                                                                                                                              'con '
@@ -2421,17 +2464,20 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                              '¿No '
                                                                                                                                                                                                                                              'lo '
                                                                                                                                                                                                                                              'has '
-                                                                                                                                                                                                                                             'pedido? '
+                                                                                                                                                                                                                                             'pedido '
+                                                                                                                                                                                                                                             'tú? '
                                                                                                                                                                                                                                              'No '
                                                                                                                                                                                                                                              'lo '
                                                                                                                                                                                                                                              'escribas '
                                                                                                                                                                                                                                              'en '
                                                                                                                                                                                                                                              'ningún '
                                                                                                                                                                                                                                              'sitio.',
-           'Your browser shows chilleddvs.com/evo/link: sign in with Steam there, type the code below and press Link this app.': 'Tu '
-                                                                                                                                 'navegador '
+           'Your browser shows chilleddvs.com/evo/link: sign in with Steam there, type the code below and press Link this app.': 'Se '
                                                                                                                                  'abre '
-                                                                                                                                 'chilleddvs.com/evo/link: '
+                                                                                                                                 'chilleddvs.com/evo/link '
+                                                                                                                                 'en '
+                                                                                                                                 'tu '
+                                                                                                                                 'navegador: '
                                                                                                                                  'inicia '
                                                                                                                                  'sesión '
                                                                                                                                  'con '
@@ -2447,13 +2493,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                  'this '
                                                                                                                                  'app.',
            'Your car': 'Tu coche',
-           'Your career starts with your first finish on the Nords free roam.': 'Tu carrera empieza con tu primera '
-                                                                                'llegada en el free roam de Nords.',
+           'Your career starts with your first finish on the Nords free roam.': 'Tu EVO Career empieza con la '
+                                                                                'primera ruta que termines en el '
+                                                                                'free roam de Nords.',
            'Your cars (sign in)': 'Tus coches (inicia sesión)',
-           'Your cars. Own, rent or borrow one to drive it in the career.': 'Tus coches. Compra, alquila o pide '
-                                                                            'prestado uno para usarlo en la carrera.',
-           'Your contracts show here once your career has started.': 'Tus contratos salen aquí cuando empiece tu '
-                                                                     'carrera.',
+           'Your cars. Own, rent or borrow one to drive it in the career.': 'Tus coches. Compra uno, alquílalo o '
+                                                                            'conduce uno prestado.',
+           'Your contracts show here once your career has started.': 'Tus contratos salen aquí cuando empiece tu EVO '
+                                                                     'Career.',
            'Your crew': 'Tu banda',
            "Your crew's meets and races show here.": 'Aquí salen las quedadas y carreras de tu banda.',
            'Your garage is your collection for now, shown on your card. From 6.2 the server links the car you drive.': 'Tu '
@@ -2514,7 +2561,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                         'acciones de este menú con '
                                                                                         'la respuesta de la web.',
            'Your last payouts and purchases': 'Tus últimos pagos y compras',
-           'Your levels grow from what you do. Just drive.': 'Tus niveles suben con lo que haces. Tú conduce.',
+           'Your levels grow from what you do. Just drive.': 'Tus niveles suben con lo que haces. Tú solo conduce.',
            'Your live position is needed for Near (Share my drive on, on the free roam).': 'Cerca necesita tu '
                                                                                            'posición en directo '
                                                                                            '(Compartir mi conducción '
@@ -2532,17 +2579,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                 'chilleddvs.com/evo/me',
            'Your own plates': 'Tus matrículas',
            'Your page': 'Tu página',
-           'Your passenger asks you to slow down': 'Tu pasajero te pide que frenes',
-           'Your passenger asks you to slow down.': 'Tu pasajero te pide que frenes.',
-           'Your passenger got sick in the car! 1 star. Wash the car at a fuel station': '¡Tu pasajero ha vomitado! '
-                                                                                         '1 estrella. Lava el coche '
-                                                                                         'en una gasolinera',
-           'Your private career did not load yet. The menu tries again by itself; the public card still works.': 'Tu '
-                                                                                                                 'carrera '
-                                                                                                                 'privada '
+           'Your passenger asks you to slow down': 'Tu pasajero te pide que vayas más despacio',
+           'Your passenger asks you to slow down.': 'Tu pasajero te pide que vayas más despacio.',
+           'Your passenger got sick in the car! 1 star. Wash the car at a fuel station': '¡Tu pasajero ha vomitado '
+                                                                                         'en el coche! 1 estrella. '
+                                                                                         'Lávalo en una gasolinera',
+           'Your private career did not load yet. The menu tries again by itself; the public card still works.': 'Tus '
+                                                                                                                 'datos '
+                                                                                                                 'privados '
                                                                                                                  'aún '
                                                                                                                  'no '
-                                                                                                                 'ha '
+                                                                                                                 'han '
                                                                                                                  'cargado. '
                                                                                                                  'El '
                                                                                                                  'menú '
@@ -2552,12 +2599,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                  'la '
                                                                                                                  'ficha '
                                                                                                                  'pública '
-                                                                                                                 'sigue '
-                                                                                                                 'funcionando.',
+                                                                                                                 'sí '
+                                                                                                                 'funciona.',
            'Your profile fills as you drive.': 'Tu perfil se llena mientras conduces.',
            'Your public card': 'Tu ficha pública',
-           'Your runs stop counting for it. Nothing is paid or charged.': 'Tus pasadas dejan de contar. No se paga '
-                                                                          'ni se cobra nada.',
+           'Your runs stop counting for it. Nothing is paid or charged.': 'Lo que hagas deja de contar para el reto. '
+                                                                          'No se paga ni se cobra nada.',
            'Your sign-in was refused': 'Tu inicio de sesión fue rechazado',
            'Your sponsor': 'Tu patrocinador',
            'Your stake': 'Tu apuesta',
@@ -2574,7 +2621,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                            'aún '
                                                                                                                                                                            'no '
                                                                                                                                                                            'tiene '
-                                                                                                                                                                           'carrera. '
+                                                                                                                                                                           'EVO '
+                                                                                                                                                                           'Career. '
                                                                                                                                                                            'Termina '
                                                                                                                                                                            'una '
                                                                                                                                                                            'ruta '
@@ -2584,25 +2632,24 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                            'el '
                                                                                                                                                                            'servidor '
                                                                                                                                                                            'Nords: '
-                                                                                                                                                                           'la '
-                                                                                                                                                                           'carrera '
                                                                                                                                                                            'empieza '
                                                                                                                                                                            'con '
                                                                                                                                                                            'la '
                                                                                                                                                                            'primera '
-                                                                                                                                                                           'llegada.',
+                                                                                                                                                                           'que '
+                                                                                                                                                                           'termines.',
            'Yours is the only crew on the server so far.': 'Por ahora la tuya es la única banda del servidor.',
            'a bigger top-up took your place': 'un aporte mayor ocupó tu lugar',
            'a camera is fixed or average': 'un radar es fijo o de tramo',
            'a car': 'un coche',
            'a car you own, your free starter, or one rented today': 'un coche tuyo, tu coche inicial gratis o uno '
                                                                     'alquilado hoy',
-           'a career total': 'un total de carrera',
-           'a caretaker Founder cannot change who can join yet': 'un Fundador provisional aún no puede cambiar quién '
+           'a career total': 'un total acumulado',
+           'a caretaker Founder cannot change who can join yet': 'un Fundador interino aún no puede cambiar quién '
                                                                  'entra',
-           'a caretaker Founder cannot remove members who joined before them yet': 'un Fundador provisional aún no '
+           'a caretaker Founder cannot remove members who joined before them yet': 'un Fundador interino aún no '
                                                                                    'puede echar a miembros más '
-                                                                                   'antiguos',
+                                                                                   'antiguos que él',
            "a challenge needs one of your routes: the app knows only today's contracts, picks and favourites": 'un '
                                                                                                                'reto '
                                                                                                                'necesita '
@@ -2615,17 +2662,19 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                'solo '
                                                                                                                'conoce '
                                                                                                                'los '
-                                                                                                               'contratos, '
-                                                                                                               'elegidas '
-                                                                                                               'y '
-                                                                                                               'favoritas '
+                                                                                                               'contratos '
                                                                                                                'de '
-                                                                                                               'hoy',
+                                                                                                               'hoy, '
+                                                                                                               'tus '
+                                                                                                               'propuestas '
+                                                                                                               'y '
+                                                                                                               'tus '
+                                                                                                               'favoritas',
            'a challenge runs 30 minutes to 7 days': 'un reto dura de 30 minutos a 7 días',
            'a convoy code is 4 letters or digits': 'un código de convoy son 4 letras o cifras',
            'a convoy code is 4 letters or digits (no 0, O, 1 or I)': 'un código de convoy son 4 letras o cifras (sin '
                                                                      '0, O, 1 ni I)',
-           'a count is 2 to 10 finishes': 'un conteo es de 2 a 10 llegadas',
+           'a count is 2 to 10 finishes': 'el recuento va de 2 a 10 rutas terminadas',
            'a course takes 1 s to 24 h': 'un curso dura de 1 s a 24 h',
            "a crew name is 3 to 24 letters, digits, spaces or ' & . ! -, starting with a letter or digit": 'el '
                                                                                                            'nombre '
@@ -2641,26 +2690,27 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                            'por '
                                                                                                            'letra o '
                                                                                                            'cifra',
-           'a crew tag is up to 4 letters or digits': 'la etiqueta de banda: hasta 4 letras o cifras',
+           'a crew tag is up to 4 letters or digits': 'el tag de la banda: hasta 4 letras o cifras',
            'a crew with that name already exists': 'ya existe una banda con ese nombre',
            'a cruise has 2 to 8 points': 'un paseo tiene de 2 a 8 puntos',
            'a cruise has up to 8 waypoints': 'un paseo tiene hasta 8 puntos de ruta',
            'a description is at most 200 characters and 3 lines': 'una descripción: máx. 200 caracteres y 3 líneas',
            'a driver': 'un piloto',
-           'a duel has a stake, not a prize': 'un duelo tiene apuesta, no premio',
-           'a duel is accepted, not entered': 'un duelo se acepta, no se entra',
+           'a duel has a stake, not a prize': 'un duelo lleva apuesta, no premio',
+           'a duel is accepted, not entered': 'un duelo se acepta, no te apuntas',
            'a duel must leave time to accept: start it later or make it longer': 'el duelo debe dar tiempo a '
                                                                                  'aceptar: empiézalo más tarde o '
                                                                                  'alárgalo',
            'a duel runs 60 minutes to 7 days': 'un duelo dura de 60 minutos a 7 días',
-           'a focus is at most 24 characters': 'un enfoque tiene como máximo 24 caracteres',
-           'a funder took the bounty: top-up back': 'la recompensa la cogió quien aportó: aporte devuelto',
+           'a focus is at most 24 characters': 'el enfoque tiene como máximo 24 caracteres',
+           'a funder took the bounty: top-up back': 'la recompensa la ganó alguien que había aportado: aportación '
+                                                    'devuelta',
            'a job': 'un trabajo',
            'a job / the course comes first': 'primero va el trabajo / el curso',
            'a job takes 1 s to 24 h': 'un trabajo dura de 1 s a 24 h',
            'a joint': 'un evento conjunto',
-           'a joint event is answered at least 30 minutes before the start': 'un evento conjunto se responde mín. 30 '
-                                                                             'min antes del inicio',
+           'a joint event is answered at least 30 minutes before the start': 'a un evento conjunto se responde al '
+                                                                             'menos 30 min antes del inicio',
            'a later date': 'más adelante',
            'a member': 'un miembro',
            'a name is in the roster twice': 'un nombre está dos veces en la alineación',
@@ -2678,8 +2728,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'a title is 3 to 40 characters': 'un título tiene de 3 a 40 caracteres',
            'a title is at most 60 characters': 'un título tiene como máximo 60 caracteres',
            'a trial is 0, 3, 7 or 14 days': 'una prueba dura 0, 3, 7 o 14 días',
-           'a versus is accepted at least 30 minutes before the start': 'un versus se acepta mín. 30 min antes del '
-                                                                        'inicio',
+           'a versus is accepted at least 30 minutes before the start': 'un duelo de bandas se acepta al menos 30 '
+                                                                        'min antes del inicio',
            'a waypoint is x and z in game metres': 'un punto de ruta es x, z en metros del juego',
            'about 1 kilometre': 'un kilómetro',
            'accept or decline': 'aceptar o rechazar',
@@ -2700,18 +2750,18 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'another route already has that name': 'otra ruta ya tiene ese nombre',
            'answer applications': 'responder solicitudes',
            'answer by ': 'responde antes del ',
-           'any finish': 'cualquier llegada',
+           'any finish': 'con terminarla vale',
            'any finish passes': 'basta con terminar',
            'any one of the requirements': 'cualquiera de los requisitos',
-           'any one of them': 'cualquiera',
+           'any one of them': 'con uno basta',
            'anyone can join': 'cualquiera puede entrar',
-           'app (the website sent none)': 'app (la web no envió ninguna)',
+           'app (the website sent none)': 'app (la web no ha enviado ninguna)',
            'app actions are not switched on yet at chilleddvs.com': 'las acciones de la app aún no están activas en '
                                                                     'chilleddvs.com',
            'app closed before an answer: trying again': 'app cerrada antes de la respuesta: reintentando',
            'app folder': 'carpeta de la app',
-           'app silent while online': 'app callada estando online',
-           'applying': 'solicitando',
+           'app silent while online': 'la app no respondía estando en línea',
+           'applying': 'solicitado',
            'armed · launch when you want': 'listo · sal cuando quieras',
            'armed — launch when you want': 'listo — sal cuando quieras',
            'as the activity says': 'lo que diga la actividad',
@@ -2721,7 +2771,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'attendance outside the event window': 'asistencia fuera del horario del evento',
            'auto': 'auto',
            'auto = 1280x720 at 1080p, scaled for 1440p / 4K': 'auto = 1280x720 a 1080p, escalado para 1440p / 4K',
-           'auto: arms on brake + revs at a standstill': 'auto: se arma con freno + revoluciones parado',
+           'auto: arms on brake + revs at a standstill': 'auto: se arma parado, con freno y acelerador',
            'average speed check': 'radar de tramo',
            'average speed checks are not on': 'los radares de tramo no están activos',
            'back online': 'conectado de nuevo',
@@ -2753,7 +2803,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'bet cancelled, stake back': 'apuesta cancelada, devuelta',
            'bet declined': 'apuesta rechazada',
            'bet offer ': 'oferta de apuesta ',
-           'bet race nobody finished: stake back': 'carrera apostada sin finalistas: apuesta devuelta',
+           'bet race nobody finished: stake back': 'nadie terminó la carrera de la apuesta: recuperas lo apostado',
            'bets won': 'apuestas ganadas',
            'block up to 20 crews': 'bloquea hasta 20 bandas',
            'bonus from the server': 'bonus del servidor',
@@ -2762,12 +2812,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'bought a BMW M2 Coupe': 'compraste un BMW M2 Coupe',
            'bronze': 'bronce',
            'bust on 2+ stars': 'detención con 2+ estrellas',
+           'busts': 'detenciones',
            'busts on 2+ stars': 'detenciones con 2+ estrellas',
            'buying in the app is not switched on yet: use chilleddvs.com/evo/me': 'comprar en la app aún no está '
                                                                                   'activado: usa '
                                                                                   'chilleddvs.com/evo/me',
            'camera fine': 'multa de radar',
-           'camera passed too fast, no fine reported': 'radar pasado muy rápido, sin multa registrada',
+           'camera passed too fast, no fine reported': 'radar pasado muy rápido, sin aviso de multa',
            'car class driven': 'clase de coche conducida',
            'car class owned': 'clase de coche en propiedad',
            'car class owned at once': 'clase de coche a la vez',
@@ -2778,15 +2829,15 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'car model driven 5 km': 'modelo conducido 5 km',
            'car models': 'modelos de coche',
            'car models driven 5 km': 'modelos conducidos 5 km',
-           'car not recognised: standard pay': 'coche no reconocido: paga estándar',
+           'car not recognised: standard pay': 'coche no reconocido: pago normal',
            'car owned at once': 'coche a la vez',
            'car wash': 'lavadero',
-           'career data not available right now': 'datos de carrera no disponibles ahora',
-           'career disabled:': 'carrera desactivada:',
-           'career not on the website yet': 'la carrera aún no está en la web',
-           'career paused': 'carrera en pausa',
-           'career strip disabled:': 'barra de carrera desactivada:',
-           'career wallet': 'cartera de la carrera',
+           'career data not available right now': 'los datos de la EVO Career no están disponibles ahora',
+           'career disabled:': 'EVO Career desactivada:',
+           'career not on the website yet': 'la EVO Career aún no está en la web',
+           'career paused': 'EVO Career en pausa',
+           'career strip disabled:': 'barra de la EVO Career desactivada:',
+           'career wallet': 'cartera',
            'cars driven': 'coches conducidos',
            'cars driven: ': 'coches conducidos: ',
            'cars owned at once': 'coches a la vez',
@@ -2797,7 +2848,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'challenge money paused': 'dinero de retos en pausa',
            'challenge money paused: money back': 'dinero de retos en pausa: dinero devuelto',
            'challenge other crews': 'retar a otras bandas',
-           'challenge picks saved: they change from tomorrow': 'elecciones de retos guardadas: cambian mañana',
+           'challenge picks saved: they change from tomorrow': 'propuestas guardadas: cambian desde mañana',
            'challenge prizes are paused': 'los premios de retos están en pausa',
            'challenge stopped by a fault: money back': 'reto parado por un fallo: dinero devuelto',
            'challenge stopped by the admins: money back': 'reto parado por los admins: dinero devuelto',
@@ -2808,11 +2859,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'change the crew texts': 'cambiar los textos de la banda',
            'change the emblem': 'cambiar el emblema',
            'change who can join': 'cambiar quién entra',
-           'check in at the event instead': 'regístrate en el evento',
-           'checked in': 'registrado',
-           'checked in: your minutes count from 5 minutes before the start': 'apuntado: tus minutos cuentan desde 5 '
-                                                                             'min antes',
-           'chilleddvs.com did not answer': 'chilleddvs.com no responde',
+           'check in at the event instead': 'haz check-in en el evento',
+           'checked in': 'check-in hecho',
+           'checked in: your minutes count from 5 minutes before the start': 'check-in hecho: tus minutos cuentan '
+                                                                             'desde 5 min antes del inicio',
+           'chilleddvs.com did not answer': 'chilleddvs.com no ha respondido',
            'chilleddvs.com did not take it yet: the app keeps sending it': 'chilleddvs.com aún no lo ha recibido: la '
                                                                            'app sigue enviándolo',
            'chilleddvs.com does not take app sign-ins yet': 'chilleddvs.com aún no acepta inicios de sesión desde la '
@@ -2824,8 +2875,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                  'el Historial de pagos antes de '
                                                                                  'reintentar',
            'chilleddvs.com unreachable: retrying': 'chilleddvs.com no responde: reintentando',
-           'chilleddvs.com/evo/me shows all of this with your full history. Crews: found and run one there or here (Drive > Crew). Sign in with Steam; your drag token lives there.': 'chilleddvs.com/evo/me '
-                                                                                                                                                                                      'muestra '
+           'chilleddvs.com/evo/me shows all of this with your full history. Crews: found and run one there or here (Drive > Crew). Sign in with Steam; your drag token lives there.': 'En '
+                                                                                                                                                                                      'chilleddvs.com/evo/me '
+                                                                                                                                                                                      'ves '
                                                                                                                                                                                       'todo '
                                                                                                                                                                                       'esto '
                                                                                                                                                                                       'con '
@@ -2835,8 +2887,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                       'Bandas: '
                                                                                                                                                                                       'funda '
                                                                                                                                                                                       'y '
-                                                                                                                                                                                      'gestiona '
-                                                                                                                                                                                      'una '
+                                                                                                                                                                                      'lleva '
+                                                                                                                                                                                      'la '
+                                                                                                                                                                                      'tuya '
                                                                                                                                                                                       'allí '
                                                                                                                                                                                       'o '
                                                                                                                                                                                       'aquí '
@@ -2847,12 +2900,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                       'sesión '
                                                                                                                                                                                       'con '
                                                                                                                                                                                       'Steam; '
+                                                                                                                                                                                      'allí '
+                                                                                                                                                                                      'está '
+                                                                                                                                                                                      'también '
                                                                                                                                                                                       'tu '
                                                                                                                                                                                       'token '
                                                                                                                                                                                       'de '
-                                                                                                                                                                                      'drag '
-                                                                                                                                                                                      'está '
-                                                                                                                                                                                      'allí.',
+                                                                                                                                                                                      'drag.',
            'classes driven': 'clases conducidas',
            'clean driving': 'conducción limpia',
            'clean job': 'trabajo limpio',
@@ -2877,32 +2931,33 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'convoy jobs': 'trabajos en convoy',
            'corner shop': 'tienda de barrio',
            'could not save the sign-in on this PC': 'no se pudo guardar el inicio de sesión en este PC',
-           'counted race finish': 'carrera terminada válida',
-           'counted race finishes': 'carreras terminadas válidas',
+           'counted race finish': 'carrera válida terminada',
+           'counted race finishes': 'carreras válidas terminadas',
            'create events': 'crear eventos',
            'crew activities are not open yet': 'las actividades de banda aún no están abiertas',
            'crew event': 'evento de banda',
            'crew event cancelled: money back': 'evento de banda cancelado: dinero devuelto',
            'crew event ended: money back': 'evento de banda terminado: dinero devuelto',
-           'crew events pay as their crew says': 'los eventos de banda pagan lo que diga la banda',
+           'crew events pay as their crew says': 'en los eventos de banda paga lo que diga la banda',
            'crew goals reached': 'objetivos de banda logrados',
            'crew invites are all or none': 'invitaciones de banda: todas o ninguna',
            'crew profiles are not open yet': 'los perfiles de banda aún no están abiertos',
            'crew ranks are not open yet': 'los rangos de banda aún no están abiertos',
            'crew settings are not open yet': 'los ajustes de banda aún no están abiertos',
            'crew settings saved': 'ajustes de banda guardados',
-           'crew versus won': 'enfrentamientos de banda ganados',
+           'crew versus won': 'duelos de bandas ganados',
            'crews are not open yet': 'las bandas aún no están abiertas',
            'crews are not switched on yet': 'las bandas aún no están activadas',
            'crews built': 'bandas creadas',
            'crews visited': 'bandas visitadas',
            'daily action limit reached': 'límite diario de acciones alcanzado',
-           'daily bust limit reached': 'límite diario de detenciones',
+           'daily bust limit reached': 'límite diario de detenciones alcanzado',
            'daily contract': 'contrato diario',
            'daily contract: ': 'contrato diario: ',
            'daily contracts': 'contratos diarios',
            'daily job limit reached: not paid': 'límite diario de trabajos: sin pago',
-           'daily limit reached for check-ins and challenge picks': 'límite diario de check-ins y elecciones de reto',
+           'daily limit reached for check-ins and challenge picks': 'límite diario de check-ins y cambios de '
+                                                                    'propuestas alcanzado',
            'daily or weekly challenge pay limit reached': 'límite diario o semanal de retos alcanzado',
            'daily roleplay limit reached': 'límite diario de roleplay alcanzado',
            'day passes are not open yet': 'los pases de día aún no están abiertos',
@@ -2917,8 +2972,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'days with a bust': 'días con detención',
            'days with a counted race': 'días con carrera válida',
            'days with a drag win': 'días con victoria de drag',
-           'defended pay on this route once in 30 days': 'pago por defensa en esta ruta: una vez cada 30 días',
-           'defended pay twice a week at most': 'pago por defensa: máximo dos veces por semana',
+           'defended pay on this route once in 30 days': 'el pago por defender esta ruta es una vez cada 30 días',
+           'defended pay twice a week at most': 'el pago por defender es como máximo dos veces por semana',
            'did not finish': 'no terminaste',
            'different drag opponent': 'rival de drag distinto',
            'different drag opponents': 'rivales de drag distintos',
@@ -2935,7 +2990,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'different villages': 'pueblos distintos',
            'downloaded copy': 'copia descargada',
            'drag': 'drag',
-           'drag and job counters count for points, not money': 'los contadores de drag y trabajos dan puntos, no '
+           'drag and job counters count for points, not money': 'los recuentos de drag y trabajos dan puntos, no '
                                                                 'dinero',
            'drag disabled:': 'drag desactivado:',
            'drag duel': 'duelo de drag',
@@ -2946,11 +3001,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                'NO '
                                                                                                                                                                                'se '
                                                                                                                                                                                'pagan: '
-                                                                                                                                                                               'la '
-                                                                                                                                                                               'app '
                                                                                                                                                                                'no '
-                                                                                                                                                                               'tiene '
-                                                                                                                                                                               'sesión. '
+                                                                                                                                                                               'has '
+                                                                                                                                                                               'iniciado '
+                                                                                                                                                                               'sesión '
+                                                                                                                                                                               'en '
+                                                                                                                                                                               'la '
+                                                                                                                                                                               'app. '
                                                                                                                                                                                'Pulsa '
                                                                                                                                                                                'F7 '
                                                                                                                                                                                '> '
@@ -2964,8 +3021,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                'abre '
                                                                                                                                                                                'el '
                                                                                                                                                                                'navegador: '
-                                                                                                                                                                               'entra '
-                                                                                                                                                                               'ahí '
+                                                                                                                                                                               'inicia '
+                                                                                                                                                                               'sesión '
                                                                                                                                                                                'y '
                                                                                                                                                                                'escribe '
                                                                                                                                                                                'el '
@@ -3001,15 +3058,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                     'sesión '
                                                                                                                                     'con '
                                                                                                                                     'Steam.',
-           'drag token OK: your duel wins can pay': 'token de drag OK: tus duelos ganados cobran',
+           'drag token OK: your duel wins can pay': 'token de drag OK: tus victorias en duelos se pagan',
            "drag token OK: your duel wins can pay into your EVO Career (your opponent's app needs its own token too)": 'token '
                                                                                                                        'de '
                                                                                                                        'drag '
                                                                                                                        'OK: '
                                                                                                                        'tus '
+                                                                                                                       'victorias '
+                                                                                                                       'en '
                                                                                                                        'duelos '
-                                                                                                                       'ganados '
-                                                                                                                       'cobran '
+                                                                                                                       'se '
+                                                                                                                       'pagan '
                                                                                                                        'en '
                                                                                                                        'tu '
                                                                                                                        'EVO '
@@ -3023,20 +3082,20 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                        'necesita '
                                                                                                                        'su '
                                                                                                                        'token)',
-           'drag win': 'victoria drag',
+           'drag win': 'victoria de drag',
            'drag windows disabled:': 'ventanas de drag desactivadas:',
-           'drag wins': 'victorias drag',
+           'drag wins': 'victorias de drag',
            'drift day': 'día de drift',
            'drift days': 'días de drift',
-           'drift session attended': 'sesión de drift asistida',
+           'drift session attended': 'sesión de drift a la que fuiste',
            'drift session organised': 'sesión de drift organizada',
-           'drift sessions attended': 'sesiones de drift asistidas',
+           'drift sessions attended': 'sesiones de drift a las que fuiste',
            'drift sessions organised': 'sesiones de drift organizadas',
            'drift square': 'casilla de drift',
            'drift squares': 'casillas de drift',
            'drinks shop': 'tienda de bebidas',
-           'drive it again: your best beats it': 'vuelve a correrla: tu mejor lo supera',
-           'drive it yourself first': 'córrelo tú primero',
+           'drive it again: your best beats it': 'vuelve a hacerla: tu mejor tiempo ya lo supera',
+           'drive it yourself first': 'hazla tú primero',
            'drive on 3 different days a week': 'conduce 3 días distintos a la semana',
            'drivers beaten': 'pilotos vencidos',
            'driving course passed: licence points back': 'curso de conducción aprobado: puntos de carné devueltos',
@@ -3052,7 +3111,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'duty minute on the move': 'minuto de servicio en marcha',
            'duty minutes on the move': 'minutos de servicio en marcha',
            'each route pays as usual': 'cada ruta paga lo normal',
-           'earn 3 new medals a week': 'gana 3 medallas nuevas a la semana',
+           'earn 3 new medals a week': 'gana 3 medallas nuevas por semana',
            'earned': 'conseguido',
            'earned from jobs': 'ganado con trabajos',
            'efficient job': 'trabajo eficiente',
@@ -3068,15 +3127,15 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'entries in your challenges': 'participantes en tus retos',
            'entry test': 'prueba de acceso',
            'es': 'es',
-           'event: void': 'evento: anulada',
-           'events attended': 'eventos asistidos',
+           'event: void': 'evento: anulado',
+           'events attended': 'eventos a los que fuiste',
            'events hosted': 'eventos organizados',
            'events must be a count or a short list': 'los eventos deben ser un número o una lista corta',
            'everybody backed the winner': 'todos apostaron por el ganador',
            "everyone's, newest first": 'de todos, los nuevos primero',
            'fake plate': 'matrícula falsa',
            'fake plate fitted': 'matrícula falsa puesta',
-           'fake plates are not open yet': 'las matrículas falsas aún no están abiertas',
+           'fake plates are not open yet': 'las matrículas falsas aún no están disponibles',
            'far too many km': 'demasiados km',
            'fifth': 'quinta',
            'finish (daily limit reached)': 'terminada (límite diario alcanzado)',
@@ -3092,7 +3151,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'finish your job first': 'termina tu trabajo primero',
            'first': 'primera',
            'fit or remove the plate': 'pon o quita la matrícula',
-           'fit to': 'poner en el',
+           'fit to': 'poner al',
            'fourth': 'cuarta',
            'free': 'gratis',
            'free starter car': 'coche inicial gratis',
@@ -3102,13 +3161,15 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'get closer': 'acércate',
            'given up: too many roleplay actions waiting to be sent': 'abandonado: demasiadas acciones de roleplay '
                                                                      'por enviar',
-           'goals and crew challenges are for your own crew': 'las metas y retos de banda son para tu propia banda',
+           'goals and crew challenges are for your own crew': 'los objetivos y retos de banda son para tu propia '
+                                                              'banda',
            'going or not going': 'voy o no voy',
            'gold': 'oro',
            'guest house': 'pensión',
-           'held event attended': 'evento celebrado asistido',
+           'held': 'celebrado',
+           'held event attended': 'evento celebrado al que fuiste',
            'held event organised with a guest': 'evento organizado con invitado',
-           'held events attended': 'eventos celebrados asistidos',
+           'held events attended': 'eventos celebrados a los que fuiste',
            'held events organised with a guest': 'eventos organizados con invitado',
            'held until you sign in again (F7 > Settings)': 'en espera hasta que vuelvas a iniciar sesión (F7 > '
                                                            'Ajustes)',
@@ -3122,7 +3183,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'invite up to 5 drivers': 'invita hasta 5 pilotos',
            'invited drivers': 'pilotos invitados',
            'invited you': 'te ha invitado',
-           'invites: anyone, crew, rivals or off': 'invitaciones: todos, banda, rivales o nadie',
+           'invites: anyone, crew, rivals or off': 'invitaciones: de cualquiera, de la banda, de rivales o de nadie',
            'it is not UTF-8, so it was read as Windows text (ANSI code page)': 'no es UTF-8, así que se leyó como '
                                                                                'texto de Windows (página de códigos '
                                                                                'ANSI)',
@@ -3146,10 +3207,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'jobs done': 'trabajos hechos',
            'jobs on time': 'trabajos a tiempo',
            'jobs pay as usual': 'los trabajos pagan lo normal',
-           'joint event accepted: your crew can check in there': 'evento conjunto aceptado: tu banda puede apuntarse',
+           'joint event accepted: your crew can check in there': 'evento conjunto aceptado: tu banda puede hacer '
+                                                                 'check-in allí',
            'joint event declined': 'evento conjunto rechazado',
            'jumped the start': 'salida anticipada',
-           'key polling': 'lectura de teclas',
+           'key polling': 'lectura del teclado',
            'km must be 0 to 1000': 'los km deben ser de 0 a 1000',
            'large': 'grande',
            'leave names out: this text is shown to everyone': 'no pongas nombres: este texto lo ve todo el mundo',
@@ -3176,7 +3238,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'making challenges is paused for you': 'crear retos está en pausa para ti',
            'manual': 'manual',
            'map cells': 'casillas de mapa',
-           'map driven is not open yet': 'el mapa recorrido aún no está abierto',
+           'map driven is not open yet': 'el mapa recorrido aún no está activo',
            'map squares': 'casillas del mapa',
            'map tiers pay as usual': 'los niveles del mapa pagan lo normal',
            'met': 'cumplido',
@@ -3185,51 +3247,50 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                     'terminada',
            'month with a drift day': 'mes con día de drift',
            'months with a drift day': 'meses con día de drift',
-           'more driver': 'compañero',
+           'more driver': 'piloto más',
            'more than one driver uses that name': 'varios pilotos usan ese nombre',
            'my way': 'mi dirección',
            'name must be 1-60 characters': 'el nombre debe tener 1-60 caracteres',
            "never over the app's bar in the middle": 'nunca sobre la barra central de la app',
            'new map cell': 'casilla nueva',
            'new route': 'nueva ruta',
-           'night fares': 'carreras nocturnas',
-           'night fares run 20:00-06:00, day fares 06:00-20:00 (Brussels time)': 'carreras nocturnas 20:00-06:00, '
-                                                                                 'diurnas 06:00-20:00 (hora de '
-                                                                                 'Bruselas)',
+           'night fares': 'taxis de noche',
+           'night fares run 20:00-06:00, day fares 06:00-20:00 (Brussels time)': 'taxis de noche de 20:00 a 06:00, '
+                                                                                 'de día de 06:00 a 20:00 (hora '
+                                                                                 'central europea)',
            'no Windows voice': 'sin voz de Windows',
            'no answer from chilleddvs.com': 'chilleddvs.com no contesta',
            'no bounty: the same drivers again': 'sin recompensa: los mismos pilotos otra vez',
            'no car time to record': 'no hay tiempo de coche que guardar',
            'no car yet': 'aún sin coche',
-           'no career data': 'sin datos de carrera',
-           'no career on this Steam account yet: finish a free-roam route on the Eifel server first': 'aún no hay '
-                                                                                                      'carrera en '
-                                                                                                      'esta cuenta '
-                                                                                                      'de Steam: '
+           'no career data': 'sin datos de la EVO Career',
+           'no career on this Steam account yet: finish a free-roam route on the Eifel server first': 'esta cuenta '
+                                                                                                      'de Steam aún '
+                                                                                                      'no tiene EVO '
+                                                                                                      'Career: '
                                                                                                       'termina antes '
                                                                                                       'una ruta free '
                                                                                                       'roam en el '
                                                                                                       'servidor '
                                                                                                       'Eifel',
-           'no career under that name': 'no hay carrera con ese nombre',
-           'no check-in for that event': 'ese evento no tiene registro',
+           'no career under that name': 'no hay ninguna EVO Career con ese nombre',
+           'no check-in for that event': 'ese evento no tiene check-in',
            'no clean run': 'ninguna pasada limpia',
            'no driver to invite: everybody else is in your crew or invited': 'nadie a quien invitar: el resto ya '
                                                                              'está en tu banda o invitado',
            'no eligible winner: stake back': 'sin ganador válido: apuesta devuelta',
            'no fines': 'sin multas',
-           'no finish': 'sin llegada',
+           'no finish': 'sin terminar',
            'no fuel was added': 'no se añadió gasolina',
-           'no hand-made name like that (learned names cannot be removed here)': 'no hay ningún nombre manual así '
-                                                                                 '(los aprendidos no se pueden '
-                                                                                 'quitar aquí)',
+           'no hand-made name like that (learned names cannot be removed here)': 'no hay ningún nombre puesto a mano '
+                                                                                 'así (los aprendidos no se quitan '
+                                                                                 'aquí)',
            'no links in a crew name': 'sin enlaces en el nombre de banda',
            'no links: say where to find you in words': 'sin enlaces: di con palabras dónde encontrarte',
-           'no member has a time there yet: any finish passes': 'ningún miembro tiene tiempo aún: cualquier llegada '
-                                                                'vale',
+           'no member has a time there yet: any finish passes': 'ningún miembro tiene tiempo ahí: basta con terminar',
            'no money (a mark)': 'sin dinero (una marca)',
            'no money prizes for you yet': 'aún no tienes premios en dinero',
-           'no money: practice picks': 'sin dinero: retos de práctica',
+           'no money: practice picks': 'sin dinero: objetivos de práctica',
            'no new cars': 'sin coches nuevos',
            'no new map cells': 'sin casillas de mapa nuevas',
            'no note': 'sin nota',
@@ -3251,31 +3312,32 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'no valid car piece': 'ningún tramo de coche válido',
            'no weekly goals': 'sin objetivos semanales',
            'no winner': 'sin ganador',
-           'nobody backed the winner': 'nadie respaldó al ganador',
-           'nobody else backed against the winner': 'nadie más apostó contra el ganador',
-           'nobody finished the bet race: stake back': 'nadie terminó la carrera apostada: apuesta devuelta',
+           'nobody backed the winner': 'nadie apostó por el ganador',
+           'nobody else backed against the winner': 'nadie apostó por otro piloto',
+           'nobody finished the bet race: stake back': 'nadie terminó la carrera de la apuesta: recuperas lo '
+                                                       'apostado',
            'nobody to invite': 'nadie a quien invitar',
            'nobody took the bounty: top-up back': 'nadie cogió la recompensa: aporte devuelto',
            'nobody yet': 'nadie aún',
            'none yet': 'aún ninguno',
            'normal': 'normal',
            'north': 'norte',
-           'not a career card': 'no es una ficha de carrera',
+           'not a career card': 'no es una ficha de la EVO Career',
            'not accepted in time': 'no aceptado a tiempo',
            'not answered in time': 'sin respuesta a tiempo',
            'not driven yet': 'aún sin hacer',
-           'not enough money for that stake': 'no tienes dinero para esa apuesta',
-           'not enough money for the stake': 'no tienes dinero para la apuesta',
-           'not enough money: the prize is held from your wallet now': 'no tienes dinero: el premio se retiene de tu '
-                                                                       'cartera ya',
-           'not enough money: the stake is held from your wallet now': 'no tienes dinero: la apuesta se retiene de '
-                                                                       'tu cartera ya',
-           'not enough money: the top-up is held from your wallet now': 'no tienes dinero: la aportación se retiene '
-                                                                        'de tu cartera ya',
+           'not enough money for that stake': 'no te llega el dinero para esa apuesta',
+           'not enough money for the stake': 'no te llega el dinero para la apuesta',
+           'not enough money: the prize is held from your wallet now': 'no te llega el dinero: el premio se retiene '
+                                                                       'ahora de tu cartera',
+           'not enough money: the stake is held from your wallet now': 'no te llega el dinero: la apuesta se retiene '
+                                                                       'ahora de tu cartera',
+           'not enough money: the top-up is held from your wallet now': 'no te llega el dinero: la aportación se '
+                                                                        'retiene ahora de tu cartera',
            'not enough tries': 'pocos intentos',
            'not for sale': 'no se vende',
            'not going': 'no voy',
-           'not on the Eifel free roam': 'no estás en el free roam de Eifel',
+           'not on the Eifel free roam': 'no estás en el free roam del Eifel',
            'not on the Nords server at that time': 'no estabas en el servidor Nords a esa hora',
            'not on yet': 'aún no activa',
            'not over the limit': 'no supera el límite',
@@ -3285,11 +3347,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'not signed in': 'sesión no iniciada',
            'nothing new': 'nada nuevo',
            'nothing to save': 'nada que guardar',
-           'now playing': 'en curso',
+           'now playing': 'en marcha',
            'off': 'no',
+           'off (F7 > Settings)': 'no (F7 > Ajustes)',
            'off duty': 'fuera de servicio',
-           'off: no solo timing (duels still work)': 'off: sin crono en solitario (los duelos siguen)',
+           'off: no solo timing (duels still work)': 'no: sin crono en solitario (los duelos siguen funcionando)',
            'on': 'sí',
+           'on (F7 > Settings)': 'sí (F7 > Ajustes)',
            'on duty': 'de servicio',
            'once each: ': 'una vez cada uno: ',
            'once per route': 'una vez por ruta',
@@ -3305,9 +3369,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'only a crew can create this': 'solo una banda puede crear esto',
            'only a duel has a stake': 'solo un duelo tiene apuesta',
            'only drivers you invite can join': 'solo entran los pilotos que invites',
-           'only its creator or a higher rank with the events right can cancel': 'solo lo cancela su creador o un '
-                                                                                 'rango superior con permiso de '
-                                                                                 'eventos',
+           'only its creator or a higher rank with the events right can cancel': 'solo puede cancelarlo quien lo '
+                                                                                 'creó o un rango superior con '
+                                                                                 'permiso de eventos',
            'only one of you drove': 'solo corrió uno',
            'only one of you drove: stake back': 'solo corrió uno: apuesta devuelta',
            "only the crew's leader can change its rules": 'solo el líder de la banda puede cambiar sus normas',
@@ -3325,24 +3389,24 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'paid drag win': 'victoria de drag pagada',
            'paid job': 'trabajo pagado',
            'paid jobs': 'trabajos pagados',
-           'paid personal best': 'mejor marca pagada',
-           'paid race finish': 'carrera pagada terminada',
-           'paid route finish': 'ruta pagada terminada',
+           'paid personal best': 'marca personal pagada',
+           'paid race finish': 'carrera terminada pagada',
+           'paid route finish': 'ruta terminada pagada',
            'paid route record': 'récord de ruta pagado',
            'parts shop': 'tienda de recambios',
            'passenger left': 'el pasajero se fue',
-           'paused · its clock keeps running': 'en pausa · su reloj sigue corriendo',
+           'paused · its clock keeps running': 'en pausa · el reloj sigue corriendo',
            'per head is a whole number': 'por persona es un número entero',
            "per-lap mode OFF: couldn't open the graphics page — scoring per drift run instead.": 'modo por vuelta '
-                                                                                                 'OFF: no se pudo '
-                                                                                                 'abrir la página '
-                                                                                                 'graphics — se '
-                                                                                                 'puntúa por ronda '
-                                                                                                 'de drift.',
+                                                                                                 'DESACTIVADO: no se '
+                                                                                                 'pudo abrir la '
+                                                                                                 'página graphics — '
+                                                                                                 'se puntúa por '
+                                                                                                 'pasada de drift.',
            'per-lap mode disabled in config — scoring per drift run.': 'modo por vuelta desactivado en la config — '
-                                                                       'se puntúa por ronda de drift.',
-           'personal best': 'mejor personal',
-           'personal bests': 'mejores personales',
+                                                                       'se puntúa por pasada de drift.',
+           'personal best': 'marca personal',
+           'personal bests': 'marcas personales',
            'pick 1 to 3 other crews': 'elige de 1 a 3 bandas más',
            'pick 1 to 4 drivers': 'elige de 1 a 4 pilotos',
            'pick a car': 'elige un coche',
@@ -3373,19 +3437,20 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'pick all or any': 'elige todos o cualquiera',
            'pick an activity type': 'elige un tipo de actividad',
            'pick another crew name': 'elige otro nombre de banda',
-           'pick another crew tag': 'elige otra etiqueta de banda',
+           'pick another crew tag': 'elige otro tag de banda',
            'pick another crew to challenge': 'elige otra banda a la que retar',
            'pick another description': 'elige otra descripción',
            'pick another plate text': 'elige otro texto de matrícula',
            'pick another title': 'elige otro título',
            'pick crew, open or crews': 'elige banda, abierto o bandas',
-           'pick how a stake is shared: split or top': 'elige cómo se reparte la apuesta: a partes o al primero',
+           'pick how a stake is shared: split or top': 'elige cómo se reparte la apuesta: a partes iguales o todo al '
+                                                       'mejor',
            'pick how long it runs': 'elige cuánto dura',
            'pick how many days it runs': 'elige cuántos días dura',
            'pick on or off': 'elige activado o desactivado',
            'pick other words: one of them is not allowed': 'usa otras palabras: una no está permitida',
            'pick race, time or counter': 'elige carrera, tiempo o contador',
-           'pick short or any': 'elige corto o cualquiera',
+           'pick short or any': 'elige corta o cualquiera',
            'pick the description, the house rules or the notice': 'elige la descripción, las normas o el aviso',
            'pick the description, the rules or the notice': 'elige la descripción, las normas o el aviso',
            'pick the driver to duel': 'elige el piloto para el duelo',
@@ -3400,30 +3465,30 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'pick up to 3 routes': 'elige hasta 3 rutas',
            'pick up to 3 scenes': 'elige hasta 3 escenas',
            'pick up to 3 scenes you have a level in': 'elige hasta 3 escenas en las que tengas nivel',
-           'pick up to 3 things your crew is about': 'elige hasta 3 cosas de tu banda',
+           'pick up to 3 things your crew is about': 'elige hasta 3 cosas que le van a tu banda',
            'pick what counts': 'elige qué cuenta',
-           'pick what decides it': 'elige qué lo decide',
+           'pick what decides it': 'elige cómo se decide',
            'pick what kind of challenge': 'elige el tipo de reto',
            'pick what to count': 'elige qué contar',
            'pick who can enter': 'elige quién puede entrar',
-           'pick who can join: open, invite or test': 'elige quién entra: abierta, invitación o prueba',
+           'pick who can join: open, invite or test': 'elige quién entra: abierta, con invitación o con prueba',
            'pick who may invite you': 'elige quién puede invitarte',
            'pick who wins: the first or the best': 'elige quién gana: el primero o el mejor',
            'pick yes or no': 'elige sí o no',
-           'picks done': 'elecciones hechas',
+           'picks done': 'propuestas cumplidas',
            'plate check': 'control de matrícula',
            'plate not read': 'matrícula no leída',
-           'player challenges open on ': 'los retos de jugadores abren ',
+           'player challenges open on ': 'los retos de jugadores se abren el ',
            'police bust': 'detención policial',
            'police busts': 'detenciones policiales',
            'police duty is not open on this server': 'el servicio de policía no está abierto aquí',
-           'police duty is not open yet': 'el servicio de policía aún no está abierto',
+           'police duty is not open yet': 'el servicio de policía aún no está activo',
            'positions are not from the same moment': 'las posiciones no son del mismo momento',
            'practice: not signed in': 'práctica: sin sesión',
-           'prize sharing is split or top': 'reparto del premio: a partes iguales o al primero',
+           'prize sharing is split or top': 'el premio se reparte a partes iguales o todo al mejor',
            'pro': 'pro',
            'pull up behind the car': 'ponte detrás del coche',
-           'qualified, arrived late': 'clasificado, llegó tarde',
+           'qualified, arrived late': 'cumpliste, pero llegaste tarde',
            'race (daily limit reached)': 'carrera (límite diario alcanzado)',
            'race finished': 'carrera terminada',
            'race finishes': 'carreras terminadas',
@@ -3435,18 +3500,18 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                           'oficial, reclutador y miembro',
            'reach Eifel Hero (3,000 XP)': 'llega a Eifel Hero (3.000 XP)',
            'realism rules are off': 'normas de realismo desactivadas',
-           'realism rules off': 'normas de realismo off',
+           'realism rules off': 'sin normas de realismo',
            'record defended: top-up back': 'récord defendido: aporte devuelto',
            'record held at once': 'récord a la vez',
            'record taken': 'récord conseguido',
            'records defended': 'récords defendidos',
-           'records held': 'récords en posesión',
+           'records held': 'récords que tienes',
            'records held at once': 'récords a la vez',
            'records retaken': 'récords recuperados',
            'records taken': 'récords conseguidos',
            'registration closed at the start': 'la inscripción cerró al empezar',
-           'relay unreachable': 'sin conexión con el relay',
-           'relay unreachable, retrying': 'sin conexión con el relay, reintentando',
+           'relay unreachable': 'sin conexión con el servidor de drift',
+           'relay unreachable, retrying': 'sin conexión con el servidor de drift, reintentando',
            'remove from': 'quitar del',
            'remove members': 'echar miembros',
            'rent days': 'días de alquiler',
@@ -3454,9 +3519,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'rented until midnight': 'alquilado hasta medianoche',
            'replaced by a newer item': 'sustituido por uno más nuevo',
            'requirements': 'requisitos',
-           'review is on or off': 'la revisión está activada o desactivada',
+           'review is on or off': 'la valoración: sí o no',
            'review is yes or no': 'la valoración es sí o no',
-           'revs dropped': 'bajaron las vueltas',
+           'revs dropped': 'han bajado las revoluciones',
            'right': 'derecha',
            'roleplay': 'roleplay',
            'roleplay demo done.': 'demo de roleplay terminada.',
@@ -3475,10 +3540,10 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                         'el free roam Eifel de '
                                                                                         'ChilledDVS (el server de '
                                                                                         'Nords)',
-           'rolled away': 'el coche se movió',
-           'rosters are for an accepted versus': 'las alineaciones son para un versus aceptado',
+           'rolled away': 'el coche se ha movido',
+           'rosters are for an accepted versus': 'las alineaciones son para un duelo de bandas aceptado',
            'rosters close at the start': 'las alineaciones cierran al empezar',
-           'route 3 times in a day within 1 %': 'ruta 3 veces en un día con menos de 1 %',
+           'route 3 times in a day within 1 %': 'ruta hecha 3 veces en un día con menos del 1 % de diferencia',
            'route finishes': 'rutas terminadas',
            'route record': 'récord de ruta',
            'route record taken': 'récord de ruta logrado',
@@ -3486,7 +3551,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'route with a medal': 'ruta con medalla',
            'route with gold': 'ruta con oro',
            'route with silver or gold': 'ruta con plata u oro',
-           'routes 3 times in a day within 1 %': 'rutas 3 veces en un día con menos de 1 %',
+           'routes 3 times in a day within 1 %': 'rutas hechas 3 veces en un día con menos del 1 % de diferencia',
            'routes improved': 'rutas mejoradas',
            'routes with a medal': 'rutas con medalla',
            'routes with gold': 'rutas con oro',
@@ -3495,9 +3560,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'second': 'segunda',
            'sending again soon': 'se reenvía pronto',
            'sent': 'enviado',
-           'sent to your career': 'enviado a tu carrera',
-           'set goals': 'poner metas',
-           'shared board': 'tablón compartido',
+           'sent to your career': 'enviado a tu EVO Career',
+           'set goals': 'poner objetivos',
+           'shared board': 'trabajos compartidos',
            'shown': 'visible',
            'sign in': 'inicia sesión',
            'sign in first': 'inicia sesión antes',
@@ -3509,11 +3574,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'slow down: wait a minute, then try again': 'más despacio: espera un minuto y reintenta',
            'small': 'pequeño',
            'small / normal / large': 'pequeño / normal / grande',
-           'snack bar': 'bar de tapas',
-           'solo timer off (F7 > Settings > Drag timer)': 'crono solo desactivado (F7 > Ajustes > Crono de drag)',
+           'snack bar': 'bar',
+           'solo timer off (F7 > Settings > Drag timer)': 'crono en solitario apagado (F7 > Ajustes > Crono de drag)',
            'some of its bytes could not be read and are left out': 'algunos bytes no se pudieron leer y se han '
                                                                    'quitado',
-           'somebody entered already: it runs to its end': 'alguien ya se apuntó: sigue hasta el final',
+           'somebody entered already: it runs to its end': 'alguien ya se ha apuntado: sigue hasta el final',
            'something happened': 'ha pasado algo',
            'speed camera': 'radar',
            'speed cameras are not on': 'los radares no están activos',
@@ -3528,17 +3593,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'stars must be 0 to 5': 'las estrellas deben ser de 0 a 5',
            'stars must be 1 to 3': 'las estrellas deben ser de 1 a 3',
            'status': 'estado',
-           'still waiting for the career server': 'aún esperando al servidor de carrera',
+           'still waiting for the career server': 'aún esperando al servidor',
            'stop on a straight': 'para en una recta',
            'stop the car on a straight': 'para el coche en una recta',
-           'stop, hold the brake and the revs, then launch to time it': 'para, mantén freno y vueltas, y sal para '
-                                                                        'cronometrar',
+           'stop, hold the brake and the revs, then launch to time it': 'para, mantén el freno y las revoluciones, y '
+                                                                        'sal para cronometrar',
            'straight on': 'recto',
            'taken': 'ocupado',
            'taker not eligible: top-up back': 'ganador no válido: aporte devuelto',
            'talking to chilleddvs.com': 'conectando con chilleddvs.com',
            'taxi': 'taxi',
-           'taxi needs 1-5 stars': 'el taxi necesita 1-5 estrellas',
+           'taxi needs 1-5 stars': 'el taxi necesita de 1 a 5 estrellas',
            'taxi rating x10 (last 20 rides)': 'nota de taxi x10 (últimos 20 viajes)',
            'taxi ride': 'viaje en taxi',
            'taxi rides': 'viajes en taxi',
@@ -3546,7 +3611,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'that bet is no longer open': 'esa apuesta ya no está abierta',
            'that bet was not offered to you': 'esa apuesta no era para ti',
            'that bounty has ended': 'esa recompensa ha terminado',
-           'that camera fined you a moment ago': 'ese radar ya te multó hace un momento',
+           'that camera fined you a moment ago': 'ese radar te ha multado hace un momento',
            'that car is already in your garage': 'ese coche ya está en tu garaje',
            'that car is not in the impound': 'ese coche no está en el depósito',
            'that car is not in your garage': 'ese coche no está en tu garaje',
@@ -3560,7 +3625,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'that deal has already ended': 'ese contrato ya terminó',
            'that driver does not take part in roleplay': 'ese piloto no participa en el roleplay',
            'that driver is not wanted': 'ese piloto no está buscado',
-           'that duel offer ran out': 'esa oferta de duelo caducó',
+           'that duel offer ran out': 'esa oferta de duelo ha caducado',
            'that duel was not offered to you': 'ese duelo no era para ti',
            'that entry is no longer open': 'esa inscripción ya no está abierta',
            'that event is not open to you': 'ese evento no está abierto para ti',
@@ -3589,20 +3654,20 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'that text has a hidden or special character: please type it again': 'ese texto tiene un carácter oculto '
                                                                                 'o especial: escríbelo de nuevo',
            'that title is already shown': 'ese título ya se muestra',
-           "that versus is not your crew's": 'ese versus no es de tu banda',
-           'that versus was not offered to your crew': 'ese versus no se ofreció a tu banda',
+           "that versus is not your crew's": 'ese duelo no es de tu banda',
+           'that versus was not offered to your crew': 'ese duelo no se le ofreció a tu banda',
            'the app sends it again by itself': 'la app lo reenvía sola',
-           'the bar with score, wallet and next contract': 'la barra con puntos, cartera y próximo contrato',
+           'the bar with score, wallet and next contract': 'la barra con puntuación, cartera y próximo contrato',
            'the car is still moving': 'el coche aún se mueve',
            'the car jumped (teleport / reset)': 'el coche saltó (teletransporte / reset)',
            'the car link is not open yet': 'el enlace del coche aún no está abierto',
-           'the career is busy': 'la carrera está ocupada',
-           'the career is paused for a moment: nothing was done, try again in a few minutes': 'la carrera está en '
-                                                                                              'pausa: no se hizo '
+           'the career is busy': 'el servidor está ocupado',
+           'the career is paused for a moment: nothing was done, try again in a few minutes': 'la EVO Career está en '
+                                                                                              'pausa: no se ha hecho '
                                                                                               'nada, prueba en unos '
                                                                                               'minutos',
-           'the career server cannot take actions from the app yet': 'el servidor de carrera aún no acepta acciones '
-                                                                     'de la app',
+           'the career server cannot take actions from the app yet': 'el servidor aún no acepta acciones desde la '
+                                                                     'app',
            'the clock starts at the pickup': 'el reloj empieza en la recogida',
            'the course is already on': 'el curso ya está en marcha',
            'the downloaded map could not be saved on this PC: it is downloaded again at the next start': 'no se pudo '
@@ -3615,12 +3680,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                          'al iniciar',
            'the drift relay refused this app: update the app': 'el relay de drift rechazó esta app: actualiza la app',
            'the driver': 'el piloto',
-           'the driving licence is not on': 'el carnet de conducir no está activo',
+           'the driving licence is not on': 'el carné no está activo',
            'the free starter car comes from the ': 'el coche inicial gratis es de la clase: ',
            'the leader': 'el líder',
            'the licence course is not open on this server': 'el curso de carné no está abierto aquí',
-           'the map is not on the career server yet: try again later': 'el mapa aún no está en el servidor de la '
-                                                                       'carrera: prueba luego',
+           'the map is not on the career server yet: try again later': 'el mapa aún no está en el servidor: prueba '
+                                                                       'más tarde',
            'the map is still loading': 'el mapa aún está cargando',
            'the member who joined first': 'el miembro más antiguo',
            'the nearest station': 'la gasolinera más cercana',
@@ -3631,7 +3696,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'the race did not count': 'la carrera no contó',
            'the race did not decide it': 'la carrera no lo decidió',
            'the race pays as usual': 'la carrera paga lo normal',
-           'the race started: the entry stays': 'la carrera empezó: la inscripción se queda',
+           'the race started: the entry stays': 'la carrera ha empezado: sigues inscrito',
            'the record fell without the margin: top-up back': 'récord batido sin el margen: aporte devuelto',
            'the requirement': 'el requisito',
            'the route and the medal pay as usual': 'la ruta y la medalla pagan lo normal',
@@ -3645,11 +3710,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'the sign-in ran out (10 minutes): press Sign in with Steam again': 'el inicio de sesión caducó (10 '
                                                                                'minutos): pulsa otra vez Iniciar '
                                                                                'sesión con Steam',
-           "the slowest member's best there: faster gets in": 'el mejor tiempo del miembro más lento: más rápido y '
-                                                              'entras',
+           "the slowest member's best there: faster gets in": 'la mejor marca del miembro más lento: si vas más '
+                                                              'rápido, entras',
            'the stop': 'la parada',
            'the website does not take app sign-ins yet': 'la web aún no acepta inicios de sesión desde la app',
-           'the website is busy (not ready)': 'la web está ocupada (no lista)',
+           'the website is busy (not ready)': 'la web está ocupada (no está lista)',
            'the website is busy: try again in a minute': 'la web está ocupada: reintenta en un minuto',
            "the website refused this PC's sign-in: F7 > Settings > Sign in with Steam": 'la web rechazó el inicio de '
                                                                                         'sesión de este PC: F7 > '
@@ -3659,8 +3724,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'the world file is too large': 'el archivo del mundo es demasiado grande',
            'then': 'después',
            'there is no course on this map': 'no hay curso en este mapa',
-           'there is no driving course on the career server yet': 'aún no hay curso de conducción en el servidor de '
-                                                                  'la carrera',
+           'there is no driving course on the career server yet': 'aún no hay curso de conducción en el servidor',
            'these are the rules already': 'estas ya son las normas',
            'third': 'tercera',
            'this app, last 24 h': 'esta app, últimas 24 h',
@@ -3677,12 +3741,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'this place is inside a no-event zone': 'este sitio está en una zona sin eventos',
            'this week': 'esta semana',
            'those are the rules already': 'esas ya son las normas',
-           'those two colours are too alike: pick another pair': 'esos colores se parecen mucho: elige otro par',
+           'those two colours are too alike: pick another pair': 'esos dos colores se parecen demasiado: elige otros',
            'through the F7 menu (signed in)': 'desde el menú F7 (sesión iniciada)',
            'time attack': 'contrarreloj',
            'time duels won': 'duelos de tiempo ganados',
            'times busted': 'veces detenido',
-           'times move with the slowest member': 'los tiempos siguen al miembro más lento',
+           'times move with the slowest member': 'los tiempos cambian con el miembro más lento',
            'title': 'título',
            'title hidden': 'título oculto',
            'title shown': 'título visible',
@@ -3701,39 +3765,40 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'top level': 'nivel máximo',
            'top rank': 'rango máximo',
            'total': 'total',
-           'town': 'ciudad',
+           'town': 'pueblo',
            'turns, cameras and job news (Windows, offline)': 'giros, radares y avisos de trabajo (Windows, sin '
                                                              'conexión)',
-           'two picks a day, no money': 'dos retos al día, sin dinero',
+           'two picks a day, no money': 'dos propuestas al día, sin dinero',
            'unknown action': 'acción desconocida',
            'unknown camera': 'radar desconocido',
            'unknown fuel station': 'gasolinera desconocida',
            'unlock, drag it with the mouse, lock it again': 'desbloquea, arrástralo con el ratón, vuelve a bloquear',
            'until': 'hasta',
            'until midnight': 'hasta medianoche',
+           'upcoming': 'próximo',
            'update the app': 'actualiza la app',
            "use Latin letters, digits, spaces and ' & . ! - only": "usa solo letras latinas, números, espacios y ' & "
                                                                    '. ! -',
            'verified drag duel': 'duelo de drag verificado',
            'verified drag duels': 'duelos de drag verificados',
-           'versus accepted: pick your roster': 'versus aceptado: elige tu alineación',
-           'versus declined': 'versus rechazado',
-           'versus declined: stake back': 'versus rechazado: apuesta devuelta',
-           'versus did not start: stake back': 'el versus no empezó: apuesta devuelta',
-           'versus drawn: stake back': 'versus empatado: apuesta devuelta',
-           'versus not accepted: stake back': 'versus no aceptado: apuesta devuelta',
-           'versus stake rest back': 'resto de la apuesta del versus devuelto',
-           'versus stakes back': 'apuestas del versus devueltas',
+           'versus accepted: pick your roster': 'duelo de bandas aceptado: elige tu alineación',
+           'versus declined': 'duelo de bandas rechazado',
+           'versus declined: stake back': 'duelo de bandas rechazado: recuperáis la apuesta',
+           'versus did not start: stake back': 'el duelo de bandas no empezó: recuperáis la apuesta',
+           'versus drawn: stake back': 'duelo de bandas empatado: recuperáis la apuesta',
+           'versus not accepted: stake back': 'duelo de bandas no aceptado: recuperáis la apuesta',
+           'versus stake rest back': 'resto de la apuesta del duelo de bandas devuelto',
+           'versus stakes back': 'apuestas del duelo de bandas devueltas',
            'village': 'pueblo',
            'wait for your last': 'espera a la anterior',
            'wait for your last roleplay actions to finish': 'espera a que terminen tus últimas acciones de roleplay',
            'waiting': 'esperando',
            'waiting for an answer...': 'esperando respuesta...',
-           'waiting for the career server': 'esperando al servidor de carrera',
+           'waiting for the career server': 'esperando al servidor',
            'wanted': 'buscado',
            'watch the lights': 'atento a las luces',
-           'website sent no career card': 'la web no envió ficha de carrera',
-           'website unreachable': 'web inaccesible',
+           'website sent no career card': 'la web no ha enviado ninguna ficha',
+           'website unreachable': 'la web no responde',
            'weekly challenge pay complete': 'pago semanal de retos completo',
            'weekly challenge: ': 'reto semanal: ',
            'weekly challenges': 'retos semanales',
@@ -3753,8 +3818,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'you already did that job': 'ya hiciste ese trabajo',
            'you already own that title': 'ya tienes ese título',
            'you already picked your free starter car': 'ya elegiste tu coche inicial gratis',
-           'you applied already: you join by yourself as soon as you pass': 'ya lo solicitaste: entras solo en '
-                                                                            'cuanto apruebes',
+           'you applied already: you join by yourself as soon as you pass': 'ya lo has solicitado: entras solo en '
+                                                                            'cuanto superes la prueba',
            'you are already entered: one club race at a time': 'ya estás inscrito: una carrera de club a la vez',
            'you are in this crew already': 'ya estás en esta banda',
            'you are in your crew already': 'ya estás en tu banda',
@@ -3764,8 +3829,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'you can add money to an open record bounty only': 'solo puedes añadir dinero a una recompensa de récord '
                                                               'abierta',
            'you can only remove members of a lower rank': 'solo puedes echar a miembros de rango inferior',
-           'you cannot back yourself: offer a bet to the driver you race instead': 'no puedes apostar por ti: mejor '
-                                                                                   'ofrece una apuesta al piloto '
+           'you cannot back yourself: offer a bet to the driver you race instead': 'no puedes apostar por ti: '
+                                                                                   'ofrécele una apuesta al piloto '
                                                                                    'contra el que corres',
            'you cannot bet against yourself': 'no puedes apostar contra ti mismo',
            'you cannot duel yourself': 'no puedes retarte a ti mismo',
@@ -3775,40 +3840,41 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'you did not enter it': 'no te inscribiste',
            'you did that job already today': 'ya hiciste ese trabajo hoy',
            'you do not own that title': 'no tienes ese título',
-           'you drove it already: the entry stays': 'ya lo corriste: la inscripción se queda',
+           'you drove it already: the entry stays': 'ya la has hecho: sigues inscrito',
            'you entered already': 'ya te apuntaste',
            'you have': 'ya tienes',
-           'you have no open application to that crew': 'no tienes solicitud abierta a esa banda',
+           'you have no open application to that crew': 'no tienes ninguna solicitud abierta en esa banda',
            'you have no sponsor deal': 'no tienes contrato de patrocinio',
-           'you join when you pass': 'entras cuando apruebes',
+           'you join when you pass': 'entras cuando superes la prueba',
            'you left the challenge': 'has dejado el reto',
            'you need the events right of your crew': 'necesitas el permiso de eventos de tu banda',
-           'you need the versus right of your crew': 'necesitas el permiso de versus de tu banda',
+           'you need the versus right of your crew': 'necesitas el permiso de duelos de tu banda',
            'you raced in it': 'corriste en ella',
-           'you reported this crew in the last 7 days already': 'ya reportaste esta banda en los últimos 7 días',
-           'you said going': 'dijiste que vas',
-           'you said not going': 'dijiste que no vas',
+           'you reported this crew in the last 7 days already': 'ya has denunciado a esta banda en los últimos 7 '
+                                                                'días',
+           'you said going': 'has dicho que vas',
+           'you said not going': 'has dicho que no vas',
            'you too': 'tú también',
            "you're going": 'vas',
            "your car on the website map + others' minimaps": 'tu coche en el mapa web + minimapas de otros',
-           'your card shows ': 'tu tarjeta muestra ',
-           'your card shows your highest levels': 'tu tarjeta muestra tus niveles más altos',
+           'your card shows ': 'tu ficha muestra ',
+           'your card shows your highest levels': 'tu ficha muestra tus niveles más altos',
            'your crew': 'tu banda',
            'your crew answered already': 'tu banda ya respondió',
            'your crew has': 'tu banda ya tiene',
-           'your crew has a match open already': 'tu banda ya tiene un choque abierto',
+           'your crew has a match open already': 'tu banda ya tiene un duelo abierto',
            'your crew has no time on that route yet': 'tu banda aún no tiene tiempo en esa ruta',
            'your evo name here': 'tu nombre de EVO aquí',
            'your free starter': 'tu coche inicial gratis',
            'your free starter car cannot be sold': 'tu coche inicial gratis no se puede vender',
-           'your licence is suspended': 'tu carné está suspendido',
-           'your licence is suspended: pass the course first (Licence)': 'tu carné está suspendido: aprueba antes el '
+           'your licence is suspended': 'tienes el carné retirado',
+           'your licence is suspended: pass the course first (Licence)': 'tienes el carné retirado: aprueba antes el '
                                                                          'curso (Carné)',
-           'your licence is suspended: pass the driving course to take jobs again': 'tu carnet está suspendido: '
+           'your licence is suspended: pass the driving course to take jobs again': 'tienes el carné retirado: '
                                                                                     'aprueba el curso de conducción '
                                                                                     'para volver a trabajar',
-           'your profile opens later': 'tu perfil se abre más tarde',
-           'your sign-in was refused': 'se rechazó tu inicio de sesión',
+           'your profile opens later': 'tu perfil se abrirá más adelante',
+           'your sign-in was refused': 'se ha rechazado tu inicio de sesión',
            'your sign-in was refused: F7 > Settings > Sign in with Steam': 'se rechazó tu inicio de sesión: F7 > '
                                                                            'Ajustes > Iniciar sesión con Steam',
            'your sponsor': 'tu patrocinador',
@@ -3882,7 +3948,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '\r  drifting: {0} pts  angle {1}  {2}km/h  x{3}   ': '\r'
                                                                      '  drift: {0} pts  ángulo {1}  {2}km/h  x{3}   ',
                '    updated {0} ago': '    actualizado hace {0}',
-               '  [roleplay] Eifel map ready ({0}, {1} road squares). {2}': '  [roleplay] mapa de Eifel listo ({0}, '
+               '  [roleplay] Eifel map ready ({0}, {1} road squares). {2}': '  [roleplay] mapa del Eifel listo ({0}, '
                                                                             '{1} casillas). {2}',
                '  [roleplay] the map could not load: {0}': '  [roleplay] no se pudo cargar el mapa: {0}',
                '  comfort {0}': '  confort {0}',
@@ -3890,13 +3956,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '  relay unreachable: {0}': '  sin conexión con el relay: {0}',
                '  submitted — {0}your best on the board: {1} pts': '  enviado — {0}tu mejor en la clasificación: {1} '
                                                                    'pts',
-               " (+{0} waiting for the career's count)": ' (+{0} esperando a la carrera)',
+               " (+{0} waiting for the career's count)": ' (+{0} pendientes de contar)',
                ' (counted as {0} L of the {1} L reported)': ' (cuentan {0} L de los {1} L enviados)',
                ' (founding costs {0}).': ' (fundarla cuesta {0}).',
                ' (from {0})': ' (de {0})',
                ' (the driver could pay {0} of the {1} fine)': ' (el piloto pudo pagar {0} de la multa de {1})',
                " (today's {0} day pass taken off)": ' (descontado el pase de día de hoy de {0})',
-               " (today's €{0} day pass taken off)": ' (descontado el pase de día de hoy de €{0})',
+               " (today's €{0} day pass taken off)": ' (descontado el pase de día de hoy de {0} €)',
                ' (under {0} km/h for {1} s)': ' (menos de {0} km/h durante {1} s)',
                ' (until {0})': ' (hasta {0})',
                ' (your share of the {0} the driver could pay)': ' (tu parte de los {0} que pudo pagar)',
@@ -3922,19 +3988,18 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                ' as {0}': ' como {0}',
                " at {0} a litre, today's real price at {1}": ' a {0} el litro, precio real de hoy en {1}',
                ' at {0}/L (real price)': ' a {0}/L (precio real)',
-               ' by {0}': ' antes de las {0}',
                ' by {0} s': ' por {0} s',
                ' for {0}': ' por {0}',
-               ' if you had it by {0}': ' si lo tenías antes del {0}',
+               ' if you had it by {0}': ' si ya lo tenías el {0}',
                ' in the {0} club race: entry fee lost': ' en la carrera de club {0}: inscripción perdida',
                ' in {0}': ' en {0}',
                ' of driving pay · your average day: {0}': ' de paga por conducir · tu día medio: {0}',
                ' of {0}': ' de {0}',
                ' onto {0}': ' hacia {0}',
-               ' with your {0}% club voucher (you saved {1})': ' con tu vale del club del {0}% (ahorraste {1})',
+               ' with your {0}% club voucher (you saved {1})': ' con tu vale del club del {0} % (te ahorras {1})',
                ' · P{0} of {1}': ' · P{0} de {1}',
                ' · about {0}': ' · unos {0}',
-               ' · answer by {0}': ' · responde antes de las {0}',
+               ' · answer by {0}': ' · responde antes de {0}',
                ' · ends in {0}': ' · acaba en {0}',
                ' · last {0} ago': ' · última hace {0}',
                ' · last: {0}': ' · último: {0}',
@@ -3945,7 +4010,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                ' · restarted {0}: {1}': ' · reiniciado {0}: {1}',
                ' · showing {0}': ' · muestras {0}',
                ' · trial until {0}': ' · prueba hasta {0}',
-               ' · until {0}': ' · hasta las {0}',
+               ' · until {0}': ' · hasta {0}',
                ' · waits until {0}': ' · espera hasta {0}',
                ' · {0} faster': ' · {0} más rápido',
                ' · {0} of {1} drivers': ' · {0} de {1} pilotos',
@@ -3985,6 +4050,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                             'ya con '
                                                                                                             'el '
                                                                                                             'curso',
+               '1 entered: {0}': '1 inscrito: {0}',
                '1 point or more; at 0, {0} clean driving days or the course': '1 punto o más; con 0, {0} días '
                                                                               'limpios o el curso',
                '1 to {0} car pieces': 'de 1 a {0} tramos de coche',
@@ -3995,7 +4061,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                ': nearest petrol station {0}': ': gasolinera más cercana {0}',
                ': {0} back': ': {0} devuelto',
                ': {0} leads it now': ': ahora la lidera {0}',
-               ': {0} of it goes on your debt': ': {0} va a tu deuda',
+               ': {0} of it goes on your debt': ': {0} pasan a tu deuda',
                ': {0} stake held': ': apuesta de {0} retenida',
                ': {0} to {1}': ': {0} a {1}',
                '; convoy bonus {0} for each of you ({1} drivers with code {2})': '; bonus de convoy {0} para cada '
@@ -4018,51 +4084,49 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                           'en '
                                                                                                                                                                                                                                                                           'la '
                                                                                                                                                                                                                                                                           'clasificación '
-                                                                                                                                                                                                                                                                          'de '
-                                                                                                                                                                                                                                                                          'carrera. '
-                                                                                                                                                                                                                                                                          'Las '
+                                                                                                                                                                                                                                                                          'general. '
+                                                                                                                                                                                                                                                                          'En '
+                                                                                                                                                                                                                                                                          'las '
                                                                                                                                                                                                                                                                           'abiertas '
-                                                                                                                                                                                                                                                                          'te '
-                                                                                                                                                                                                                                                                          'aceptan '
+                                                                                                                                                                                                                                                                          'entras '
                                                                                                                                                                                                                                                                           'al '
                                                                                                                                                                                                                                                                           'momento, '
                                                                                                                                                                                                                                                                           'una '
                                                                                                                                                                                                                                                                           'invitación '
                                                                                                                                                                                                                                                                           'siempre '
                                                                                                                                                                                                                                                                           'vale '
-                                                                                                                                                                                                                                                                          'y '
-                                                                                                                                                                                                                                                                          'una '
-                                                                                                                                                                                                                                                                          'con '
+                                                                                                                                                                                                                                                                          'y, '
+                                                                                                                                                                                                                                                                          'si '
+                                                                                                                                                                                                                                                                          'hay '
                                                                                                                                                                                                                                                                           'prueba '
                                                                                                                                                                                                                                                                           'de '
-                                                                                                                                                                                                                                                                          'acceso '
-                                                                                                                                                                                                                                                                          'te '
-                                                                                                                                                                                                                                                                          'acepta '
-                                                                                                                                                                                                                                                                          'sola '
+                                                                                                                                                                                                                                                                          'acceso, '
+                                                                                                                                                                                                                                                                          'entras '
+                                                                                                                                                                                                                                                                          'solo '
                                                                                                                                                                                                                                                                           'en '
                                                                                                                                                                                                                                                                           'cuanto '
-                                                                                                                                                                                                                                                                          'una '
-                                                                                                                                                                                                                                                                          'vuelta '
-                                                                                                                                                                                                                                                                          'te '
-                                                                                                                                                                                                                                                                          'hace '
-                                                                                                                                                                                                                                                                          'aprobar. '
+                                                                                                                                                                                                                                                                          'la '
+                                                                                                                                                                                                                                                                          'superas. '
                                                                                                                                                                                                                                                                           'O '
                                                                                                                                                                                                                                                                           'funda '
                                                                                                                                                                                                                                                                           'la '
                                                                                                                                                                                                                                                                           'tuya: '
                                                                                                                                                                                                                                                                           'la '
                                                                                                                                                                                                                                                                           'lideras '
+                                                                                                                                                                                                                                                                          'tú '
                                                                                                                                                                                                                                                                           'y '
                                                                                                                                                                                                                                                                           'eliges '
                                                                                                                                                                                                                                                                           'quién '
                                                                                                                                                                                                                                                                           'entra',
+               'A day pass pays back after about {0} of driving pay': 'Un pase de día se amortiza cuando ganas unos '
+                                                                      '{0} conduciendo',
                'AVERAGE {0} / {1} km/h': 'MEDIA {0} / {1} km/h',
                'Accept {0}': 'Aceptar a {0}',
                'Accept · {0}': 'Aceptar · {0}',
                'Accept: {0}': 'Aceptar: {0}',
                'Add {0} {1} to Together': 'Suma {0} {1} a Juntos',
-               'After selling, the {0} pays normal again. Buying back costs full price.': 'Tras venderlo, el {0} '
-                                                                                          'vuelve a pago normal. '
+               'After selling, the {0} pays normal again. Buying back costs full price.': 'Cuando lo vendas, el {0} '
+                                                                                          'volverá al pago normal. '
                                                                                           'Recomprarlo cuesta el '
                                                                                           'precio completo.',
                'After story chapter {0} ({1}/{2} done)': 'Tras el capítulo {0} ({1}/{2} hechos)',
@@ -4080,31 +4144,33 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                               'acceso. '
                                                                                                                               'Un '
                                                                                                                               'piloto '
+                                                                                                                              'al '
                                                                                                                               'que '
-                                                                                                                              'quitaste '
+                                                                                                                              'echaste '
                                                                                                                               'solo '
                                                                                                                               'vuelve '
                                                                                                                               'con '
                                                                                                                               'invitación.',
                'Application to {0}: {1}': 'Solicitud a {0}: {1}',
-               'Applied to {0}': 'Solicitado a {0}',
+               'Applied to {0}': 'Solicitud enviada a {0}',
                'Apply to {0}': 'Solicitar entrar en {0}',
                'Arrived: {0}': 'Has llegado: {0}',
                'At the roundabout, take the {0} exit': 'En la rotonda, toma la {0} salida',
                'At the roundabout, take the {0} exit onto {1}': 'En la rotonda, toma la {0} salida hacia {1}',
                'Average speed check {0}': 'Radar de tramo {0}',
                'BET OFFER: {0} {1} · {2}{3}': 'OFERTA DE APUESTA: {0} {1} · {2}{3}',
-               'BORROWED · standard pay · rent it for €{0} today': 'PRESTADO · pago normal · alquílalo hoy por €{0}',
-               'BORROWED · {0} · realism rules off': 'PRESTADO · {0} · normas de realismo off',
+               'BORROWED · standard pay · rent it for €{0} today': 'PRESTADO · pago normal · alquílalo hoy por {0} €',
+               'BORROWED · {0} · realism rules off': 'PRESTADO · {0} · sin realismo',
                'Back {0} with {1}': 'Apostar por {0} con {1}',
                'Back · {0}': 'Apostar · {0}',
-               'Bear left onto {0}': 'Ciñéte a la izquierda hacia {0}',
-               'Bear right onto {0}': 'Ciñéte a la derecha hacia {0}',
-               'Beat your best time from before this week on {0} routes': 'Mejora tu mejor tiempo anterior a esta '
-                                                                          'semana en {0} rutas',
-               'Beat {0}': 'Bate {0}',
-               'Beat {0} on {1}': 'Bate {0} en {1}',
-               'Beat {0} · {1}': 'Bate {0} · {1}',
+               'Bear left onto {0}': 'Gira un poco a la izquierda hacia {0}',
+               'Bear right onto {0}': 'Gira un poco a la derecha hacia {0}',
+               'Beat your best time from before this week on {0} routes': 'Mejora en {0} rutas tu mejor tiempo de '
+                                                                          'antes de esta semana',
+               'Beat {0}': 'Bate a {0}',
+               'Beat {0} on {1}': 'Baja de {0} en {1}',
+               'Beat {0} · {1}': 'Baja de {0} · {1}',
+               'Beat {0}:{1}': 'Baja de {0}:{1}',
                'Bet offer from {0}: {1}{2}. Park and press {3} to answer{4}.': 'Oferta de apuesta de {0}: {1}{2}. '
                                                                                'Aparca y pulsa {3} para '
                                                                                'responder{4}.',
@@ -4120,7 +4186,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                             'hasta '
                                                                                                                                             'medianoche '
                                                                                                                                             'por '
-                                                                                                                                            '€{1} '
+                                                                                                                                            '{1} '
+                                                                                                                                            '€ '
                                                                                                                                             '(F7 '
                                                                                                                                             '> '
                                                                                                                                             'Garaje) '
@@ -4132,7 +4199,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                             'o '
                                                                                                                                             'cómpralo '
                                                                                                                                             'por '
-                                                                                                                                            '€{2}.',
+                                                                                                                                            '{2} '
+                                                                                                                                            '€.',
                'Bounty {0}': 'Recompensa {0}',
                'Bronze at {0}': 'Bronce en {0}',
                'Bust refused: {0}': 'Detención rechazada: {0}',
@@ -4173,8 +4241,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Change · {0}': 'Cambiar · {0}',
                'Chapter {0} of {1}': 'Capítulo {0} de {1}',
                'Chapter {0} · {1}': 'Capítulo {0} · {1}',
-               'Check in: {0}': 'Fichar: {0}',
-               'Checkpoint {0} of {1}': 'Control {0} de {1}',
+               'Check in: {0}': 'Check-in: {0}',
+               'Checkpoint {0} of {1}': 'Punto de control {0} de {1}',
                'Checkpoint {0}.': 'Punto de control {0}.',
                'Complete {0} daily contracts this week': 'Completa {0} contratos diarios esta semana',
                'Continue onto {0}': 'Sigue por {0}',
@@ -4190,13 +4258,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Course started: {0} checkpoints, keep to {1} km/h': 'Curso iniciado: {0} puntos de control, máx. {1} '
                                                                     'km/h',
                'Course: {0} in a {1} zone': 'Curso: {0} en zona de {1}',
-               'Crew total {0} XP: the career board ranks crews by it.': 'Total de la banda {0} XP: la clasificación '
-                                                                         'de carrera ordena las bandas por esto.',
+               'Crew total {0} XP: the career board ranks crews by it.': 'Total de la banda: {0} XP. La '
+                                                                         'clasificación general ordena las bandas '
+                                                                         'por esto.',
                'Crew {0}': 'Banda {0}',
                'DAY PASS · {0}{1}': 'PASE DE DÍA · {0}{1}',
                'DONE {0}': 'HECHO {0}',
                'DRAG ON: stop, hold the brake and rev to {0} rpm or more for half a second to arm the timer (in gear without the brake: a full second), then launch (needs 100 km/h). ': 'DRAG '
-                                                                                                                                                                                         'ON: '
+                                                                                                                                                                                         'ACTIVADO: '
                                                                                                                                                                                          'para, '
                                                                                                                                                                                          'pisa '
                                                                                                                                                                                          'el '
@@ -4208,22 +4277,25 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                          'rpm '
                                                                                                                                                                                          'o '
                                                                                                                                                                                          'más '
+                                                                                                                                                                                         'durante '
                                                                                                                                                                                          'medio '
                                                                                                                                                                                          'segundo '
                                                                                                                                                                                          'para '
                                                                                                                                                                                          'armar '
                                                                                                                                                                                          'el '
                                                                                                                                                                                          'crono '
-                                                                                                                                                                                         '(en '
+                                                                                                                                                                                         '(con '
                                                                                                                                                                                          'marcha '
+                                                                                                                                                                                         'y '
                                                                                                                                                                                          'sin '
                                                                                                                                                                                          'freno: '
                                                                                                                                                                                          'un '
-                                                                                                                                                                                         'segundo), '
+                                                                                                                                                                                         'segundo '
+                                                                                                                                                                                         'entero); '
                                                                                                                                                                                          'luego '
                                                                                                                                                                                          'sal '
-                                                                                                                                                                                         '(hace '
-                                                                                                                                                                                         'falta '
+                                                                                                                                                                                         '(hay '
+                                                                                                                                                                                         'que '
                                                                                                                                                                                          'llegar '
                                                                                                                                                                                          'a '
                                                                                                                                                                                          '100 '
@@ -4232,7 +4304,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'DUEL vs {0} · {1} mile': 'DUELO vs {0} · {1} milla',
                'Decline: {0}': 'Rechazar: {0}',
                'Delivered. Next stop: {0}.': 'Entregado. Próxima parada: {0}.',
-               'Drive it again: your best beats {0}': 'Vuelve a correrla: tu mejor supera {0}',
+               'Drive it again: your best beats {0}': 'Vuelve a hacerla: tu mejor tiempo ya baja de {0}',
                'Drive on {0} different days this week': 'Conduce {0} días distintos esta semana',
                'Drive up behind a wanted driver. When they stop ({0} m), press Bust.': 'Ponte detrás de un buscado. '
                                                                                        'Cuando pare ({0} m), pulsa '
@@ -4243,7 +4315,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                           'matrícula.',
                'Drive {0}': 'Conduce {0}',
                'Driver: {0} (your name in AC EVO)': 'Piloto: {0} (tu nombre en AC EVO)',
-               'Dropped you: signs you again from {0}': 'Te ha soltado: te vuelve a fichar desde {0}',
+               'Dropped you: signs you again from {0}': 'Te ha dejado: podrás volver a firmar desde {0}',
                'Duel off: {0}': 'Duelo cancelado: {0}',
                'Duel on {0}': 'Duelo en {0}',
                'Duel {0} on {1}': 'Duelo con {0} en {1}',
@@ -4252,9 +4324,10 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                         'en el juego.',
                'Earn {0} route medals this week': 'Gana {0} medallas de ruta esta semana',
                'End the deal with {0}': 'Romper el contrato con {0}',
+               'Ends {0}': 'Acaba {0}',
                'Enter the {0} club race': 'Apuntarte a la carrera de club {0}',
                'Enter · {0}': 'Apuntarse · {0}',
-               'Enter: {0}': 'Entrar: {0}',
+               'Enter: {0}': 'Participar: {0}',
                'Entry test: drivers who meet {0} join by themselves. Not there yet? Apply: you join the moment a run makes you pass (an application waits up to {1} days). An invite skips the test.': 'Prueba '
                                                                                                                                                                                                        'de '
                                                                                                                                                                                                        'acceso: '
@@ -4266,16 +4339,14 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                        'entran '
                                                                                                                                                                                                        'solos. '
                                                                                                                                                                                                        '¿Aún '
-                                                                                                                                                                                                       'no? '
+                                                                                                                                                                                                       'no '
+                                                                                                                                                                                                       'llegas? '
                                                                                                                                                                                                        'Solicítalo: '
                                                                                                                                                                                                        'entras '
                                                                                                                                                                                                        'en '
                                                                                                                                                                                                        'cuanto '
-                                                                                                                                                                                                       'una '
-                                                                                                                                                                                                       'tanda '
-                                                                                                                                                                                                       'te '
-                                                                                                                                                                                                       'haga '
-                                                                                                                                                                                                       'pasar '
+                                                                                                                                                                                                       'la '
+                                                                                                                                                                                                       'superes '
                                                                                                                                                                                                        '(una '
                                                                                                                                                                                                        'solicitud '
                                                                                                                                                                                                        'espera '
@@ -4297,20 +4368,23 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Finish {0} different routes today': 'Termina {0} rutas distintas hoy',
                'Finish {0} in {1} or faster': 'Termina {0} en {1} o menos',
                'Finish {0} {1} times': 'Termina {0} {1} veces',
-               'Finish {0}: you never have': 'Termina {0}: nunca lo has hecho',
+               'Finish {0}: you never have': 'Termina {0}: nunca la has terminado',
                'Fit a fake plate to the {0}?': '¿Poner una matrícula falsa al {0}?',
                'Fit fake plate · {0}': 'Poner matrícula falsa · {0}',
                'Fit · {0}': 'Poner · {0}',
                'Flash! {0} in a {1} zone.': '¡Flash! {0} en zona de {1}.',
                'Found crew · {0}': 'Fundar banda · {0}',
                'Found the crew {0}': 'Fundar la banda {0}',
-               'Founders leave on the website or in app 6.2: {0} would become Founder': 'Los Fundadores salen en la '
-                                                                                        'web o en la app 6.2: {0} '
-                                                                                        'sería Fundador',
+               'Founders leave on the website or in app 6.2: {0} would become Founder': 'Los Fundadores salen desde '
+                                                                                        'la web o la app 6.2: {0} '
+                                                                                        'pasaría a ser Fundador',
                'Free. {0} keeps leading the crew.': 'Gratis. {0} sigue liderando la banda.',
                'From rank {0}: {1}/{2} XP': 'Desde rango {0}: {1}/{2} XP',
                'From {0} {1}: own it or rent it. Every car stays free to drive; cars you own or rent for the day earn +{2} % on driving pay. How it works': 'Desde '
+                                                                                                                                                            'el '
                                                                                                                                                             '{0} '
+                                                                                                                                                            'a '
+                                                                                                                                                            'las '
                                                                                                                                                             '{1}: '
                                                                                                                                                             'cómpralo '
                                                                                                                                                             'o '
@@ -4318,15 +4392,22 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                             'Todos '
                                                                                                                                                             'los '
                                                                                                                                                             'coches '
+                                                                                                                                                            'se '
                                                                                                                                                             'siguen '
+                                                                                                                                                            'conduciendo '
                                                                                                                                                             'gratis; '
+                                                                                                                                                            'con '
                                                                                                                                                             'los '
                                                                                                                                                             'tuyos '
                                                                                                                                                             'o '
-                                                                                                                                                            'alquilados '
-                                                                                                                                                            'del '
+                                                                                                                                                            'los '
+                                                                                                                                                            'que '
+                                                                                                                                                            'alquiles '
+                                                                                                                                                            'para '
+                                                                                                                                                            'el '
                                                                                                                                                             'día '
-                                                                                                                                                            'ganan '
+                                                                                                                                                            'ganas '
+                                                                                                                                                            'un '
                                                                                                                                                             '+{2} '
                                                                                                                                                             '% '
                                                                                                                                                             'al '
@@ -4338,7 +4419,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Fund · {0}': 'Aportar · {0}',
                'Fund: {0}': 'Aportar: {0}',
                'GO!  {0} m   {1} s   {2} km/h': '¡YA!  {0} m   {1} s   {2} km/h',
-               "Go to [{0}]'s {1} at {2} and check in": 'Ve a {1} de [{0}] a las {2} y regístrate',
+               "Go to [{0}]'s {1} at {2} and check in": 'Ve a la cita de [{0}] ({1}) a las {2} y haz check-in',
                'Going: {0}': 'Voy: {0}',
                'IN {0} · {1}/{2} min': 'EN {0} · {1}/{2} min',
                'In the impound: {0}. Release in F7 > Garage.': 'En el depósito: {0}. Sácalo en F7 > Garaje.',
@@ -4361,17 +4442,18 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                                                                                                                             'multas '
                                                                                                                                                                                                                                                                                                                                                                             'de '
                                                                                                                                                                                                                                                                                                                                                                             'radar. '
-                                                                                                                                                                                                                                                                                                                                                                            'Sin '
+                                                                                                                                                                                                                                                                                                                                                                            'Mientras '
+                                                                                                                                                                                                                                                                                                                                                                            'la '
+                                                                                                                                                                                                                                                                                                                                                                            'lleves, '
+                                                                                                                                                                                                                                                                                                                                                                            'no '
+                                                                                                                                                                                                                                                                                                                                                                            'hay '
                                                                                                                                                                                                                                                                                                                                                                             'bonus '
                                                                                                                                                                                                                                                                                                                                                                             'de '
-                                                                                                                                                                                                                                                                                                                                                                            'realismo '
-                                                                                                                                                                                                                                                                                                                                                                            'mientras '
-                                                                                                                                                                                                                                                                                                                                                                            'la '
-                                                                                                                                                                                                                                                                                                                                                                            'lleves. '
+                                                                                                                                                                                                                                                                                                                                                                            'realismo. '
                                                                                                                                                                                                                                                                                                                                                                             'La '
                                                                                                                                                                                                                                                                                                                                                                             'policía '
                                                                                                                                                                                                                                                                                                                                                                             'puede '
-                                                                                                                                                                                                                                                                                                                                                                            'revisar '
+                                                                                                                                                                                                                                                                                                                                                                            'comprobar '
                                                                                                                                                                                                                                                                                                                                                                             'tu '
                                                                                                                                                                                                                                                                                                                                                                             'matrícula '
                                                                                                                                                                                                                                                                                                                                                                             'si '
@@ -4390,9 +4472,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                                                                                                                             'pagues '
                                                                                                                                                                                                                                                                                                                                                                             'la '
                                                                                                                                                                                                                                                                                                                                                                             'tasa '
+                                                                                                                                                                                                                                                                                                                                                                            'de '
+                                                                                                                                                                                                                                                                                                                                                                            'salida '
                                                                                                                                                                                                                                                                                                                                                                             '({0}) '
                                                                                                                                                                                                                                                                                                                                                                             'y '
-                                                                                                                                                                                                                                                                                                                                                                            'pierdes '
+                                                                                                                                                                                                                                                                                                                                                                            'te '
+                                                                                                                                                                                                                                                                                                                                                                            'quedas '
+                                                                                                                                                                                                                                                                                                                                                                            'sin '
                                                                                                                                                                                                                                                                                                                                                                             'la '
                                                                                                                                                                                                                                                                                                                                                                             'matrícula. '
                                                                                                                                                                                                                                                                                                                                                                             'Un '
@@ -4422,8 +4508,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Job failed: {0}.': 'Trabajo fallido: {0}.',
                'Job not paid: {0}': 'Trabajo no pagado: {0}',
                'Job: {0}': 'Trabajo: {0}',
-               'Join {0}': 'Unirte a {0}',
-               'Keep {0}': 'Sigue {0}',
+               'Join {0}': 'Entrar en {0}',
+               'Keep {0}': 'Mantente a la {0}',
                'Keep {0} onto {1}': 'Mantente a la {0} hacia {1}',
                'Last: {0}': 'Último: {0}',
                'Leave the {0} club race': 'Salir de la carrera de club {0}',
@@ -4436,7 +4522,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Load {0} at {1}': 'Carga {0} en {1}',
                'Lost: {0} won{1}{2}': 'Perdida: ganó {0}{1}{2}',
                'MENU ON: {0} opens your EVO Career menu while you are parked; while driving it shows a small read-only card. ': 'MENÚ '
-                                                                                                                                'ON: '
+                                                                                                                                'ACTIVADO: '
                                                                                                                                 '{0} '
                                                                                                                                 'abre '
                                                                                                                                 'tu '
@@ -4444,8 +4530,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                 'de '
                                                                                                                                 'EVO '
                                                                                                                                 'Career '
-                                                                                                                                'cuando '
-                                                                                                                                'estás '
+                                                                                                                                'con '
+                                                                                                                                'el '
+                                                                                                                                'coche '
                                                                                                                                 'parado; '
                                                                                                                                 'al '
                                                                                                                                 'conducir '
@@ -4456,7 +4543,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                 'de '
                                                                                                                                 'solo '
                                                                                                                                 'lectura. ',
-               'Make it · {0}': 'Hacerla · {0}',
+               'Make it · {0}': 'Crear · {0}',
                'Make {0} the Founder': 'Hacer Fundador a {0}',
                'Menu key {0} · accent {1}': 'Tecla de menú {0} · color {1}',
                'Need {0}': 'Necesitas {0}',
@@ -4465,18 +4552,20 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Needs {0} level {1}': 'Necesitas {0} nivel {1}',
                'New rules for {0}': 'Nuevas normas para {0}',
                'Next medal: {0} on {1} · {2}': 'Próxima medalla: {0} en {1} · {2}',
-               'No career for "{0}" yet: finish a route on Nords': 'Aún no hay carrera para "{0}": termina una ruta '
+               'No career for "{0}" yet: finish a route on Nords': '"{0}" aún no tiene EVO Career: termina una ruta '
                                                                    'en Nords',
                'No police duty: {0}': 'Sin servicio de policía: {0}',
                'No times yet: {0} more driver{1}': 'Aún sin tiempos: faltan pilotos ({0})',
                'No winner: {0}': 'Sin ganador: {0}',
-               'Nobody has backed {0} yet': 'Nadie ha respaldado aún a {0}',
+               'Nobody has backed {0} yet': 'Nadie ha apostado aún por {0}',
                'Not going: {0}': 'No voy: {0}',
                'Not in a crew yet · {0} crew{1} to join, or found your own': 'Aún sin banda · bandas para unirte: '
                                                                              '{0}, o funda la tuya',
                'Not now: {0}': 'Ahora no: {0}',
                'Not signed in yet: {0} > Settings > Sign in with Steam (your browser opens: type the code the app shows there).': 'Aún '
-                                                                                                                                  'sin '
+                                                                                                                                  'no '
+                                                                                                                                  'has '
+                                                                                                                                  'iniciado '
                                                                                                                                   'sesión: '
                                                                                                                                   '{0} '
                                                                                                                                   '> '
@@ -4516,43 +4605,48 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                         'avísanos '
                                                                                                                                                         'en '
                                                                                                                                                         'Discord '
-                                                                                                                                                        '(tu '
-                                                                                                                                                        'carrera, '
-                                                                                                                                                        'clasificación '
+                                                                                                                                                        '(la '
+                                                                                                                                                        'EVO '
+                                                                                                                                                        'Career, '
+                                                                                                                                                        'las '
+                                                                                                                                                        'clasificaciones '
                                                                                                                                                         'y '
+                                                                                                                                                        'los '
                                                                                                                                                         'duelos '
                                                                                                                                                         'usan '
                                                                                                                                                         'este '
                                                                                                                                                         'nombre).',
                'Now {0}{1}.': 'Ahora {0}{1}.',
                'Offer bet · {0}': 'Ofrecer apuesta · {0}',
-               'On a job: {0}': 'En un trabajo: {0}',
+               'On a job: {0}': 'Trabajando: {0}',
                'On duty · {0} wanted driver{1} near you': 'De servicio · buscados cerca: {0}',
                'On {0} · {1}': 'Por {0} · {1}',
+               'One free starter car per driver ({0} class).': 'Un coche inicial gratis por piloto (clase {0}).',
                'One sponsor at a time. Signing is free ({0} left this week).': 'Un patrocinador cada vez. Firmar es '
                                                                                'gratis (quedan {0} esta semana).',
-               'Only for drivers who had rank {0} by {1}': 'Solo pilotos con rango {0} antes del {1}',
-               'Open: the next race {0} starts decides it': 'Abierta: la decide la próxima carrera que empiece {0}',
+               'Only for drivers who had rank {0} by {1}': 'Solo para pilotos que ya tenían el rango {0} el {1}',
+               'Open: the next race {0} starts decides it': 'Abierta: decide la próxima carrera que empiece {0}',
                'Opens {0} {1} {2}': 'Abre {0} {1} {2}',
                "PER-LAP mode ON (graphics '{0}'): drift score builds all lap and banks at the line.": 'Modo POR '
-                                                                                                      'VUELTA ON '
+                                                                                                      'VUELTA '
+                                                                                                      'ACTIVADO '
                                                                                                       '(graphics '
                                                                                                       "'{0}'): la "
                                                                                                       'puntuación de '
-                                                                                                      'drift suma '
+                                                                                                      'drift se suma '
                                                                                                       'toda la '
                                                                                                       'vuelta y se '
                                                                                                       'guarda en la '
-                                                                                                      'línea.',
+                                                                                                      'meta.',
                'PLATE NOT READ · {0} in a {1} · no fine': 'MATRÍCULA NO LEÍDA · {0} en zona de {1} · sin multa',
                'Page {0} / {1}': 'Página {0} / {1}',
                'Passenger: “{0}”': 'Pasajero: «{0}»',
-               'Pay the impound fee and get the {0} back in your garage.': 'Paga la tasa del depósito y recupera el '
-                                                                           '{0} en tu garaje.',
-               'Pick up {0} passenger{1} at {2}': 'Recoge pasajeros ({0}) en {2}',
+               'Pay the impound fee and get the {0} back in your garage.': 'Paga la tasa del depósito y el {0} '
+                                                                           'vuelve a tu garaje.',
+               'Pick up {0} passenger{1} at {2}': 'Recoge a tus pasajeros ({0}) en {2}',
                'Plate check refused: {0}': 'Control de matrícula rechazado: {0}',
-               'Plate check {0}: sent, the career decides in a moment': 'Control de matrícula {0}: enviado, la '
-                                                                        'carrera decide ya',
+               'Plate check {0}: sent, the career decides in a moment': 'Control de matrícula {0}: enviado, en un '
+                                                                        'momento lo sabrás',
                'Plate check {0}: the website checks it': 'Control de matrícula {0}: lo comprueba la web',
                'Plate check {0}: {1}': 'Control de matrícula {0}: {1}',
                'Plate check: fake plate on the {0}. Car impounded{1}.': 'Control de matrícula: matrícula falsa en el '
@@ -4572,7 +4666,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'RENTED · {0} · +{1} % until midnight': 'ALQUILADO · {0} · +{1} % hasta medianoche',
                'RENTED · {0} · REALISM +{1} %': 'ALQUILADO · {0} · REALISMO +{1} %',
                'RENTED · {0} · REALISM COMPLETE': 'ALQUILADO · {0} · REALISMO COMPLETO',
-               'RENTED · {0} · realism rules off': 'ALQUILADO · {0} · normas de realismo off',
+               'RENTED · {0} · realism rules off': 'ALQUILADO · {0} · sin realismo',
                'ROLEPLAY ON (EVO Roleplay {0}): jobs, GPS, fuel, licence, police and map driven on the Eifel free roam. {1} F7: Drive > Jobs / GPS, Driver, Police. F7 > Settings turns it off.': 'ROLEPLAY '
                                                                                                                                                                                                   'ACTIVO '
                                                                                                                                                                                                   '(EVO '
@@ -4590,7 +4684,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                   'el '
                                                                                                                                                                                                   'free '
                                                                                                                                                                                                   'roam '
-                                                                                                                                                                                                  'de '
+                                                                                                                                                                                                  'del '
                                                                                                                                                                                                   'Eifel. '
                                                                                                                                                                                                   '{1} '
                                                                                                                                                                                                   'F7: '
@@ -4607,11 +4701,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                   'F7 '
                                                                                                                                                                                                   '> '
                                                                                                                                                                                                   'Ajustes.',
-               'RUN ENDED: {0} pts (angle {1}, {2}km/h, {3}s)': 'FIN DE LA RONDA: {0} pts (ángulo {1}, {2}km/h, '
-                                                                '{3}s)',
+               'RUN ENDED: {0} pts (angle {1}, {2}km/h, {3}s)': 'FIN DE LA PASADA: {0} pts (ángulo {1}, {2} km/h, '
+                                                                '{3} s)',
                'Race at {0} did not count: its lobby opened before the accept': 'La carrera de las {0} no contó: su '
-                                                                                'sala se abrió antes de aceptar',
-               'Race {0}, or duel them on a time': 'Corre contra {0} o rétalo a un duelo de tiempo',
+                                                                                'lobby se abrió antes de aceptar',
+               'Race {0}, or duel them on a time': 'Corre contra {0} o rétale a un duelo de tiempo',
                'Races that start in the next {0} minutes count: join a race in EVO on this server. Prize pool to the top finishers; you can leave for the fee back while nobody else is entered.': 'Cuentan '
                                                                                                                                                                                                    'las '
                                                                                                                                                                                                    'carreras '
@@ -4658,7 +4752,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Refuse {0}': 'Rechazar a {0}',
                'Release the {0}': 'Sacar el {0}',
                'Release · {0}': 'Sacar · {0}',
-               'Remove {0}': 'Expulsar a {0}',
+               'Remove {0}': 'Echar a {0}',
                'Remove {0} from {1}': 'Echar a {0} de {1}',
                'Rent the {0} for today': 'Alquilar el {0} para hoy',
                'Rent today · {0}': 'Alquilar hoy · {0}',
@@ -4681,21 +4775,24 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Requirement {0}': 'Requisito {0}',
                'Results for “{0}”': 'Resultados de “{0}”',
                'Roleplay {0}: the app restarts': 'Roleplay {0}: la app se reinicia',
-               'Roster: {0}': 'Plantilla: {0}',
+               'Roster: {0}': 'Alineación: {0}',
                'Route #{0}': 'Ruta #{0}',
+               'Route of the Day: {0}': 'Ruta del día: {0}',
                'Route of the week: {0} in {1} or faster': 'Ruta de la semana: {0} en {1} o menos',
                'Route to {0}': 'Ruta a {0}',
                'Route to {0}.': 'Ruta a {0}.',
                'Route to {0}…': 'Ruta a {0}…',
                'Routes {0}/{1} · drag wins {2}': 'Rutas {0}/{1} · victorias drag {2}',
-               'Sell back for {0} % of what you paid. One free starter car per driver': 'Revende por el {0} % de lo '
+               'Sell back for {0} % of what you paid.': 'Véndelo por el {0} % de lo que pagaste.',
+               'Sell back for {0} % of what you paid. One free starter car per driver': 'Véndelo por el {0} % de lo '
                                                                                         'que pagaste. Un coche '
                                                                                         'inicial gratis por piloto',
                'Sell the {0}': 'Vender el {0}',
                'Sell · {0}': 'Vender · {0}',
                'Sells back for {0} % ({1}). Your garage is your collection for now: from 6.2 the server links the car you drive.': 'Se '
-                                                                                                                                   'revende '
-                                                                                                                                   'al '
+                                                                                                                                   'vende '
+                                                                                                                                   'por '
+                                                                                                                                   'el '
                                                                                                                                    '{0} '
                                                                                                                                    '% '
                                                                                                                                    '({1}). '
@@ -4708,10 +4805,10 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                    'ahora: '
                                                                                                                                    'desde '
                                                                                                                                    'la '
-                                                                                                                                   '6.2 '
+                                                                                                                                   '6.2, '
                                                                                                                                    'el '
                                                                                                                                    'servidor '
-                                                                                                                                   'enlaza '
+                                                                                                                                   'vincula '
                                                                                                                                    'el '
                                                                                                                                    'coche '
                                                                                                                                    'que '
@@ -4722,21 +4819,22 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Sign with {0}': 'Firmar con {0}',
                'Signed in as {0}': 'Sesión iniciada como {0}',
                'Signed in{0}: the app restarts once': 'Sesión iniciada{0}: la app se reinicia una vez',
-               'Speed camera ahead. Limit {0}.': 'Radar a la vista. Límite {0}.',
+               'Speed camera ahead. Limit {0}.': 'Radar más adelante. Límite {0}.',
                'Speed camera fine not booked: {0}': 'Multa de radar no registrada: {0}',
                'Speed camera {0} km/h': 'Radar {0} km/h',
                'Stake back: {0}': 'Apuesta devuelta: {0}',
                'Stop {0} done. Next: {1}': 'Parada {0} hecha. Siguiente: {1}',
                'Story chapters ({0}), in order': 'Capítulos de historia ({0}), en orden',
-               'Take the {0}': 'Llévate el {0}',
-               'Take the {0} as your free starter car? It is yours for good, earns the realism bonus whenever you drive it, and cannot be sold. You can only pick one.': '¿Coger '
+               'Take the {0}': 'Quedarte el {0}',
+               'Take the {0} as your free starter car? It is yours for good, earns the realism bonus whenever you drive it, and cannot be sold. You can only pick one.': '¿Te '
+                                                                                                                                                                         'quedas '
                                                                                                                                                                          'el '
                                                                                                                                                                          '{0} '
                                                                                                                                                                          'como '
                                                                                                                                                                          'coche '
                                                                                                                                                                          'inicial '
                                                                                                                                                                          'gratis? '
-                                                                                                                                                                         'Será '
+                                                                                                                                                                         'Es '
                                                                                                                                                                          'tuyo '
                                                                                                                                                                          'para '
                                                                                                                                                                          'siempre, '
@@ -4745,8 +4843,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                          'bonus '
                                                                                                                                                                          'de '
                                                                                                                                                                          'realismo '
-                                                                                                                                                                         'al '
-                                                                                                                                                                         'conducirlo '
+                                                                                                                                                                         'cuando '
+                                                                                                                                                                         'lo '
+                                                                                                                                                                         'conduces '
                                                                                                                                                                          'y '
                                                                                                                                                                          'no '
                                                                                                                                                                          'se '
@@ -4758,8 +4857,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                          'uno.',
                'Tank {0} %': 'Depósito {0} %',
                'The Founder has been away for {0} days: on {1} {2} takes over as caretaker': 'El Fundador lleva {0} '
-                                                                                             'días fuera: el {1} {2} '
-                                                                                             'se encarga como '
+                                                                                             'días sin venir: el '
+                                                                                             '{1}, {2} se queda como '
                                                                                              'interino',
                'The car is dirty: max {0} stars. Wash it at a fuel station': 'El coche está sucio: máx. {0} '
                                                                              'estrellas. Lávalo en una gasolinera',
@@ -4769,7 +4868,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                  'próxima carrera '
                                                                                                  'juntos (en {0} '
                                                                                                  'minutos) se lleva '
-                                                                                                 'ambas apuestas. ',
+                                                                                                 'las dos apuestas. ',
+               'Their next race within {0} min decides.': 'Decide su próxima carrera, en {0} min.',
                'Their race at {0} did not count: its lobby opened before your back': 'Su carrera de las {0} no '
                                                                                      'contó: el lobby se abrió antes '
                                                                                      'de tu apuesta',
@@ -4777,39 +4877,42 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                                                                                                                               'se '
                                                                                                                                                                                                                                                                                                                                                                               'puede '
                                                                                                                                                                                                                                                                                                                                                                               'cancelar. '
-                                                                                                                                                                                                                                                                                                                                                                              'Lo '
-                                                                                                                                                                                                                                                                                                                                                                              'decide '
+                                                                                                                                                                                                                                                                                                                                                                              'Decide '
                                                                                                                                                                                                                                                                                                                                                                               'la '
                                                                                                                                                                                                                                                                                                                                                                               'primera '
                                                                                                                                                                                                                                                                                                                                                                               'carrera '
                                                                                                                                                                                                                                                                                                                                                                               'que '
                                                                                                                                                                                                                                                                                                                                                                               '{0} '
                                                                                                                                                                                                                                                                                                                                                                               'empiece '
-                                                                                                                                                                                                                                                                                                                                                                              'después, '
+                                                                                                                                                                                                                                                                                                                                                                              'después '
+                                                                                                                                                                                                                                                                                                                                                                              'de '
+                                                                                                                                                                                                                                                                                                                                                                              'esto, '
                                                                                                                                                                                                                                                                                                                                                                               'en '
                                                                                                                                                                                                                                                                                                                                                                               '{1} '
                                                                                                                                                                                                                                                                                                                                                                               'minutos: '
-                                                                                                                                                                                                                                                                                                                                                                              'todas '
-                                                                                                                                                                                                                                                                                                                                                                              'las '
-                                                                                                                                                                                                                                                                                                                                                                              'apuestas '
-                                                                                                                                                                                                                                                                                                                                                                              'de '
-                                                                                                                                                                                                                                                                                                                                                                              'esa '
-                                                                                                                                                                                                                                                                                                                                                                              'carrera '
-                                                                                                                                                                                                                                                                                                                                                                              'forman '
+                                                                                                                                                                                                                                                                                                                                                                              'todo '
+                                                                                                                                                                                                                                                                                                                                                                              'lo '
+                                                                                                                                                                                                                                                                                                                                                                              'apostado '
+                                                                                                                                                                                                                                                                                                                                                                              'en '
+                                                                                                                                                                                                                                                                                                                                                                              'ella '
+                                                                                                                                                                                                                                                                                                                                                                              'forma '
                                                                                                                                                                                                                                                                                                                                                                               'un '
                                                                                                                                                                                                                                                                                                                                                                               'bote '
                                                                                                                                                                                                                                                                                                                                                                               'y '
+                                                                                                                                                                                                                                                                                                                                                                              'se '
+                                                                                                                                                                                                                                                                                                                                                                              'lo '
+                                                                                                                                                                                                                                                                                                                                                                              'reparten '
                                                                                                                                                                                                                                                                                                                                                                               'quienes '
                                                                                                                                                                                                                                                                                                                                                                               'apostaron '
                                                                                                                                                                                                                                                                                                                                                                               'por '
                                                                                                                                                                                                                                                                                                                                                                               'el '
-                                                                                                                                                                                                                                                                                                                                                                              'ganador '
-                                                                                                                                                                                                                                                                                                                                                                              'se '
-                                                                                                                                                                                                                                                                                                                                                                              'lo '
-                                                                                                                                                                                                                                                                                                                                                                              'reparten '
+                                                                                                                                                                                                                                                                                                                                                                              'ganador, '
                                                                                                                                                                                                                                                                                                                                                                               'según '
                                                                                                                                                                                                                                                                                                                                                                               'lo '
-                                                                                                                                                                                                                                                                                                                                                                              'apostado. '
+                                                                                                                                                                                                                                                                                                                                                                              'que '
+                                                                                                                                                                                                                                                                                                                                                                              'puso '
+                                                                                                                                                                                                                                                                                                                                                                              'cada '
+                                                                                                                                                                                                                                                                                                                                                                              'uno. '
                                                                                                                                                                                                                                                                                                                                                                               'Recuperas '
                                                                                                                                                                                                                                                                                                                                                                               'tu '
                                                                                                                                                                                                                                                                                                                                                                               'apuesta '
@@ -4821,17 +4924,21 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                                                                                                                                               'por '
                                                                                                                                                                                                                                                                                                                                                                               'el '
                                                                                                                                                                                                                                                                                                                                                                               'ganador, '
+                                                                                                                                                                                                                                                                                                                                                                              'si '
                                                                                                                                                                                                                                                                                                                                                                               'la '
                                                                                                                                                                                                                                                                                                                                                                               'carrera '
                                                                                                                                                                                                                                                                                                                                                                               'no '
-                                                                                                                                                                                                                                                                                                                                                                              'contó, '
+                                                                                                                                                                                                                                                                                                                                                                              'cuenta, '
+                                                                                                                                                                                                                                                                                                                                                                              'si '
                                                                                                                                                                                                                                                                                                                                                                               'no '
-                                                                                                                                                                                                                                                                                                                                                                              'hubo '
+                                                                                                                                                                                                                                                                                                                                                                              'hay '
                                                                                                                                                                                                                                                                                                                                                                               'carrera '
                                                                                                                                                                                                                                                                                                                                                                               'a '
                                                                                                                                                                                                                                                                                                                                                                               'tiempo '
                                                                                                                                                                                                                                                                                                                                                                               'o '
-                                                                                                                                                                                                                                                                                                                                                                              'corriste '
+                                                                                                                                                                                                                                                                                                                                                                              'si '
+                                                                                                                                                                                                                                                                                                                                                                              'corres '
+                                                                                                                                                                                                                                                                                                                                                                              'tú '
                                                                                                                                                                                                                                                                                                                                                                               'en '
                                                                                                                                                                                                                                                                                                                                                                               'ella. '
                                                                                                                                                                                                                                                                                                                                                                               'Un '
@@ -4848,29 +4955,29 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'This page could not be drawn ({0}).': 'No se pudo mostrar esta página ({0}).',
                'This week: {0} activity starts left · {1} more can be planned · {2} notice edits left today': 'Esta '
                                                                                                               'semana: '
-                                                                                                              'quedan '
+                                                                                                              'puedes '
+                                                                                                              'empezar '
                                                                                                               '{0} '
-                                                                                                              'inicios '
-                                                                                                              'de '
-                                                                                                              'actividad '
-                                                                                                              '· {1} '
-                                                                                                              'más '
-                                                                                                              'por '
+                                                                                                              'actividades '
+                                                                                                              'más y '
                                                                                                               'planear '
-                                                                                                              '· {2} '
+                                                                                                              '{1} · '
                                                                                                               'cambios '
                                                                                                               'de '
                                                                                                               'aviso '
-                                                                                                              'hoy',
+                                                                                                              'que '
+                                                                                                              'quedan '
+                                                                                                              'hoy: '
+                                                                                                              '{2}',
                'Today +{0} · +{1} XP': 'Hoy +{0} · +{1} XP',
                'Today {0} of {1} entries used · ': 'Hoy {0} de {1} inscripciones usadas · ',
-               "Today's day pass (€{0}) is taken off the price.": 'El pase de día de hoy (€{0}) se descuenta del '
+               "Today's day pass (€{0}) is taken off the price.": 'El pase de día de hoy ({0} €) se descuenta del '
                                                                   'precio.',
                'Together reached: {0}': 'Juntos conseguido: {0}',
                'Try: {0}': 'Prueba: {0}',
                'Turn left onto {0}': 'Gira a la izquierda hacia {0}',
                'Turn right onto {0}': 'Gira a la derecha hacia {0}',
-               'Under {0} on {1}': 'Menos de {0} en {1}',
+               'Under {0} on {1}': 'Baja de {0} en {1}',
                'WARNING · {0} in a {1} · first flash: no fine this time': 'AVISO · {0} en zona de {1} · primer '
                                                                           'flash: sin multa esta vez',
                'Waiting for {0}': 'Esperando a {0}',
@@ -4879,18 +4986,19 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Win {0} drag duels against {1} different drivers': 'Gana {0} duelos de drag contra {1} pilotos '
                                                                    'distintos',
                'Win {0} races against other players, {1} different drivers beaten': 'Gana {0} carreras contra otros '
-                                                                                    'jugadores, venciendo a {1} '
-                                                                                    'pilotos distintos',
+                                                                                    'jugadores, a {1} pilotos '
+                                                                                    'distintos',
                'Winner of your next race together takes {0}': 'Quien gane vuestra próxima carrera juntos se lleva '
                                                               '{0}',
                'Withdraw your application to {0}': 'Retirar tu solicitud a {0}',
                'Won {0} from a {1} pool{2}{3}': 'Ganaste {0} de un bote de {1}{2}{3}',
-               'YOU WIN vs {0}{1}': 'GANAS vs {0}{1}',
+               'YOU WIN vs {0}{1}': 'LE GANAS a {0}{1}',
                'YOUR CAR · {0} · +{1} %': 'TU COCHE · {0} · +{1} %',
                'YOUR CAR · {0} · REALISM +{1} %': 'TU COCHE · {0} · REALISMO +{1} %',
                'YOUR CAR · {0} · REALISM COMPLETE': 'TU COCHE · {0} · REALISMO COMPLETO',
                'YOUR CAR · {0} · realism bonus': 'TU COCHE · {0} · bonus de realismo',
-               'YOUR CAR · {0} · realism rules off': 'TU COCHE · {0} · normas de realismo off',
+               'YOUR CAR · {0} · realism rules off': 'TU COCHE · {0} · sin realismo',
+               'You can make {0} more.': 'Puedes crear {0} más.',
                'You lead it: {0} leads after you (joined first).': 'La lideras tú: después liderará {0} (entró '
                                                                    'primero).',
                'You lead it: {0} leads it after you': 'La lideras tú: después la liderará {0}',
@@ -4898,26 +5006,27 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Your crew: {0}': 'Tu banda: {0}',
                'Yours for good: every drive in it earns the realism bonus. Sells back for {0} % ({1}).': 'Tuyo para '
                                                                                                          'siempre: '
-                                                                                                         'cada viaje '
-                                                                                                         'con él da '
-                                                                                                         'el bonus '
-                                                                                                         'de '
+                                                                                                         'siempre '
+                                                                                                         'que lo '
+                                                                                                         'conduces '
+                                                                                                         'da el '
+                                                                                                         'bonus de '
                                                                                                          'realismo. '
-                                                                                                         'Se revende '
+                                                                                                         'Se vende '
                                                                                                          'por el {0} '
                                                                                                          '% ({1}).',
                'a bust pays you {0} % of the fine (1 star: {1})': 'una detención te paga el {0} % de la multa (1 '
                                                                   'estrella: {1})',
-               'a crew can be renamed once in {0} days: again from {1}': 'una banda se renombra una vez cada {0} '
-                                                                         'días: otra vez desde el {1}',
+               'a crew can be renamed once in {0} days: again from {1}': 'una banda solo cambia de nombre cada {0} '
+                                                                         'días: podrás desde el {1}',
                'a crew text is at most {0} characters': 'un texto de banda tiene como máximo {0} caracteres',
-               'a prize is {0} to {1}': 'un premio es de {0} a {1}',
+               'a prize is {0} to {1}': 'el premio va de {0} a {1}',
                'a roster has up to {0} names': 'una alineación tiene hasta {0} nombres',
                'a stake is {0} to {1}': 'la apuesta va de {0} a {1}',
-               'a staked duel needs both drivers at the 3rd day: {0}': 'un duelo con apuesta pide a ambos en su 3.er '
-                                                                       'día: {0}',
+               'a staked duel needs both drivers at the 3rd day: {0}': 'para un duelo con apuesta, los dos '
+                                                                       'necesitáis 3 días de conducción: {0}',
                'a taxi rating of {0} stars (last 20 rides)': 'nota de taxi de {0} estrellas (últimos 20 viajes)',
-               'a top-up is {0} to {1}': 'una aportación es de {0} a {1}',
+               'a top-up is {0} to {1}': 'la aportación va de {0} a {1}',
                'a {0} car in your garage': 'un coche {0} en tu garaje',
                'a {0} is a whole number of euros': '{0}: un número entero de euros',
                'a {0} is {1} to {2}': '{0}: de {1} a {2}',
@@ -4931,8 +5040,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'already won {0} prizes today': 'ya ganaste {0} premios hoy',
                'an invite lasts {0} h': 'una invitación dura {0} h',
                'another event is within {0} m at that time': 'hay otro evento a menos de {0} m a esa hora',
-               'answered on {0}': 'respondió en {0}',
-               'application to the crew {0} ran out': 'tu solicitud a la banda {0} caducó',
+               'answered on {0}': 'contraatacó en {0}',
+               'application to the crew {0} ran out': 'tu solicitud a la banda {0} ha caducado',
                'application to {0} withdrawn': 'solicitud a {0} retirada',
                'applied to the crew {0}': 'solicitaste entrar en la banda {0}',
                'applied to {0}: you join by yourself as soon as you meet {1}its requirement{2}': 'solicitud a {0}: '
@@ -4940,25 +5049,26 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                  'cuanto cumplas '
                                                                                                  '{1}sus requisitos',
                'applied {0}': 'solicitada {0}',
-               'applying · until {0}': 'solicitando · hasta {0}',
+               'applying · until {0}': 'solicitado · hasta {0}',
                'at least {0} {1} per driver': 'mínimo {0} {1} por piloto',
-               'at most {0} race DNF{1} a week': 'máx. {0} DNF en carreras por semana',
+               'at most {0} race DNF{1} a week': 'máximo de abandonos en carrera por semana: {0}',
                'at most {0} requirements': 'máximo {0} requisitos',
                "at today's real price of the station near you, {0}: {1}{2} a litre": 'al precio real de hoy de la '
                                                                                      'gasolinera cercana, {0}: '
                                                                                      '{1}{2} el litro',
                'average {0} km/h is not possible': 'una media de {0} km/h no es posible',
-               'average {0} km/h is not possible without speeding': 'una media de {0} km/h no es posible sin correr '
-                                                                    'de más',
-               'backed {0} to win their next race': 'apostaste por {0} en su próxima carrera',
+               'average {0} km/h is not possible without speeding': 'una media de {0} km/h no es posible sin pasarse '
+                                                                    'del límite',
+               'backed {0} to win their next race': 'apostaste a que {0} gana su próxima carrera',
                'backed {0}: stake back': 'apostaste por {0}: apuesta devuelta',
                'backed {0}: won': 'apostaste por {0}: ganada',
                'backed {0}: {1}, stake returned': 'apostaste por {0}: {1}, apuesta devuelta',
                'badge: {0}': 'insignia: {0}',
-               'beat your best time from before the week on {0} route{1} a week': 'mejora tu tiempo previo en rutas: '
-                                                                                  '{0} por semana',
-               'beat {0}': 'bate {0}',
+               'beat your best time from before the week on {0} route{1} a week': 'rutas a la semana en las que '
+                                                                                  'mejoras tu tiempo anterior: {0}',
+               'beat {0}': 'bate a {0}',
                'beat {0} · your best {1} · {2} to find': 'supera {0} · tu mejor {1} · te faltan {2}',
+               'beat {0}:{1}': 'baja de {0}:{1}',
                'bet accepted: the next race against {0} that starts from now decides': 'apuesta aceptada: decide tu '
                                                                                        'próxima carrera contra {0}',
                'bet of {0} offered to {1}': 'apuesta de {0} ofrecida a {1}',
@@ -4972,9 +5082,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'bounty top-up held: {0}': 'aporte a la recompensa retenido: {0}',
                'by {0}': 'de {0}',
                'car time noted ({0})': 'tiempo de coche guardado ({0})',
-               'career data {0} old': 'datos de carrera de hace {0}',
-               'career off: {0}': 'carrera desactivada: {0}',
-               'career paused: {0}': 'carrera en pausa: {0}',
+               'career data {0} old': 'datos de hace {0}',
+               'career off: {0}': 'EVO Career desactivada: {0}',
+               'career paused: {0}': 'EVO Career en pausa: {0}',
                'challenge made: {0}': 'reto creado: {0}',
                'challenge sent to {0} · waiting': 'reto enviado a {0} · esperando',
                'challenge won: {0}': 'reto ganado: {0}',
@@ -4982,16 +5092,16 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'changed the profile of the crew {0}': 'cambiaste el perfil de la banda {0}',
                'changed the ranks of the crew {0}': 'cambiaste los rangos de la banda {0}',
                'changed the rules of the crew {0}': 'cambiaste las reglas de la banda {0}',
-               'changed the {0} of the crew {1}': 'cambiaste {0} de la banda {1}',
+               'changed the {0} of the crew {1}': 'has cambiado {0} de la banda {1}',
                'chapter {0} {1}': 'capítulo {0} {1}',
                'club race finish bonus ({0} entered drivers finished)': 'bonus por terminar carrera de club ({0} '
                                                                         'inscritos terminaron)',
-               'complete {0} daily contract{1} a week': 'completa contratos diarios: {0} por semana',
+               'complete {0} daily contract{1} a week': 'contratos diarios a la semana: {0}',
                "connected to shared memory '{0}'. Drifting scores live.  Ctrl-C to stop.": 'conectado a la memoria '
                                                                                            "compartida '{0}'. El "
                                                                                            'drift puntúa en '
                                                                                            'directo.  Ctrl-C para '
-                                                                                           'parar.',
+                                                                                           'salir.',
                'contracts {0}/{1}': 'contratos {0}/{1}',
                'convoy bonus: {0} drivers delivered {1} together': 'bonus de convoy: {0} pilotos repartieron {1} '
                                                                    'juntos',
@@ -5026,8 +5136,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                         'otro el lunes',
                'declined the application of {0} to the crew {1}': 'rechazaste la solicitud de {0} a la banda {1}',
                'defended {0}': 'defendió {0}',
-               'deliver to {0} different village{1} a week': 'reparte en pueblos distintos: {0} por semana',
-               'do {0} paid job{1} a week': 'haz trabajos pagados: {0} por semana',
+               'deliver to {0} different village{1} a week': 'pueblos distintos en los que repartes a la semana: {0}',
+               'do {0} paid job{1} a week': 'trabajos pagados a la semana: {0}',
                'drag duel won against {0}': 'duelo de drag ganado a {0}',
                'drag duel won against {0} (daily limit against this driver reached)': 'duelo de drag ganado a {0} '
                                                                                       '(límite diario contra este '
@@ -5041,14 +5151,18 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                'NO '
                                                                                                                                                                                                                                                'se '
                                                                                                                                                                                                                                                'pagan: '
-                                                                                                                                                                                                                                               'esta '
+                                                                                                                                                                                                                                               'la '
                                                                                                                                                                                                                                                'app '
-                                                                                                                                                                                                                                               'tiene '
+                                                                                                                                                                                                                                               'ha '
+                                                                                                                                                                                                                                               'iniciado '
                                                                                                                                                                                                                                                'sesión '
-                                                                                                                                                                                                                                               'en '
-                                                                                                                                                                                                                                               'otra '
-                                                                                                                                                                                                                                               'carrera '
-                                                                                                                                                                                                                                               'distinta '
+                                                                                                                                                                                                                                               'con '
+                                                                                                                                                                                                                                               'una '
+                                                                                                                                                                                                                                               'cuenta '
+                                                                                                                                                                                                                                               'que '
+                                                                                                                                                                                                                                               'no '
+                                                                                                                                                                                                                                               'es '
+                                                                                                                                                                                                                                               'la '
                                                                                                                                                                                                                                                'de '
                                                                                                                                                                                                                                                '"{0}" '
                                                                                                                                                                                                                                                '(tu '
@@ -5069,29 +5183,30 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                                                                                                                                'juegas '
                                                                                                                                                                                                                                                '(F7 '
                                                                                                                                                                                                                                                '> '
-                                                                                                                                                                                                                                               'Ajustes), '
-                                                                                                                                                                                                                                               'o '
+                                                                                                                                                                                                                                               'Ajustes) '
+                                                                                                                                                                                                                                               'o, '
+                                                                                                                                                                                                                                               'si '
+                                                                                                                                                                                                                                               'aún '
+                                                                                                                                                                                                                                               'no '
+                                                                                                                                                                                                                                               'tienes '
+                                                                                                                                                                                                                                               'EVO '
+                                                                                                                                                                                                                                               'Career, '
                                                                                                                                                                                                                                                'termina '
                                                                                                                                                                                                                                                'antes '
                                                                                                                                                                                                                                                'una '
                                                                                                                                                                                                                                                'ruta '
                                                                                                                                                                                                                                                'en '
-                                                                                                                                                                                                                                               'Nords '
-                                                                                                                                                                                                                                               'si '
-                                                                                                                                                                                                                                               'aún '
-                                                                                                                                                                                                                                               'no '
-                                                                                                                                                                                                                                               'tienes '
-                                                                                                                                                                                                                                               'carrera.',
+                                                                                                                                                                                                                                               'Nords.',
                'drag duels may not be paid (drag token: {0})': 'puede que los duelos de drag no se paguen (token de '
                                                                'drag: {0})',
                'drag wins {0}': 'victorias drag {0}',
-               'drive on {0} different day{1} a week': 'conduce días distintos: {0} por semana',
-               'drive through {0} different map square{1} a week': 'pasa por casillas del mapa: {0} por semana',
-               'drive {0} different car model{1} a week': 'conduce modelos distintos: {0} por semana',
+               'drive on {0} different day{1} a week': 'días distintos en los que conduces a la semana: {0}',
+               'drive through {0} different map square{1} a week': 'casillas distintas del mapa a la semana: {0}',
+               'drive {0} different car model{1} a week': 'modelos distintos que conduces a la semana: {0}',
                'driven {0} of {1} routes': '{0} de {1} rutas hechas',
-               'drivers who meet {0} join by themselves': 'los pilotos que cumplan {0} entran solos',
-               'driving course passed: your licence is back to {0} points ({1})': 'curso aprobado: tu carnet vuelve '
-                                                                                  'a {0} puntos ({1})',
+               'drivers who meet {0} join by themselves': 'los pilotos que cumplen {0} entran solos',
+               'driving course passed: your licence is back to {0} points ({1})': 'curso aprobado: tu carné vuelve a '
+                                                                                  '{0} puntos ({1})',
                'drop {0} of {1}': 'entrega {0} de {1}',
                'duel accepted: both stakes of {0} are held, the lower time wins': 'duelo aceptado: apuestas de {0} '
                                                                                   'retenidas, gana el mejor tiempo',
@@ -5118,8 +5233,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'fake plates closed: {0} back': 'matrículas falsas cerradas: {0} devuelto',
                'fee {0}, paid when you pass': 'tasa {0}, se paga al aprobar',
                'fine {0} for {1} km/h where {2} is allowed': 'multa de {0} por {1} km/h con límite de {2}',
-               'finish {0} different route{1} a week': 'termina rutas distintas: {0} por semana',
-               'finish {0} race{1} against other players a week': 'termina carreras contra jugadores: {0} por semana',
+               'finish {0} different route{1} a week': 'rutas distintas terminadas a la semana: {0}',
+               'finish {0} race{1} against other players a week': 'carreras contra otros jugadores a la semana: {0}',
                'first on {0}': 'primero en {0}',
                'founded the crew {0}': 'fundaste la banda {0}',
                'founded {0}': 'fundada {0}',
@@ -5128,12 +5243,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'fuel {0} %': 'gasolina {0} %',
                'fuel: {0} L': 'gasolina: {0} L',
                'full ({0} of {1})': 'llena ({0} de {1})',
-               'in-game HUD bar ON ({0} centre; F7 > Settings moves it).': 'barra HUD en el juego ON ({0} centro; F7 '
-                                                                           '> Ajustes la mueve).',
+               'in-game HUD bar ON ({0} centre; F7 > Settings moves it).': 'barra HUD ACTIVADA ({0}, en el centro; '
+                                                                           'se mueve en F7 > Ajustes).',
                'invite 1 to {0} drivers': 'invita de 1 a {0} pilotos',
                'invited {0} to the crew {1}': 'invitaste a {0} a la banda {1}',
-               'job done, but that is {0} paid jobs today: no pay for this one': 'trabajo hecho, pero ya llevas {0} '
-                                                                                 'pagados hoy: este no se paga',
+               'job done, but that is {0} paid jobs today: no pay for this one': 'trabajo hecho, pero hoy ya llevas '
+                                                                                 '{0} pagados: este no se paga',
                'job not paid: the app sent {0} of {1} km. Keep the app running while you drive': 'trabajo sin pagar: '
                                                                                                  'la app envió {0} '
                                                                                                  'de {1} km. Deja la '
@@ -5143,7 +5258,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'joined the crew {0}{1}': 'te uniste a la banda {0}{1}',
                'keep a {0} car in your garage': 'ten un coche {0} en tu garaje',
                'keep to {0} km/h': 'no pases de {0} km/h',
-               'keep to {0} km/h, {1} to finish': 'no pases de {0} km/h, {1} para acabar',
+               'keep to {0} km/h, {1} to finish': 'no pases de {0} km/h, {1} para terminar',
                'last {0} ago': 'última hace {0}',
                'last {0} of {1}': 'últimos {0} de {1}',
                'led by {0}': 'liderada por {0}',
@@ -5159,53 +5274,53 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'map driven: {0}% of the Eifel roads': 'mapa recorrido: {0}% de las carreteras del Eifel',
                'map {0} %': 'mapa {0} %',
                'map: {0}': 'mapa: {0}',
-               'needs {0} career XP': 'necesitas {0} XP de carrera',
+               'needs {0} career XP': 'necesitas {0} XP',
                'new in {0}': 'nuevos en {0}',
                'new plate {0}': 'nueva matrícula {0}',
                'next rank: {0}': 'siguiente rango: {0}',
-               'no race with {0} in time: bet stake back': 'sin carrera con {0} a tiempo: apuesta devuelta',
+               'no race with {0} in time: bet stake back': 'sin carrera con {0} a tiempo: recuperas la apuesta',
                'no {0} club race in time: entry fee back': 'sin carrera de club {0} a tiempo: inscripción devuelta',
                'nobody you entered against finished the {0} club race: entry fee back': 'ningún rival terminó la '
                                                                                         'carrera de club {0}: '
                                                                                         'inscripción devuelta',
                'north up, your way up or 3D (Ctrl+{0})': 'norte arriba, tu dirección o 3D (Ctrl+{0})',
-               'not enough money: a plate costs {0}': 'no tienes dinero: una matrícula cuesta {0}',
-               'not enough money: founding a crew costs {0}': 'no tienes dinero: fundar una banda cuesta {0}',
-               'not enough money: the driving course costs {0}': 'no tienes dinero: el curso de conducción cuesta '
-                                                                 '{0}',
-               'not enough money: the {0} entry fee is {1}': 'no tienes dinero: la inscripción {0} cuesta {1}',
-               'not enough money: the {0} is held from your wallet now': 'no tienes dinero: {0} se retiene de tu '
-                                                                         'cartera ya',
-               'not enough money: {0} costs {1}': 'no tienes dinero: {0} cuesta {1}',
+               'not enough money: a plate costs {0}': 'no te llega el dinero: una matrícula cuesta {0}',
+               'not enough money: founding a crew costs {0}': 'no te llega el dinero: fundar una banda cuesta {0}',
+               'not enough money: the driving course costs {0}': 'no te llega el dinero: el curso de conducción '
+                                                                 'cuesta {0}',
+               'not enough money: the {0} entry fee is {1}': 'no te llega el dinero: la inscripción {0} cuesta {1}',
+               'not enough money: the {0} is held from your wallet now': 'no te llega el dinero ({0}): se retiene '
+                                                                         'ahora de tu cartera',
+               'not enough money: {0} costs {1}': 'no te llega el dinero: {0} cuesta {1}',
                'now: {0}': 'ahora: {0}',
                'of up to +{0} % on driving pay': 'de hasta +{0} % en la paga por conducir',
                'offered a {0} race bet to {1}': 'ofreciste una apuesta de {0} a {1}',
-               'offline: {0} (keeps the last card, tries again later)': 'sin conexión: {0} (guarda la última ficha, '
-                                                                        'reintenta luego)',
-               'on a job: {0}': 'en un trabajo: {0}',
+               'offline: {0} (keeps the last card, tries again later)': 'sin conexión: {0} (se queda la última '
+                                                                        'ficha, reintenta luego)',
+               'on a job: {0}': 'trabajando: {0}',
                'on {0} · ': 'en {0} · ',
-               'one match against {0} a week': 'un choque contra {0} por semana',
+               'one match against {0} a week': 'solo un duelo de bandas contra {0} por semana',
                'only the Founder of {0} can change the ranks': 'solo el Fundador de {0} puede cambiar los rangos',
                'only the Founder of {0} can hand it over': 'solo el Fundador de {0} puede cederla',
                'only the Founder of {0} can rename it': 'solo el Fundador de {0} puede renombrarla',
                'only {0} or higher can {1} in {2}': 'solo {0} o superior puede {1} en {2}',
-               'others are entered: you cannot leave now. Your entry ends at {0}': 'hay otros inscritos: no puedes '
-                                                                                   'salir ya. Tu inscripción acaba a '
-                                                                                   'las {0}',
+               'others are entered: you cannot leave now. Your entry ends at {0}': 'hay otros inscritos: ya no '
+                                                                                   'puedes salir. Tu inscripción '
+                                                                                   'acaba a las {0}',
                'paid off {0} of fine debt': 'pagados {0} de deuda de multas',
                'paid {0}': 'pagado {0}',
-               'pick done: {0}': 'hecho: {0}',
-               'pick up within {0}': 'recoge en menos de {0}',
+               'pick done: {0}': 'propuesta cumplida: {0}',
+               'pick up within {0}': 'recógelo en {0}',
                'picked a {0} as free starter car': 'elegiste un {0} como coche inicial gratis',
                'picked a {0} as starter': 'elegiste un {0} como inicial',
                'plate check: fake plate on the {0}, fine {1}': 'control de matrícula: matrícula falsa en el {0}, '
                                                                'multa {1}',
                "plate check: {0}'s plate was fake, car impounded": 'control de matrícula: la de {0} era falsa, coche '
                                                                    'al depósito',
-               'plate {0} made': 'matrícula {0} hecha',
-               'police bust ({0} star{1})': 'detenido por la policía ({0} estrella(s))',
-               'police bust of {0} not counted: {1}': 'detención de {0} no cuenta: {1}',
-               'police bust: {0} ({1} star{2})': 'detenido por la policía: {0} ({1} estrella(s))',
+               'plate {0} made': 'matrícula {0} creada',
+               'police bust ({0} star{1})': 'detenido por la policía (estrellas: {0})',
+               'police bust of {0} not counted: {1}': 'la detención de {0} no cuenta: {1}',
+               'police bust: {0} ({1} star{2})': 'detenido por la policía: {0} (estrellas: {1})',
                'prize held: {0}': 'premio retenido: {0}',
                'profile of {0} saved': 'perfil de {0} guardado',
                'pulled over by {0}: fine {1}': '{0} te paró: multa {1}',
@@ -5217,7 +5332,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'reach {0} ({1} XP)': 'llega a {0} ({1} XP)',
                'record bounty: beat {0} on {1}': 'recompensa por récord: bate {0} en {1}',
                'record defended on {0}: {1} tried': 'récord defendido en {0}: lo intentaron {1}',
-               'relay said {0}': 'el relay dijo {0}',
+               'relay said {0}': 'el servidor de drift dijo {0}',
                'released the {0} from the impound': 'sacaste el {0} del depósito',
                'removed {0}': 'quitado {0}',
                'removed {0} from the crew {1}': 'echaste a {0} de la banda {1}',
@@ -5261,15 +5376,16 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'session best 1/4: {0} s': 'mejor de sesión 1/4: {0} s',
                'set a time you have driven: your best on {0} is {1}': 'pon un tiempo que hayas hecho: tu mejor en '
                                                                       '{0} es {1}',
-               'shift chain of {0} {1}': 'racha de turno de {0} {1}',
+               'shift chain of {0} {1}': 'turno encadenado de {0} {1}',
                'signed a sponsor deal with {0}': 'firmaste un contrato de patrocinio con {0}',
+               'signed in    updated {0} ago': 'sesión iniciada    actualizado hace {0}',
                'signed with {0}': 'firmaste con {0}',
                'since {0}': 'desde {0}',
                'sold the {0}': 'vendiste el {0}',
                'sold the {0} for {1}': 'vendiste el {0} por {1}',
                'stake {0}': 'apuesta {0}',
                'stopped for {0} s, needs {1} s': 'parado {0} s, hacen falta {1} s',
-               'story chapter {0} done: {1}': 'capítulo {0} hecho: {1}',
+               'story chapter {0} done: {1}': 'capítulo {0} terminado: {1}',
                'story chapter {0} finished': 'capítulo {0} terminado',
                'take the fake plate off the {0} first': 'primero quita la matrícula falsa del {0}',
                'that is {0} bet offers today: try again tomorrow': 'ya van {0} ofertas de apuesta hoy: vuelve mañana',
@@ -5278,12 +5394,12 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'that is {0} refuels today: try again tomorrow': 'ya llevas {0} repostajes hoy: vuelve mañana',
                'the application of {0} is declined': 'solicitud de {0} rechazada',
                'the badge {0}': 'la insignia {0}',
-               'the crew {0} closed': 'la banda {0} cerró',
-               'the crew {0} closed: nobody in it played for 90 days': 'la banda {0} cerró: nadie jugó en 90 días',
+               'the crew {0} closed': 'la banda {0} se cerró',
+               'the crew {0} closed: nobody in it played for 90 days': 'la banda {0} se cerró: nadie jugó en 90 días',
                'the crew {0} declined your application: you can apply again in 7 days': 'la banda {0} rechazó tu '
                                                                                         'solicitud: puedes volver a '
                                                                                         'pedirlo en 7 días',
-               'the crew {0} is now {1}': 'la banda {0} ahora es {1}',
+               'the crew {0} is now {1}': 'la banda {0} ahora se llama {1}',
                'the crew {0} was closed by the server team': 'el equipo del servidor cerró la banda {0}',
                'the next Founder changed: {0}. Leave again to confirm': 'el próximo Fundador cambió: {0}. Sal otra '
                                                                         'vez para confirmar',
@@ -5293,7 +5409,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                        'la banda {0}',
                'the server team removed the emblem of {0}': 'el equipo del servidor quitó el emblema de {0}',
                'the server team removed the {0} of {1}': 'el equipo del servidor quitó: {0} de {1}',
-               'the tag {0} is taken': 'la etiqueta {0} está cogida',
+               'the tag {0} is taken': 'el tag {0} está cogido',
                'the website is busy ({0})': 'la web está ocupada ({0})',
                'the website refused this driver name: {0}. Sign in with Steam: F7 > Settings.': 'la web rechazó este '
                                                                                                 'nombre de piloto: '
@@ -5306,32 +5422,32 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'time bonus {0}': 'bonus de tiempo {0}',
                'title {0} bought and shown': 'título {0} comprado y visible',
                'together: {0}': 'juntos: {0}',
-               'too close to [{0}]': 'demasiado parecido a [{0}]',
-               'too close to {0}': 'demasiado parecido a {0}',
+               'too close to [{0}]': 'se parece demasiado a [{0}]',
+               'too close to {0}': 'se parece demasiado a {0}',
                'too far away ({0} m)': 'demasiado lejos ({0} m)',
                'too long: {0} bytes of {1}': 'demasiado largo: {0} bytes de {1}',
                'too long: {0} characters of {1}': 'demasiado largo: {0} caracteres de {1}',
                'too many lines: {0} of {1}': 'demasiadas líneas: {0} de {1}',
-               'took back {0}': 'recuperó {0}',
-               'took on {0} for {1}: next race decides': 'retaste a {0} por {1}: decide la próxima carrera',
+               'took back {0}': '{0}: recuperado',
+               'took on {0} for {1}: next race decides': 'te juegas {1} contra {0}: decide la próxima carrera',
                'until {0}': 'hasta {0}',
-               'up to {0} requirement{1}': 'máx. requisitos: {0}',
-               'versus stake held: {0}': 'apuesta del versus retenida: {0}',
-               'versus won: {0}': 'versus ganado: {0}',
+               'up to {0} requirement{1}': 'requisitos: {0} como máximo',
+               'versus stake held: {0}': 'apuesta del duelo de bandas retenida: {0}',
+               'versus won: {0}': 'duelo de bandas ganado: {0}',
                'vs {0} · {1}': 'vs {0} · {1}',
                'waits up to {0} days': 'espera hasta {0} días',
                'website said {0}': 'la web dijo {0}',
                'website: {0}': 'web: {0}',
                'week {0}/{1}': 'semana {0}/{1}',
-               'weekly {0}/{1}': 'semanal {0}/{1}',
-               'win {0} drag duel{1} a week': 'gana duelos de drag: {0} por semana',
+               'weekly {0}/{1}': 'semanales {0}/{1}',
+               'win {0} drag duel{1} a week': 'duelos de drag ganados a la semana: {0}',
                'withdrew the application to the crew {0}': 'retiraste tu solicitud a la banda {0}',
-               'won a race against {0} driver{1}': 'ganaste una carrera contra {0} piloto(s)',
+               'won a race against {0} driver{1}': 'carrera ganada (rivales: {0})',
                'won a {0} bet against {1}': 'ganaste una apuesta de {0} contra {1}',
                'won the bet against {0}': 'ganaste la apuesta contra {0}',
                'won the {0} club race ({1} pot, {2} entered)': 'ganaste la carrera de club {0} (bote {1}, {2} '
                                                                'inscritos)',
-               'won {0} backing {1} ({2} pool)': 'ganaste {0} apostando por {1} (bote {2})',
+               'won {0} backing {1} ({2} pool)': 'ganaste {0} apostando por {1} (bote: {2})',
                'you already backed {0}: their next race decides it': 'ya apostaste por {0}: su próxima carrera lo '
                                                                      'decide',
                'you already drive for {0}': 'ya corres para {0}',
@@ -5357,17 +5473,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'you can offer {0} bets or staked duels a day: try again tomorrow': 'puedes ofrecer {0} apuestas o '
                                                                                    'duelos con apuesta al día: '
                                                                                    'prueba mañana',
-               'you can offer {0} bet{1} a day: try again tomorrow': 'puedes ofrecer {0} apuesta(s) al día: prueba '
-                                                                     'mañana',
+               'you can offer {0} bet{1} a day: try again tomorrow': 'máximo de apuestas que puedes ofrecer al día: '
+                                                                     '{0}. Vuelve mañana',
                'you can offer {0} duels a day: try again tomorrow': 'puedes ofrecer {0} duelos al día: prueba mañana',
                'you can sign {0} sponsor deal{1} a week: try again on Monday': 'máximo de contratos por semana: {0}. '
                                                                                'Vuelve el lunes',
                'you founded a crew less than {0} days ago: again from {1}': 'fundaste una banda hace menos de {0} '
                                                                             'días: otra vez desde {1}',
-               'you have {0} backs open: wait until a race decides one': 'tienes {0} apuestas abiertas: espera a que '
-                                                                         'una carrera decida una',
-               'you have {0} back{1} open: wait until a race decides one': 'tienes apuestas abiertas ({0}): espera a '
-                                                                           'que una carrera decida una',
+               'you have {0} backs open: wait until a race decides one': 'tienes {0} apuestas por pilotos abiertas: '
+                                                                         'espera a que se decida una',
+               'you have {0} back{1} open: wait until a race decides one': 'tienes apuestas por pilotos abiertas '
+                                                                           '({0}): espera a que se decida una',
                'you have {0} open challenges: wait for one to end': 'tienes {0} retos abiertos: espera a que acabe '
                                                                     'uno',
                'you have {0} open entries: finish one first': 'tienes {0} inscripciones abiertas: termina una '
@@ -5411,14 +5527,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                  'clasificación '
                                                                                                                                  'es '
                                                                                                                                  '"{0}": '
-                                                                                                                                 'el '
-                                                                                                                                 'pago '
-                                                                                                                                 'de '
+                                                                                                                                 'los '
                                                                                                                                  'duelos '
                                                                                                                                  'de '
                                                                                                                                  'drag '
                                                                                                                                  'solo '
-                                                                                                                                 'cuadra '
+                                                                                                                                 'se '
+                                                                                                                                 'pagan '
                                                                                                                                  'con '
                                                                                                                                  'el '
                                                                                                                                  'nombre '
@@ -5433,16 +5548,17 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                  'EVO',
                'your Trial is over: you are a Member of the crew {0} now': 'tu Prueba terminó: ya eres Miembro de la '
                                                                            'banda {0}',
-               'your best on {0} is not in the app yet: drive it, or pick another route': 'tu mejor en {0} aún no '
-                                                                                          'está en la app: córrela o '
-                                                                                          'elige otra ruta',
+               'your average day: {0}': 'tu media diaria: {0}',
+               'your best on {0} is not in the app yet: drive it, or pick another route': 'tu mejor tiempo en {0} '
+                                                                                          'aún no está en la app: '
+                                                                                          'hazla o elige otra ruta',
                'your best {0}': 'tu mejor {0}',
                'your crew has {0} in the next 7 days already': 'tu banda ya tiene {0} en los próximos 7 días',
-               'your deal with {0} ended: that sponsor is no longer in the career': 'tu contrato con {0} terminó: '
-                                                                                    'ese patrocinador ya no está en '
-                                                                                    'la carrera',
+               'your deal with {0} ended: that sponsor is no longer in the career': 'tu contrato con {0} ha '
+                                                                                    'terminado: ese patrocinador ya '
+                                                                                    'no existe',
                'your licence has {0} points: the course only helps when it is suspended or below {1} points': 'tu '
-                                                                                                              'carnet '
+                                                                                                              'carné '
                                                                                                               'tiene '
                                                                                                               '{0} '
                                                                                                               'puntos: '
@@ -5452,7 +5568,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                               'sirve '
                                                                                                               'si '
                                                                                                               'está '
-                                                                                                              'suspendido '
+                                                                                                              'retirado '
                                                                                                               'o con '
                                                                                                               'menos '
                                                                                                               'de '
@@ -5462,7 +5578,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                             'sirve por debajo de {1} '
                                                                                             'puntos',
                '{0} % more of the map': '{0} % más del mapa',
-               '{0} % of the Eifel': '{0} % de Eifel',
+               '{0} % of the Eifel': '{0} % del Eifel',
                '{0} % of the map': '{0} % del mapa',
                '{0} % reliability': '{0} % de fiabilidad',
                '{0} (until {1})': '{0} (hasta {1})',
@@ -5476,29 +5592,31 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} XP · top rank': '{0} XP · rango máximo',
                '{0} a week': '{0} a la semana',
                '{0} accept · {1} decline  ({2} s)': '{0} aceptar · {1} rechazar  ({2} s)',
-               '{0} added to the bounty: it goes to the driver who takes it, else it comes back': '{0} añadido a la '
-                                                                                                  'recompensa: es '
-                                                                                                  'para quien la '
-                                                                                                  'gane, si no, '
-                                                                                                  'vuelve',
+               '{0} added to the bounty: it goes to the driver who takes it, else it comes back': '{0} añadidos a la '
+                                                                                                  'recompensa: para '
+                                                                                                  'quien la gane; si '
+                                                                                                  'nadie la gana, '
+                                                                                                  'vuelven a ti',
                '{0} already has an open bet or duel': '{0} ya tiene una apuesta o duelo abierto',
                '{0} announced for {1}': '{0}: anunciado para las {1}',
                '{0} around {1}': '{0} por {1}',
                '{0} as the crow flies': '{0} en línea recta',
-               '{0} at {1}': '{0} con {1}',
+               '{0} at {1}': '{0}: {1}',
                '{0} at {1} %: {2}': '{0} al {1} %: {2}',
-               '{0} back to {1} backer{2}: {3}': '{0} devuelto a apostantes ({1}): {3}',
+               '{0} back to {1} backer{2}: {3}': '{0} devueltos a los apostantes ({1}): {3}',
                '{0} backer': 'apostantes: {0}',
                '{0} backers': 'apostantes: {0}',
-               '{0} backer{1}': 'respaldos: {0}',
+               '{0} backer{1}': 'apostantes: {0}',
                '{0} behind you · turn back and stop': '{0} detrás de ti · da la vuelta y para',
                '{0} bet for you': 'apuestas para ti: {0}',
-               '{0} bets for you': 'apuestas para ti: {0}',
+               '{0} bets for you': '{0} apuestas para ti',
                '{0} bets {1}': '{0} apuesta {1}',
                '{0} bet{1} for you': 'apuestas para ti: {0}',
                '{0} bonuses on {1}': 'bonus de {0} el {1}',
-               '{0} car': '{0} coche(s)',
-               '{0} car(s) in your garage': '{0} coche(s) en tu garaje',
+               '{0} car': '{0} coche',
+               '{0} car(s) in your garage': 'coches en tu garaje: {0}',
+               '{0} cars': '{0} coches',
+               '{0} cars in your collection': '{0} coches en tu colección',
                '{0} car{1}': 'coches: {0}',
                '{0} car{1} in your collection': 'coches en tu colección: {0}',
                '{0} challenges you ({1} mile). Accept here or press {2} in the game.': '{0} te reta ({1} milla). '
@@ -5544,29 +5662,29 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} does not take duels from you': '{0} no acepta tus duelos',
                '{0} does not take invites from you': '{0} no acepta tus invitaciones',
                '{0} done today · {1} paid a day': '{0} hechos hoy · {1} pagados al día',
-               '{0} driver backed': 'pilotos respaldados: {0}',
+               '{0} driver backed': 'pilotos con apuestas: {0}',
                '{0} drivers': '{0} pilotos',
-               '{0} drivers backed': 'pilotos respaldados: {0}',
+               '{0} drivers backed': 'pilotos con apuestas: {0}',
                '{0} drivers must finish': 'deben terminar {0} pilotos',
-               '{0} drivers played your challenges (30 days)': '{0} pilotos jugaron tus retos (30 días)',
+               '{0} drivers played your challenges (30 days)': '{0} pilotos hicieron tus retos (30 días)',
                '{0} drivers use "{1}": pick a unique name': '{0} pilotos usan "{1}": elige un nombre único',
                '{0} drivers use this name: pick a unique one': '{0} pilotos usan este nombre: elige uno único',
-               '{0} driver{1} backed': 'pilotos respaldados: {0}',
+               '{0} driver{1} backed': 'pilotos con apuestas: {0}',
                '{0} driver{1} did it today': 'pilotos que lo hicieron hoy: {0}',
-               '{0} dropped you: they sign you again from {1}': '{0} te ha soltado: te vuelve a fichar desde {1}',
-               '{0} earned from contracts today': '{0} ganado hoy con contratos',
+               '{0} dropped you: they sign you again from {1}': '{0} te ha dejado: podrás volver a firmar desde {1}',
+               '{0} earned from contracts today': '{0} ganados hoy con contratos',
                '{0} ended your deal: terms missed {1} weeks in a row ({2})': '{0} rompió tu contrato: {1} semanas '
                                                                              'seguidas sin cumplir ({2})',
-               '{0} entered': '{0} apuntados',
+               '{0} entered': '{0} inscritos',
                '{0} event': 'Evento {0}',
                '{0} event needs 2 members past Trial': '{0} necesita 2 miembros que hayan pasado la Prueba',
                '{0} events hosted': '{0} eventos organizados',
                '{0} events in 30 days': '{0} eventos en 30 días',
-               '{0} finishes on {1}': '{0} llegadas en {1}',
-               '{0} finish{1} in it': 'llegadas con él: {0}',
-               '{0} from {1} backer': '{0} de {1} apostante(s)',
+               '{0} finishes on {1}': '{0} veces terminada: {1}',
+               '{0} finish{1} in it': 'rutas terminadas con él: {0}',
+               '{0} from {1} backer': '{0} de {1} apostante',
                '{0} from {1} backers': '{0} de {1} apostantes',
-               '{0} from {1} backer{2}': '{0} de {1} apostante(s)',
+               '{0} from {1} backer{2}': '{0} de {1} apostantes',
                '{0} from {1}: F7 > Challenges > Mine': '{0} de {1}: F7 > Retos > Míos',
                '{0} goals are open already': 'ya hay {0} metas abiertas',
                '{0} goes dormant on {1} unless a member plays': '{0} queda inactiva el {1} si ningún miembro juega',
@@ -5576,6 +5694,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} has been Trial for {1} days': '{0} lleva {1} días en Prueba',
                '{0} has your rank or a higher one': '{0} tiene tu rango o uno mayor',
                '{0} hours': '{0} horas',
+               '{0} in cars': '{0} en coches',
+               '{0} in the wallet': '{0} en la cartera',
                '{0} in {1}': '{0} en {1}',
                '{0} invite for you': 'invitaciones para ti: {0}',
                '{0} invited you to the crew {1}': '{0} te invitó a la banda {1}',
@@ -5583,7 +5703,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} invites are open: wait until some are answered or run out': 'hay {0} invitaciones abiertas: '
                                                                                 'espera a que respondan o caduquen',
                '{0} invites for you': 'invitaciones para ti: {0}',
-               '{0} invite{1} for you': 'Invitaciones para ti: {0}',
+               '{0} invite{1} for you': 'invitaciones para ti: {0}',
                '{0} is full ({1} drivers)': '{0} está llena ({1} pilotos)',
                '{0} is in your crew already': '{0} ya está en tu banda',
                '{0} is invited already': '{0} ya está invitado',
@@ -5619,20 +5739,22 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} km to pickup': '{0} km a la recogida',
                '{0} km total': '{0} km en total',
                '{0} km without a fine since the last restart': '{0} km sin multa desde el último reinicio',
-               '{0} laurel{1}': 'Laureles: {0}',
+               '{0} laurels': '{0} laureles',
+               '{0} laurel{1}': 'laureles: {0}',
                '{0} leads · ': 'Líder: {0} · ',
-               '{0} left': 'Quedan {0}',
-               '{0} left · ': 'Quedan {0} · ',
+               '{0} left': 'quedan {0}',
+               '{0} left · ': 'quedan {0} · ',
                '{0} level {1}': '{0} nivel {1}',
-               '{0} licence point{1} or more': '{0} punto(s) de carné o más',
-               '{0} map square{1} the career did not keep: drive {2} again to count': 'Casillas del mapa no '
-                                                                                      'guardadas: {0}. Vuelve a '
-                                                                                      'pasar para que cuenten',
+               '{0} licence point{1} or more': 'puntos de carné: {0} o más',
+               '{0} map square{1} the career did not keep: drive {2} again to count': 'Casillas del mapa sin '
+                                                                                      'guardar: {0}. Vuelve a pasar '
+                                                                                      'para que cuenten',
                '{0} medal': 'medalla {0}',
                '{0} medal time on a route': 'Tiempo de medalla {0} en una ruta',
                '{0} metres': '{0} metros',
                '{0} mile · ': '{0} milla · ',
-               '{0} more {1}': '{0} más: {1}',
+               '{0} more bust': '{0} detención más',
+               '{0} more {1}': '{0} {1} más',
                '{0} near {1}': '{0} cerca de {1}',
                '{0} new': '{0} nuevas',
                '{0} noted for the route names': '{0} guardado para los nombres de ruta',
@@ -5644,6 +5766,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} of {1} done today': '{0} de {1} hechos hoy',
                '{0} of {1} drivers': '{0} de {1} pilotos',
                '{0} of {1} earned': '{0} de {1} conseguidas',
+               '{0} of {1} entries used': '{0} de {1} inscripciones usadas',
                '{0} of {1} open · {2} of {3} today': '{0} de {1} abiertos · {2} de {3} hoy',
                '{0} of {1} points': '{0} de {1} puntos',
                '{0} of {1} requirements met': '{0} de {1} requisitos cumplidos',
@@ -5651,8 +5774,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                "{0} of {1} road squares (50 m) of the public roads you can drive in EVO's Eifel": '{0} de {1} '
                                                                                                   'casillas (50 m) '
                                                                                                   'de las carreteras '
-                                                                                                  'públicas de Eifel '
-                                                                                                  'en EVO',
+                                                                                                  'públicas del '
+                                                                                                  'Eifel en EVO',
                '{0} of {1} saved': '{0} de {1}: guardado',
                '{0} of {1} {2}': '{0} de {1} {2}',
                '{0} offers a day': '{0} ofertas al día',
@@ -5660,13 +5783,13 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} on board → drop at {1}': '{0} a bordo → deja en {1}',
                '{0} on your {1} · slow down and stop': '{0} a tu {1} · frena y para',
                '{0} on {1}': '{0} en {1}',
-               '{0} on {1} now from {2} backer': '{0} por {1} ahora, de {2} apostante(s)',
-               '{0} on {1} now from {2} backer{3}': '{0} por {1} ahora · respaldos: {2}',
+               '{0} on {1} now from {2} backer': '{0} por {1} ahora · apostantes: {2}',
+               '{0} on {1} now from {2} backer{3}': '{0} por {1} ahora · apostantes: {2}',
                '{0} on {1}. Their next race within {2} min decides': '{0} por {1}. Decide su próxima carrera en {2} '
                                                                      'min',
                '{0} on {1}: {2}': '{0} en {1}: {2}',
                '{0} only takes drivers its leader invites': '{0} solo acepta pilotos invitados por su líder',
-               '{0} open': '{0} abiertas',
+               '{0} open': '{0} abiertos',
                '{0} opens and closes this menu, also while EVO has focus ({1}); full menu only when parked (above {2} km/h: the small read-only card). Drag duels keep F9 and F10.': '{0} '
                                                                                                                                                                                      'abre '
                                                                                                                                                                                      'y '
@@ -5720,15 +5843,15 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} passed your time': '{0} superó tu tiempo',
                '{0} pts': '{0} pts',
                '{0} pulled over ({1}): {2} for you': '{0} parado ({1}): {2} para ti',
-               '{0} put into funded pots': '{0} puestos en botes',
-               '{0} race DNF{1}': '{0} DNF en carreras',
+               '{0} put into funded pots': '{0} aportados a botes',
+               '{0} race DNF{1}': 'abandonos en carrera: {0}',
                '{0} records': '{0} récords',
                '{0} removed you from the crew {1}': '{0} te echó de la banda {1}',
                '{0} removed you: only an invite from its leader gets you back in': '{0} te echó: solo vuelves con '
                                                                                    'una invitación de su líder',
-               '{0} reports a day at most': 'máximo {0} reportes al día',
-               '{0} roleplay action{1} waiting: held until you sign in again (F7 > Settings)': '{0} acción(es) de '
-                                                                                               'roleplay en espera '
+               '{0} reports a day at most': 'máximo {0} denuncias al día',
+               '{0} roleplay action{1} waiting: held until you sign in again (F7 > Settings)': 'acciones de roleplay '
+                                                                                               'en espera: {0}, '
                                                                                                'hasta que vuelvas a '
                                                                                                'iniciar sesión (F7 > '
                                                                                                'Ajustes)',
@@ -5736,15 +5859,23 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} sets the rules and invites drivers; you can leave any time.': '{0} pone las normas e invita a '
                                                                                   'pilotos; puedes irte cuando '
                                                                                   'quieras.',
-               '{0} signed drivers who had the rank {1} by {2}': '{0} fichó pilotos con rango {1} antes del {2}',
-               '{0} signs drivers from the rank {1} on': '{0} ficha pilotos desde el rango {1}',
-               '{0} signs drivers from {1} level {2} on': '{0} ficha pilotos desde {1} nivel {2}',
-               '{0} signs drivers who finished story chapter {1}': '{0} ficha pilotos que acabaron el capítulo {1}',
+               '{0} signed drivers who had the rank {1} by {2}': '{0} firmaba con pilotos que ya tenían el rango {1} '
+                                                                 'el {2}',
+               '{0} signs drivers from the rank {1} on': '{0} firma con pilotos desde el rango {1}',
+               '{0} signs drivers from {1} level {2} on': '{0} firma con pilotos desde {1} nivel {2}',
+               '{0} signs drivers who finished story chapter {1}': '{0} firma con pilotos que terminaron el capítulo '
+                                                                   '{1}',
                '{0} takes over as Founder': '{0} pasa a ser Fundador',
                '{0} times': '{0} veces',
+               '{0} to Elite': 'faltan {0} para Élite',
+               '{0} to Known': 'faltan {0} para Conocida',
+               '{0} to Legendary': 'faltan {0} para Legendaria',
+               '{0} to Renowned': 'faltan {0} para Famosa',
+               '{0} to Respected': 'faltan {0} para Respetada',
                '{0} to find': 'faltan {0}',
                '{0} to go': 'faltan {0}',
-               '{0} to {1}': '{0} para {1}',
+               '{0} to the next tier': 'faltan {0} para el siguiente nivel',
+               '{0} to {1}': '{0} hasta {1}',
                '{0} to {1}. The winner of your next race together (within {2} minutes of accepting) takes both stakes. ': 'De '
                                                                                                                           '{0} '
                                                                                                                           'a '
@@ -5756,9 +5887,11 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                           'carrera '
                                                                                                                           'juntos '
                                                                                                                           '(en '
+                                                                                                                          'los '
                                                                                                                           '{2} '
                                                                                                                           'minutos '
-                                                                                                                          'tras '
+                                                                                                                          'después '
+                                                                                                                          'de '
                                                                                                                           'aceptar) '
                                                                                                                           'se '
                                                                                                                           'lleva '
@@ -5772,19 +5905,21 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                                                         'Decide '
                                                                                                                                         'su '
                                                                                                                                         'próxima '
-                                                                                                                                        'carrera '
+                                                                                                                                        'carrera, '
                                                                                                                                         'en '
                                                                                                                                         '{2} '
                                                                                                                                         'min. '
-                                                                                                                                        'Quien '
-                                                                                                                                        'respalde '
-                                                                                                                                        'al '
+                                                                                                                                        'Quienes '
+                                                                                                                                        'apuestan '
+                                                                                                                                        'por '
+                                                                                                                                        'el '
                                                                                                                                         'ganador '
                                                                                                                                         'se '
-                                                                                                                                        'reparte '
+                                                                                                                                        'reparten '
                                                                                                                                         'el '
                                                                                                                                         'bote. '
-                                                                                                                                        '¿Sin '
+                                                                                                                                        '¿No '
+                                                                                                                                        'hay '
                                                                                                                                         'carrera? '
                                                                                                                                         'Recuperas '
                                                                                                                                         'tu '
@@ -5802,9 +5937,9 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0} {1} upcoming events already': '{0} {1} eventos próximos',
                '{0} {1}: the app restarts': '{0} {1}: la app se reinicia',
                '{0} · DROP {1} OF {2}': '{0} · ENTREGA {1} DE {2}',
-               '{0} · F7: check in': '{0} · F7: apuntarte',
+               '{0} · F7: check in': '{0} · F7: check-in',
                '{0} · PICK UP': '{0} · RECOGER',
-               '{0} · borrowed: standard pay': '{0} · prestado: paga estándar',
+               '{0} · borrowed: standard pay': '{0} · prestado: pago normal',
                '{0} · rented': '{0} · alquilado',
                '{0} · waiting for them': '{0} · esperando al rival',
                '{0} · yours': '{0} · tuyo',
@@ -5816,6 +5951,7 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                '{0}. Next stop: {1}.': '{0}. Próxima parada: {1}.',
                '{0}/{1} drivers': '{0}/{1} pilotos',
                '{0}/{1} points': '{0}/{1} puntos',
+               '{0}/{1} {2}': '{0}/{1} {2}',
                '{0}/{1} {2} · you {3}/{4}': '{0}/{1} {2} · tú {3}/{4}',
                '{0}: done': '{0}: hecho',
                '{0}: not seen on a ChilledDVS EVO server yet (join one; it can take a minute)': '{0}: aún no visto '
@@ -5842,21 +5978,21 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                                                                                                         'fallo)',
                '{0}: trying again': '{0}: reintentando',
                '{0}: {1} cells': '{0}: {1} celdas',
-               '{0}: {1} checkpoints, {2}': '{0}: {1} controles, {2}',
+               '{0}: {1} checkpoints, {2}': '{0}: {1} puntos de control, {2}',
                '{0}: {1} in a {2} zone, fine about {3}': '{0}: {1} en zona de {2}, multa de unos {3}',
                '{0}: {1} km/h where {2} is allowed': '{0}: {1} km/h con límite {2}',
                '{0}: {1} km/h where {2} is allowed, fine {3}': '{0}: {1} km/h con límite {2}, multa {3}',
                '{0}: {1} km/h where {2} is allowed. ': '{0}: {1} km/h con límite de {2}. ',
                '{0}: {1} on {2}': '{0}: {1} a {2}',
                '{0}: {1} signed': '{0}: {1} firmadas',
-               '{0}: {1} teleport{2}': '{0}: {1} teletransporte(s)',
+               '{0}: {1} teleport{2}': '{0}: teletransportes: {1}',
                '{0}: {1} the {2}': '{0}: {1} {2}',
                '{0}: {1} to go': '{0}: faltan {1}',
                '{0}: {1} to {2}': '{0}: {1} a {2}',
                '{0}: {1} · {2} · P{3} of {4}{5}': '{0}: {1} · {2} · P{3} de {4}{5}',
-               '{0}: {1}% of the Eifel roads driven': '{0}: {1}% de las carreteras de Eifel recorridas',
+               '{0}: {1}% of the Eifel roads driven': '{0}: {1}% de las carreteras del Eifel recorridas',
                '{0}: {1}, {2} drop{3}': '{0}: {1}, entregas: {2}',
                '{0}:{1} limit': 'límite {0}:{1}',
                '{0}x per route per day': '{0}x por ruta al día',
                '{0}{1} a litre': '{0}{1} el litro',
-               '€{0} · or rent today €{1}': '€{0} · o alquílalo hoy €{1}'}}
+               '€{0} · or rent today €{1}': '{0} € · o alquílalo hoy {1} €'}}

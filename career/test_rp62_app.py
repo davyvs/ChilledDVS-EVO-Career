@@ -97,7 +97,7 @@ LIVE = fx("challenges_live.json")["ch_live"]
 # ---------------------------------------------------------------------------------------------------- the answer keys
 class CleanTest(unittest.TestCase):
     def test_the_version(self):
-        self.assertEqual(A.RP_VERSION, "6.3.0")
+        self.assertEqual(A.RP_VERSION, "7.0.0")
 
     def test_every_car_state_of_the_fixture(self):
         for k, v in CARS["me_car"].items():
@@ -263,7 +263,10 @@ class SwitchTest(unittest.TestCase):
         core, _, clock = T.make_core()
         T.Feeder(core, clock, 0.0, 0.0).to(100.0, 0.0)
         body, _cells = core.pos_body(clock.t)
+        self.assertEqual(body.pop("soc")["ops"], [])              # 2026-12-22: messages; nothing at all while they are off
         self.assertEqual(set(body), {"x", "z", "y", "h", "v", "car", "fuel_pct", "duty", "show", "wanted", "job", "cells"})
+        core.c["rp_social"] = "off"
+        self.assertNotIn("soc", core.pos_body()[0])
         self.assertNotIn("car_id", body)                                        # probe P1 did not prove app ids
 
     def test_rules_off_is_presence_squares_and_the_car_name(self):

@@ -274,7 +274,8 @@ class StaticTests(unittest.TestCase):
         for fn in ("drawCrews2", "drawChallenges", "drawScenesTab", "drawScenes", "sceneBoard", "evoCard"):
             self.assertTrue(re.search(r"function %s\([^)]*\)\{.*?\n  \}\n" % fn, p, re.S), fn)
         # the 6.1 lines are all still there, in order: the 6.2 change only inserts
-        old = [x for x in _read(PAGE61).split("\n")]
+        old = [x for x in _read(PAGE61).split("\n")
+               if not any(k in x for k in ("var tm=el('span','t',r.time)", "row.append(el('span','p','P'+(i+1)),d,", "block(b.name+'"))]   # 22/12: cars
         new = p.split("\n")
         it = iter(new)
         self.assertTrue(all(any(x == y for y in it) for x in old))

@@ -31,7 +31,7 @@ STAGE_TTL = 60.0       # s  after accepting, both cars must stand still within t
 TREE_LEAD = 4.0        # s  from "both standing still" to green (lights run in the last 1.5 s)
 RESULT_TTL = 40.0      # s  after green; no result by then = did not finish
 KEEP_DONE = 90.0       # s  a finished duel stays readable this long
-MAX_APPS = 400
+MAX_APPS = 1000          # -- abuse -- the server holds 500 drivers; the website limits new names per address
 MAX_MATCHES = 200
 KEEP_DUELS = 30        # recent duels kept per server
 RUN_GAP = 3.0          # s  minimum between two solo runs from one driver

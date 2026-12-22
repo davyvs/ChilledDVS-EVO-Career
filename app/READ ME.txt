@@ -1,4 +1,7 @@
-CHILLEDDVS EVO APP 6.2 (December 2026) - drift, drag, EVO Career and EVO Roleplay
+CHILLEDDVS EVO APP 7.0.0 (December 2026) - drift, drag, EVO Career and EVO Roleplay - English + Español
+
+ESPAÑOL: la app sale en español si Windows está en español. Cambiarlo: F7 > Ajustes > Idioma.
+LANGUAGE: English or Español in F7 > Settings > Language (auto = the language of Windows).
 
 JUST START IT. There is nothing to set up and no config file to edit.
 
@@ -14,19 +17,15 @@ JUST START IT. There is nothing to set up and no config file to edit.
    chilleddvs.com: sign in with Steam and TYPE the code your app shows. The app signs in and restarts once.
    You only do this once on a PC. Sign out is in the same place.
 
-New in 6.2 (the parts open one evening at a time over about three weeks; chilleddvs.com/evo/guide says
-which are open):
-- The server sees which car you drive: cars you own (or your free starter) and cars you rent count as
-  yours; any other car is "borrowed", always allowed, at standard pay.
-- Day passes: rent any car until midnight for 1 % of its class price. Never charged automatically; buy
-  the car the same day and the pass comes off the price.
-- Realism bonus in a car you own or rent: +5 % for the car, +5 % for a valid licence, +5 % for no recent
-  fines. Never negative and never a lock: jobs and police duty are open to everyone.
-- Challenges 2.0 in F7: Route of the Day, personal picks, record bounties, "answer back" duels and
-  Together, a weekly goal the whole server drives for. Later: make your own challenge.
-- Crews 2.0 in F7: emblems, ranks, a crew page, crew events with check-in, crew records and versus.
-- You (F7): scenes with levels and titles, a profile you choose to show, Local Legends on every route.
-- Police: the first speed-camera flash of a session is a warning (up to 3 a day).
+New in 7.0:
+- A phone in the game: press F6. Jobs, map, garage, bank, crew and more. It works with the mouse, the keyboard
+  while parked, or your wheel buttons (phone > Settings).
+- A new GPS: F7 > Drive > GPS. A big map, search for a village, a street or a fuel station, and "Go here".
+- Passengers talk, your load can slide, and the next job is offered when you finish one.
+- Voice: F7 > Settings. Spoken directions, and you can talk back while you hold a button. The microphone is only
+  open while you hold it, and nothing you say is kept or sent.
+- Something wrong? F7 > More > Help says what to do.
+- More parts are in the app already and open one by one on the server.
 
 In the game:
 - F7 opens the menu when you are parked: Drive (jobs, GPS, races), Driver (fuel, licence, map driven,

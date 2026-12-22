@@ -615,6 +615,17 @@ class World:
             j = len(cut) - 1
         return cut[j - 1], cut[j]
 
+    # -- map editor --
+    # 2026-12-22: evo_mapedit.EditedWorld answers these two with the owner's closed roads and speed limits.
+    def _closed_s(self, ri, p, q):
+        """Extra A* seconds for driving road ri from position p to q (closed roads); never below 0."""
+        return 0.0
+
+    def _drive_s(self, ri, p, q):
+        """Drive time in seconds on road ri from position p to q."""
+        return abs(self._pos_len(ri, q) - self._pos_len(ri, p)) / _edge_speed(self.roads[ri])
+    # -- map editor --
+
     # -------------------------------------------------------------------- routing
     def route(self, from_xz, to_xz, heading=None):
         """A* over the road graph (OSM node ids), cost = length / class speed (capped by the limit), oneway
@@ -735,19 +746,22 @@ class World:
                 heapq.heappush(heap, (cost + math.hypot(x - tx, z - tz) * hk, cnt, cost, node))
 
         sns = s_road["n"]
-        push_start(sns[sb], _edge_cost(self._pos_len(si, sb) - s_len, sv) * pen_s + pen_fwd, (si, spos, float(sb)))
+        shut = self._closed_s                         # map editor: closed roads
+        push_start(sns[sb], _edge_cost(self._pos_len(si, sb) - s_len, sv) * pen_s + pen_fwd + shut(si, spos, float(sb)),
+                   (si, spos, float(sb)))
         if not s_road.get("ow"):
-            push_start(sns[sa], _edge_cost(s_len - self._pos_len(si, sa), sv) * pen_s + pen_back,
+            push_start(sns[sa], _edge_cost(s_len - self._pos_len(si, sa), sv) * pen_s + pen_back + shut(si, spos, float(sa)),
                        (si, spos, float(sa)))
         tns = t_road["n"]
         tlinks = {}
-        tlinks.setdefault(tns[ta], []).append((_edge_cost(t_len - self._pos_len(ti, ta), tv) * pen_t,
+        tlinks.setdefault(tns[ta], []).append((_edge_cost(t_len - self._pos_len(ti, ta), tv) * pen_t + shut(ti, float(ta), tpos),
                                                (ti, float(ta), tpos)))
         if not t_road.get("ow"):
-            tlinks.setdefault(tns[tb], []).append((_edge_cost(self._pos_len(ti, tb) - t_len, tv) * pen_t,
+            tlinks.setdefault(tns[tb], []).append((_edge_cost(self._pos_len(ti, tb) - t_len, tv) * pen_t + shut(ti, float(tb), tpos),
                                                    (ti, float(tb), tpos)))
         if si == ti and (sa, sb) == (ta, tb) and (tpos >= spos or not s_road.get("ow")):
-            T_best = _edge_cost(abs(t_len - s_len), sv) * pen_s + (pen_fwd if tpos >= spos else pen_back)
+            T_best = (_edge_cost(abs(t_len - s_len), sv) * pen_s + (pen_fwd if tpos >= spos else pen_back)
+                      + shut(si, spos, tpos))
             T_par = (START, (si, spos, tpos))
         off = OFFROAD_CLASSES
         heappop, heappush, hypot = heapq.heappop, heapq.heappush, math.hypot
@@ -949,7 +963,7 @@ class Route:
                 if pts:
                     seg_road.append(ri)
                 pts.append(p)
-            eta += abs(world._pos_len(ri, b) - world._pos_len(ri, a)) / _edge_speed(world.roads[ri])
+            eta += world._drive_s(ri, a, b)
             if k < len(edges) - 1:
                 joint_idx.append(len(pts) - 1)
         if not pts:

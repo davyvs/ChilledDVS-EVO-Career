@@ -1,8 +1,8 @@
 """Crews 2.0 page tests (6.2, 2026-12-20, B3): evo-crew-emblem-v1.js, evo-crew.html and the crews 2.0 hunks of evo-map.html.
 
 Static checks (always): the emblem data embedded byte for byte with EMBLEM_SHA, the chip text colours of evo_crews, crew
-texts only as text nodes, no police state on the public crew page or in the map hunks (D8h), the map hunks are pure
-insertions between even crews 2.0 markers on top of the 6.1 page, at most 2 crew events, #pick writes evo_pick.
+texts only as text nodes, no police state on the public crew page or in the map hunks (D8h), the map hunks sit
+between even crews 2.0 markers, at most 2 crew events, #pick writes evo_pick.
 Behaviour checks (when Node is installed): the page scripts run in a small fake DOM against the crews_* fixtures
 (no browser, no network, no site import).
 
@@ -20,7 +20,6 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIX = os.path.join(HERE, "fixtures62")
-MAP_BASE_SHA = "0c2a78073dfb95bc4956023bff5374511685a5331ddbcddb308b287cfd8f0615"   # evo-map.html of 6.1
 STEAM = re.compile(r"7656119\d{10}")
 
 
@@ -58,7 +57,7 @@ POLICE = re.compile(r"\u2605|&#9733;|\\u2605|wanted|stars\(", re.I)
 HARNESS = r"""
 const fs = require('fs'), vm = require('vm');
 const [mode, htmlPath, jsPath, dataPath] = process.argv.slice(2);
-const html = htmlPath ? fs.readFileSync(htmlPath, 'utf8') : '';
+const html = (htmlPath ? fs.readFileSync(htmlPath, 'utf8') : '').replace(/<!-- i18n-es:start -->[\s\S]*?<!-- i18n-es:end -->\r?\n?/, '');   // the Spanish block has its own test
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const out = {errors: [], fetches: [], posts: [], replace: [], storage: {}, innerHTML: 0};
 class Txt { constructor(t){ this.nodeType = 3; this.textContent = String(t); } }
@@ -420,15 +419,15 @@ class MapHunksTest(unittest.TestCase):
     H, J = "<!-- crews 2.0 -->", "// -- crews 2.0 --"
 
     def setUp(self):
-        self.html = _read("evo-map.html")
+        self.html = re.sub(r"<!-- i18n-es:start -->.*?<!-- i18n-es:end -->\n?", "", _read("evo-map.html"), flags=re.S)   # test_i18n_web
 
-    def test_pure_insertions_on_the_6_1_page(self):
+    def test_hunks_stay_between_their_markers(self):
         lines = [ln.strip() for ln in self.html.splitlines()]
         self.assertEqual(lines.count(self.H) % 2, 0)
         self.assertEqual(lines.count(self.J) % 2, 0)
         self.assertEqual((lines.count(self.H), lines.count(self.J)), (6, 2))
-        base = strip_hunks(self.html, self.H, self.J)
-        self.assertEqual(hashlib.sha256(base.encode("utf-8")).hexdigest(), MAP_BASE_SHA)
+        # 2026-12-21: the page around the hunks was rewritten (test_evo_map_page): no longer the 6.1 file byte for byte
+        self.assertNotIn("function ceTake", strip_hunks(self.html, self.H, self.J))
         self.assertNotIn("\r", self.html)
 
     def test_hunks_show_no_police_state_and_no_markup(self):

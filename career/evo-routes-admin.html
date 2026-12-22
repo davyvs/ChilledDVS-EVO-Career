@@ -10,12 +10,12 @@ button{background:#c0262d;color:#fff;border:0;padding:5px 10px;cursor:pointer}bu
 #msg{min-height:20px;color:#8f8}#msg.err{color:#f88}.dim{color:#888}
 </style></head><body>
 <h1>EVO route names</h1>
-<p class="dim">Home only. Hand-made names win over learned ones. Saving re-exports the boards within a minute.</p>
+<p class="dim">Home only. A name you give here wins over a learned one. The boards show it within a minute.</p>
 <div id="msg"></div>
 <h2>Routes seen without a name</h2>
 <table><thead><tr><th>Id</th><th>Kind</th><th>Last seen</th><th>Starts / finishes</th><th>Name</th></tr></thead><tbody id="un"></tbody></table>
 <h2>Named routes (<span id="tot">0</span>)</h2>
-<table><thead><tr><th>Name</th><th>Kind</th><th>Id</th><th></th></tr></thead><tbody id="named"></tbody></table>
+<table><thead><tr><th>Name</th><th>Kind</th><th>Id</th><th>From</th><th></th></tr></thead><tbody id="named"></tbody></table>
 <script>
 const $ = id => document.getElementById(id);
 function cell(tr, text) { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; }
@@ -41,10 +41,17 @@ async function load() {
   }
   for (const n of d.routes || []) {
     const tr = document.createElement("tr");
-    cell(tr, n.name); cell(tr, n.kind); cell(tr, n.id);
-    const b = document.createElement("button"); b.className = "x"; b.textContent = "Remove";
-    b.onclick = () => post({action: "unassign", name: n.name});
-    cell(tr, "").appendChild(b); $("named").appendChild(tr);
+    const inp = document.createElement("input"), s = document.createElement("button"), td = cell(tr, "");
+    inp.maxLength = 60; inp.value = n.name; s.textContent = "Rename"; s.disabled = !n.id;
+    s.onclick = () => post({action: "assign", id: n.id, name: inp.value});
+    td.append(inp, " ", s);
+    cell(tr, n.kind); cell(tr, n.id); cell(tr, {official: "learned, official", own: "learned"}[n.how] || "by hand");
+    const last = cell(tr, "");
+    if (!["official", "own"].includes(n.how)) {
+      const b = document.createElement("button"); b.className = "x"; b.textContent = "Remove";
+      b.onclick = () => post({action: "unassign", name: n.name}); last.appendChild(b);
+    }
+    $("named").appendChild(tr);
   }
 }
 load();

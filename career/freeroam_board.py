@@ -59,15 +59,29 @@ HEALTH = os.path.join(HERE, "freeroam_health.json")
 SILENT_CLIENT_MIN = 30          # canary (R35): this many client-minutes without one run, launch or race -> "silent"
 
 _TS = r"\[([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:.]+)\]"
+_AT = r"^" + _TS + r"(?: \[[^\]]*\])*? "      # -- abuse -- only the line's own [tags] before the message, never a driver's name
 NOT_EVENTS = {"GARAGE"}       # 2026-12-20: free-roam "activities" that are no event on closed roads (the garage menu)
-_CMD_RE = re.compile(_TS + r".*?\[C:(\d+)\|G:\d+\] \[FreeRoamRemote\]\[FreeRoamActivityCommand_(CREATE|JOIN|START|RESTART|EXIT):FreeRoamActivity_(\w+)\]\[Lobby:\s*\d+ Activity:\s*(\d+)\]")
-_CGRP_RE = re.compile(_TS + r".*?\[C:(\d+)\|G:\d+\] \[FreeRoamRemote\] setConnectionGroup: new group: (\d+)")
-_GRP_RE = re.compile(_TS + r".*?\[C:(\d+)\|G:\d+\] \[ServerVehicleSystem\]\[(\S+)\] setCarConnectionGroupId (\d+)")
-_STAGE_RE = re.compile(_TS + r".*?\[C:(\d+)\|G:\d+\] \[FreeRoamRemote\] Participant stage ParticipantStage_(\w+) -> ParticipantStage_(\w+)")
-_SPLIT_RE = re.compile(_TS + r".*?Split completed for car (\S+): \((\d+) ms, splitindex (\d+)\)")
-_LAP_RE = re.compile(_TS + r".*?New lap carId (\S+):\s*([0-9:.]+)")
-_CAR_RE = re.compile(r"Car \[(\S+)\][^\n]*?for driver (.+?) \[([0-9]+)\]")
-_GONE_RE = re.compile(_TS + r".*?(?:Client (\d+) closed the connection|Removing dead connection (\d+))")
+_CMD_RE = re.compile(_AT + r"\[C:(\d+)\|G:\d+\] \[FreeRoamRemote\]\[FreeRoamActivityCommand_(CREATE|JOIN|START|RESTART|EXIT):FreeRoamActivity_(\w+)\]\[Lobby:\s*\d+ Activity:\s*(\d+)\]")
+_CGRP_RE = re.compile(_AT + r"\[C:(\d+)\|G:\d+\] \[FreeRoamRemote\] setConnectionGroup: new group: (\d+)")
+_GRP_RE = re.compile(_AT + r"\[C:(\d+)\|G:\d+\] \[ServerVehicleSystem\]\[(\S+)\] setCarConnectionGroupId (\d+)")
+_STAGE_RE = re.compile(_AT + r"\[C:(\d+)\|G:\d+\] \[FreeRoamRemote\] Participant stage ParticipantStage_(\w+) -> ParticipantStage_(\w+)")
+_SPLIT_RE = re.compile(_AT + r"Split completed for car (\S+): \((\d+) ms, splitindex (\d+)\)")
+_LAP_RE = re.compile(_AT + r"New lap carId (\S+):\s*([0-9:.]+)")
+# -- abuse --
+# The driver's own name stands before the Steam ID and may hold anything: only the bracket at the line's end is the ID,
+# and only the server's own "Car [" (right after the line's tags) starts one.
+_CAR_RE = re.compile(r"^(?:\[[^\]]*\] )*Car \[(\S+)\] #\d+ for driver (.+) \[([0-9]+)\]\s*$")
+_BUILD_RE = re.compile(r"^(?:\[[^\]]*\] )*Build release")                     # the server's own start line
+try:
+    import evo_abuse
+except Exception:                       # an install without the module: names as before
+    evo_abuse = None
+
+
+def _show(name):
+    return evo_abuse.md(name) if evo_abuse else name
+# -- abuse --
+_GONE_RE = re.compile(_AT + r"(?:Client (\d+) closed the connection|Removing dead connection (\d+))")
 _CL_RE = re.compile(r"^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2})[^\]]*\].*?\[C:(\d+)\|G:")   # canary: (log minute, client id)
 # -- packs (D6) --
 # 2026-12-20 (6.2) packs 5.9 (PK-BOARD, core): the car_lines health counter. 0.9 logged the car of every join
@@ -247,17 +261,20 @@ class Tracker:
 
     # ---- line dispatch (cheap substring tests first: most of the log is traffic and backend chatter) ----
     def feed(self, line):
-        if "Build release" in line:                     # the EVO server restarted: nobody is in anything any more
+        # -- abuse --
+        if "for driver " in line:
+            m = _CAR_RE.search(line)
+            if m:
+                self._remember(m.group(1), m.group(2).strip(), m.group(3))
+            return
+        # -- abuse --
+        if "Build release" in line and _BUILD_RE.search(line):                     # the EVO server restarted: nobody is in anything any more
             ts = line[1:24] if line.startswith("[") else ""
             for key in list(self.races):
                 self._close_race(key, ts)
             for st in list(self.clients.values()):
                 self._activity_done(st, ts)
             self.reset()
-        elif "for driver" in line:
-            m = _CAR_RE.search(line)
-            if m:
-                self._remember(m.group(1), m.group(2).strip(), m.group(3))
         elif "FreeRoamActivityCommand_" in line:
             m = _CMD_RE.search(line)
             if m:
@@ -682,19 +699,20 @@ def embed(c, state):
     fields = []
     for key, b in sorted(state.get("boards", {}).items(), key=lambda kv: -kv[1]["runs"])[:20]:
         rows = sorted(b["best"].items(), key=lambda kv: kv[1]["ms"])[: c["top_n"]]
-        lines = [f'{medals.get(i, f"`{i+1:>2}`")} **{d}** — `{fmt(v["ms"])}`' + (f'  *{v["car"]}*' if v.get("car") else "")
+        lines = [f'{medals.get(i, f"`{i+1:>2}`")} **{_show(d)}** — `{fmt(v["ms"])}`' + (f'  *{v["car"]}*' if v.get("car") else "")
                  for i, (d, v) in enumerate(rows)]
         fields.append({"name": f'{activity_name(c, b["kind"], b["aid"])} · {b["runs"]} run{"s" if b["runs"] != 1 else ""}',
                        "value": "\n".join(lines) or "_no runs yet_", "inline": False})
     recent = state.get("recent") or []
     if recent:
         fields.append({"name": "Latest runs", "inline": False,
-                       "value": "\n".join(f'`{r["ts"][11:16]}` {r["driver"]} — {activity_name(c, r["kind"], r["aid"])} `{fmt(r["ms"])}`'
+                       "value": "\n".join(f'`{r["ts"][11:16]}` {_show(r["driver"])} — {activity_name(c, r["kind"], r["aid"])} `{fmt(r["ms"])}`'
                                           for r in reversed(recent[-6:]))})
-    return {"title": f"\U0001F5FA\uFE0F Eifel Free Roam Boards — {c['server_label']}",
+    e = {"title": f"\U0001F5FA\uFE0F Eifel Free Roam Boards — {c['server_label']}",
             "description": "Best run per driver per activity, straight from the server. Drive an activity to appear.",
             "color": 0xE10600, "fields": fields or [{"name": "Nobody yet", "value": "_Drive a Time Attack, sprint or checkpoint activity._"}],
             "footer": {"text": "AC Evo free roam · updates within a minute of a finished run"}}
+    return evo_abuse.fit(e) if evo_abuse else e          # -- abuse -- never past Discord's limits
 
 
 def _req(url, method, payload):
@@ -731,7 +749,8 @@ def export_doc(c, state):
                     "rows": [{"pos": i + 1, "driver": d, "time": fmt(v["ms"]), "ms": v["ms"], "car": v.get("car", ""), "at": v.get("ts")}
                              for i, (d, v) in enumerate(rows)],
                     "launches": lb.get("count", 0),
-                    "launch": [{"pos": i + 1, "driver": d, "time": fmt_s(v["ms"]), "ms": v["ms"], "at": v.get("ts")}
+                    "launch": [{"pos": i + 1, "driver": d, "time": fmt_s(v["ms"]), "ms": v["ms"], "at": v.get("ts"),
+                                **({"car": v["car"]} if v.get("car") else {})}            # routes: only when known
                                for i, (d, v) in enumerate(lrows)]})
     out.sort(key=lambda x: (-x["runs"], -x["launches"], x["name"]))
     races = [{"at": r["ts"], "id": r["aid"], "name": activity_name(c, r["kind"], r["aid"]),
@@ -779,6 +798,16 @@ def run(dry=False):
     except Exception as ex:                                 # noqa: BLE001 - the boards must keep running
         print("career error:", repr(ex))
         health_error(health, "career", ex, _now())          # R35: no longer only in the console
+    # -- routes --
+    try:                                                    # 2026-12-22: the car on the boards, the admin's route list
+        import evo_routes
+        evo_routes.registry(state, events + acts, NOT_EVENTS | NO_SPLITS)
+        if hasattr(career, "LEDGER") and evo_routes.fill_cars(state, events, career, time.time()):
+            changed = True
+    except Exception as ex:                                 # noqa: BLE001 - extras: the boards must keep running
+        print("routes error:", repr(ex))
+        health_error(health, "routes", ex, _now())
+    # -- routes --
     career_health(health, career)                           # 2026-12-20 (6.2) K49
     c["activity_names"] = merged_names(hand)                # 6.1 review (2026-12-20): names this update() learned
     state["log_offset"] = _FOLLOWER.offset                  # reach the boards and Discord now, not a scan later

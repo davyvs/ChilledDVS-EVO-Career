@@ -379,6 +379,8 @@ saves the look. A key in a config.json next to the app wins over the built-in va
 | `rp_overlay`, `rp_overlay_pos`, `rp_overlay_size` | true, "" (top right), "normal" | the roleplay HUD; "+X+Y" from the top-left corner; small / normal / large |
 | `rp_minimap` | "north" | north (north up) or heading (your direction up) |
 | `rp_voice` | false | spoken instructions, camera warnings and job news (Windows voice, offline) |
+| `rp_vol_gps`, `rp_vol_app`, `rp_voice_gps`, `rp_voice_app` | 100, 100, "", "" | volume (0 / 40 / 70 / 100) and Windows voice of the GPS and of the rest of the app (F7 > Driver > Settings > Voice control) |
+| `rp_vc_on`, `rp_vc_key`, `rp_vc_lang` | false, "k:119" (F8), "auto" | voice control: on / off, the button you hold to talk (a key or a wheel button, picked in F7), the language of the phrases (auto = the app's, en, es) |
 | `rp_show_on_map` | false | show your name and car on the website's live map (chilleddvs.com/evo/map) |
 | `rp_world_file` | "" | "" = `eifel_world.json` next to the app |
 | `rp_world_url`, `rp_pos_url`, `rp_police_url` | relay_url base + /evo/world.json, /api/evo-app/pos, /api/evo-app/police | https only (the token is not sent otherwise) |
@@ -392,6 +394,10 @@ the app never loads the roleplay part.
 * **Jobs** (F7 > Drive > Jobs): today's deliveries, taxi fares (day 06:00-20:00 or night, Brussels time) and
   convoys. Accept one, drive to the pickup, stop there (walking pace, about 3 s), then every drop the same way.
   The clock runs from the pickup; taxi passengers rate your driving (hard braking, fast corners, speeding).
+  A card under the HUD shows who rides with you and what they say, and why you got your stars and tip. On a
+  delivery it shows the load, which slides when you brake or turn hard (it does not change the pay). After a job
+  the next one nearby is offered: Ctrl+F11 takes it (`rp_next_key`), and jobs in a row pay up to 25 % more.
+  F7 > Driver > Settings > Passengers and load (`rp_passengers`) switches all of this off.
   Convoys pay a bonus when 2 or 3 drivers finish the same convoy job with the same 4-character convoy code.
 * **GPS**: search a village, a fuel station or a kind of place (bakery, hotel...), or follow your job. The HUD
   shows the next turn and the distance; with `rp_voice` on a Windows voice says it.
@@ -432,7 +438,26 @@ the app never loads the roleplay part.
 * Other players see you (the website's live map and their roleplay minimap) only with `"rp_show_on_map": true`
   (off by default). One exception: while you are wanted, police officers on duty see you on their minimap.
 * The voice is Windows' own (System.Speech, offline) in one hidden PowerShell process; nothing is started while
-  `rp_voice` is off, and the text never leaves your PC.
+  `rp_voice` and voice control are off, and the text never leaves your PC.
+* Voice control (off by default) uses Windows' own offline speech recognition in a second hidden PowerShell process.
+  The microphone is open only while you hold the talk button, and only while the game runs or the F7 menu is open.
+  It knows a fixed list of phrases (English or Spanish). No sound and no words are saved, printed or sent. It needs
+  Windows' speech recognition for that language; without it the F7 page says how to add it.
+
+## First day, help, report (21/12/2026)
+
+* `evo_appstart.py`: a new driver (no career yet, or `private.first_day` from the engine) gets a guided taxi, delivery
+  and refuel on a card at the roleplay overlay and on F7 (page `firstday`). Skippable, goes on after a restart. Without
+  sign-in there is no first day: the app cannot know whether that driver has a career.
+* Reward: `career_config.json` `"first_day": {"enabled": true, "from": "YYYY-MM-DD", "reward": 300, "days": 14}`
+  (`evo_firstday.py`, default off). Only drivers whose first career entry is on or after `from`; once. `from`, `reward`
+  and `days` never change after going live.
+* F7 > More > Help: what is wrong and what to do, the "Something is wrong" button and what is new. `NEWS` in
+  `evo_appstart.py`: a release adds its own row on top.
+* The button writes `reports\EVO-app-report-*.zip` in the app's folder (`evo_report.py`; the last 5 are kept): app.log,
+  app_prev.log, settings, what the app sees. Sign-in, keys, Steam IDs, IP and mail addresses, Windows names and the
+  driver names the app knows are taken out. Nothing is uploaded. `--report` makes it without the game.
+* `app.log` (new): what the console shows, at most 400 KB for this start and 400 KB for the one before.
 
 ## Testing without the game
     python test_evo_drift_career.py      # career + drag token + F7 menu: HTTP mocked, fake clock, fake HUD; the menu
@@ -448,6 +473,8 @@ the app never loads the roleplay part.
     python evo_drift.py --menu-demo      # look at the F7 menu (Tk, no network, nothing saved)
     python test_evo_rp_app.py            # 6.0 roleplay: telemetry, position feed, actions, jobs, fuel, voice, the
                                          # Roleplay pages and the HUD in hidden windows, run_live with it off / broken
+    python test_evo_voice.py             # the spoken queue, the talk button, the phrases, the Voice page; two hidden
+                                         # PowerShell children (no sound, no microphone)
     python evo_drift.py --rp-demo        # look at the roleplay HUD + its F7 pages (Tk, no network, nothing saved)
     python scratch\app-v5\shoot.py 1080 # every menu screen as a PNG (1080 or 720), windows close by themselves
     python scratch\crews-app\shoot_crew.py 1080   # the Crew screens, crews off and the crew confirm boxes as PNGs

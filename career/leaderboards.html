@@ -735,10 +735,10 @@ h4.scg{margin:0;padding:16px 16px 4px;font:700 13px var(--head);letter-spacing:.
       var block=function(title,note,list){var rows=(list||[]).filter(function(r){return r&&!hidden(r.driver);}).slice(0,10),lead=rows.length?rows[0].ms:0;if(!rows.length)return;
         var hd=el('div','row hd');hd.append(el('span','p','Pos'),el('span','d',title),el('span','c',note),el('span','s','Set on'),el('span','t','Time'));box.append(hd);
         rows.forEach(function(r,i){var row=el('div','row'+(i<3?' t3':'')+(i===0?' p1':''));var d=el('span','d');d.append(nameBtn(r.driver||'Unknown'));
-          var tm=el('span','t',r.time);if(i&&lead&&r.ms)tm.append(el('small','',gap(r.ms-lead)));
-          row.append(el('span','p','P'+(i+1)),d,el('span','c',''),el('span','s',r.at?String(r.at).slice(0,10):''),tm);box.append(row);});};
-      boards.forEach(function(b){block(b.name+' · '+b.runs+' run'+(b.runs===1?'':'s'),'',b.rows);
-        block(b.name+' · launch to 1st checkpoint','From lights out',b.launch);});
+          var tm=el('span','t',r.time),c=el('span','c',r.car||'\u2013');if(r.car)d.append(el('small','ph',r.car));else c.title='The car is known when the driver uses the ChilledDVS app';if(i&&lead&&r.ms)tm.append(el('small','',gap(r.ms-lead)));
+          row.append(el('span','p','P'+(i+1)),d,c,el('span','s',r.at?String(r.at).slice(0,10):''),tm);box.append(row);});};
+      boards.forEach(function(b){block(b.name+' · '+b.runs+' run'+(b.runs===1?'':'s'),'Car',b.rows);
+        block(b.name+' · launch: lights out to 1st checkpoint','Car',b.launch);});
       $('evoSub').textContent='Free roam · '+boards.length+' activit'+(boards.length===1?'y':'ies');return;}
     var list=(evoData[evoTab]||[]).filter(function(e){return !hidden(e.name);}),rows;
     if(evoTab==='timing'){rows=list.map(function(e){return {name:e.name,car:e.car,cls:(!e.car&&evoSrvKey==='spa')?'GT3':'',third:day(e.ts),_m:e.ms,val:fmtMs(e.ms)};}).sort(function(a,b){return a._m-b._m;});}
@@ -1219,6 +1219,9 @@ h4.scg{margin:0;padding:16px 16px 4px;font:700 13px var(--head);letter-spacing:.
     var mw=['garage','titles','number plate','race bets against other drivers'].concat(extra),
         mine=el('p','msg','Your wallet, '+mw.slice(0,-1).join(', ')+' and '+mw[mw.length-1]+': '),
         ma=el('a','','My EVO Career \u2192');ma.href='/evo/me';mine.append(ma,' (sign in with Steam).');box.append(mine);
+    // -- showcase --
+    if(cr.showcase&&cr.showcase.on===true){var sw=el('p','msg','Most km, best taxi rating, cleanest driver, best crew: '),sa=el('a','','Drivers of the week \u2192');sa.href='/evo/drivers';sw.append(sa);box.append(sw);}
+    // -- showcase --
     var gp=el('p','msg sm','New here? '),ga=el('a','','How the EVO Career works: the guide \u2192');ga.href='/evo/guide';gp.append(ga);box.append(gp);
     $('evoSub').textContent='Career \u00b7 '+drivers.length+' driver'+(drivers.length===1?'':'s');
   }

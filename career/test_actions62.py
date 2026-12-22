@@ -113,7 +113,7 @@ class TestSixOne(unittest.TestCase):
             self.assertEqual(NEW.ACTIONS[k], v)
         for k, v in OLD.SYSTEM_ACTIONS.items():
             self.assertEqual(NEW.SYSTEM_ACTIONS[k], v)
-        self.assertEqual(NEW.RP_ACTIONS, OLD.RP_ACTIONS)
+        self.assertEqual({k: v for k, v in NEW.RP_ACTIONS.items() if k != "rp_lap"}, dict(OLD.RP_ACTIONS, rp_cruise="Cruise"))      # + the ring lap        # 2026-12-21 speed rules
         for k in set(OLD.ACTIONS) | set(OLD.RP_ACTIONS) | set(OLD.SYSTEM_ACTIONS) | {"x", None}:
             self.assertEqual(NEW.is_rp(k), OLD.is_rp(k), k)
         for name in ("clean_name", "name_key", "private_key", "owner_of"):
@@ -565,7 +565,11 @@ class TestBuckets(unittest.TestCase):
                     data["items"][0]["status"] = "done"
                     q._save(data)
         with open(a.path, encoding="utf-8") as f1, open(b.path, encoding="utf-8") as f2:
-            self.assertEqual(json.load(f1), json.load(f2))
+            fa, fb = json.load(f1), json.load(f2)
+        days, _at = fa.pop("days"), fa.pop("days_at")            # 21/12: the submit times of the day limits, on top
+        self.assertEqual({o: {k: len(v) for k, v in d.items()} for o, d in days.items()},
+                         {NEW.private_key(SID): {"main": 2, "rp": 3}, NEW.private_key(OTHER): {"main": 1}})
+        self.assertEqual(fa, fb)
         self.assertEqual(a.mine_owner(NEW.private_key(SID)), b.mine_owner(OLD.private_key(SID)))
 
     def test_listed_website_items(self):

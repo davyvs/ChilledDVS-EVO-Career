@@ -20,7 +20,7 @@ NODE = shutil.which("node")
 
 HARNESS = r"""
 const fs = require('fs'), vm = require('vm');
-const html = fs.readFileSync(process.argv[2], 'utf8');
+const html = fs.readFileSync(process.argv[2], 'utf8').replace(/<!-- i18n-es:start -->[\s\S]*?<!-- i18n-es:end -->\r?\n?/, '');   // without the Spanish block (test_i18n_web tests that)
 const m = /<script>([\s\S]*)<\/script>\s*<\/body>/.exec(html);
 let src = m[1];
 const cut = src.lastIndexOf('})();');
@@ -39,10 +39,20 @@ El.prototype.querySelector = function () { return null; };
 El.prototype.contains = function (x) { return !!(x && x.inApp); };
 El.prototype.focus = function () { this.focused = true; doc.activeElement = this; };
 const els = { app: new El('MAIN', { id: 'app' }), toast: new El('DIV', { id: 'toast' }), nav: new El('NAV', { id: 'nav' }) };
+// the page's question box: what it asks is noted, then answered like a player would (the button, or "Go back")
+function askBoxes(els) {
+  const text = () => (els.askt.textContent + ' ' + els.askb.innerHTML.replace(/<\/p><p/g, '</p> <p').replace(/<[^>]+>/g, '')).replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const fire = (e) => [].concat(e.ev.click || []).forEach((f) => f({ target: e }));
+  for (const id of ['ask', 'askt', 'askb', 'asky', 'askn']) els[id] = new El('DIV', { id });
+  els.ask.close = () => { els.ask.open = false; };
+  els.ask.showModal = () => { els.ask.open = true; asked.push(text()); fire(confirmAnswer ? els.asky : els.askn); };
+}
+askBoxes(els);
 const doc = { title: 'My EVO Career - ChilledDVS', visibilityState: 'visible', activeElement: null,
   getElementById: (id) => els[id] || null };
 const ctx = { document: doc, navigator: {}, console,
-  window: { confirm: (msg) => { asked.push(msg); return confirmAnswer; } },
+  window: { confirm: () => { throw new Error('window.confirm is not used any more'); } },
   fetch: (url, opts) => { fetches.push([url, opts]); return fetchReply ? Promise.resolve(fetchReply) : new Promise(() => {}); },
   setTimeout: () => 0, clearTimeout: () => {}, setInterval: () => 0 };
 vm.createContext(ctx);

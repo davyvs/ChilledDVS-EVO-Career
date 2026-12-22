@@ -249,6 +249,7 @@ class Rules(dict):
 def rules(cfg=None, day=None):
     """DEFAULTS <- the roleplay block <- its dated changes with from <= day (all of them sorted by from). Lists are
     replaced whole, dicts merge per key. cfg = the raw block, the whole career config, or an earlier rules() result."""
+    nj = cfg.get("newjobs") if isinstance(cfg, dict) else None      # -- newjobs -- its own top-level config key
     if isinstance(cfg, Rules):
         if day is None or day == cfg.day:
             return cfg
@@ -259,6 +260,8 @@ def rules(cfg=None, day=None):
         rows = [x for x in (blk.get("changes") or []) if isinstance(x, dict) and str(x.get("from") or "9999") <= day]
         for row in sorted(rows, key=lambda x: str(x["from"])):
             _merge(r, row)
+    if isinstance(nj, dict) and nj.get("enabled") is True:
+        r["newjobs"] = nj               # -- newjobs -- switched off: as if it were not there
     r.raw, r.day = blk, day
     return r
 
@@ -905,6 +908,8 @@ def _job_id(day, kind, index, check):
 def parse_job_id(job_id):
     """{"day", "kind", "index", "check"} or None. Format rp1-YYYYMMDD-K##-xxxx."""
     s = str(job_id or "")
+    if NJ is not None and s.startswith(NJ.PREFIX):
+        return NJ.parse_job_id(s)       # -- newjobs --
     parts = s.split("-")
     if len(parts) != 4 or parts[0] != ID_PREFIX:
         return None
@@ -1099,7 +1104,15 @@ def make_jobs(world, cfg, day, driver_key="", routes=True):
     if not _on(r, "jobs") or not _valid_day(day):
         return []
     dk = str(driver_key or "")
-    return [_build_job(world, r, day, it, routes, PLAN_VERSION) for it in _day_plan(world, r, day, dk, PLAN_VERSION)]
+    out = [_build_job(world, r, day, it, routes, PLAN_VERSION) for it in _day_plan(world, r, day, dk, PLAN_VERSION)]
+    # -- newjobs --
+    if NJ is not None:
+        try:
+            out += NJ.make_jobs(world, r, day, dk, routes)
+        except Exception:           # a bad number in their block must never take the other jobs off the board
+            pass
+    # -- newjobs --
+    return out
 
 
 def job_by_id(world, cfg, job_id, driver_key="", routes=True):
@@ -1108,6 +1121,8 @@ def job_by_id(world, cfg, job_id, driver_key="", routes=True):
     p = parse_job_id(job_id)
     if not p:
         return None
+    if p["kind"] not in KIND_CODE:
+        return NJ.job_by_id(world, cfg, job_id, driver_key, routes)      # -- newjobs --
     r = rules(cfg, p["day"])
     if not _on(r, "jobs"):
         return None
@@ -1175,6 +1190,8 @@ def convoy_finishers(done_times, t_mine, cfg=None):
 
 def pay_breakdown(job, result, cfg=None):
     """Every part of a job's pay. Percentages add up on the base (no compounding)."""
+    if NJ is not None and NJ.is_trade(job):
+        return NJ.pay_breakdown(job, result, cfg)       # -- newjobs --
     r = rules(cfg, job.get("day"))
     j = r["jobs"]
     res = result or {}
@@ -1214,6 +1231,8 @@ def pay_for(job, result, cfg=None):
 
 def check_result(job, result, cfg=None):
     """(ok, why): is a claimed result plausible for this job? (the engine refuses money when not)"""
+    if NJ is not None and NJ.is_trade(job):
+        return NJ.check_result(job, result, cfg)        # -- newjobs --
     j = rules(cfg, job.get("day"))["jobs"]
     res = result or {}
     secs = _num(res.get("secs"), -1)
@@ -1683,6 +1702,17 @@ def _cam_main(cam):
     return road[:1] in ("B", "L") and road[1:].strip()[:1].isdigit()
 
 
+# -- map editor --
+def _cam_edits(world, cams):
+    """2026-12-22: the owner's camera edits (evo_mapedit) on top of the choice above, so an edit never moves another
+    camera: world.data["cam_edits"] = {"drop": {ids}, "add": [cameras]}. Without it nothing changes."""
+    e = _w(world, "cam_edits")
+    if not isinstance(e, dict):
+        return cams
+    return [c for c in cams if str(c.get("id")) not in e["drop"]] + copy.deepcopy(e["add"])
+# -- map editor --
+
+
 def active_cameras(world, cfg=None):
     """Contract 1 (6.1): the cameras the app watches and draws, a deterministic subset of the world's cameras (copies,
     in world order). Rules cameras.active: driven_only = on deep driven road (no baked cells: every camera passes);
@@ -1703,7 +1733,7 @@ def active_cameras(world, cfg=None):
     key = ("active", only, per_road, per_village, gap, cells, len(cams))
     c = _cache(world)
     if key in c:
-        return copy.deepcopy(c[key])
+        return _cam_edits(world, copy.deepcopy(c[key]))
     idx, roads = _road_index(world), _w(world, "roads", []) or []
     cand = []
     for i, cam in enumerate(cams):
@@ -1730,7 +1760,7 @@ def active_cameras(world, cfg=None):
     keep = {i for i, _x, _z in taken}
     out = [dict(cam) for i, cam in enumerate(cams) if i in keep]
     c[key] = out
-    return copy.deepcopy(out)
+    return _cam_edits(world, copy.deepcopy(out))
 
 
 class CameraWatch:
@@ -1759,6 +1789,11 @@ class CameraWatch:
         for i, cam in enumerate(self.cams):
             self.grid.setdefault((math.floor(cam["x"] / 200), math.floor(cam["z"] / 200)), []).append(i)
         self.sections = average_sections(world, cfg) if self.on else []
+        # -- map editor --
+        skip = _w(world, "section_skip")    # evo_mapedit: no average check over a closed or changed road
+        if skip:
+            self.sections = [s for s in self.sections if not skip(s)]
+        # -- map editor --
         self._locked = set()
         self._gate_locked = set()
         self._avg = {}                      # section id -> {"gate": 0|1, "t": t_in, "km": driven}
@@ -1820,10 +1855,20 @@ class CameraWatch:
             if cam["limit"] and v > cam["limit"] + tol:         # decimal), the engine's own "over limit + tolerance"
                 out.append({"cam_id": cid, "kind": "fixed", "speed": v, "limit": cam["limit"],
                             "over": int(math.floor(v - cam["limit"])), "t": round(prev[0] + u * (t - prev[0]), 2)})
-        out += self._average(prev, t, x, z, ml)
+        out += self._average(prev, t, x, z, ml, mv)
         return out
 
-    def _average(self, prev, t, x, z, ml):
+    # -- speed rules --
+    def inward(self, s, g):
+        """The direction into section s at its end g (0 = first point, 1 = last): towards the point ~30 m inside."""
+        pts = s["pts"] if g == 0 else s["pts"][::-1]
+        ax, az = pts[0][0], pts[0][1]
+        q = next((p for p in pts[1:] if _dist(ax, az, p[0], p[1]) >= 30.0), pts[-1])
+        n = _dist(ax, az, q[0], q[1]) or 1.0
+        return (q[0] - ax) / n, (q[1] - az) / n
+    # -- speed rules --
+
+    def _average(self, prev, t, x, z, ml, mv):
         out = []
         a = self.c["average"]
         gate = _num(a.get("gate_m"), 20)
@@ -1846,13 +1891,22 @@ class CameraWatch:
                 d, u, _qx, _qz = _seg_closest(gx, gz, prev[1], prev[2], x, z)
                 if d > gate or ml < 0.1:
                     continue
+                run = self._avg.get(sid)
+                # -- speed rules -- 2026-12-21: a check starts only when you drive INTO it through one of its ends:
+                # joining halfway from a side road and leaving over an end never starts one
+                if run is None or run["gate"] == g:
+                    ix, iz = self.inward(s, g)
+                    if (mv[0] * ix + mv[1] * iz) / ml <= 0.2:
+                        self._avg.pop(sid, None)        # turned round and left where it came in: that check is over
+                        continue
+                # -- speed rules --
                 self._gate_locked.add(gk)
                 tc = prev[0] + u * (t - prev[0])
-                run = self._avg.get(sid)
                 if run is not None and run["gate"] != g:
                     dt = tc - run["t"]
                     del self._avg[sid]
-                    if dt > 0:
+                    # -- speed rules -- a jump or a short cut inside it is no drive over the whole stretch
+                    if dt > 0 and run["km"] * 1000.0 >= s["length_m"] * 0.8 - 2 * gate:
                         avg = round(s["length_m"] / dt * 3.6, 1)
                         if avg > s["limit"] + tol:
                             out.append({"cam_id": sid, "kind": "average", "speed": avg,
@@ -1892,7 +1946,8 @@ class CameraWatch:
             secs = max(0.0, _num(t) - run["t"])
             avg = run["km"] / (secs / 3600.0) if secs > 1 else 0.0
             out.append({"id": s["id"], "name": s["name"], "limit": s["limit"], "secs": round(secs, 1),
-                        "avg_kmh": int(round(avg))})
+                        "avg_kmh": int(round(avg)),
+                        "left_m": int(max(0.0, s["length_m"] - run["km"] * 1000.0))})      # 2026-12-21 speed rules
         return out
 
 
@@ -2182,6 +2237,7 @@ def station_near(world, x, z, speed, cfg=None):
     """The fuel station we are stopped at (speed <= stop_kmh within station_radius_m of the station or of its
     nearest road point), else None."""
     f = rules(cfg)["fuel"]
+    world = getattr(world, "base", world)       # map editor: the plain map's stations, the owner's edits never count here
     if _num(speed) > _num(f.get("stop_kmh"), 5):
         return None
     rad = _num(f.get("station_radius_m"), 25)
@@ -2644,3 +2700,10 @@ class CellTracker:
 
     def tier(self, cfg=None):
         return map_tier(self.pct(), cfg)
+
+
+# -- newjobs --
+# the special jobs (tow, parcel, VIP, lesson, treasure): evo_newjobs sets this to itself when the career or the app
+# imports it. None = there are none.
+NJ = None
+# -- newjobs --

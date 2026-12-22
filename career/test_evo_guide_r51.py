@@ -57,7 +57,7 @@ class GuideTest(unittest.TestCase):
         self.assertIn("<b>Every car is allowed.</b>", s)
         self.assertIn("all <b>110</b> cars", s)
         self.assertIn("<b>Traffic is set to Low</b> (realistic traffic mode) and <b>collisions with traffic are off</b>", s)
-        self.assertIn("Up to <b>100 drivers</b>", s)
+        self.assertIn("Up to <b>500 drivers</b>", s)
         cars = re.findall(r"<li>([^<]+)</li>", re.search(r'<ul class="cars">(.*?)</ul>', s, re.S).group(1))
         self.assertEqual(len(cars), 110)
         self.assertEqual(len(set(cars)), 110)

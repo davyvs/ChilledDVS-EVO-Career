@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="referrer" content="same-origin">
+<title>Nürburgring - ChilledDVS EVO</title>
+<meta name="description" content="Nordschleife and GP track lap records of the ChilledDVS AC EVO Eifel free roam: this season, per car group.">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 2026-12-22: the Nürburgring page /evo/ring. Records, prices and lessons come from /api/evo-ring, the own part from
+     /api/evo-me, the buttons go through /api/evo-action. Every text is a text node (textContent only), and a sentence
+     with a number in it is built from fixed pieces, so the Spanish block at the end finds each piece. -->
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--fg:#e9e6df;--muted:#9a978f;--line:#2c2c31;--amber:#ffb000;--lcd:#2dff8a;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1000px;margin:auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;max-width:none}
+.top a{text-decoration:none}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:20px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top nav a:hover{color:var(--amber)}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+main.wrap{padding-top:28px;padding-bottom:54px}
+h1{font-size:42px;line-height:1.05}
+h1 b{color:var(--amber)}
+.lede{margin:8px 0 0;max-width:680px;color:#dcd9d1}
+.note{font:400 12px/1.7 var(--mono);color:var(--muted);margin:8px 0}
+.note a{color:var(--amber)}
+.msg{margin:16px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--lcd);border-radius:6px;background:#141416}
+.msg.bad{border-left-color:#ff5c74}
+.blk{border-top:1px dashed #45454b;margin-top:26px;padding-top:20px}
+.blk h2{font-size:24px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.blk h2 small{font:400 12px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{background:#141416;border:1px solid #45454b;border-radius:6px;padding:7px 14px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:#141416;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card h3{font-size:19px}
+.card h3 .got{color:var(--lcd);font-size:14px;margin-left:8px}
+.card .btn{margin-top:auto}
+.price{font:700 20px var(--mono);color:var(--amber)}
+ul{list-style:none;margin:0 0 8px;padding:0}
+.les li{padding:3px 0 3px 26px;position:relative}
+.les li:before{content:"";position:absolute;left:0;top:9px;width:13px;height:13px;border:2px solid #5a5a62;border-radius:3px}
+.les li.done{color:var(--muted)}
+.les li.done:before{background:var(--lcd);border-color:var(--lcd)}
+.tbl{overflow-x:auto;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th:nth-child(1){width:64px}th:nth-child(2){width:96px}th:nth-child(3){width:36%}
+th{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td.n{font:700 15px var(--mono);white-space:nowrap}
+td.t{color:var(--lcd)}
+td.c{color:var(--muted)}
+tr.ever td{color:var(--amber)}
+.g{margin:0 0 4px;font-size:18px;color:var(--amber)}
+.btn{display:inline-block;background:var(--amber);color:#0b0b0d;text-decoration:none;border:0;border-radius:6px;padding:9px 16px;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+footer{padding:14px 0 60px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
+footer a{color:var(--amber)}
+@media(max-width:620px){.wrap{padding:0 14px}.top nav{gap:10px;letter-spacing:.04em}.brand{font-size:16px;letter-spacing:.04em}h1{font-size:32px}.hide{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/evo/ring">Chilled<b>DVS</b> <span class="hide">&middot; Ring</span></a>
+  <nav aria-label="Page"><a class="hide" href="/leaderboards#evo">Career board</a><a href="/evo/map">Live map</a><a href="/evo/me">My career</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap">
+  <h1><b>N&uuml;rburgring</b></h1>
+  <p class="lede">Drive a clean lap on the Eifel server with our app running. The clock starts by itself at the start line. With a ring ticket the lap counts for the season records and the racing school.</p>
+  <p class="msg" id="msg" role="status" hidden></p>
+  <section class="blk"><h2><span>Season records</span><small id="season"></small></h2>
+    <div class="chips" id="tracks"></div><p class="note" id="line"></p><div id="records"></div></section>
+  <section class="blk"><h2><span>Ring ticket</span><small id="wallet"></small></h2><div class="grid" id="tickets"></div></section>
+  <section class="blk"><h2>Racing school</h2>
+    <p class="note">Pay once, then do the lessons as often as you like. A licence makes ring tickets cheaper.</p>
+    <div class="grid" id="school"></div></section>
+  <section class="blk"><h2>How the times work</h2>
+    <p class="note">The app times your lap from the car's position, 10 times a second. A time is exact to about a tenth of a second, so equal tenths are a tie. The website checks that it saw you drive the lap. Four wheels off the track or leaving it means the lap does not count.</p></section>
+</main>
+<footer><div class="wrap"><span>ChilledDVS &middot; EVO</span> &middot; <span>Map data</span> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div></footer>
+<script>
+(function(){
+'use strict';
+var D=null,ME=null,TRACK='nords',busy=false,LV=['c','b','a'];
+function $(id){return document.getElementById(id);}
+function el(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;
+  for(var i=2;i<arguments.length;i++){var a=arguments[i];if(a==null)continue;e.append(typeof a==='object'?a:span(String(a)));}return e;}
+function span(t){var s=document.createElement('span');s.textContent=t;return s;}
+function arr(v){return Array.isArray(v)?v:[];}
+function cash(n){return '\u20ac'+Math.round(Number(n)||0).toLocaleString('en-GB');}
+function lap(ms){var t=Math.round((Number(ms)||0)/100);return Math.floor(t/600)+':'+('0'+Math.floor(t/10)%60).slice(-2)+'.'+t%10;}
+function goal(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+function name(list,id){var x=arr(list).filter(function(r){return r.id===id;})[0];return x?String(x.name):String(id);}
+var SAY=[[/^ring ticket bought for (.+): your clean laps count today$/,'entrada comprada por $1: tus vueltas limpias cuentan hoy'],
+  [/^ring ticket bought for (.+): your clean laps count until (.+)$/,'abono comprado por $1: tus vueltas limpias cuentan hasta el $2'],
+  [/^racing school paid \((.+)\): do the lessons for licence (.)$/,'escuela pagada ($1): haz las lecciones de la licencia $2'],
+  [/^not enough money: this ticket costs (.+)$/,'no tienes bastante dinero: esta entrada cuesta $1'],
+  [/^not enough money: this licence costs (.+)$/,'no tienes bastante dinero: esta licencia cuesta $1'],
+  [/^get licence (.) first$/,'saca antes la licencia $1'],
+  [/^one action at a time.*$/,'una acci\u00f3n cada vez: espera a que acabe la anterior'],
+  [/^daily action limit reached$/,'has llegado al l\u00edmite de acciones de hoy']];
+function say(t,bad){var m=$('msg');t=t||'';
+  if(document.documentElement.lang==='es')SAY.forEach(function(p){t=t.replace(p[0],p[1]);});
+  m.hidden=!t;m.className='msg'+(bad?' bad':'');m.textContent=t;}
+function sep(){return document.createTextNode(' ');}
+function row(tag,cells){var tr=el('tr');cells.forEach(function(c){var td=document.createElement(tag);if(c[1])td.className=c[1];
+  if(tag==='th')td.scope='col';td.textContent=c[0];tr.append(td);});return tr;}
+
+function records(){
+  var tabs=$('tracks'),box=$('records');tabs.textContent='';box.textContent='';
+  arr(D.layouts).forEach(function(l){var b=el('button','',l.name);b.type='button';b.setAttribute('aria-pressed',l.id===TRACK?'true':'false');
+    b.onclick=function(){TRACK=l.id;records();};tabs.append(b);
+    if(l.id===TRACK){var ln=$('line');ln.textContent='';ln.append(span(l.line),' \u00b7 '+l.km+' km \u00b7 '+arr(l.gates).join(' \u00b7 '));}});
+  var any=false;
+  arr(D.groups).forEach(function(g){
+    var b=arr(D.records).filter(function(r){return r.layout===TRACK&&r.group===g.id;})[0],
+        ev=arr(D.ever).filter(function(r){return r.layout===TRACK&&r.group===g.id;})[0];
+    if(!b&&!ev)return;any=true;
+    var t=el('table'),head=document.createElement('thead'),body=document.createElement('tbody');
+    head.append(row('th',[['#'],['Time'],['Driver'],['Car']]));
+    arr(b&&b.rows).forEach(function(r){body.append(row('td',[[r.pos,'n'],[lap(r.ms),'n t'],[r.driver],[r.car||'\u2013','c']]));});
+    if(ev){var tr=row('td',[['Ever','n'],[lap(ev.ms),'n'],[ev.driver],[ev.car||'\u2013','c']]);tr.className='ever';body.append(tr);}
+    t.append(head,body);var h=el('h3','g',g.name),w=el('div','tbl',t);box.append(h,w);});
+  if(!any)box.append(el('p','note','No lap yet on this track. The first clean lap takes the record.'));
+}
+function buy(label,ok,ask,action,params){var b=el('button','btn',label);b.type='button';b.disabled=!ok||busy;
+  b.onclick=function(){if(window.confirm(ask(document.documentElement.lang==='es')))send(action,params);};return b;}
+function lesson(x){
+  var li=el('li','',name(D.layouts,x.layout)+':',sep());
+  function add(){for(var i=0;i<arguments.length;i++)li.append(span(String(arguments[i])),sep());}
+  if(x.kind==='time')add('a clean lap under',goal(x.max_s));
+  else if(x.kind==='steady')add(x.laps,'clean laps in one day, at most',x.within_s+' s','apart');
+  else if(x.kind==='groups')add('a clean lap in',x.groups,'car groups');
+  else add('one clean lap');
+  return li;
+}
+function own(){
+  var r=ME&&ME.me&&ME.me.ring||null,money=ME&&ME.me?Number(ME.me.money)||0:0,tk=r?r.ticket:'',pr=r?r.prices:D.tickets;
+  var w=$('wallet');w.textContent='';if(r)w.append(span('Your wallet:'),' '+cash(money));
+  var box=$('tickets');box.textContent='';
+  [['day','Day ticket','Your clean laps count until midnight.'],['season','Season ticket','Your clean laps count until the season ends.']].forEach(function(t){
+    var has=tk===t[0]||tk==='season',c=el('div','card');
+    var h=el('h3','',t[1]);if(has)h.append(el('span','got','you have it'));
+    c.append(h,el('span','',t[2]),el('span','price',cash(pr[t[0]])));
+    if(r&&!has)c.append(buy('Buy',money>=pr[t[0]],function(es){return (es?'\u00bfComprar por ':'Buy it for ')+cash(pr[t[0]])+'?';},'ring_ticket',{kind:t[0]}));
+    box.append(c);});
+  if(!r){var c=el('div','card');c.append(el('h3','','Your own ticket'));
+    if(ME&&ME.signed_in)c.append(el('span','','You need a career first: finish one free-roam route on the Eifel server.'));
+    else{c.append(el('span','','Sign in to buy a ticket or start the school.'));var a=el('a','btn','Sign in through Steam');a.href='/evo/login';c.append(a);}
+    box.append(c);}
+  var sc=$('school');sc.textContent='';
+  arr(D.school).forEach(function(s,i){
+    var c=el('div','card'),lic=r?r.lic:0,open=r&&r.open===s.level,h=el('h3','','Licence',sep(),s.level.toUpperCase()),ul=el('ul','les');
+    if(lic>i)h.append(el('span','got','passed'));else if(open)h.append(el('span','got','started'));
+    arr(s.lessons).forEach(function(x){var li=lesson(x);if(lic>i||(open&&arr(r.done).indexOf(x.id)>=0))li.className='done';ul.append(li);});
+    c.append(h,ul,el('span','',s.off_pct+' %',sep(),'off every ring ticket'),el('span','price',cash(s.fee)));
+    if(r&&lic<=i&&!open)c.append(lic<i?el('span','note','Pass the licence before it first'):
+      buy('Start',money>=s.fee,function(es){return (es?'\u00bfEmpezar por ':'Start for ')+cash(s.fee)+'?';},'ring_school',{level:s.level}));
+    sc.append(c);});
+}
+function draw(){var se=$('season');se.textContent='';se.append(span('until'),' '+String(D.season&&D.season.last||''));records();own();}
+function me(){return fetch('/api/evo-me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ME=j&&typeof j==='object'?j:null;}).catch(function(){ME=null;});}
+function send(action,params){
+  busy=true;own();
+  fetch('/api/evo-action',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-SDC-Action':'1'},body:JSON.stringify({action:action,params:params})})
+  .then(function(r){return r.json();}).then(function(j){
+    if(!j.ok){busy=false;say(j.error||'That did not work',true);own();return;}
+    say('Sent. The career checks it within a few seconds.');follow(j.item&&j.item.id,Date.now()+90000);
+  }).catch(function(){busy=false;say('No connection, try again',true);own();});
+}
+function follow(id,until){
+  me().then(function(){
+    var it=arr(ME&&ME.actions).filter(function(x){return x.id===id;})[0];
+    if(it&&(it.status==='done'||it.status==='failed')){busy=false;say(String(it.result||it.label||'Done'),it.status!=='done');own();setTimeout(function(){me().then(own);},4000);return;}
+    if(Date.now()<until)setTimeout(function(){follow(id,until);},3000);
+    else{busy=false;say('Still waiting for the career. Look again in a few minutes.',true);own();}
+  });
+}
+fetch('/api/evo-ring').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){D=d;return me();}).then(draw)
+  .catch(function(){say('The records could not load. Try again in a minute.',true);});
+})();
+</script>
+<!-- i18n-es:start -->
+<script>
+(function(){
+var ES={"Career board":"Clasificación de carrera","Live map":"Mapa en vivo","My career":"Mi carrera","Drive a clean lap on the Eifel server with our app running. The clock starts by itself at the start line. With a ring ticket the lap counts for the season records and the racing school.":"Haz una vuelta limpia en el servidor del Eifel con nuestra app abierta. El reloj empieza solo en la línea de salida. Con una entrada del ring la vuelta cuenta para los récords de la temporada y la escuela de pilotos.","Season records":"Récords de la temporada","Ring ticket":"Entrada del ring","Racing school":"Escuela de pilotos","Pay once, then do the lessons as often as you like. A licence makes ring tickets cheaper.":"Paga una vez y haz las lecciones las veces que quieras. Con una licencia las entradas cuestan menos.","How the times work":"Cómo funcionan los tiempos","The app times your lap from the car's position, 10 times a second. A time is exact to about a tenth of a second, so equal tenths are a tie. The website checks that it saw you drive the lap. Four wheels off the track or leaving it means the lap does not count.":"La app mide tu vuelta con la posición del coche, 10 veces por segundo. El tiempo es exacto a una décima, más o menos: con la misma décima hay empate. La web comprueba que te vio hacer la vuelta. Con las cuatro ruedas fuera o si te sales, la vuelta no cuenta.","Map data":"Datos del mapa","GP track":"Circuito GP","Bridge to Gantry":"De puente a pórtico","Full lap":"Vuelta completa","Time":"Tiempo","Driver":"Piloto","Car":"Coche","Ever":"Siempre","Other cars":"Otros coches","No lap yet on this track. The first clean lap takes the record.":"Aún no hay vueltas en esta pista. La primera vuelta limpia se lleva el récord.","GP track:":"Circuito GP:","a clean lap under":"una vuelta limpia en menos de","a clean lap in":"una vuelta limpia en","car groups":"grupos de coches","one clean lap":"una vuelta limpia","Your wallet:":"Tu dinero:","Day ticket":"Entrada de un día","Season ticket":"Abono de temporada","Your clean laps count until midnight.":"Tus vueltas limpias cuentan hasta medianoche.","Your clean laps count until the season ends.":"Tus vueltas limpias cuentan hasta el final de la temporada.","you have it":"ya lo tienes","Buy":"Comprar","Your own ticket":"Tu entrada","You need a career first: finish one free-roam route on the Eifel server.":"Antes necesitas una carrera: termina una ruta de free roam en el servidor del Eifel.","Sign in to buy a ticket or start the school.":"Entra para comprar una entrada o empezar la escuela.","Sign in through Steam":"Entrar con Steam","Licence":"Licencia","passed":"aprobada","started":"empezada","off every ring ticket":"menos en cada entrada del ring","Pass the licence before it first":"Aprueba antes la licencia anterior","Start":"Empezar","until":"hasta el","That did not work":"No ha funcionado","Sent. The career checks it within a few seconds.":"Enviado. La carrera lo comprueba en unos segundos.","No connection, try again":"Sin conexión, prueba otra vez","Still waiting for the career. Look again in a few minutes.":"La carrera aún no responde. Mira otra vez en unos minutos.","The records could not load. Try again in a minute.":"No se pudieron cargar los récords. Prueba en un minuto.","Page":"Página","you already have a season ticket":"ya tienes un abono de temporada","you already have a ticket for today":"ya tienes entrada para hoy","you already paid for this licence":"ya pagaste esta licencia","you already have this licence":"ya tienes esta licencia","the Nürburgring is not open yet":"Nürburgring aún no está abierto","Street":"Calle","Sports":"Deportivo","Super":"Superdeportivo","Race":"Carreras","Formula and prototype":"Fórmula y prototipo","clean laps in one day, at most":"vueltas limpias en un día, con","apart":"de diferencia como máximo"};
+var KEY='dvs_lang',SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1},ATTRS=['title','alt','placeholder','aria-label'];
+var orig=new WeakMap(),attrs=new WeakMap(),lang='en',obs=null,cache=new Map(),byWord=null,open=[],title0=null;
+function pick(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q;
+var s=localStorage.getItem(KEY);if(s==='es'||s==='en')return s;}catch(e){}
+return ((navigator.language||'')+'').slice(0,2).toLowerCase()==='es'?'es':'en';}
+function norm(s){return s.replace(/\s+/g,' ').trim();}
+function has(k){return Object.prototype.hasOwnProperty.call(ES,k);}
+/* numbers and dates: the same rules as num() in evo_i18n.py */
+var MON={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sep',Sept:'sep',Oct:'oct',Nov:'nov',Dec:'dic',
+ January:'enero',February:'febrero',March:'marzo',April:'abril',June:'junio',July:'julio',August:'agosto',September:'septiembre',
+ October:'octubre',November:'noviembre',December:'diciembre'};
+var DAY={Mon:'lun',Tue:'mar',Wed:'mi\u00e9',Thu:'jue',Fri:'vie',Sat:'s\u00e1b',Sun:'dom',Monday:'lunes',Tuesday:'martes',Wednesday:'mi\u00e9rcoles',
+ Thursday:'jueves',Friday:'viernes',Saturday:'s\u00e1bado',Sunday:'domingo',today:'hoy',tomorrow:'ma\u00f1ana',yesterday:'ayer',Today:'Hoy',Tomorrow:'Ma\u00f1ana',Yesterday:'Ayer'};
+function alt(o){return Object.keys(o).sort(function(a,b){return b.length-a.length;}).join('|');}
+var DM=new RegExp('\\b(\\d{1,2}) ('+alt(MON)+')\\b','g'),DW=new RegExp('\\b('+alt(DAY)+')\\b','g'),
+ DATE=new RegExp('^(?:(?:'+alt(DAY)+'|'+alt(MON)+')\\b[ ,.]*|\\d{1,4}(?::\\d\\d)?[ ,.]*)+$');
+function num(s){if(!/\d/.test(s))return s;
+ s=s.replace(/\u20ac([\d,]+)\u2013([\d,]*\d)/g,function(m,a,b){return (a+'\u2013'+b).replace(/,/g,'.')+' \u20ac';});
+ s=s.replace(/(^|[^\w.,\u20ac])([+\-\u2212]?)\u20ac(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([kM]?)(?![\w,.]*\d)/g,function(m,b,g,n,d,k){
+  return b+g+n.replace(/,/g,'.')+(d||'').replace('.',',')+k+' \u20ac';});
+ s=s.replace(/(^|[^\w.,:])(\d{1,3}(?:,\d{3})+)(\.\d+)?(?![\w,]| ?\u20ac)/g,function(m,b,n,d){return b+n.replace(/,/g,'.')+(d||'').replace('.',',');});
+ s=s.replace(/(^|[^\w.,:])(\d+)\.(\d{1,2})(?= ?(?:km|km\/h|m|L|%|kg|pts)(?!\w))/g,'$1$2,$3');
+ s=s.replace(/\b(\d{4})-(0\d|1[0-2])-([0-2]\d|3[01])\b/g,'$3/$2/$1').replace(/(^|[^\d-])(0\d|1[0-2])-([0-2]\d|3[01])(?= \d\d:\d\d)/g,'$1$3/$2').replace(/^(0\d|1[0-2])-([0-2]\d|3[01])$/,'$2/$1');
+ return s.replace(DM,function(m,d,w){return d+' '+(w.length>4?'de ':'')+MON[w];});}
+/* texts with a name or a number in them: "Follow {0}". A {n} the Spanish leaves out is an English plural */
+function word(s){var m=/^[^A-Za-z]*([A-Za-z']+)/.exec(s);return m?m[1].toLowerCase():'';}
+function build(){byWord={};Object.keys(ES).forEach(function(k){if(!/\{\d+\}/.test(k))return;
+ var parts=k.split(/\{(\d+)\}/),idx=[],rx='',size=0,abc=0,i;
+ for(i=0;i<parts.length;i++){if(i%2===0){size+=parts[i].length;abc+=parts[i].replace(/[^A-Za-z]/g,'').length;rx+=parts[i].replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');}
+  else{idx.push(+parts[i]);rx+=ES[k].indexOf('{'+parts[i]+'}')<0&&/[A-Za-z]$/.test(parts[i-1])&&!/^[A-Za-z]/.test(parts[i+1])?(/[sxzho]$/i.test(parts[i-1])?'((?:e?s|y|ies)?)':'((?:s|y|ies)?)')+'(?![A-Za-z\u00c0-\u024f])':parts[i-1].slice(-1)==='/'||parts[i+1].charAt(0)==='/'?'([^ ,]+?)':'([^]+?)';}}
+ var t={rx:new RegExp('^'+rx+'$'),es:ES[k],idx:idx,size:size,thin:abc<5&&!/[A-Za-z]/.test(parts[0])};
+ if(/[A-Za-z]/.test(parts[0]))(byWord[word(parts[0])]=byWord[word(parts[0])]||[]).push(t);else open.push(t);});
+ function by(a,b){return b.size-a.size||a.idx.length-b.idx.length;}
+ for(var w in byWord)byWord[w].sort(by);open.sort(by);}
+/* a line end after every sentence; "St. Vith" and "Dr. No" are not the end of one */
+function lines(s){return s.replace(/([.?!]["\u201d)]?) (?=\S)/g,function(m,p,i){return p==='.'&&/(^|[ (])[A-Z][a-z]{0,2}$/.test(s.slice(Math.max(0,i-4),i))?m:p+'\n';});}
+function templ(s,lax){if(!byWord)build();var w=word(s),c=(Object.prototype.hasOwnProperty.call(byWord,w)?byWord[w]:[]).concat(open);
+ for(var i=0;i<c.length;i++){var t=c[i],m;if(t.thin&&s.length>160||!(m=t.rx.exec(s)))continue;var v={},bad=false;
+  for(var j=0;j<t.idx.length;j++){var a=m[j+1],b;if(!lax&&!has(a)&&(t.thin&&/, /.test(a)||/: /.test(a)||lines(a)!==a||/(^| )[\u00b7\u2192]( |$)/.test(a))){bad=true;break;}b=tr(a);v[t.idx[j]]=b;if(a===b&&(t.thin&&/^[a-z]{3}/.test(a)&&!/\d/.test(a)||(t.thin||!lax)&&/[a-z] [a-z']+ [a-z]/.test(a)))bad=true;}
+  if(!bad)return num(t.es.replace(/\{(\d+)\}/g,function(x,n){return v[n]===undefined?'':v[n];}));}
+ return null;}
+function split(s,re,glue,all){var p=s.split(re);if(p.length<2)return null;var o=p.map(tr);
+ if(all&&o.some(function(x,i){return x===p[i]&&!/^[A-Z0-9]\S*$/.test(x);}))return null;return o.join('\n')===p.join('\n')?null:o.join(glue);}
+function tr(s){if(!s)return s;var r=cache.get(s);if(r===undefined){r=find(s);if(cache.size>4000)cache.clear();cache.set(s,r);}return r;}
+function find(s){if(has(s))return ES[s];
+ var e=/^(.*?)( ?\u2192|\u2026|[.!?:;,])$/.exec(s);if(e&&has(e[1]))return ES[e[1]]+e[2];
+ var l=/^([+\-\u00b7(,;] ?)(.+)$/.exec(s);if(l&&has(l[2]))return l[1]+ES[l[2]];
+ if(DATE.test(s)&&/[A-Za-z]/.test(s))return num(s).replace(DW,function(m){return DAY[m];});
+ if(!/[A-Za-z]/.test(s))return num(s);
+ var t=templ(s);if(t!==null)return t;
+ if(e&&!/[!?]/.test(e[2])){t=templ(e[1]);if(t!==null)return t+e[2];}
+ t=split(s,' \u00b7 ',' \u00b7 ');if(t!==null)return t;
+ t=split(s,' \u2192 ',' \u2192 ');if(t!==null)return t;
+ var q=lines(s);       /* sentence by sentence */
+ if(q!==s){t=split(q,'\n',' ');if(t!==null)return t;}
+ t=split(s,': ',': ');if(t!==null)return t;t=split(s,', ',', ',true);if(t!==null)return t;
+ t=templ(s,true);return t===null?num(s):t;}
+function full(s){return String(s).split('\n').map(function(x){return tr(norm(x));}).join('\n');}
+function doText(n,to){var p=n.parentNode,r=orig.get(n),v=n.nodeValue;if(!p||SKIP[p.nodeName]||(p.closest&&p.closest('[data-no-es]')))return;
+ if(to==='es'){if(r&&r.es===v)return;var k=norm(v);if(!k)return;var x=tr(k);if(x===k){orig.delete(n);return;}
+  x=v.match(/^\s*/)[0]+x+v.match(/\s*$/)[0];orig.set(n,{en:v,es:x});n.nodeValue=x;}
+ else if(r){if(v===r.es)n.nodeValue=r.en;orig.delete(n);}}
+function doEl(el,to){if(el.closest&&el.closest('[data-no-es]'))return;var r=attrs.get(el);
+ for(var i=0;i<ATTRS.length;i++){var a=ATTRS[i],v=el.getAttribute(a),o=r&&r[a];
+ if(to==='es'){if(!v||(o&&o.es===v))continue;var k=norm(v),x=tr(k);if(x!==k){if(!r)attrs.set(el,r={});r[a]={en:v,es:x};el.setAttribute(a,x);}}
+ else if(o&&v===o.es)el.setAttribute(a,o.en);}
+ if(to!=='es')attrs.delete(el);}
+function walk(root,to){if(root.nodeType===3){doText(root,to);return;}if(root.nodeType!==1||SKIP[root.nodeName])return;
+ doEl(root,to);var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,null),n;
+ while((n=w.nextNode())){if(n.nodeType===3)doText(n,to);else doEl(n,to);}}
+function apply(to){lang=to;document.documentElement.lang=to;if(obs){obs.disconnect();obs=null;}
+ if(to==='es'){var t=tr(norm(document.title||''));if(t!==document.title){title0=[document.title,t];document.title=t;}}
+ else if(title0){if(document.title===title0[1])document.title=title0[0];title0=null;}
+ walk(document.body,to);if(to==='es'&&window.MutationObserver){obs=new MutationObserver(function(ms){
+  for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doText(m.target,'es');else if(m.type==='attributes')doEl(m.target,'es');
+   else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j],'es');}});
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});}
+ btn.textContent=to==='es'?'EN':'ES';btn.title=to==='es'?'English':'Espa\u00f1ol';}
+var ask=window.confirm;if(ask)window.confirm=function(t){return ask.call(window,lang==='es'?full(t):t);};
+var btn=document.createElement('button');btn.type='button';btn.setAttribute('data-no-es','');
+btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;font:700 12px/1 system-ui,Segoe UI,sans-serif;'+
+ 'letter-spacing:.06em;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,17,.85);'+
+ 'color:#fff;cursor:pointer;backdrop-filter:blur(4px)';
+btn.onclick=function(){var to=lang==='es'?'en':'es';try{localStorage.setItem(KEY,to);}catch(e){}apply(to);};
+function start(){document.body.appendChild(btn);apply(pick());}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<!-- i18n-es:end -->
+</body>
+</html>

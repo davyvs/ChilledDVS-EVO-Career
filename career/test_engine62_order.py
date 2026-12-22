@@ -208,7 +208,7 @@ class TestOrder(unittest.TestCase):
         self.assertIsNotNone(r["crew_book"])
         self.assertIsNotNone(r["c2_book"])
         self.assertIn("progress", r)
-        self.assertEqual(sorted(r["mods"]), sorted(E62.MOD62_NAMES))
+        self.assertEqual(sorted(set(r["mods"]) - {"evo_ring"}), sorted(E62.MOD62_NAMES))
         for seed in (4, 5):
             ent = copy.deepcopy(ENTRIES)
             random.Random(seed).shuffle(ent)

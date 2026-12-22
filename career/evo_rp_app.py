@@ -67,12 +67,24 @@ import urllib.parse
 import urllib.request
 import zlib
 
+import evo_nav                       # -- nav --
 import evo_rp as R
+import evo_stars_app      # -- stars --
+import evo_speedrules as SR              # -- speed rules -- 2026-12-21: cruise and the road signs
+import evo_groups_app as EG          # -- group jobs --
 try:
     from evo_i18n import tr as _tr   # 6.3 (21/12): English / Español at draw time
 except Exception:                    # pragma: no cover
     def _tr(s):
         return s
+
+
+# -- social --
+try:
+    import evo_social_app as SA      # messages, roadside help, best car votes, sending money
+except Exception:                    # pragma: no cover - the app works without it
+    SA = None
+# -- social --
 
 
 def _lang():
@@ -82,8 +94,66 @@ def _lang():
     except Exception:
         return "en"
 import evo_world as W
+# -- condition --
+import evo_condition as CD
+try:
+    import evo_i18n as _i18n
+    if callable(getattr(_i18n, "add", None)):
+        _i18n.add(CD.ES)
+except Exception:                    # pragma: no cover
+    pass
+# -- condition --
+# -- police stops --
+try:
+    import evo_stops_app as _STOPS
+except Exception:                    # an app without it: everything as before
+    _STOPS = None
+# -- police stops --
+try:
+    import evo_voice                 # -- voice -- the spoken queue + voice control
+except Exception:                    # pragma: no cover
+    evo_voice = None
+# -- passengers --
+try:
+    import evo_passengers as _PAX
+except Exception:                    # an app without it: the 6.3 taxi
+    _PAX = None
+# -- passengers --
+# -- newjobs --
+import evo_newjobs as NJ             # the special jobs (tow truck, parcel, VIP, lesson, treasure hunt)
+try:
+    import evo_i18n as _i18n
+    getattr(_i18n, "add", lambda table: 0)(NJ.ES)
+except Exception:                    # pragma: no cover - no languages: the texts stay English
+    pass
+# -- newjobs --
+# -- missions --
+import evo_missions as MS
+try:
+    import evo_i18n as _i18n_ms
+    MS.register_es(_i18n_ms)
+except Exception:                              # the app runs without evo_i18n
+    pass
+# -- missions --
+# -- map editor --
+try:
+    import evo_mapedit as ME         # 2026-12-22: the owner's map edits on top of the map file
+    import evo_i18n as _i18n
+    getattr(_i18n, "add", lambda t: None)(ME.ES)
+except Exception:                    # an app without it: the plain map
+    ME = globals().get("ME")
+# -- map editor --
+# -- property --
+try:
+    import evo_property
+    import evo_i18n as _i18n_pr
+    if callable(getattr(_i18n_pr, "add", None)):
+        _i18n_pr.add(evo_property.ES)
+except Exception:                      # pragma: no cover - no Spanish then, never a broken app
+    pass
+# -- property --
 
-RP_VERSION = "6.3.0"
+RP_VERSION = "7.0.0"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -210,6 +280,8 @@ _ROUTE_LOCK = threading.Lock()            # one route search at a time on the sh
 
 def job_stops_line(job):
     """'From <pickup> to <drop>, then <drop>' (a tester 2026-12-20: where the pickup and the delivery are, by name)."""
+    if NJ.is_trade(job) and NJ.stops_line(job):
+        return NJ.stops_line(job)              # -- newjobs -- a treasure hunt never names its places
     pick = _txt(((job.get("pickup") or {}).get("label")) or "", 60)
     drops = [_txt(d.get("label") or "", 50) for d in (job.get("drops") or []) if isinstance(d, dict)]
     drops = [d for d in drops if d]
@@ -223,12 +295,25 @@ RP_SET_KEYS = {"rp_voice": (True, False), "rp_show_on_map": (True, False), "rp_m
                # 2026-12-20 (6.1): the HUD corner, the minimap size and the 2D / 3D view (contract 4: the same
                # rp_settings.json the roleplay settings of F7 > Driver > Settings already use)
                "rp_hud_corner": CORNERS, "rp_map_size": ("S", "M", "L"), "rp_map_view": ("2d", "3d")}
+# -- police stops --
+RP_SET_KEYS["rp_stops"] = (True, False)     # 2026-12-21 (evo_stops_app): the driver's own switch, on F7 > Police
+# -- police stops --
+# -- social --
+if SA is not None:
+    RP_SET_KEYS.update(SA.SETTINGS)
+# -- social --
+if evo_voice is not None:            # -- voice --
+    RP_SET_KEYS.update(evo_voice.SET_KEYS)
+# -- passengers --
+RP_SET_KEYS["rp_passengers"] = (True, False)      # 22/12 (evo_passengers): people who talk, the load card, the next job
+# -- passengers --
 RP_POS_KEYS = ("rp_overlay_pos", "rp_hud_pos")      # "" or "+X+Y" (rp_overlay_pos = 6.0's, no longer read)
 RP_POS_RE = re.compile(r"^[+-]\d{1,5}[+-]\d{1,5}$")
 JOB_STAGE_RE = re.compile(r"[^A-Za-z0-9_ \-]")
 JOB_ID_RE = re.compile(r"^[A-Za-z0-9_:.\-]{1,64}$")         # server.py _EVO_RP_JOB_ID (= evo_actions _RP_JOB)
 ORDINAL ={1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth"}
 KIND_WORD = {"delivery": "Delivery", "taxi": "Taxi", "convoy": "Convoy", "course": "Licence course"}
+KIND_WORD.update(NJ.WORDS)                 # -- newjobs --
 # 20/12 taxi 2.0: what the passenger says on rough driving (one line per kind, in turn)
 TAXI_LINES_HARSH = {
     "brake": ("Whoa! My coffee is on the floor", "Easy on the brakes!", "I almost hit the seat in front"),
@@ -534,17 +619,33 @@ def rp_defaults(c, host=None):
     c.setdefault("rp_map_view", "2d")          # 6.1: 2d | 3d (heading up, tilted)
     c.setdefault("rp_minimap", "north")        # 2D: north (north up) | heading (your direction up)
     c.setdefault("rp_voice", False)            # spoken instructions, camera warnings, job events (Windows voice)
+    if evo_voice is not None:                  # -- voice -- volumes, voices, voice control (off)
+        evo_voice.defaults(c)
     c.setdefault("rp_show_on_map", False)      # your name + car on the live map (chilleddvs.com/evo/map) + others' minimaps
+    # -- police stops --
+    c.setdefault("rp_stops", True)             # police officers (players) may stop me, once the career has stops on
+    c.setdefault("rp_stop_key", "F8")          # Ctrl + this key: on duty, pull over the driver ahead
+    # -- police stops --
+    # -- passengers --
+    c.setdefault("rp_passengers", True)        # passengers talk, the load slides, the next job of the shift is offered
+    c.setdefault("rp_next_key", "F11")         # Ctrl + this key takes the job on offer
+    # -- passengers --
     c.setdefault("rp_world_file", "")          # "" = eifel_world.json next to the app
     c.setdefault("rp_world_url", base + "/evo/world.json")
     c.setdefault("rp_pos_url", base + "/api/evo-app/pos")
     c.setdefault("rp_police_url", base + "/api/evo-app/police")
+    # -- social --
+    for k, v in (SA.DEFAULTS if SA is not None else {}).items():
+        c.setdefault(k, v)                     # off | quick | chat; show messages while driving; Ctrl + Shift + 1 to 6
+    # -- social --
     return c
 
 
 def set_ok(key, value):
     if key in RP_POS_KEYS:
         return isinstance(value, str) and (value == "" or bool(RP_POS_RE.match(value)))
+    if evo_voice is not None and key in evo_voice.FREE_KEYS:       # -- voice --
+        return evo_voice.free_ok(key, value)
     ok = RP_SET_KEYS.get(key)
     return ok is not None and any(value is v or (value == v and type(value) is type(v)) for v in ok)
 
@@ -896,6 +997,7 @@ class WorldLoader:
                 warm = getattr(R, "warm", None)          # lists need (~0.6 s on the real map), built here and not on
                 if callable(warm):                       # the app's Tk thread when the map becomes ready
                     warm(world, LOCAL_RULES)
+                SR.warm(world)                           # -- speed rules -- the roads ahead of the sign card
             except Exception:                            # never a failed map: the first use builds them then
                 pass
             self.world, self.counted, self.src = world, counted, src
@@ -1106,12 +1208,46 @@ class RPNet:
         self.jobs.put(("plate", {"op": "plate", "target": _txt(target, 80)}))
         return True
 
+    # -- police stops --
+    def stops(self, body):
+        """2026-12-21 (evo_stops_app): one wish of a police stop to the police URL; answers as ("stops", status, j, _)."""
+        if not self.signed:
+            return False
+        self.jobs.put(("stops", dict(body)))
+        return True
+    # -- police stops --
+
+    # -- stars --
+    def payoff(self, stars):
+        """2026-12-21: pay off my stars here (evo_stars); the answer comes back as ("payoff", status, j, None)."""
+        if not self.signed:
+            return False
+        self.jobs.put(("payoff", {"op": "payoff", "stars": int(stars)}))
+        return True
+    # -- stars --
+
     def results(self):
         out = []
         with self.lock:
             while self._out:
                 out.append(self._out.popleft())
         return out
+
+    # -- group jobs --
+    def team(self, payload):
+        if not self.signed:
+            return False
+        self.jobs.put(("team", payload))
+        return True
+
+    def do_team(self, payload):
+        try:
+            status, j, _after = self._post(re.sub(r"/pos$", "/team", self.pos_url), payload)
+        except Exception:
+            status, j = None, None
+        with self.lock:
+            self._out.append(("team", status, j, None))
+    # -- group jobs --
 
     # -- network thread
     def _post(self, url, payload):
@@ -1169,6 +1305,12 @@ class RPNet:
                     self.do_bust(job[1])
                 elif job[0] == "plate":                       # 2026-12-20 (6.2, police2 P)
                     self.do_bust(job[1], "plate")
+                elif job[0] == "stops":                       # -- police stops --
+                    self.do_bust(job[1], "stops")
+                elif job[0] == "payoff":                      # -- stars --
+                    self.do_bust(job[1], "payoff")
+                elif job[0] == "team":                        # -- group jobs --
+                    self.do_team(job[1])
             except Exception:                 # never let the thread die
                 self.inflight = False
                 self.next_at = self.clock() + POS_RETRY_S[-1]
@@ -1303,8 +1445,10 @@ class RPCore:
         self.rules_block, self.rules_src, self.practice = None, "app", False
         self.rules = R.rules(LOCAL_RULES, self.day)
         self.mine, self.xp, self.money, self.currency = {}, 0, None, "EUR"
+        self.cond = CD.AppSide()               # -- condition --
         self.world, self.world_status, self.world_src, self.counted = None, "loading", "", frozenset()
         self.cams = None
+        self.edits_rev, self._shut_t = 0, 0.0          # map editor: the edits in use, the closed road looked for
         self.cam_list, self._cam_grid = [], {}         # 6.1: the watched cameras (watched_cameras), 500 m grid
         self._driven, self._driven_key = {}, None      # 6.1: on_driven(x, z) per place, for this world + game cells
         self._saved_cells = [str(x) for x in (st.get("cells") or []) if isinstance(x, str)][:200000]
@@ -1364,19 +1508,33 @@ class RPCore:
         self.told = set()
         self.share, self.rules_on, self.event_pos, self.events_mode, self.crew_rings = True, True, True, "all", True
         self.going, self.ch_points, self.ev_names = [], [], {}
+        self.my_places = []                    # -- property -- own houses and businesses, for the GPS list
         self.crew_tag, self.crew_names = "", set()
+        # -- social --
+        self.soc = SA.Social(self, os.path.join(os.path.dirname(state_path), SA.FILE) if state_path else None) \
+            if SA is not None else None
+        # -- social --
         self.plates, self.police2, self.shop_texts, self.lic_zero = {}, {}, {}, False
+        # -- speed rules --
+        self.cruise, self.signs = SR.Cruise(st.get("cruise"), st.get("cruise_from"), now), SR.Signs()
+        # -- speed rules --
         self.version = 0
         self.dirty, self.saved_at = False, now
         self._inbox = queue.Queue()
+        self.nav = evo_nav.Nav(self)           # -- nav --
         self._low_fuel = False
         self._was_empty = False
         self._live_since, self._nudged = None, False
         self._duty_t = 0.0
+        self.star_box = evo_stars_app.StarBox(self)                # -- stars -- fading and paying off
         self._harsh_t = -1e9
+        self.team = EG.Team(self)              # -- group jobs --
         self._wash_since = None
         if not hasattr(self, "car_dirty"):
             self.car_dirty = False
+        # -- passengers --
+        self.cabin = _PAX.attach(self, state_path, lambda n: fmt_eur(n, self.currency)) if _PAX is not None else None
+        # -- passengers --
 
     # -- small things
     def _yesterday(self):
@@ -1387,6 +1545,8 @@ class RPCore:
         r = self.rules
         if part is not None and part != "map" and not self.rules_on:      # 2026-12-20 (6.2): Realism rules off: the
             return False                                                   # map squares only (and the position feed)
+        if part not in (None, "map", "fuel") and self.cruise.on:          # -- speed rules -- cruise: only the tank runs
+            return False
         return bool(r.get("enabled")) and (part is None or bool(_dct(r.get(part)).get("enabled")))
 
     def toast62(self, kind, text, key=None):
@@ -1472,6 +1632,45 @@ class RPCore:
         self.tank.world = world                # at_station / station_id of a refill (informational)
         self.course = None
         self.version += 1
+        self.nav.warm()                        # -- nav --
+
+    # -- map editor --
+    def set_edits(self, world, rev):
+        """2026-12-22: the map with the owner's edits (evo_mapedit), or the plain one. The tank keeps the plain map (its
+        stations' hours never change a price), a job under way stays as it is and only gets the new limits."""
+        new, old = rev != self.edits_rev or hasattr(world, "closed_lines") != hasattr(self.world, "closed_lines"), self.cams
+        self.world, self.edits_rev = world, rev
+        self.cams = R.CameraWatch(world, self.rules)
+        for k in ("_locked", "_gate_locked", "_avg", "_prev") if old is not None else ():
+            v = getattr(old, k)
+            if k == "_locked":
+                v = {c for c in v if c in self.cams.by_id}
+            elif k == "_avg":
+                v = {s: a for s, a in v.items() if any(s == x["id"] for x in self.cams.sections)}
+            setattr(self.cams, k, v)
+        self._set_cams()
+        for run in (self.run, self.course_run):
+            if run is not None and hasattr(run, "world"):
+                run.world = world
+        self.limit_t = 0.0
+        if new:                                # hours alone change neither the board nor the GPS line
+            self.board_key = self._pick_pos = self.route_key = None
+        self.nav.warm()                        # -- nav -- the GPS list knows the new points
+        self.version += 1
+
+    def _closed_ahead(self, now, x, z, h, kmh):
+        fn = getattr(self.world, "closed_ahead", None)
+        if fn is None or kmh < 10 or now - self._shut_t < 1.0:
+            return
+        self._shut_t = now
+        try:
+            d = fn(x, z, h)
+        except Exception:
+            d = None
+        if d is not None:
+            self._shut_t = now + 59.0          # said once a minute at most
+            self.toast("warn", "Road closed ahead", voice="Road closed ahead.")
+    # -- map editor --
 
     def _set_cams(self):
         """6.1: the cameras the HUD draws = the ones CameraWatch watches (evo_rp.active_cameras), none while off."""
@@ -1532,6 +1731,13 @@ class RPCore:
         h = _dct(h)
         if h.get("x") is None or h.get("z") is None:
             return False
+        if self.nav.is_hidden(_num(h["x"]), _num(h["z"])):       # -- nav -- "Can't get there"
+            return False
+        if h.get("own"):                       # map editor: a point the owner put there himself
+            return True
+        rule = getattr(self.world, "rule_at", None)          # map editor: a place the owner closed for routes
+        if rule is not None and h.get("type") != "fuel" and rule(_num(h["x"]), _num(h["z"])) == "forbid":
+            return False
         return self.driven(h["x"], h["z"], PLACE_REACH_M.get(h.get("type") or "poi", PLACE_REACH_M["poi"]))
 
     def _sync_game_map(self, now, every=15.0):
@@ -1557,12 +1763,14 @@ class RPCore:
         if money is not None:
             self.money = money
         self._me62(me)
+        self.cond.update(self, me)             # -- condition --
         self._match_voided_fines()
         self._map_sync(me)
         if rules != self.rules_block:
             self.rules_block = rules
             self._set_rules()
         self._plate_rows()
+        self.star_box.on_me(me)                # -- stars --
         self.version += 1
 
     def _me62(self, me):
@@ -1595,8 +1803,21 @@ class RPCore:
         acts = _dct(mine.get("v2")).get("acts")
         self.ev_names = {a["id"]: _txt(a.get("title"), 24) for a in acts if isinstance(a, dict)
                          and isinstance(a.get("id"), str)} if isinstance(acts, list) else {}
+        # -- property --
+        pr = _dct(pv.get("property"))          # the own places (and the crew's), for the GPS list
+        self.my_places = [{"type": "home" if q.get("k") == "house" else "crew base" if q.get("k") == "hq" else "business",
+                           "name": _txt(q.get("n"), 50), "village": _txt(q.get("v"), 30), "x": float(q["x"]), "z": float(q["z"])}
+                          for q in (pr.get("mine") if isinstance(pr.get("mine"), list) else []) + [_dct(pr.get("hq"))]
+                          if isinstance(q, dict) and all(isinstance(q.get(k), (int, float)) for k in ("x", "z"))][:5]
+        # -- property --
         shop = _dct(pv.get("shop"))
+        # -- social --
+        if self.soc is not None:
+            self.soc.me(pv)
+        # -- social --
+        self.team.on_me(shop)                  # -- group jobs --
         self.police2 = {k: v for k, v in _dct(shop.get("police2")).items() if k in ("warning", "plates", "price", "fine", "points")}
+        self.stop_rules = _dct(shop.get("police_stops"))         # -- police stops --
         self.shop_texts = {k: v for k, v in _dct(shop.get("texts")).items() if k in PILL_TEXTS and isinstance(v, str)}
         pl = _dct(pv.get("plates"))
         fake = _dct(pl.get("fake"))
@@ -1727,6 +1948,7 @@ class RPCore:
         if status == 200 and isinstance(j, dict) and j.get("ok") is True:
             me = _dct(j.get("me"))
             self.server_me = me
+            self.star_box.on_clock(j.get("server_time"))       # -- stars --
             key = me.get("driver_key")
             self.driver_key = key if isinstance(key, str) and re.match(r"^[0-9a-f]{1,64}$", key) else \
                 (self.driver_key if self.driver_key else "")
@@ -1741,6 +1963,14 @@ class RPCore:
                 self.car, self.real, self.ch_live = car, real, live
                 self.version += 1
             self.car_t = self.live_t = self.clock()
+            # -- social --
+            if self.soc is not None:
+                try:
+                    self.soc.on_answer(j)
+                except Exception as e:         # the rest of the answer (duty, map squares) never depends on it
+                    print(f"\n  [roleplay] messages: {e!r}")
+            # -- social --
+            self.team.on_pos(j, self.car_t)    # -- group jobs --
             if me.get("duty_refused") and self.duty.on:
                 self.duty.on, self.duty.reason = False, _txt(me.get("duty_refused"), 100)
                 self.toast("err", f"Police duty refused: {self.duty.reason}")
@@ -1833,6 +2063,10 @@ class RPCore:
             self.toast("ok", f"Licence course passed: {result}", voice="Licence course passed.")
         elif k == "job":
             self.voice.say("Job paid.", now=self.clock())
+        # -- ring --
+        elif k == "ring":
+            self.toast("ok", result or "Lap counted")
+        # -- ring --
         self.dirty = True
         self.version += 1
 
@@ -1842,7 +2076,9 @@ class RPCore:
         for the stars and the licence estimate here."""
         k = meta.get("kind")
         why = re.sub(r"^(job not paid|refused)\s*:\s*", "", result or "", flags=re.I) or "refused"
-        if k == "fuel":
+        if k == "cruise":                      # -- speed rules --
+            self.cruise.refused(self, meta, why, self.clock())
+        elif k == "fuel":
             self.toast("err", f"Refuel not charged: {why}")
         elif k == "job":
             if "already" not in why.lower():
@@ -1850,6 +2086,10 @@ class RPCore:
             self.toast("err", f"Job not paid: {why}", voice="The career did not pay that job.")
         elif k == "course":
             self.toast("err", f"Licence course not passed: {why}")
+        # -- ring --
+        elif k == "ring":
+            self.toast("err", why)
+        # -- ring --
         elif k == "fine":
             for f in self.fines:
                 if cid and f.get("cid") == cid:
@@ -1872,7 +2112,7 @@ class RPCore:
         if away == self.away:
             return False
         self.away = away
-        self.tank = R.FuelWatch(self.rules, self.world)
+        self.tank = R.FuelWatch(self.rules, getattr(self.world, "base", self.world))       # map editor: the plain map
         self._low_fuel = self._was_empty = False
         self.cells.lift()
         self.prev_xz = None
@@ -1883,6 +2123,7 @@ class RPCore:
         if self.course_run is not None and hasattr(self.course_run, "gap"):
             self.course_run.gap()
         self.limit, self.cam_ahead, self.avg = None, None, []
+        self.signs.clear()                     # -- speed rules --
         if away:
             self.sample, self.live = None, False            # no Eifel position from another track
             self.others, self.wanted_list = [], []          # nobody near you to show or bust (no posts while away)
@@ -1895,6 +2136,7 @@ class RPCore:
         self._drain()
         now = s["t"] if s else self.clock()
         self._day_check(now)
+        self.cruise.tick(self, now)            # -- speed rules --
         if self.away:                          # 6.1 (ZC-01): not on the Eifel free roam: nothing runs or is sent
             self.live = False
             self._save_maybe(now)              # (answers that still come in are kept)
@@ -1912,6 +2154,7 @@ class RPCore:
         x, z, kmh, h = s["x"], s["z"], s["kmh"], s["h"]
         jump = self.prev_xz is not None and math.hypot(x - self.prev_xz[0], z - self.prev_xz[1]) > 400
         self.prev_xz = (x, z)
+        self.cond.feed(self, s, now)           # -- condition --
         self._sync_game_map(now)
         if self.on("fuel"):                    # the GAME's tank: a refill seen here is charged by the career (rp_fuel)
             for ev in self.tank.feed(now, s.get("fuel_l"), kmh, s.get("car") or "", x, z, s.get("fuel_frac")):
@@ -1935,7 +2178,7 @@ class RPCore:
             return
         if jump:
             self.cells.lift()
-        new = self.cells.visit(x, z)
+        new = [] if self.cruise.on else self.cells.visit(x, z)      # speed rules: no new squares while cruising
         if new:
             for cid in new:
                 self._cell_t[cid] = now
@@ -1946,7 +2189,8 @@ class RPCore:
                 self.limit = self.world.limit_at(x, z, h)
             except Exception:
                 self.limit = None
-        if self.cams is not None and self.rules_on:        # 2026-12-20 (6.2): no cameras with Realism rules off
+        self._closed_ahead(now, x, z, h, kmh)              # map editor
+        if self.cams is not None and self.rules_on and not self.cruise.on:        # 2026-12-20 (6.2): no cameras with Realism rules off
             for ev in self.cams.feed(now, x, z, kmh, h):
                 self._fine(ev, now)
             self._camera_ahead(now, x, z, h)
@@ -1954,12 +2198,22 @@ class RPCore:
             if a and _num(a.get("limit")) > 0 and (self.limit is None or _num(a["limit"]) < _num(self.limit)):
                 self.limit = int(_num(a["limit"]))         # E2E 20/12: the map says 100 at many 50 cameras: show what fines
             self.avg = self.cams.average_status(now)
+        # -- speed rules --
+        if self.limit_t == now:
+            try:
+                self.signs.tick(self, x, z, h, kmh)
+            except Exception:                  # a sign less, never a stopped feed
+                self.signs.clear()
+        # -- speed rules --
         if self.run is not None and not self.run.finished:
             # the game's tank: running dry just stops the car, the job fails by its time limit (DESIGN.md 3.2)
             self._job_events(self.run.feed(now, x, z, kmh, h, fuel=None), now)
         self._course(now, x, z, kmh, h)
         self._wash(now, x, z, kmh)
+        if self.cabin is not None:             # -- passengers --
+            self.cabin.tick(now, s)
         self._session_nudge(now, x, z)
+        self.star_box.feed(now)                # -- stars --
         if now - self._duty_t >= 1.0:
             self._duty_t = now
             for ev in self.duty.check(self.locked(), self.wanted(now), self.xp):     # 6.2: the career's lock only
@@ -1974,7 +2228,7 @@ class RPCore:
             except queue.Empty:
                 return
             if kind == "board" and key == self.board_key:
-                self.board, self.board_busy = val, False
+                self.board, self.board_busy = self.nav.jobs(val), False       # -- nav --
                 self.version += 1
             elif kind == "board":
                 self.board_busy = False
@@ -1989,6 +2243,10 @@ class RPCore:
                     self.route, self.prog = val, None
                     self.said = {k for k in self.said if k[0] == key}
                     self.version += 1
+                    if val is None:            # -- nav --
+                        self.nav.no_route(key)
+            elif kind == "call":               # -- nav -- a background answer of evo_nav
+                val()
 
     def _day_check(self, now):
         day = R.brussels_time(now)[0]
@@ -2017,8 +2275,16 @@ class RPCore:
         def work():
             try:
                 jobs = R.make_jobs(world, rules, day, dk, routes=True)
+                jobs = jobs + MS.trusted_jobs(R, world, rules, day, dk)      # -- missions --
             except Exception:
                 jobs = []
+            # -- map editor --
+            if ME is not None:                 # no jobs to closed or forbidden places, wanted places first
+                try:
+                    jobs = ME.filter_jobs(world, jobs)
+                except Exception:
+                    pass
+            # -- map editor --
             self._inbox.put(("board", key, jobs))
         self.bg(work)
 
@@ -2038,6 +2304,7 @@ class RPCore:
         self._nudged = True
         done = self.done_today()
         open_jobs = [j for j in self.board if isinstance(j.get("pickup"), dict) and j.get("id") not in done
+                     and (not j.get("trusted") or self.trusted_open())                    # -- missions --
                      and self.job_driven(j)]                # 6.1: only jobs whose stops are all on driven road
         if not open_jobs:
             return
@@ -2055,6 +2322,15 @@ class RPCore:
         """6.1: every stop of the job (pickup + drops) is on driven road (on_driven)."""
         stops = [job.get("pickup")] + list(job.get("drops") or [])
         return all(isinstance(s, dict) and self.driven(s.get("x"), s.get("z")) for s in stops)
+
+    # -- missions --
+    def clean_card(self):
+        """The driver's clean record as the career sent it; {} while off."""
+        return MS.app_card(self.mine)
+
+    def trusted_open(self):
+        return self.clean_card().get("open") is True
+    # -- missions --
 
     def done_today(self):
         return self.done.get(self.day, set())
@@ -2114,15 +2390,21 @@ class RPCore:
         """Stars from this app's own camera fines only, counted after the career's last bust of this driver. This is
         what the position feed reports (review 20/12: never the website's echo, or the stars never fade)."""
         now = self.clock() if now is None else now
+        fines, since = self.own_fines()
+        return R.wanted_level(fines, now, self.rules, since=since)
+
+    def own_fines(self):
+        """-- stars -- (this app's fines that count, the career's last bust or payment on this PC's clock or None)."""
         since = _dct(_dct(self.mine).get("police")).get("busted_last")
-        since = _num(since) if isinstance(since, (int, float)) and not isinstance(since, bool) else None
-        return R.wanted_level([{"t": f["t"], "over": f["over"]} for f in self.fines if "over" in f and not f.get("voided")],
-                              now, self.rules, since=since)
+        since = _num(since) - self.star_box.off if isinstance(since, (int, float)) and not isinstance(since, bool) else None
+        return [{"t": f["t"], "over": f["over"]} for f in self.fines if "over" in f and not f.get("voided")], since
 
     def wanted(self, now=None):
         """The stars shown and used for duty: the app's own (fresh fines) or the career's, whichever is higher."""
+        # -- stars -- with the career's fade times the count drops here at the right second, not at its next answer
+        fd = self.star_box.career_fades(self.clock() if now is None else now)
         n = mine_numbers(self.mine)
-        return max(self.own_wanted(now), n["wanted"] or 0)
+        return max(self.own_wanted(now), len(fd) if fd is not None else n["wanted"] or 0)
 
     def map_pct(self):
         """Map driven as shown: the career's number when the website sent one (what the titles pay on), else the
@@ -2140,6 +2422,9 @@ class RPCore:
 
     def accept(self, job_id, now=None):
         now = self.clock() if now is None else now
+        why = self.cruise.blocks_jobs(self, now)          # -- speed rules --
+        if why:
+            return self._no(why)
         if not self.on("jobs"):
             return self._no("jobs are not open on this server")
         if self.world is None:
@@ -2150,18 +2435,27 @@ class RPCore:
             return self._no("finish or cancel your job first")
         if self.course_run is not None or self.course_armed:
             return self._no("finish or cancel the licence course first")
+        if self.team.block():                  # -- group jobs --
+            return self._no(self.team.block())
         if self.locked():                      # 2026-12-20 (6.2): the career's answer only, never this app's estimate
             return self._no("your licence is suspended: pass the course first (Licence)")
+        # -- condition --
+        why = self.cond.refuse(self)
+        if why:
+            return self._no(why)
+        # -- condition --
         job = self.job_by_id(job_id)
         if job is None:
             return self._no("that job is not on today's board")
         if job_id in self.done_today():
             return self._no("you did that job already today")
+        if job.get("trusted") and not self.trusted_open():      # -- missions --
+            return self._no(MS.lock_text(self.clean_card()).replace("these", "trusted jobs"))
         if not R.job_open(job, now, self.rules):
             return self._no("night fares run 20:00-06:00, day fares 06:00-20:00 (Brussels time)")
         if job.get("kind") == "convoy" and not R.valid_group_code(self.group):
             return self._no("make a convoy code first (or join a friend's): your group shares it")
-        self.job, self.run = job, R.JobRun(job, self.rules, t0=now, world=self.world)
+        self.job, self.run = job, NJ.run_for(job, self.rules, t0=now, world=self.world)     # -- newjobs --
         self.job_group = self.group if job.get("kind") == "convoy" else ""
         self.last_job = None
         p = job["pickup"]
@@ -2188,6 +2482,10 @@ class RPCore:
             job = self.job
             if job is None:
                 return
+            if self.cabin is not None and self.cabin.event(ev, now):       # -- passengers -- (said there)
+                continue
+            if NJ.is_trade(job) and NJ.on_event(self, ev, now):
+                continue                       # -- newjobs -- said in the trade's own words
             if k == "waiting":
                 self.toast("info", "Stopped at the stop: hold still a moment")
             elif k == "picked_up":
@@ -2237,7 +2535,11 @@ class RPCore:
 
     def pay_estimate(self, job, res=None):
         res = dict(res or {}, status="done")
+        if NJ.is_trade(job):                   # -- newjobs -- the career's count sets the level
+            res["trade_done"] = NJ.done_n(self.mine, job["kind"])
         try:
+            if job.get("trusted"):             # -- missions -- its own numbers
+                return R.pay_for(job, res, MS.trusted_rules(R, self.rules, job["day"], self.rules["trusted"]))
             return R.pay_for(job, res, self.rules)
         except Exception:
             return _int(job.get("base_pay"))
@@ -2265,7 +2567,8 @@ class RPCore:
         f = {"t": now, "cam": str(ev.get("cam_id")), "kind": ev.get("kind") or "fixed", "speed": round(_num(ev.get("speed")), 1),
              "limit": _int(ev.get("limit")), "over": _int(ev.get("over")), "money": info["money"], "points": info["points"],
              "wanted": info["wanted"]}
-        cid = self.send("rp_fine", {"cam_id": f["cam"], "kind": f["kind"], "speed": f["speed"], "limit": f["limit"]},
+        cid = self.send("rp_fine", dict({"cam_id": f["cam"], "kind": f["kind"], "speed": f["speed"], "limit": f["limit"]},
+                                        **({"rev": self.edits_rev} if self.edits_rev else {})),      # map editor
                         f"Speed camera {f['limit']} km/h", {"kind": "fine", "t": now}) if self.on("cameras") else None
         f["sent"] = bool(cid)
         if cid:
@@ -2286,6 +2589,7 @@ class RPCore:
         return max(CAM_WARN_M, min(CAM_WARN_MAX_M, _num(kmh) / 3.6 * CAM_WARN_S))
 
     def _camera_ahead(self, now, x, z, h):
+        self.nav.brake_check(now, x, z, h)     # -- nav --
         try:
             a = self.cams.ahead(x, z, h, self.cam_warn_m())
         except Exception:
@@ -2343,7 +2647,8 @@ class RPCore:
         s = self.sample
         if s is None or self.world is None:
             return None
-        hits = self.stations_near(s["x"], s["z"], 30000, limit=1)
+        hits = self.stations_near(s["x"], s["z"], 30000)
+        hits = [h for h in hits if h.get("open", True)] or hits        # map editor: an open one first
         return hits[0] if hits else None
 
     def _refuel(self, ev, now):
@@ -2410,6 +2715,8 @@ class RPCore:
 
     def start_course(self, now=None):
         now = self.clock() if now is None else now
+        if self.cruise.on:                     # -- speed rules --
+            return self._no("cruise is on: switch it off first")
         if not self.on("licence"):
             return self._no("the licence course is not open on this server")
         co = self.course_info()
@@ -2470,6 +2777,8 @@ class RPCore:
         if on and not self.rules_on:           # 2026-12-20 (6.2): no police duty with Realism rules off
             self.toast("err", "No police duty: Realism rules are off (F7 > Settings)")
             return False, "realism rules are off"
+        if on and self.cruise.on:              # -- speed rules --
+            return self._no("cruise is on: switch it off first")
         ok, why = self.duty.request(on, self.locked(), self.wanted(), self.xp)     # 6.2: the career's lock only
         if on and not ok:
             self.toast("err", f"No police duty: {why}")
@@ -2583,11 +2892,13 @@ class RPCore:
         if self.course_armed and co:
             cp = co["checkpoints"][0]
             return {"name": f"Course start ({co['village']})", "x": cp[0], "z": cp[1], "kind": "course"}
-        if self.run is not None and not self.run.finished:
+        if self.gps and self.job and self.gps.get("first") == self.job.get("id"):   # -- voice -- asked for during this job
+            return self.gps
+        if self.run is not None and not self.run.finished and not NJ.hidden(self.run):      # -- newjobs --
             st = self.run.target()
             if st:
                 return {"name": _txt(st.get("label"), 50), "x": _num(st["x"]), "z": _num(st["z"]), "kind": "job"}
-        return self.gps
+        return self.team.target() or self.gps  # -- group jobs --
 
     def job_view(self, now=None):
         """2026-12-20 (6.1, taxi clarity): the running job in plain words for the HUD, or None. JobRun's own state, no
@@ -2603,7 +2914,7 @@ class RPCore:
           stops  [(x, z, role, n)] still to do: role pickup | drop (the next one) | later (n = drop number)."""
         run, job = self.run, self.job
         if run is None or job is None or run.finished:
-            return None
+            return self.team.job_view(self.clock() if now is None else now)       # -- group jobs --
         now = self.clock() if now is None else now
         kind = job.get("kind")
         taxi = kind == "taxi"
@@ -2683,27 +2994,35 @@ class RPCore:
         for n in range(i, len(stops)):
             role = "pickup" if n == 0 else ("drop" if n == i else "later")
             marks.append((_num(stops[n].get("x")), _num(stops[n].get("z")), role, n))
-        return {"kind": kind, "taxi": taxi, "head": head, "main": main, "info": info, "prompt": prompt, "hold": hold,
+        return NJ.view(self, {"kind": kind, "taxi": taxi, "head": head, "main": main, "info": info, "prompt": prompt, "hold": hold,
                 "side": side, "dist": dist, "near": near, "at": at, "stars": stars,
-                "stops": marks, "late": late}
+                "stops": marks, "late": late}, now)                    # -- newjobs --
 
     def _nav(self, now, x, z, h, kmh):
         tgt = self.target()
         key = (tgt["kind"], round(tgt["x"]), round(tgt["z"])) if tgt else None
+        if tgt and tgt.get("player"):          # -- nav -- a player: the target moves, the key stays
+            key = self.nav.follow(now, tgt)
+            if self.nav.met(tgt, x, z):
+                return
         if key != self.route_key:
             self.route_key, self.route, self.prog = key, None, None
+            self.nav.new_target()              # -- nav --
             if tgt:
                 self._reroute(key, x, z, h, tgt)
         if self.route is None:
             return
         p = self.route.progress(x, z, now)
         self.prog = p
-        if p.get("reroute") and not self.route_busy:
-            self.voice.say("Recalculating.", key="reroute", every=10, now=now)
+        if not self.route_busy and self.nav.moved(now, tgt or {}, self.route):      # -- nav --
+            self._reroute(key, x, z, h, tgt)
+        if not self.route_busy and (self.nav.redo(now, p, x, z, h, kmh) or p.get("reroute")):       # -- nav --
+            self.said.clear()
+            self.nav.say_redo(now)
             self._reroute(key, x, z, h, tgt)
             return
         self._announce(now, p, kmh, tgt)
-        if tgt and tgt["kind"] == "gps" and p["dist_left"] < 30 and p["off_route_m"] < 60:
+        if tgt and tgt["kind"] == "gps" and not tgt.get("player") and p["dist_left"] < 30 and p["off_route_m"] < 60:
             self.toast("ok", f"Arrived: {tgt['name']}", voice="You have arrived.")
             self.gps = None
 
@@ -2758,18 +3077,21 @@ class RPCore:
         if not st:
             return
         d = p.get("dist_to_next", 0.0)
-        sid = (self.route_key, st.get("at_index"), st.get("kind"))
+        if self.nav.quiet(now):                # -- nav -- "Brake!" is being said
+            return
+        sid = (self.route_key, self.nav.step_id(st), st.get("kind"))
         if st.get("kind") == "arrive":
             if d < 80 and (sid, "now") not in self.said and tgt and tgt["kind"] != "gps":
                 self.said.add((sid, "now"))
                 self.voice.say("Your stop is just ahead. Stop there." if tgt["kind"] == "job" else "Checkpoint ahead.", now=now)
             return
         far = max(200.0, kmh / 3.6 * 12.0)
-        words = step_text(st)
-        if d <= 70 and (sid, "now") not in self.said:
+        words = self.nav.words(st)             # -- nav -- "..., then turn right"
+        near = max(70.0, kmh / 3.6 * 3.0)      # -- nav -- "Now" 3 s before the turn at speed
+        if d <= near and (sid, "now") not in self.said:
             self.said.add((sid, "now"))
             self.voice.say(f"Now {words[0].lower()}{words[1:]}.", now=now)
-        elif 120 < d <= far and (sid, "far") not in self.said:
+        elif max(120.0, near + 30) < d <= far and (sid, "far") not in self.said:
             self.said.add((sid, "far"))
             self.voice.say(f"In {fmt_dist(d, voice=True)}, {words[0].lower()}{words[1:]}.", now=now)
         if len(self.said) > 400:
@@ -2799,7 +3121,7 @@ class RPCore:
         cells = self.cells.take(CELLS_PER_POST) if self.world is not None else []
         job = None
         if self.run is not None and not self.run.finished and self.job:
-            tg = self.run.target()
+            tg = None if NJ.hidden(self.run) else self.run.target()     # -- newjobs --
             job = {"kind": self.job["kind"], "to": [round(_num(tg["x"]), 1), round(_num(tg["z"]), 1)] if tg else None,
                    "stage": job_stage(self.run.stage())}
             if JOB_ID_RE.match(str(self.job.get("id") or "")):
@@ -2815,6 +3137,16 @@ class RPCore:
                 "cells": cells}
         if not self.rules_on:                  # 2026-12-20 (6.2): presence only (P2: a rules: false post counts as that)
             body.update(rules=False, fuel_pct=None, duty=False, wanted=0, job=None)
+        # -- social --
+        try:
+            soc = self.soc.body(now) if self.soc is not None else None
+        except Exception:                      # the position goes out without it
+            soc = None
+        if soc is not None:
+            body["soc"] = soc
+        # -- social --
+        if self.cruise.on:                     # -- speed rules -- presence too, and the website knows why
+            body.update(rules=False, duty=False, wanted=0, job=None, cruise=True)
         while cells and len(json.dumps(body)) > POS_BODY_MAX:
             back = cells[-20:]
             del cells[-20:]
@@ -2833,6 +3165,7 @@ class RPCore:
               # 6.1: squares waiting for the career's count, its last count, the claims waiting for an answer
               "hold": sorted(([c, round(t, 1)] for c, t in self.cells.hold.items()), key=lambda r: r[1])[:20000],
               "kc": self._kc, "car_dirty": bool(getattr(self, "car_dirty", False)),
+              "cruise": self.cruise.on or self.cruise.left_on, "cruise_from": self.cruise.jobs_from,   # -- speed rules --
               "wait": {cid: {k: v for k, v in m.items() if k in WAIT_KEYS} for cid, m in list(self.pending.items())[-50:]}}
         try:
             _save_home(self.state_path, st)    # 6.1 r3 (ZC-06): the app's own folder, made when missing
@@ -2874,6 +3207,8 @@ class RPCore:
             return "info", "Waiting for the game"
         if not self.rules_on:                  # 2026-12-20 (6.2)
             return "info", "Realism rules off (F7 > Settings)"
+        if self.cruise.on:                     # -- speed rules --
+            return "info", "Cruise is on: no jobs, no pay, no camera fines"
         if getattr(self, "car_dirty", False):  # 20/12 taxi 2.0
             return "warn", "Car dirty: stop 20 s at a fuel station to wash it"
         return None, ""
@@ -2948,11 +3283,13 @@ def hud_margin(sh):
     return max(6, int(round(12 * _num(sh, 1080) / 1080.0)))
 
 
-def hud_layout(sw, sh, size="normal", map_size="M"):
+def hud_layout(sw, sh, size="normal", map_size="M", zoom=1.0):
     """2026-12-20 (6.1, contract 3): the overlay's design sizes and its scale k. The map square m (S / M / L) and the
     panel side by side over a status line; k = the HUD size, smaller when needed so that the overlay fits a corner
     column: wholly left of 25 % or right of 75 % of the screen width (the centre 50 % is the app's HUD bar) and at
-    most half the screen high. W x H = the window, M = the map square, in screen pixels."""
+    most half the screen high. W x H = the window, M = the map square, in screen pixels.
+    zoom (phoneui): the player's text size x card size; over 1 the corner column gets wider with it (the HUD bar then
+    takes the other edge of the screen by itself)."""
     m = int(round(HUD_MAP * MAP_SIZES.get(map_size, 1.0)))
     if map_size == "L":                               # map over the panel: a big map with full-size text at 1080p
         mode, ph = "stack", PANEL_STACK_H
@@ -2961,8 +3298,12 @@ def hud_layout(sw, sh, size="normal", map_size="M"):
         mode, ph = "side", max(m, PANEL_MIN_H)
         w, h = m + HUD_PANEL, ph + HUD_FOOT
     mg = hud_margin(sh)
-    k = HUD_SIZES.get(size, 1.0)
-    fit = min((_num(sw, 1920) * HUD_BAND - mg) / float(w), (_num(sh, 1080) * HUD_MAX_H - mg) / float(h))
+    # -- phoneui --
+    zoom = max(0.5, min(2.0, _num(zoom, 1.0)))
+    grow = max(1.0, min(1.5, zoom))
+    k = HUD_SIZES.get(size, 1.0) * zoom
+    fit = min((_num(sw, 1920) * HUD_BAND * grow - mg) / float(w), (_num(sh, 1080) * min(0.7, HUD_MAX_H * grow) - mg) / float(h))
+    # -- phoneui --
     k = max(0.25, min(k, fit))
     return {"k": k, "m": m, "ph": ph, "w": w, "h": h, "W": int(w * k), "H": int(h * k), "M": int(m * k), "mg": mg,
             "mode": mode, "compact": mode == "side" and ph < PANEL_FULL_H}
@@ -2971,7 +3312,7 @@ def hud_layout(sw, sh, size="normal", map_size="M"):
 def clamp_xy(sw, sh, w, h, x, y):
     """(x, y) of a w x h overlay kept in a corner column (contract 3): wholly left of 25 % or wholly right of 75 % of
     the screen width (the half its middle is in), and on the screen."""
-    lim = int(sw * HUD_BAND)
+    lim = max(int(sw * HUD_BAND), int(w) + hud_margin(sh))       # phoneui: a zoomed overlay has a wider column
     if x + w / 2.0 < sw / 2.0:
         x = max(0, min(x, lim - w))
     else:
@@ -3245,16 +3586,18 @@ class RPHud:
 
     # -- window
     def size(self):
-        lay = self.lay or hud_layout(self.sw, self.sh, self.c.get("rp_overlay_size"), self.c.get("rp_map_size"))
+        lay = self.lay or hud_layout(self.sw, self.sh, self.c.get("rp_overlay_size"), self.c.get("rp_map_size"),
+                                     self.c.get("rp_hud_zoom", 1.0))
         return lay["W"], lay["H"]
 
     def _layout_key(self):
         return (self.c.get("rp_overlay_size"), self.c.get("rp_map_size"), self.c.get("rp_hud_corner"),
-                self.c.get("rp_hud_pos"))
+                self.c.get("rp_hud_pos"), self.c.get("rp_hud_zoom"))
 
     def place(self):
         """Lay the overlay out for the current settings (size, minimap size, corner or dragged spot)."""
-        lay = hud_layout(self.sw, self.sh, self.c.get("rp_overlay_size"), self.c.get("rp_map_size"))
+        lay = hud_layout(self.sw, self.sh, self.c.get("rp_overlay_size"), self.c.get("rp_map_size"),
+                         self.c.get("rp_hud_zoom", 1.0))
         self._lay_key = self._layout_key()
         W, H, M = lay["W"], lay["H"], lay["M"]
         x, y = hud_xy(self.sw, self.sh, W, H, self.c.get("rp_hud_corner"), self.c.get("rp_hud_pos"))
@@ -3834,6 +4177,8 @@ class RPHud:
             else:
                 self._edge(flat(tg["x"], tg["z"]), P["accent"], M, org, top)
         self._marks62(now, proj, flat, M, org, top, sz)                     # 2026-12-20 (6.2, K26)
+        EG.draw_mates(self, proj, flat, M, org, top, sz, me)                # -- group jobs --
+        self._marks_edits(proj, reach)                                      # map editor
         rings = core.crew_rings and core.crew_names
         for o in core.others + [w for w in core.wanted_list if not any(w.get("name") == o.get("name") for o in core.others)]:
             if o.get("x") is None or o.get("z") is None:
@@ -3853,6 +4198,43 @@ class RPHud:
             fnt = self.font(self.TEXT, 9.5)
             lx, ly, anchor = label_spot(x, y, r + 3 * k, fnt.measure(label), 7 * k, me, 15 * k)
             mv.create_text(lx, ly, text=label, fill=col, anchor=anchor, font=fnt, tags=("dyn",))
+
+    # -- map editor --
+    def _marks_edits(self, proj, reach):
+        """2026-12-22: closed roads (red dashes) and the owner's own points (a small square with its name)."""
+        core, mv, P, k = self.core, self.mv, HUD_PAL, self.k
+        w, s = core.world, core.sample
+        if s is None or not hasattr(w, "closed_lines"):
+            return
+        px, pz = s["x"], s["z"]
+        for line, (x0, z0, x1, z1) in zip(w.closed_lines, w.closed_boxes):
+            if x0 > px + reach or x1 < px - reach or z0 > pz + reach or z1 < pz - reach:
+                continue
+            xy = []
+            for (ax, az), (bx, bz) in zip(line, line[1:]):
+                if min(ax, bx) > px + reach or max(ax, bx) < px - reach or min(az, bz) > pz + reach or max(az, bz) < pz - reach:
+                    continue
+                n = max(1, int(math.hypot(bx - ax, bz - az) / 25.0))
+                for i in range(n + 1):
+                    p = proj(ax + (bx - ax) * i / n, az + (bz - az) * i / n, 0.0)
+                    if p is not None:
+                        xy.extend(p[:2])
+                    elif len(xy) >= 4:
+                        mv.create_line(xy, fill=P["danger"], width=max(2, 4 * k), dash=(5, 4), tags=("dyn",))
+                        xy = []
+                    else:
+                        xy = []
+            if len(xy) >= 4:
+                mv.create_line(xy, fill=P["danger"], width=max(2, 4 * k), dash=(5, 4), tags=("dyn",))
+        for q in w.near(px, pz, "own", reach, limit=8):
+            p = proj(q["x"], q["z"], 0.0)
+            if p is None:
+                continue
+            r = 4 * k
+            mv.create_rectangle(p[0] - r, p[1] - r, p[0] + r, p[1] + r, fill=P["accent"], outline=P["bg"], tags=("dyn",))
+            mv.create_text(p[0], p[1] - r - 2 * k, text=_txt(q["name"], 18), anchor="s", fill=P["fg"],
+                           font=self.font(self.TEXT, 9), tags=("dyn",))
+    # -- map editor --
 
     def _marks62(self, now, proj, flat, M, org, top, sz):
         """2026-12-20 (6.2, K26): the joined events (at most 2: the circle, its label; an arrow on the edge when off the
@@ -3925,31 +4307,12 @@ class RPHud:
                                         outline="", tags=("dyn",))
 
     def _banners(self, now):
-        """Over the map: the camera warning and an average check (top left), the job stop prompt (bottom)."""
+        """Over the map: the road signs and camera lines (top left, evo_speedrules), the job stop prompt (bottom)."""
         core, mv, P, k = self.core, self.mv, HUD_PAL, self.k
         M = self.lay["M"]
-        y = 8 * k
-        a = core.cam_ahead
-        if a:
-            s = core.sample
-            over = s is not None and _num(a.get("limit")) > 0 and s["kmh"] > _num(a["limit"]) + \
-                _num(_dct(core.rules.get("cameras")).get("tolerance_kmh"), 5)
-            lit = over and int(now * 4) % 2 == 0          # 6.1: flashes while you are too fast for it
-            f = self.font(self.HEAD, 10.5)
-            t = f"CAMERA {a.get('limit')} \u00b7 {a.get('dist')} m"
-            w = f.measure(t) + 18 * k
-            _rr(mv, 8 * k, y, 8 * k + w, y + 22 * k, 11 * k, "#ffffff" if lit else P["danger"], tags=("dyn",))
-            mv.create_text(8 * k + 9 * k, y + 11 * k, text=t, anchor="w", font=f, fill=P["danger"] if lit else "#ffffff",
-                           tags=("dyn",))
-            y += 27 * k
-        if core.avg:
-            av = core.avg[0]
-            f = self.font(self.HEAD, 9.5)
-            t = f"AVERAGE {av.get('avg_kmh')} / {av.get('limit')} km/h"
-            w = f.measure(t) + 16 * k
-            col = P["danger"] if _num(av.get("avg_kmh")) > _num(av.get("limit")) else P["warn"]
-            _rr(mv, 8 * k, y, 8 * k + w, y + 19 * k, 9.5 * k, P["glass"], outline=col, tags=("dyn",))
-            mv.create_text(8 * k + 8 * k, y + 9.5 * k, text=t, anchor="w", font=f, fill=col, tags=("dyn",))
+        y = SR.draw_signs(self, now, P, _rr)   # -- speed rules -- the road signs, the camera and average-check lines
+        if evo_voice is not None:              # -- voice -- "Listening..." and the answer
+            evo_voice.draw_hud(self, getattr(core, "vc_line", None), y)
         jv = self.jv
         if not jv or not jv.get("prompt"):
             return
@@ -3993,7 +4356,7 @@ class RPHud:
         if jv is not None:
             st = jv["stars"]
             return ("job", jv["head"], jv["main"], jv["info"], "accent" if jv["at"] else "danger" if jv["late"] else "muted",
-                    ("\u2605" * st[0] + "\u2606" * (5 - st[0]) + f"  comfort {st[1]}") if st else "")
+                    ("\u2605" * st[0] + "\u2606" * (5 - st[0]) + f"  {jv.get('care_word', 'comfort')} {st[1]}") if st else jv.get("extra") or "")
         if core.course_run is not None or core.course_armed:
             co = _dct(core.course)
             return ("course", "LICENCE COURSE", tg["name"] if tg else "",
@@ -4002,6 +4365,9 @@ class RPHud:
             j, res, _t = core.last_job
             ok = res.get("status") == "done"
             return ("done" if ok else "ended", "JOB DONE" if ok else "JOB ENDED", _txt(j.get("title"), 60), "", "muted", "")
+        offer = core.team.offer_model()        # -- group jobs --
+        if offer is not None:
+            return offer
         return ("none", "NO JOB", "F7 > Drive > Jobs", "", "dim", "")
 
     def _side_model(self, now):
@@ -4013,10 +4379,12 @@ class RPHud:
         pg, tg = core.prog, core.target()
         if core.away:                          # 2026-12-20 (6.1 r3): paused: no turn of a road the car is not on
             instr = ("text", "GPS paused", "dim")
+        elif pg and core.nav.turn_back:        # -- nav --
+            instr = ("text", "Turn around when it is safe", "warn")
         elif pg and pg.get("next_step"):
             st = pg["next_step"]
             instr = ("step", str(st.get("kind")), _int(st.get("exit"), 1), str(st.get("side") or ""),
-                     fmt_dist(pg.get("dist_to_next", 0.0)), step_text(st),
+                     fmt_dist(pg.get("dist_to_next", 0.0)), core.nav.words(st),
                      f"{fmt_dist(pg.get('dist_left', 0))} left" if tg else "")
         elif tg:
             instr = ("text", f"Route to {tg['name']}\u2026" if core.route_busy or core.route is None else tg["name"], "muted")
@@ -4032,7 +4400,9 @@ class RPHud:
         kind, text = core.status_line()
         if not self.locked:
             kind, text = "info", "Drag me into a corner, then lock it in F7 > Driver > Settings"
-        return (lim, core.wanted(), bool(core.duty.on), instr, self._job_model(now, tg), fuel, lic, mp, kind, text,
+        stars = core.wanted()                  # -- stars -- (count, "-1 in 7:12")
+        stars = (stars, core.star_box.hud(now)) if stars else (0, "")
+        return (lim, stars, bool(core.duty.on), instr, self._job_model(now, tg), fuel, lic, mp, kind, text,
                 self.locked), speed
 
     def draw_side(self, now):
@@ -4111,8 +4481,16 @@ class RPHud:
         unit = cv.create_text(ux + f_sp.measure(speed[0]), uy, text="km/h", font=self.font(self.TEXT, 9 if small else 10),
                               fill=P["muted"], anchor="nw", tags=("panel",))
         self._spd, self._speed = (item, unit, ux, uy, f_sp), speed
+        stars, fade = stars                    # -- stars --
         if stars:
             self.text(xr, y, "\u2605" * stars, self.HEAD, 11 if small else 13, P["danger"], anchor="ne")
+            if fade and self.lay["mode"] == "stack":
+                self.text(spx, y + 31, fade, self.HEAD, 8.5, P["danger"])
+            elif fade and not duty:            # (nobody is wanted and on duty: the slot is free)
+                free = xr * k - ux - f_sp.measure("000") - self.font(self.TEXT, 9 if small else 10).measure("km/h") - 4 * k
+                if self.font(self.HEAD, 8.5 if small else 9.5).measure(fade) > free:
+                    fade = fade.split()[-1]    # a narrow HUD on a small screen: only the time, under the stars
+                self.text(xr, y + (18 if small else 22), fade, self.HEAD, 8.5 if small else 9.5, P["danger"], anchor="ne")
         if duty:
             if self.lay["mode"] == "stack":
                 self.text(spx, y + 31, "ON DUTY", self.HEAD, 8.5, P["police"])
@@ -4249,14 +4627,21 @@ class RPHud:
 # tester 2 (a tester 20/12): no "Roleplay" section of its own. Jobs and GPS go under Drive, the rest is "Driver"
 # (fuel, licence, map driven, the roleplay settings) and Police gets its own section.
 RP_DRIVE_PAGES = (("rp_jobs", "Jobs", "rp_jobs"), ("rp_gps", "GPS", "rp_gps"))
+RP_TEAM_PAGE = ("rp_team", "Team", "rp_jobs")      # -- group jobs -- (opened from Jobs: the rail has no room for it)
 RP_DRIVER_PAGES = (("rp_fuel", "Fuel", "rp_fuel"), ("rp_licence", "Licence", "rp_licence"), ("rp_map", "Map driven", "rp_map"),
                    ("rp_settings", "Settings", "settings"))
+# -- social --
+if SA is not None:
+    RP_DRIVER_PAGES = RP_DRIVER_PAGES[:-1] + (("rp_social", "Nearby", "rp_social"),) + RP_DRIVER_PAGES[-1:]
+# -- social --
 RP_POLICE_PAGES = (("rp_police", "Duty & wanted", "rp_police"),)
 RP_PAGES = RP_DRIVE_PAGES + RP_DRIVER_PAGES + RP_POLICE_PAGES        # every roleplay page
 RP_SECTIONS = (("driver", "Driver", "I", "person", RP_DRIVER_PAGES), ("police", "Police", "P", "shield", RP_POLICE_PAGES))
 RP_SCREENS = dict({"sec-driver": ("driver", "Driver"), "sec-police": ("police", "Police"), "sec-rp": ("driver", "Driver")},
-                  **{p[0]: ("drive", p[1]) for p in RP_DRIVE_PAGES}, **{p[0]: ("driver", p[1]) for p in RP_DRIVER_PAGES},
-                  **{p[0]: ("police", p[1]) for p in RP_POLICE_PAGES})
+                  **{p[0]: ("drive", p[1]) for p in RP_DRIVE_PAGES + (RP_TEAM_PAGE,)}, **{p[0]: ("driver", p[1]) for p in RP_DRIVER_PAGES},
+                  **{p[0]: ("police", p[1]) for p in RP_POLICE_PAGES},
+                  **{CD.PAGE[0]: ("driver", CD.PAGE[1])})     # -- condition --
+RP_SCREENS["rp_voice"] = ("driver", "Voice")          # -- voice -- opened from Settings
 RP_ICONS = {"person": ("\ue77b", "I"), "shield": ("\uea18", "P")}     # Segoe MDL2 Contact / Shield, or a letter
 RP_ART = {
     "rp": {"s": [["rect", 0, 0, 200, 120, "sky"], ["poly", "0,120 70,60 130,60 200,120", "road"],
@@ -4282,11 +4667,16 @@ RP_ART = {
 }
 
 
+# -- social --
+if SA is not None:
+    RP_ART["rp_social"] = SA.ART
+# -- social --
+
+
 class RPMenu:
     """The Roleplay section of the F7 menu (evo_drift.MenuUI calls draw() for its screens). Drawn with the menu's own
     helpers (cards, buttons, chips, pills, the pager, the confirm box), in its design pixels (content 248..1256 x
     78..698)."""
-    SECTIONS = RP_SECTIONS                   # evo_drift.menu_sections puts these before More
     DRIVE_PAGES = RP_DRIVE_PAGES             # ... and these at the end of Drive
     PER_PAGE = 5
 
@@ -4294,7 +4684,25 @@ class RPMenu:
         self.rp = mode                       # RPMode
         self.entries = {}                    # key -> (Entry, StringVar): the GPS search box, the convoy code box
         self.found = None                    # (query, hits) of the GPS search
+        self.navpage = evo_nav.NavPage(self)        # -- nav -- the big map
         self.drawn_version = None
+        # -- social --
+        self.social = SA.Page(self) if SA is not None else None
+        # -- social --
+
+    # -- condition --
+    @property
+    def driver_pages(self):
+        """The Driver pages: Car condition only while the career has it on."""
+        return RP_DRIVER_PAGES[:1] + (CD.PAGE,) + RP_DRIVER_PAGES[1:] if self.rp.core.cond.on else RP_DRIVER_PAGES
+
+    _ring_page = None                                                 # -- ring --
+
+    @property
+    def SECTIONS(self):                                       # noqa: N802 - evo_drift.menu_sections reads this name
+        ring = (self._ring_page,) if self._ring_page is not None else ()          # -- ring --
+        return tuple(s[:4] + (tuple(self.driver_pages) + ring,) if s[0] == "driver" else s for s in RP_SECTIONS)
+    # -- condition --
 
     def owns(self, screen):
         return screen in RP_SCREENS
@@ -4318,7 +4726,7 @@ class RPMenu:
                 n = len(core.wanted_list or [])
                 return f"On duty \u00b7 {n} wanted driver{'' if n == 1 else 's'} near you" if n else "On duty"
             lic = core.licence()
-            return f"Wanted: a star fades every {_int(core.rules['wanted'].get('decay_min'), 10)} min" if core.wanted() else \
+            return core.star_box.line() if core.wanted() else \
                 "Go on duty and pull over wanted drivers" if not lic["suspended"] else "Licence suspended"
         if core.on("fuel") and core.tank.pct is not None:
             bits.append(f"fuel {core.tank.pct:.0f} %")
@@ -4332,12 +4740,34 @@ class RPMenu:
     def page_lines(self, d):
         return self._page_lines(d)
 
+    # -- ring --
+    def ring_pages(self, on):
+        """The Ring page under Driver, only while the career sends a ring block."""
+        import evo_ring_app
+        if on and evo_ring_app.PAGE[0] not in RP_SCREENS:
+            RP_SCREENS[evo_ring_app.PAGE[0]] = ("driver", evo_ring_app.PAGE[1])
+            self.rp.host.MENU_SCREENS.update(RP_SCREENS)
+            self.rp.host.MENU_ART.setdefault("rp_ring", evo_ring_app.ART)
+        self._ring_page = evo_ring_app.PAGE if on else None         # SECTIONS puts it under Driver
+
+    def scr_ring(self, ui, d):
+        import evo_ring_app
+        evo_ring_app.draw_page(self, ui, d)
+    # -- ring --
+
     # -- dispatch
     def draw(self, ui, d, scr):
         self.drawn_version = self.rp.core.version
-        fn = {"sec-rp": self.scr_home, "sec-driver": self.scr_home, "sec-police": self.scr_police, "rp_jobs": self.scr_jobs, "rp_gps": self.scr_gps, "rp_fuel": self.scr_fuel,
+        if scr == CD.PAGE[0]:                  # -- condition --
+            return CD.draw_page(self, ui, d)
+        fn = {"sec-rp": self.scr_home, "sec-driver": self.scr_home, "sec-police": self.scr_police, "rp_jobs": self.scr_jobs, "rp_team": lambda u, x: EG.scr_team(self, u, x), "rp_gps": self.scr_gps, "rp_fuel": self.scr_fuel,
               "rp_licence": self.scr_licence, "rp_police": self.scr_police, "rp_map": self.scr_map,
-              "rp_settings": self.scr_settings}.get(scr, self.scr_home)
+              "rp_voice": self.scr_voice,          # -- voice --
+              "rp_settings": self.scr_settings, "rp_ring": self.scr_ring}.get(scr, self.scr_home)
+        # -- social --
+        if scr == "rp_social" and self.social is not None:
+            fn = self.social.draw
+        # -- social --
         fn(ui, d)
 
     # -- shared bits
@@ -4370,6 +4800,9 @@ class RPMenu:
         if not core.share or (not core.rules_on and part != "map"):     # 2026-12-20 (6.2): F7 > Settings switches
             ui.notice(ui.CX, ui.CY, ui.CW, 160, "Share my drive is off" if not core.share else "Realism rules are off",
                       SHARE_OFF_TEXT if not core.share else RULES_OFF_TEXT + " Switch them on in F7 > Settings.", "lock")
+            return True
+        if core.cruise.on and part not in ("map", "fuel"):                # -- speed rules --
+            SR.menu_card(ui, core, ui.CX, ui.CY, ui.CW)
             return True
         if core.world is None:
             ui.notice(ui.CX, ui.CY, ui.CW, 160, "The Eifel map is loading" if core.world_status != "failed" else "The map could not load",
@@ -4451,18 +4884,28 @@ class RPMenu:
             p.text(x + w - 20, y + 70, "career wallet", ui.TEXT, 12, P["muted"], anchor="ne")
         lines = self._page_lines(d)
         ty = y + 136
-        tw4, th = (w - 36) / 4, 300
-        for i, (target, label, art) in enumerate(RP_DRIVER_PAGES):
+        pages4 = self.driver_pages
+        tw4, th = (w - 12 * (len(pages4) - 1)) / len(pages4), 300
+        for i, (target, label, art) in enumerate(pages4):
             ui.tile(x + i * (tw4 + 12), ty, tw4, th, art, label, lines.get(target, ""), lambda t=target: ui.mode.go(t),
                     art_h=150, title_px=26)
         p.text(x, ty + th + 18, "Jobs and GPS are under Drive, police duty under Police.", ui.TEXT, 13.5, P["muted"])
+        cy = SR.menu_card(ui, core, x, ty + th + 48, w)       # -- speed rules -- the cruise switch
+        # -- ring --
+        if self.rp.ring is not None and self.rp.ring.on:
+            p.button(x, ty + th + 48 + (cy + 10 if cy else 0), 420, 40, "Nürburgring: tickets, school, times", lambda: ui.mode.go("rp_ring"), "ghost", 13)
+        # -- ring --
 
     def _page_lines(self, d):
         core = self.rp.core
         lic = core.licence()
         st = core.nearest_station()
         tier = R.map_tier(core.map_pct(), core.rules) if core.counted else {"title": "", "next": None}
-        return {"rp_jobs": (f"On a job: {core.run.stage()}" if core.run is not None and core.job else
+        # -- social --
+        soc = {"rp_social": self.social.line()} if self.social is not None else {}
+        # -- social --
+        return {"rp_condition": core.cond.line(),             # -- condition --
+                **soc, "rp_jobs": (f"On a job: {core.run.stage()}" if core.run is not None and core.job else
                             f"{len(core.board)} jobs today, {len(core.done_today())} done" if core.board else "Deliveries, taxi and convoys"),
                 "rp_gps": f"Route to {core.gps['name']}" if core.gps else "Search a village, fuel station or place",
                 "rp_fuel": (f"Tank {core.tank.pct:.0f} %" if core.tank.pct is not None else "The game's tank")
@@ -4470,7 +4913,16 @@ class RPMenu:
                 "rp_licence": "Suspended: pass the course" if lic["suspended"] else f"{lic['points']} of {lic['max']} points",
                 "rp_police": "On duty" if core.duty.on else "Go on duty and pull over wanted drivers",
                 "rp_map": f"{core.map_pct():.1f} % of the Eifel" + (f" \u00b7 {tier['title']}" if tier.get("title") else ""),
-                "rp_settings": "Voice, HUD, live map"}
+                "rp_settings": "Voice, HUD, live map",
+                # -- ring --
+                **({"rp_ring": self._ring_line()} if self.rp.ring is not None and self.rp.ring.on else {})}
+                # -- ring --
+
+    # -- ring --
+    def _ring_line(self):
+        import evo_ring_app
+        return evo_ring_app.page_line(self.rp.ring)
+    # -- ring --
 
     # -- Jobs
     def scr_jobs(self, ui, d):
@@ -4488,7 +4940,15 @@ class RPMenu:
             p.text(x + 30 + wp, y + 14, _txt(job.get("title"), 80), ui.TEXT, 14, P["fg"], maxw=w - 300 - wp, bold=True)
             tg = run.target()
             left = run.time_left(core.clock())
-            p.text(x + 20, y + 44, f"{run.stage().capitalize()}: {tg['label'] if tg else ''}", ui.TEXT, 13, P["muted"], maxw=w - 300)
+            # -- newjobs --
+            if NJ.is_trade(job):
+                p.text(x + 20, y + 44, NJ.where(run), ui.TEXT, 13, P["fg"], maxw=w - 430)
+                if NJ.hidden(run):
+                    p.button(x + w - 400, y + 28, 120, 36, "Hint (-1 star)",
+                             lambda: (core._job_events(run.hint(core.clock()), core.clock()), ui.render()), "ghost", 12)
+            else:
+                p.text(x + 20, y + 44, f"{run.stage().capitalize()}: {tg['label'] if tg else ''}", ui.TEXT, 13, P["muted"], maxw=w - 300)
+            # -- newjobs --
             p.text(x + 20, y + 66, (f"{fmt_clock(left)} left" if left is not None else "the clock starts at the pickup")
                    + f" \u00b7 about {fmt_eur(core.pay_estimate(job, run.result()), core.currency)}", ui.TEXT, 12.5, P["muted"], maxw=w - 300)
             p.button(x + w - 270, y + 28, 120, 36, "Route", lambda: self._route_job(), "ghost", 12)
@@ -4504,18 +4964,45 @@ class RPMenu:
                      "ghost", 12)
         y += 104
         kinds = (("delivery", "Deliveries"), ("taxi", "Taxi"), ("convoy", "Convoy"))
+        # -- newjobs --
+        if NJ.is_on(core.rules):
+            kinds += (("trades", "Special jobs"),)
+        # -- newjobs --
+        # -- missions --
+        cd = core.clean_card() if any(j.get("trusted") for j in core.board) else {}
+        if cd:
+            kinds += (("trusted", "Trusted"),)
+
+        def tab_of(j):
+            return "trusted" if j.get("trusted") else j.get("kind")
+        # -- missions --
         tab = nav.tab.get("rp_jobs") if nav.tab.get("rp_jobs") in dict(kinds) else "delivery"
         nav.tab["rp_jobs"] = tab
         tx = x
         for tid, label in kinds:
-            n = sum(1 for j in core.board if j.get("kind") == tid and j["id"] not in core.done_today())
+            n = sum(1 for j in core.board if (tab_of(j) == tid or tid == "trades" and NJ.is_trade(j)) and j["id"] not in core.done_today())
             tx += p.chip(tx, y, label, tab == tid, (lambda t=tid: (nav.tab.__setitem__("rp_jobs", t), ui.render())),
                          extra=str(n)) + 8
+        if core.team.on:                       # -- group jobs --
+            p.chip(tx, y, "Team, 2-4 cars", False, lambda: ui.mode.go("rp_team"))
         done = len(core.done_today())
         cap = _int(core.rules["jobs"].get("daily_cap"), 25)
-        p.text(x + w, y + 15, f"{done} done today \u00b7 {cap} paid a day", ui.TEXT, 12.5, P["muted"], anchor="e")
+        # -- newjobs --
+        count = f"{done} done today \u00b7 {cap} paid a day"
+        if tab == "trades":
+            tr_ = _dct(core.mine.get("trades"))
+            count = f"{_int(tr_.get('today'))} special today \u00b7 {_int(NJ.settings(core.rules).get('daily_cap'), 10)} paid a day"
+        # -- newjobs --
+        if tab == "trusted":                   # -- missions --
+            count = MS.record_text(cd)
+        p.text(x + w, y + 15, count, ui.TEXT, 12.5, P["muted"], anchor="e")
         y += 42
-        items = [j for j in core.board if j.get("kind") == tab]
+        items = [j for j in core.board if tab_of(j) == tab or tab == "trades" and NJ.is_trade(j)]      # -- newjobs --
+        # -- missions --
+        if tab == "trusted" and not cd["open"]:
+            p.text(x, y + 6, MS.lock_text(cd), ui.TEXT, 14, P["fg"], maxw=w, bold=True)
+            y += 32
+        # -- missions --
         if not items:
             msg = ("Waiting for chilleddvs.com (your own job board comes with the first position)" if core.board_wanted() is None
                    and core.world is not None else "Making today's board\u2026" if core.board_busy else "No jobs of this kind today")
@@ -4535,7 +5022,7 @@ class RPMenu:
             ui.card(x, ry, w, rh)
             p.text(x + 18, ry + 10, _txt(job.get("title"), 90), ui.TEXT, 14, P["dim"] if done_it else P["fg"], maxw=w - 420, bold=True)
             p.text(x + 18, ry + 33, job_stops_line(job), ui.TEXT, 12, P["fg"], maxw=w - 420)
-            p.text(x + 18, ry + 54, _txt(job.get("line"), 120), ui.TEXT, 11, P["muted"], maxw=w - 420)
+            p.text(x + 18, ry + 54, _txt(core.cabin.board_line(job) if core.cabin is not None else job.get("line"), 120), ui.TEXT, 11, P["muted"], maxw=w - 420)
             m, s = divmod(_int(job.get("time_limit_s")), 60)
             jkm, pkm = _num(job.get("route_km")), core.pickup_km(job)
             if pkm is not None and not done_it:
@@ -4549,11 +5036,16 @@ class RPMenu:
                 p.pill(x + w - 280, ry + 42, "night", "grey", 10)
             elif job.get("kind") == "taxi":
                 p.pill(x + w - 280, ry + 42, "day", "grey", 10)
+            elif NJ.is_trade(job):             # -- newjobs --
+                p.pill(x + w - 280, ry + 42, f"level {NJ.level_of(NJ.done_n(core.mine, job['kind']), NJ.settings(core.rules))[0]}", "grey", 10)
             if done_it:                        # 6.1 (contract 1): "waiting" while the career has not answered yet
                 wait = core.claim_waiting(job["id"])
                 p.pill(x + w - 20, ry + 28, "waiting" if wait else "done", "accent" if wait else "ok", 11, anchor="e")
                 continue
             open_now = R.job_open(job, now, core.rules)
+            if job.get("trusted") and not cd["open"]:       # -- missions --
+                p.button(x + w - 150, ry + 20, 130, 38, "Locked", None, "ghost", 12)
+                continue
             busy = core.run is not None and not core.run.finished
             p.button(x + w - 150, ry + 20, 130, 38, "Accept" if open_now else "Not now",
                      (lambda jid=job["id"]: (core.accept(jid), ui.render())) if open_now and not busy else None,
@@ -4567,79 +5059,16 @@ class RPMenu:
 
     # -- GPS
     def scr_gps(self, ui, d):
-        if self.rp.core.world is None:
-            self._off(ui, "map", "The map")
-            return
-        P, p = ui.pal, ui.paint
-        core, nav = self.rp.core, ui.mode.nav
-        x, y, w = ui.CX, ui.CY, ui.CW
-        p.text(x, y + 6, "SEARCH", ui.HEAD, 11, P["accent"])
-        self._entry(ui, "gps", x, y + 24, w - 290, 40, lambda t: self._search(t, ui))
-        p.button(x + w - 280, y + 26, 130, 36, "Search", lambda: self._search(self.entries["gps"][1].get(), ui), "primary", 12)
-        p.button(x + w - 140, y + 26, 140, 36, "Clear route", (lambda: (core.clear_gps(), ui.render())) if core.gps else None,
-                 "ghost", 12)
-        y += 76
-        tg = core.target()
-        ui.card(x, y, w, 56, accent=bool(tg))
-        if tg:
-            p.text(x + 18, y + 28, f"Route to {tg['name']}", ui.TEXT, 14, P["fg"], anchor="w", maxw=w - 320, bold=True)
-            pg = core.prog or {}
-            if pg:
-                p.text(x + w - 20, y + 28, f"{fmt_dist(pg.get('dist_left', 0))} \u00b7 ~{fmt_clock((core.route.eta_s if core.route else 0) * max(0.0, pg.get('dist_left', 0)) / max(1.0, core.route.length_m if core.route else 1.0))}",
-                       ui.TEXT, 13, P["muted"], anchor="e")
-            if tg["kind"] != "gps":
-                p.text(x + w - 20, y + 44, "a job / the course comes first", ui.TEXT, 11, P["dim"], anchor="e")
-        else:
-            p.text(x + 18, y + 28, "No route. Pick a place below or search one (English, Dutch or German words work).",
-                   ui.TEXT, 13, P["muted"], anchor="w", maxw=w - 40)
-        y += 68
-        s = core.sample
-        near = (s["x"], s["z"]) if s else None
-        if self.found:
-            title, hits = f"Results for \u201c{_txt(self.found[0], 30)}\u201d", self.found[1]
-        else:
-            title = "Fuel stations and villages near you"
-            hits = []
-            if near and core.world is not None:   # 6.1: only places on roads players really drove in EVO (on_driven)
-                hits = [dict(h, type="fuel", name=h.get("name") or "Fuel station")
-                        for h in core.stations_near(near[0], near[1], 40000, limit=3)]
-                hits += [dict(h, type="place") for h in core.world.near(near[0], near[1], "places", 40000)
-                         if core.place_ok(dict(h, type="place"))][:40]       # review 20/12: beside driven road
-        p.text(x, y, title.upper(), ui.COND, 19, P["fg"])
-        p.text(x + w, y + 4, ATTRIBUTION, ui.TEXT, 11, P["dim"], anchor="ne")
-        y += 32
-        if not hits:
-            ui.notice(x, y, w, 110, "Nothing found", "Type a village (Adenau), 'fuel' or a place (bakery, hotel).", "globe")
-            return
-        key = "rp_gps"
-        per = 6
-        pages = max(1, -(-len(hits) // per))
-        pg = min(nav.page.get(key, 0), pages - 1)
-        ui._pager = (key, pages)
-        for i, h in enumerate(hits[pg * per:(pg + 1) * per]):
-            ry = y + i * 62
-            ui.card(x, ry, w, 56)
-            typ = h.get("type")
-            p.pill(x + 16, ry + 18, {"fuel": "fuel", "place": h.get("kind") or "place", "poi": h.get("kind") or "place"}.get(typ, typ or ""),
-                   "ok" if typ == "fuel" else "grey", 10)
-            p.text(x + 120, ry + 28, _txt(h.get("name") or h.get("label"), 60), ui.TEXT, 14, P["fg"], anchor="w", maxw=w - 420, bold=True)
-            if h.get("village") and h.get("village") != h.get("name"):
-                p.text(x + w - 330, ry + 28, _txt(h.get("village"), 30), ui.TEXT, 12, P["muted"], anchor="w", maxw=150)
-            if near:
-                dd = h.get("dist") if h.get("dist") is not None else math.hypot(h["x"] - near[0], h["z"] - near[1])
-                p.text(x + w - 150, ry + 28, fmt_dist(dd), ui.HEAD, 13, P["muted"], anchor="e")
-            p.button(x + w - 130, ry + 10, 110, 36, "Route", lambda it=h: (core.set_gps(it), ui.render()), "primary", 12)
-        ui.pager(x, y + per * 62 + 4, w, key, pg, pages)
+        self.navpage.draw(ui, d)               # -- nav --
 
     def _search(self, text, ui):
         core = self.rp.core
         q = " ".join(str(text or "").split())[:60]
         if not q:
             self.found = None
-        elif core.world is not None:
-            s = core.sample                    # 6.1: driven roads only (the whole index, then the first 40 of those)
-            hits = core.world.find(q, limit=1000, near=(s["x"], s["z"]) if s else None)
-            self.found = (q, [h for h in hits if core.place_ok(h)][:40])     # review 20/12: beside driven road
+        elif core.world is not None:           # -- nav -- 6.1: beside driven road only; hidden places never
+            hits, self.navpage.more = core.nav.find(q)
+            self.found = (q, hits)
         ui.mode.nav.page["rp_gps"] = 0
         ui.render()
 
@@ -4684,6 +5113,9 @@ class RPMenu:
             p.text(rx + 20, y + 52, _txt(ns.get("name") or ns.get("village") or "Petrol station", 50), ui.TEXT, 14, P["fg"],
                    bold=True, maxw=cw - 40)
             p.text(rx + 20, y + 78, f"{fmt_dist(ns['dist'])} as the crow flies", ui.TEXT, 12.5, P["muted"])
+            if ns.get("hours") and ME is not None:       # map editor
+                p.text(rx + cw - 20, y + 78, ME.hours_text(ns), ui.TEXT, 12.5, P["muted" if ns.get("open") else "danger"],
+                       anchor="ne")
             p.button(rx + 20, y + 112, 200, 38, "Route there", lambda: (core.set_gps(ns), ui.render()), "primary", 12)
         else:
             p.text(rx + 20, y + 52, "The map is still loading" if core.world is None else
@@ -4733,6 +5165,8 @@ class RPMenu:
                                  "A clean day gives a point back.") + ("" if lic["src"] == "career" else " (This session's count: "
                                                                         "the career has the real one.)"),
                ui.TEXT, 12, P["muted"], cw - 40, 4)
+        if stars:                              # -- stars --
+            p.text(x + cw - 20, y + 146, core.star_box.line(), ui.TEXT, 12.5, P["danger"], anchor="ne", maxw=cw - 190)
         rx = x + cw + 12
         co = core.course_info()
         ui.card(rx, y, cw, 250)
@@ -4811,6 +5245,13 @@ class RPMenu:
                maxw=w - 200)
         ui.toggle(x + w - 80, y + 34, core.duty.on, lambda: (core.set_duty(not core.duty.on), ui.render()))
         y += 108
+        if core.wanted():                      # -- stars --
+            y = core.star_box.card(ui, x, y, w, self.rp.net.payoff)
+        # -- police stops --
+        stops = self.rp.stops
+        if stops is not None and stops.rules():
+            return stops.draw(ui, x, y, w)
+        # -- police stops --
         if core.plates_on():                   # 2026-12-20 (6.2, police2 P): plate checks share the page
             return self._police62(ui, d, x, y, w)
         b = R.bust_amounts(1, core.rules)
@@ -4966,6 +5407,10 @@ class RPMenu:
         p.text(x + w / 2, y + h / 2, "APP", ui.HEAD, 9, P["dim"], anchor="center")
         p.rect(x, y, w, h, "", outline=P["line2"], r=4)
 
+    # -- voice --
+    def scr_voice(self, ui, d):
+        (self.rp.vc.draw(ui) if self.rp.vc is not None else self.scr_settings(ui, d))
+
     # -- Settings
     def scr_settings(self, ui, d):
         P, p = ui.pal, ui.paint
@@ -5020,6 +5465,13 @@ class RPMenu:
         ui.toggle(x + cw - 72, ry + 4, hud is not None and not hud.locked, lambda: rp.unlock_hud(hud is not None and hud.locked))
         ry += RH
         p.button(x + 20, ry, 200, 34, "Test the voice", lambda: rp.voice_test(), "ghost", 11.5)
+        if rp.vc is not None:                  # -- voice --
+            p.button(x + cw - 220, ry, 200, 34, evo_voice.L("Voice control"), lambda: ui.mode.go("rp_voice"), "ghost", 11.5)
+        # -- passengers --
+        p.text(x + cw - 84, ry + 17, "Passengers and load", ui.TEXT, 14, P["fg"], bold=True, anchor="e", maxw=cw - 320)
+        ui.toggle(x + cw - 72, ry + 4, c.get("rp_passengers", True) is True,
+                  lambda: rp.set_setting("rp_passengers", not c.get("rp_passengers", True) is True))
+        # -- passengers --
         rx = x + cw + 12
         ui.card(rx, y, cw, 600)
         p.text(rx + 20, y + 18, "STATUS", ui.COND, 20, P["fg"])
@@ -5059,12 +5511,21 @@ class RPMode:
                                                     clock=clock).start()
         self.act_net = act_net
         signed = act_net is not None and getattr(act_net, "signed", False)
-        self.voice = voice or Voice(c.get("rp_voice") is True)
+        self.voice = voice or (evo_voice.Speaker(c) if evo_voice is not None else Voice(c.get("rp_voice") is True))  # -- voice --
         self.core = RPCore(c, act=act_net.act if signed else None,
                            sent=(lambda: act_net.snapshot()["sent"]) if signed else None, clock=clock,
                            state_path=None if demo else os.path.join(home, STATE_FILE), voice=self.voice,
                            old_state_path=None if demo else os.path.join(here, STATE_FILE))
         self.core.net = {"status": self.net.status, "error": self.net.error}
+        self.core.team.send = getattr(self.net, "team", None)      # -- group jobs --
+        # -- map editor --
+        url = str(c.get("rp_world_url") or "")
+        self.edits = None                      # only the real app asks the website (not the demo, not a test's loader)
+        if ME is not None and not demo and loader is None:
+            self.edits = ME.Client(url[:-len("world.json")] + "map-edits.json" if url.startswith("https://")
+                                   and url.endswith("/evo/world.json") else "", os.path.join(home, "rp_map_edits.json"),
+                                   R, _bg, ua=getattr(host, "UA", "ChilledDVS-EVO-Drift"))
+        # -- map editor --
         self.loader = loader if loader is not None else WorldLoader(c, here, host).start()
         self.hud = None
         if hud and root is not None and c.get("rp_overlay", True) is True:
@@ -5073,6 +5534,29 @@ class RPMode:
                                  settings_old=self.settings_old)
             except Exception as e:
                 host._say(f"roleplay HUD disabled: {e!r}")
+        # -- police stops --
+        self.stops = None
+        if _STOPS is not None:
+            try:
+                self.stops = _STOPS.StopsApp(self, screen=screen)
+            except Exception as e:
+                host._say(f"police stops disabled: {e!r}")
+        # -- police stops --
+        # -- ring --
+        self.ring = None
+        try:
+            import evo_ring_app
+            self.ring = evo_ring_app.RingMode(self, None if demo else home)
+        except Exception as e:                 # an app without the module: everything else works
+            host._say(f"ring laps disabled: {e!r}")
+        # -- ring --
+        # -- passengers --
+        self.card, self._next_key = None, False
+        if self.hud is not None and self.core.cabin is not None:
+            self.card = _PAX.Card(self.hud, self.core.cabin, host, HUD_PAL)
+        if self.core.cabin is not None:
+            self.core.cabin.can_take = self.card is not None
+        # -- passengers --
         self.page = None
         if menu is not None:
             self.page = RPMenu(self)
@@ -5082,9 +5566,13 @@ class RPMode:
         self.me_ver = None
         self.duty_posted = False             # the duty flag the website last heard (a bust needs it there)
         self.err = {}
+        # -- social --
+        self.social = SA.Glue(self) if SA is not None else None
+        # -- social --
         # 2026-12-20 (6.2, plan C-4): the app sets this to an object with toast(kind, text, key) (its one toast queue);
         # None: the 6.2 toasts show as 6.1's (console, and the menu's toast while F7 is open)
         self.app = None
+        self.vc = evo_voice.Control(self) if evo_voice is not None else None       # -- voice --
         self.apply_settings()
 
     def attach_menu(self, menu):
@@ -5092,6 +5580,7 @@ class RPMode:
         h.MENU_SCREENS.update(RP_SCREENS)
         for k, v in RP_ART.items():
             h.MENU_ART.setdefault(k, v)
+        h.MENU_ART.setdefault(CD.PAGE[2], CD.ART)                # -- condition --
         h.MENU_ART.setdefault("driver", RP_ART["rp"])            # the home tiles of the two sections
         h.MENU_ART.setdefault("police", RP_ART["rp_police"])
         for k, (ch, letter) in RP_ICONS.items():
@@ -5104,12 +5593,19 @@ class RPMode:
         self._safe("settings", self.apply_settings)
         self._safe("telemetry", self._read, now)
         self._safe("world", self._world)
+        self._safe("map edits", self._map_edits, now)      # map editor
         self._safe("career", self._me)
         self._safe("net", self._net, now)
+        # -- social --
+        if self.social is not None:
+            self._safe("social", self.social.tick, now)
+        # -- social --
         if now - self.settle_at >= SETTLE_S:
             self.settle_at = now
             self._safe("actions", self._settle)
             self._safe("board", self.core.refresh_board)
+        if self.vc is not None:                # -- voice --
+            self._safe("voice", self.vc.tick, now)
         self._safe("toasts", self._toasts, now)
         if self.hud is not None and now - self.keys_at >= 0.05:
             self.keys_at = now
@@ -5117,6 +5613,18 @@ class RPMode:
         if self.hud is not None and now - self.hud_at >= self.hud_every():
             self.hud_at = now
             self._safe("hud", self._hud, now)
+            # -- social --
+            if self.social is not None:
+                self._safe("messages", self.social.hud, now, self.hud.shown)
+            # -- social --
+            if self.card is not None:          # -- passengers --
+                self._safe("passenger card", self.card.frame, now)
+        if self.stops is not None:             # -- police stops --
+            self._safe("police stops", self.stops.tick, now)
+        # -- ring --
+        if self.ring is not None:
+            self._safe("ring display", self.ring.tick)
+        # -- ring --
         self._safe("menu", self._menu, now)
         if self.own_root and self.root is not None and now - self.pump_at >= 0.05:
             self.pump_at = now
@@ -5135,10 +5643,23 @@ class RPMode:
         if now - self.read_at < SAMPLE_S:
             return
         self.read_at = now
+        t_ring = time.perf_counter()           # -- ring -- the lap clock: taken right before the read
         s, live = self.tele.read(now)
         if self.gate is not None:              # 6.1 (ZC-01): roleplay only on the Eifel free roam ("unknown" runs)
             self.core.set_away(self.gate.read(now) == "away", now)
         self.core.feed(s, live)
+        # -- ring --
+        if self.ring is not None and self.ring.on:
+            self._safe("ring", self.ring.sample, s, live, t_ring, self.ring.tyres())
+        # -- ring --
+
+    # -- map editor --
+    def _map_edits(self, now):
+        if self.edits is not None and self.core.world is not None:
+            got = self.edits.poll(self.loader.world, now)
+            if got is not None:
+                self.core.set_edits(*got)
+    # -- map editor --
 
     def _world(self):
         ld = self.loader
@@ -5159,6 +5680,10 @@ class RPMode:
         if ns.get("version") != self.me_ver:
             self.me_ver = ns.get("version")
             self.core.update_me(ns.get("me"))
+            # -- ring --
+            if self.ring is not None:
+                self.ring.update(ns.get("me"))
+            # -- ring --
         if self.menu is None:
             if hasattr(src, "idle_s"):
                 src.idle_s = self.idle_s(0)
@@ -5169,15 +5694,29 @@ class RPMode:
         for kind, status, j, extra in self.net.results():
             if kind == "pos":
                 self.core.on_pos(status, j, extra)
+                if self.stops is not None:             # -- police stops --
+                    self._safe("police stops", self.stops.on_pos, status, j)
+            elif kind == "stops" and self.stops is not None:       # -- police stops --
+                self.stops.on_answer(status, j)
             elif kind == "bust":
                 self.core.on_bust(status, j, extra)
             elif kind == "plate":                      # 2026-12-20 (6.2, police2 P)
                 self.core.on_plate(status, j, extra)
+            elif kind == "payoff":                     # -- stars --
+                self.core.star_box.on_answer(status, j)
+            elif kind == "team":                       # -- group jobs --
+                self.core.team.on_op(status, j)
         self.core.net = {"status": self.net.status, "error": self.net.error}
         s = self.core.sample
-        moving = bool(s and s["kmh"] > MOVING_KMH)
+        moving = bool(s and s["kmh"] > MOVING_KMH) or self.core.team.active()      # -- group jobs --
+        # -- police stops --
+        if self.stops is not None and self.stops.fast():       # a stop is going on: every 2 s, also standing still
+            moving = True
+        # -- police stops --
         if self.net.due(now) and self.core.live:
             body, cells = self.core.pos_body(now)
+            if self.stops is not None:         # -- police stops --
+                body = self.stops.body(body)
             if body is not None:
                 self.net.post_pos(body, cells, moving)
                 self.duty_posted = self.core.duty.on
@@ -5265,7 +5804,9 @@ class RPMode:
         """2026-12-20 (6.1, contract 2): the roleplay overlay's rect on the screen, (x, y, w, h) in screen pixels, or
         None while it is hidden (off, the F7 menu open, no HUD). The app keeps its peek card, HUD bar and pills off it."""
         try:
-            return self.hud.rect() if self.hud is not None else None
+            r = self.hud.rect() if self.hud is not None else None
+            r = self.social.rect(r) if self.social is not None else r             # -- social --
+            return self.card.union(r) if self.card is not None else r          # -- passengers --
         except Exception:
             return None
 
@@ -5274,12 +5815,22 @@ class RPMode:
         down_fn, codes = getattr(self.host, "_key_is_down", None), getattr(self.host, "VK_CODES", None)
         if down_fn is None or not codes:
             return
+        self.core.team.keys(down_fn)           # -- group jobs --
         vk = codes.get(self.menu_key())
         down = bool(vk) and bool(down_fn(0x11)) and bool(down_fn(vk))          # VK_CONTROL
         if down and not self._view_key:        # review 20/12 (6.1): only 2D <-> 3D: the 2D choice (north / your way
             self.set_setting("rp_map_view", "2d" if self.map_view() == "3d" else "3d")     # up, rp_minimap) stays
             self.host._say(f"\n  [roleplay] minimap: {'3D' if self.map_view() == '3d' else '2D'}")
         self._view_key = down
+        # -- passengers --
+        cabin = self.core.cabin
+        if cabin is not None:                  # Ctrl + F11: take the job on offer
+            nk = codes.get(cabin.key())
+            nd = bool(nk) and nk != vk and bool(down_fn(0x11)) and bool(down_fn(nk))
+            if nd and not self._next_key and cabin.offer:
+                cabin.take(self.clock())
+            self._next_key = nd
+        # -- passengers --
 
     def _hud(self, now):
         on = self.c.get("rp_overlay", True) is True
@@ -5299,13 +5850,13 @@ class RPMode:
         if m is None or self.page is None:
             return
         if m.state == "menu" and m.nav.screen in RP_SCREENS and self.page.drawn_version != self.core.version \
-                and now - self.redraw_at >= MENU_REDRAW_S and not m.nav.modal:
+                and now - self.redraw_at >= MENU_REDRAW_S and not m.nav.modal and not self.page.navpage.drag:  # -- nav --
             self.redraw_at = now
             m.redraw(force=True)
 
     def idle_s(self, idle):
         """How often the menu's MenuNet should read /api/evo-app/me while the menu is closed (evo_drift asks)."""
-        if self.core.pending:
+        if self.core.pending or self.core.star_box.wait is not None:       # -- stars --
             return 10
         return min(idle, 60) if idle else 60
 
@@ -5320,6 +5871,8 @@ class RPMode:
             self.voice.set_enabled(value)
             if value:
                 self.voice.say("Voice on.")
+        elif self.vc is not None and key.startswith(("rp_vc_", "rp_vol_", "rp_voice_")):       # -- voice --
+            self.vc.changed(key)
         elif key == "rp_hud_corner" and self.c.get("rp_hud_pos"):
             self.c["rp_hud_pos"] = ""                  # 6.1: picking a corner forgets the dragged spot
             if not self.demo:
@@ -5361,7 +5914,13 @@ class RPMode:
         self.voice.say("In 300 metres, turn left. Speed camera ahead.")
 
     def close(self):
+        # -- ring --
+        if self.ring is not None:
+            self._safe("ring", self.ring.close)
+        # -- ring --
         self.core.save()
+        if self.vc is not None:                # -- voice --
+            self.vc.close()
         self.voice.stop()
         if self.gate is not None:              # 6.1: the static page's view
             self.gate.close()
@@ -5501,10 +6060,19 @@ class DemoRPNet:
         if body.get("duty"):
             ans["wanted"] = [{"name": "TurboTim", "x": x + 30, "z": z - 18, "h": 1.0, "v": 4, "car": "Porsche 911", "stars": 2,
                               "age_s": 1, "d": 35}]
+        # -- social --
+        if SA is not None and body.get("soc"):
+            self.soc = getattr(self, "soc", None) or SA.Demo(self.clock)
+            ans["soc"] = self.soc.answer(body)
+        # -- social --
         self._out.append(("pos", 200, ans, cells))
 
     def bust(self, target):
         self._out.append(("bust", 200, {"ok": True, "item": {"status": "done", "result": "(demo) nothing was sent"}}, target))
+        return True
+
+    def payoff(self, stars):                   # -- stars --
+        self._out.append(("payoff", 200, {"ok": True, "item": {"status": "done", "result": "(demo) nothing was sent"}}, None))
         return True
 
     def results(self):

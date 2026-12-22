@@ -25,11 +25,26 @@ Open an issue to say what you're working on, then send a pull request. — Chill
 | App | `career/evo_drift.py`, `evo_menu2.py` (F7 menu), `evo_rp_app.py` (roleplay), `evo_world.py` | Windows overlay players run next to the game: HUD, drift and drag timing, jobs, police, the F7 career menu. Built with PyInstaller (see `app/`). |
 | Pages | `career/evo-me.html`, `evo-guide.html`, `evo-crew.html`, `evo-map.html`, ... | The player page, the guide and the other pages. The website server that serves them is not in this repo. |
 
-The paths in `app/build_app62.py` point at the ChilledDVS server PC: change them for your own machine.
+The paths in `app/build_app700.py` point at the ChilledDVS server PC: change them for your own machine.
+
+## New in 7.0
+
+On for everyone: an in-game phone (`evo_phone.py`), a GPS page with a big map (`evo_nav.py`), passengers who talk
+(`evo_passengers.py`), voice and voice control (`evo_voice.py`), a guided first day and a help page (`evo_appstart.py`),
+and saved states so the engine does not recount everything on each action (`evo_ckpt.py`, tested with 500 made-up drivers).
+
+In the code but **off** until switched on in `career_config.json` (or on the website): car damage (`evo_condition.py`),
+police stops (`evo_stops.py`), paying off stars (`evo_stars.py`), cruise control (`evo_speedrules.py`), new trades
+(`evo_newjobs.py`), group jobs (`evo_groups.py`), Ring laps and tickets (`evo_ring.py`), houses and businesses
+(`evo_property.py`), a story (`evo_story.py`), missions (`evo_missions.py`), public driver pages (`evo_showcase.py`),
+messages and roadside help (`evo_social.py`), a map editor (`evo_mapedit.py`). Most were tested by code only: driving
+them in the game and reporting what feels wrong is the best help you can give.
+
+Tests that need the website server are not in this repo, because the server is not either.
 
 ## Languages
 
-App 6.3 speaks English and Español (F7 > Settings > Language; auto follows Windows). How it works and how to
+The app speaks English and Español (F7 > Settings > Language; auto follows Windows). How it works and how to
 add a language: [career/i18n/README.md](career/i18n/README.md). The Spanish was written by machine: native speakers,
 please fix lines and send a pull request.
 

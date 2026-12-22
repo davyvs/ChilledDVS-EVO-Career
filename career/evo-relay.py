@@ -38,6 +38,10 @@ of one round is logged instead of ending the run.
     recompute() under the lock. .dirty is removed only when recompute() exported (True; a 6.1 engine's (result, c)
     counts as exported). False (crews2 degraded: the engine wrote .dirty itself) keeps it, and refresh_if_stale then
     tries again at most once a minute.
+2026-12-21 (500 drivers): with evo_bulk.py next to evo_actions.py a round is evo_bulk.work(): items judged many at a time on
+one fold of the career, verdicts in batches (POST <site>/api/evo-actions/pull and /results; the two calls above on an
+older site), a pull answer that got lost comes again, a big evo_private.json is exported and pushed less often.
+EVO_BULK=0 switches it off.
 
 Usage: pythonw evo-relay.py --box admin@<host> --key <ssh key> [--seconds 50]   (--once: one round, no push)
 """
@@ -50,6 +54,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 
 BOARD = os.environ.get("EVO_BOARD_DIR", r"C:\Users\Davyv\Desktop\ACESERVERS\ChilledDvs - Nords\evo-leaderboard")
@@ -67,6 +72,15 @@ sys.path.insert(0, SITE_DIR)
 import evo_career  # noqa: E402  (next to the Nords board)
 import sdc_actions  # noqa: E402  (website repo: load_key, Queue)
 import evo_actions  # noqa: E402  (website repo: the shape check the website used)
+
+# -- relay500 --
+try:                                                 # 2026-12-21 (500 drivers): items in waves, verdicts in batches
+    import evo_bulk  # noqa: E402
+except Exception:                                    # noqa: BLE001 - not there (yet) or half copied: one at a time, as before
+    evo_bulk = None
+if os.environ.get("EVO_BULK", "1").strip() == "0":
+    evo_bulk = None
+# -- relay500 --
 
 PAUSED = getattr(evo_actions, "PAUSED", "the career is paused for a moment: nothing was done, try again in a few minutes")
 try:                                                 # 6.2 evo_actions: the batch (export=False); an older one exports
@@ -108,12 +122,41 @@ class Remote:
     def __init__(self, base, key):
         self.base, self.key = base.rstrip("/"), key
 
-    def _call(self, path, body=None):
+    def _call(self, path, body=None, most=200_000, timeout=10):
         req = urllib.request.Request(self.base + path, data=json.dumps(body).encode() if body is not None else None,
                                      headers={"X-SDC-Relay": self.key, "Content-Type": "application/json",
                                               "User-Agent": "ChilledDVS-home-relay"}, method="POST" if body is not None else "GET")
-        with urllib.request.urlopen(req, timeout=10) as r:
-            return json.loads(r.read(200_000).decode("utf-8"))
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read(most).decode("utf-8"))
+
+    # -- relay500 --
+    old_site = False                                 # the site has no batch calls yet (404): asked again next run
+
+    def pull_bulk(self, holding):
+        """The waiting items; `holding` ([[id, at], ...]) = what this relay still has. The site hands out again what it
+        gave us before and we do not have (an answer lost on the way)."""
+        if not self.old_site:
+            try:
+                return self._call("/api/evo-actions/pull", {"holding": holding}, 16_000_000, 30).get("items") or []
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                self.old_site = True
+        return self.pull()
+
+    def results(self, rows):
+        """Verdicts [(id, status, msg, at), ...]: one request, or one each on an older site."""
+        if not self.old_site:
+            try:
+                self._call("/api/evo-actions/results", {"results": [list(r) for r in rows]}, timeout=30)
+                return
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                self.old_site = True
+        for r in rows:
+            self.result(*r)
+    # -- relay500 --
 
     def pull(self):
         return self._call("/api/evo-actions/pull").get("items") or []
@@ -295,6 +338,10 @@ def work(source, names, server):
     """Apply what the box queue holds. -> number of items applied.
     2026-12-20 (6.2): nothing while the career is paused; the kept items (RETRY) first, in order; one export for the
     round (see the module docstring)."""
+    # -- relay500 --
+    if evo_bulk is not None and BATCH and hasattr(source, "pull_bulk"):
+        return evo_bulk.work(globals(), source, names, server)
+    # -- relay500 --
     resend(source)
     if paused():
         return 0
@@ -473,16 +520,23 @@ def push_private(box, key, state):
     h = hashlib.sha256(data).hexdigest()
     if h == state.get("pushed"):
         return False
+    # -- relay500 --
+    if evo_bulk is not None and evo_bulk.push_wait(state, len(data)) > 0:
+        return False                                 # a big file goes less often (some megabytes with 500 drivers)
+    began = time.time()
+    # -- relay500 --
     tmp = os.path.join(os.environ.get("TEMP", os.path.expanduser("~")), "evo_private.push.json")
     with open(tmp, "wb") as f:
         f.write(data)
     ssh = ["-i", key, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=accept-new"]
     try:
-        a = subprocess.run(["scp"] + ssh + [tmp, f"{box}:{REMOTE}.new"], capture_output=True, timeout=60, creationflags=NO_WINDOW)
+        a = subprocess.run(["scp", "-C"] + ssh + [tmp, f"{box}:{REMOTE}.new"], capture_output=True, timeout=60, creationflags=NO_WINDOW)
         if a.returncode == 0:
             a = subprocess.run(["ssh"] + ssh + [box, f"chmod 600 {REMOTE}.new && mv -f {REMOTE}.new {REMOTE}"],
                                capture_output=True, timeout=60, creationflags=NO_WINDOW)
     finally:
+        # relay500: also after a failed or timed-out push, so a big file is not sent again every round
+        state["push_at"], state["push_s"] = began, round(time.time() - began, 1)
         try:
             os.remove(tmp)
         except OSError:

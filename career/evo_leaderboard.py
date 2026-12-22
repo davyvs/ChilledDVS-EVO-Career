@@ -86,12 +86,22 @@ def cfg():
 # and maps cars to drivers:
 #   [server] [info] Car [<id>] #0 for driver Chilled DVS [76561198...]
 # Parsing these gives LIVE laptimes without waiting for a disconnect/result file.
-_LAP_RE = re.compile(r'\[([0-9][0-9\- :.]+)\][^\n]*?New lap carId (\S+):\s*([0-9:.]+)')
-_CAR_RE = re.compile(r'Car \[(\S+)\][^\n]*?for driver (.+?) \[[0-9]+\]')
+_LAP_RE = re.compile(r'^\[([0-9][0-9\- :.]+)\] (?:\[[^\]\n]*\] )*New lap carId (\S+):\s*([0-9:.]+)', re.M)
+# -- abuse --
+# A driver's name may hold anything, also "[123]" or a piece of another log line: the Steam ID is the bracket at the
+# line's end, and a lap is only a line that starts as one.
+_CAR_RE = re.compile(r'^(?:\[[^\]\n]*\] )*Car \[(\S+)\] #\d+ for driver ([^\n]+) \[[0-9]+\]\s*$', re.M)
+
+def show_name(name):
+    """A driver name for Discord: plain text, no formatting, link or ping."""
+    s = "".join(ch for ch in str(name) if ch.isprintable())[:40].replace("`", "'").replace("@", "@\u200b")
+    s = re.sub(r"([\\*_~|\[\]()<>#])", r"\\\1", s).replace("://", ":\u200b//")
+    return re.sub(r"(?<=\w)\.(?=[A-Za-z]{2,})", ".\u200b", s) or "Unknown"
+# -- abuse --
 # The log also records the car MODEL when a driver spawns, e.g.:
 #   <steamid> connected (true) on car ks_bmw_m4_csl, with new carId <id>
 # so carId -> car model, which lets us attach the car to each driver's lap.
-_MODEL_RE = re.compile(r'on car (\S+?),?\s+with new carId (\S+)')
+_MODEL_RE = re.compile(r'^(?:\[[^\]\n]*\] )*\S+ connected \(\w+\) on car (\S+?),?[ \t]+with new carId (\S+)', re.M)
 
 def parse_lap_time(s):
     """ '6:42.027' / '06:42.027' -> ms """
@@ -169,7 +179,7 @@ def _scan_text(text, st, best, processed_laps, msgs):
         drv = cars.get(cid)
         if drv and ms:
             cur = best.get(drv)
-            car = models.get(cid) or (cur or {}).get("car", "")
+            car = models.get(cid) or ""             # routes: never the car of an older lap (0.10 logs no car)
             if cur is None or ms < cur["ms"]:
                 best[drv] = {"ms": ms, "car": car, "ts": int(time.time())}
                 changed = True
@@ -321,7 +331,7 @@ def build_embed(best, c):
         for i, (drv, info) in enumerate(rows):
             pos = medals.get(i, f"`{i+1:>2}`")
             car = f"  *{info['car']}*" if info.get("car") else ""
-            lines.append(f"{pos} **{drv}** — `{fmt_lap(info['ms'])}`{car}")
+            lines.append(f"{pos} **{show_name(drv)}** — `{fmt_lap(info['ms'])}`{car}")
         desc = "\n".join(lines)
     elif c.get("count_invalid_laps"):
         desc = "_No laps recorded yet — be the first to set a time!_"
@@ -332,7 +342,7 @@ def build_embed(best, c):
               else "AC Evo · best clean lap per driver · updates when a driver leaves")
     return {
         "title": f"🏁 {c.get('board_title') or c.get('track_filter') or 'Track'} Leaderboard — {c['server_label']}",
-        "description": desc,
+        "description": desc if len(desc) <= 4000 else desc[:4000].rsplit("\n", 1)[0],     # Discord takes 4096
         "color": 0xE10600,
         "footer": {"text": footer},
     }
@@ -347,7 +357,7 @@ def _req(url, method, payload):
         return resp.status, (json.loads(body) if body.strip() else {})
 
 def post_or_update(embed, state, webhook):
-    payload = {"embeds": [embed], "username": "ChilledDVS Timing"}
+    payload = {"embeds": [embed], "username": "ChilledDVS Timing", "allowed_mentions": {"parse": []}}
     msg_id = state.get("message_id")
     if msg_id:
         try:
@@ -397,6 +407,17 @@ def run(dry=False):
     # 2) live server log (every completed lap, dirty included) — only if opted in; reads only the new part
     if c.get("count_invalid_laps") and scan_log(c, best, processed_laps, state, msgs):
         changed = True
+    # -- routes --
+    if os.path.exists(os.path.join(HERE, "career_ledger.jsonl")):      # only the server with the career: the car the app saw
+        try:
+            import evo_career, evo_routes
+            n = evo_routes.fill_timing(dict(state, best=best, processed_laps=sorted(processed_laps)), HERE, evo_career, state)
+            if n:
+                changed = True
+                msgs.append(f"  car known for {n} lap(s)")
+        except Exception as ex:                     # the board goes on without cars
+            msgs.append(f"  cars not read: {ex!r}")
+    # -- routes --
     msgs.append(f"scanned {len(new)} new file(s); leaderboard has {len(best)} driver(s).")
 
     # cap processed_laps so it can't grow unbounded (a sig starts with the lap's timestamp: keep the newest)

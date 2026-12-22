@@ -51,7 +51,13 @@ import math
 import os
 import re
 import time
+import types
 import unicodedata
+
+try:
+    import evo_batch                    # -- engine500 -- home only: one compute serves a round of website items
+except ImportError:
+    evo_batch = None
 
 ACTIONS = {
     "buy_car": "Buy car", "starter_car": "Free starter car", "sell_car": "Sell car",
@@ -83,7 +89,22 @@ ACTIONS = {
     # -- police2 --
     "fake_plate": "Fake plate", "impound_release": "Release from impound",    # INTEGRATION_62 2.10 F, I
     # -- police2 --
+    # -- condition --
+    "car_repair": "Repair car", "car_insure": "Insure car",
+    # -- condition --
+    # -- social --
+    "soc_send": "Send money",
+    # -- social --
+    # -- property --
+    "prop_buy": "Buy a place", "prop_sell": "Sell a place", "prop_show": "Place on the map",
+    # -- property --
+    # -- showcase --
+    "page_set": "Public driver page",                                         # 2026-12-22 evo_showcase.py
+    # -- showcase --
 }
+# -- ring --
+ACTIONS.update({"ring_ticket": "Ring ticket", "ring_school": "Racing school"})
+# -- ring --
 _ID = re.compile(r"^[a-z0-9_]{1,60}$")
 _BET = re.compile(r"^[0-9a-f]{10}$")
 _PLATE = re.compile(r"^[A-Za-z0-9 \-]{1,8}$")
@@ -100,7 +121,18 @@ _STEAM_ID = re.compile(r"^7656119\d{10}$")
 NO_CAREER = "no career on this Steam account yet: finish a free-roam route on the Eifel server first"
 
 # ── Roleplay 6.0 (2026-12-19) ──
-RP_ACTIONS = {"rp_job": "Job done", "rp_fine": "Speed camera fine", "rp_fuel": "Refuel", "rp_course": "Driving course"}
+RP_ACTIONS = {"rp_job": "Job done", "rp_fine": "Speed camera fine", "rp_fuel": "Refuel", "rp_course": "Driving course",
+              "rp_cruise": "Cruise"}               # 2026-12-21 speed rules: no jobs, no pay, no camera fines
+# -- condition --
+RP_COND = {"rp_hit": "Car damage"}     # 2026-12-21: hard hits the app saw. Apart: RP_ACTIONS stays the 6.1 table
+# -- condition --
+# -- ring --
+RP_ACTIONS["rp_lap"] = "Ring lap"
+# -- ring --
+# -- social --
+#   soc_send {to, amount} is a driver's own action; soc_help {help, target, target_pk, km} the website's own item (it
+#   watched both cars), so an app can never ask for the reward
+# -- social --
 SYSTEM_ACTIONS = {"rp_cells": "Map driven", "rp_cars": "Cars driven", "rp_bust": "Police bust",
                   "rp_tp": "Teleports",                     # 6.1 (2026-12-20): route names, no money
                   # -- cars --
@@ -115,6 +147,10 @@ SYSTEM_ACTIONS = {"rp_cells": "Map driven", "rp_cars": "Cars driven", "rp_bust":
                   # -- police2 --
                   "rp_plate": "Plate check",                # 2.10 P: an officer's plate check (the officer's item)
                   # -- police2 --
+                  "rp_stars": "Pay off stars",              # -- stars -- paid at a police station (evo_stars)
+                  # -- group jobs --
+                  "rp_group": "Group job",                  # 2026-12-22: one paid car of a group job (evo_groups)
+                  # -- group jobs --
                   }
 RP_OPEN_MAX = 3              # open roleplay actions per driver (a fine and a job can be on their way together)
 RP_PER_DAY = 150             # roleplay actions per driver per 24 h (the engine has its own caps, e.g. 25 jobs a day)
@@ -183,11 +219,37 @@ RP_DRIFT_MAX = 20
 # -- police2 --
 LISTED_SYSTEM = LISTED_SYSTEM + ("rp_plate",)
 # -- police2 --
+# -- police stops --
+SYSTEM_ACTIONS["rp_stop"] = "Police stop"       # 2026-12-21 (evo_stops): what the website saw of one police stop
+LISTED_SYSTEM = LISTED_SYSTEM + ("rp_stop",)
+_STOP_ACTS = {"warn": "warning", "fine": "fine", "letgo": "let go", "fled": "drove off", "turnin": "turned in",
+              "rate": "rating"}
+# -- police stops --
+LISTED_SYSTEM = LISTED_SYSTEM + ("rp_stars",)       # -- stars --
+
+
+# -- ring --
+def _ring():
+    """evo_ring.py next to this file; ValueError on a site that does not have it yet."""
+    try:
+        import evo_ring
+    except ImportError:
+        raise ValueError("unknown action") from None
+    return evo_ring
+# -- ring --
+# -- social --
+SYSTEM_ACTIONS["soc_help"] = "Roadside help"
+LISTED_SYSTEM = LISTED_SYSTEM + ("soc_help",)
+_HELP_ID = re.compile(r"[0-9a-f]{10}")
+# -- social --
+# -- group jobs --
+LISTED_SYSTEM = LISTED_SYSTEM + ("rp_group",)     # the driver sees whether it was paid
+# -- group jobs --
 
 
 def is_rp(action):
     """True for every roleplay kind (from the app or from the website itself)."""
-    return action in RP_ACTIONS or action in SYSTEM_ACTIONS
+    return action in RP_ACTIONS or action in SYSTEM_ACTIONS or action in RP_COND
 
 
 def _rp_cid(action, cid):
@@ -239,6 +301,10 @@ def _rp_events(v):
 
 def _rp_validate(action, p):
     """The payload of one roleplay kind (shape only). Feeding the result back in gives the same payload."""
+    # -- ring --
+    if action == "rp_lap":
+        return _ring().validate(action, p)
+    # -- ring --
     if action == "rp_job":
         job = str(p.get("job_id") or "")
         if not _RP_JOB.match(job):
@@ -260,6 +326,13 @@ def _rp_validate(action, p):
             out["site"] = {"at": _rp_num(site.get("at"), 1e9, 4e9, "bad site stamp", whole=True),
                            "km": round(_rp_num(site.get("km"), 0, 1000, "bad site stamp"), 2),
                            "secs": _rp_num(site.get("secs"), 0, 86400, "bad site stamp", whole=True)}
+            # -- abuse --
+            for k in ("a", "b"):            # the first and last point the feed saw (missing: not judged)
+                v = site.get(k)
+                if isinstance(v, (list, tuple)) and len(v) == 2 and all(
+                        isinstance(x, (int, float)) and not isinstance(x, bool) and abs(x) <= 100000 for x in v):
+                    out["site"][k] = [round(float(x), 1) for x in v]
+            # -- abuse --
         return out
     if action == "rp_fine":
         cam = str(p.get("cam_id") or "")
@@ -277,6 +350,10 @@ def _rp_validate(action, p):
         if "car" in p:                  # K54: the website's stamp of the driver's live car name (never the app's own)
             out["car"] = _site_car(p.get("car"))
         # -- police2 --
+        # -- map editor --
+        if p.get("rev") is not None:    # 2026-12-22: the map edits the app had (evo_mapedit.fine_camera)
+            out["rev"] = _rp_num(p.get("rev"), 0, 10 ** 9, "bad map edits number", whole=True)
+        # -- map editor --
         return out
     if action == "rp_fuel":         # 2026-12-20: litres the GAME's tank gained (evo_rp.FuelWatch's event); no rp_tow
         out = {"litres": round(_rp_num(p.get("litres"), 0.1, 200, "litres must be 0.1 to 200"), 1),
@@ -290,6 +367,25 @@ def _rp_validate(action, p):
             out["x"] = round(_rp_num(p.get("x"), -100000, 100000, "x and z are game metres"), 1)
             out["z"] = round(_rp_num(p.get("z"), -100000, 100000, "x and z are game metres"), 1)
         return out
+    # -- condition --
+    if action == "rp_hit":
+        rows = p.get("hits")
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 10:
+            raise ValueError("1 to 10 hits")
+        out = []
+        for h in rows:
+            if not isinstance(h, (list, tuple)) or len(h) != 2:
+                raise ValueError("a hit is a time and a speed")
+            out.append([_rp_num(h[0], 1.7e9, 4e9, "a hit is a time and a speed", whole=True),
+                        _rp_num(h[1], 20, 500, "a hit is a time and a speed", whole=True)])
+        return {"hits": out}
+    # -- condition --
+    # -- speed rules --
+    if action == "rp_cruise":
+        if not isinstance(p.get("on"), bool):
+            raise ValueError("cruise is on or off")
+        return {"on": p["on"]}
+    # -- speed rules --
     if action == "rp_course":
         return {"secs": _rp_num(p.get("secs"), 1, 86400, "a course takes 1 s to 24 h", whole=True),
                 "events": _rp_events(p.get("events"))}
@@ -390,6 +486,42 @@ def _rp_validate(action, p):
             raise ValueError("pick a driver")
         return {"target": target, "target_pk": tpk, "car": _site_car(p.get("car"))}
     # -- police2 --
+    # -- police stops --
+    if action == "rp_stop":
+        act = p.get("act")
+        if not isinstance(act, str) or act not in _STOP_ACTS:
+            raise ValueError("bad police stop")
+        out = {"act": act}
+        if act != "turnin":
+            target, tpk = clean_name(p.get("target")), str(p.get("target_pk") or "")
+            if not 1 <= len(target) <= 40 or not target.isprintable() or not _PK.match(tpk):
+                raise ValueError("pick a driver")
+            out.update(target=target, target_pk=tpk)
+        if act == "fine":
+            out["level"] = _rp_num(p.get("level"), 1, 3, "pick a fine: 1, 2 or 3", whole=True)
+        if act == "rate":
+            out["stars"] = _rp_num(p.get("stars"), 1, 5, "give 1 to 5 stars", whole=True)
+        return out
+    # -- police stops --
+    # -- stars --
+    if action == "rp_stars":        # the station the website saw the car parked at, and the stars the driver agreed to
+        station = str(p.get("station") or "")
+        if not _RP_ID.match(station):
+            raise ValueError("that is not a police station")
+        return {"station": station, "stars": _rp_num(p.get("stars"), 1, 3, "stars must be 1 to 3", whole=True)}
+    # -- stars --
+    # -- social --
+    if action == "soc_help":
+        target, tpk, hid = _driver(p.get("target")), str(p.get("target_pk") or ""), str(p.get("help") or "")
+        if not _PK.match(tpk) or not _HELP_ID.fullmatch(hid):
+            raise ValueError("bad help")
+        return {"help": hid, "target": target, "target_pk": tpk, "km": round(_rp_num(p.get("km"), 0, 99, "bad help"), 1)}
+    # -- social --
+    # -- group jobs --
+    if action == "rp_group":
+        import evo_groups
+        return evo_groups.clean_payload(p)
+    # -- group jobs --
     raise ValueError("unknown action")
 
 
@@ -590,6 +722,10 @@ def validate(action, params):
     if action not in ACTIONS:
         raise ValueError("unknown action")
     p = params if isinstance(params, dict) else {}
+    # -- ring --
+    if action in ("ring_ticket", "ring_school"):
+        return action, _ring().validate(action, p)
+    # -- ring --
     if action in ("buy_car", "starter_car", "sell_car"):
         car = str(p.get("car") or "")
         if not _ID.match(car):
@@ -698,6 +834,14 @@ def validate(action, params):
     if action == "prog_show":                         # P2 10.6: what the driver's card shows
         return action, _v_prog_show(p)
     # -- progression 2.0 --
+    # -- showcase --
+    if action == "page_set":                          # {on, clean, garage, car}: evo_showcase.py lies next to this file
+        try:
+            import evo_showcase
+        except ImportError:                           # not deployed here: a plain refusal, never a crash
+            raise ValueError("driver pages are not open yet") from None
+        return action, evo_showcase.shape(p)
+    # -- showcase --
     # -- police2 --
     if action in ("fake_plate", "impound_release"):   # 2.10 F, I: one of the driver's cars
         car = str(p.get("car") or "")
@@ -707,6 +851,40 @@ def validate(action, params):
             return action, {"car": car}
         return action, {"car": car, "on": _bool(p.get("on"), "fit or remove the plate")}
     # -- police2 --
+    # -- condition --
+    if action in ("car_repair", "car_insure"):        # quote = the price the driver saw: never charged more
+        car = str(p.get("car") or "")
+        if not _ID.match(car):
+            raise ValueError("pick a car")
+        out = {"car": car, "quote": _rp_num(p.get("quote"), 0, 10 ** 8, "look at the price first", whole=True)}
+        if action == "car_repair":
+            if p.get("what") not in ("full", "urgent", "service"):
+                raise ValueError("pick a repair")
+            out["what"] = p["what"]
+            sp = p.get("spot")                        # the website's own stamp of where the driver stands (never the app's)
+            if isinstance(sp, dict):
+                out["spot"] = {k: round(_rp_num(sp.get(k), lo, hi, "bad position"), 1)
+                               for k, lo, hi in (("x", -1e5, 1e5), ("z", -1e5, 1e5), ("v", 0, 600), ("at", 1.7e9, 4e9))}
+        return action, out
+    # -- condition --
+    # -- social --
+    if action == "soc_send":
+        return action, {"to": _driver(p.get("to")), "amount": _c2_int(p.get("amount"), 1, 1_000_000, "pick how much to send")}
+    # -- social --
+    # -- property --
+    if action in ("prop_buy", "prop_sell", "prop_show"):       # 2026-12-22: ids of eifel_property.json
+        i = p.get("prop")
+        if not isinstance(i, str) or not re.fullmatch(r"[A-Za-z0-9_]{2,40}", i):
+            raise ValueError("pick a place on the map")
+        if action == "prop_sell":
+            return action, {"prop": i}
+        if action == "prop_show":
+            return action, {"prop": i, "on": _bool(p.get("on"), "show it or not")}
+        q = p.get("quote")                            # the price the driver saw: never charged more
+        if type(q) is not int or not 0 <= q <= 10 ** 9:
+            raise ValueError("look at the price first")
+        return action, {"prop": i, "quote": q, "show": p.get("show") is True}
+    # -- property --
     raise ValueError("unknown action")                # 6.2: a kind without a branch never reaches the bet-id check
 
 
@@ -1061,20 +1239,35 @@ def _v_prog_show(p):
 
 
 def describe(action, payload):
-    label = ACTIONS.get(action) or RP_ACTIONS.get(action) or SYSTEM_ACTIONS.get(action, action)
+    label = ACTIONS.get(action) or RP_ACTIONS.get(action) or RP_COND.get(action) or SYSTEM_ACTIONS.get(action, action)
+    # -- ring --
+    if action in ("ring_ticket", "ring_school", "rp_lap"):
+        try:
+            return _ring().describe(action, payload)
+        except ValueError:                            # the module is gone again: the plain label
+            return label
+    # -- ring --
     if is_rp(action):                                 # 2026-12-19 roleplay kinds: names only, never a key
         if action == "rp_job":
             return f'{label}: {payload.get("job_id", "")}'
         if action == "rp_fine":
             return f'{label}: {payload.get("speed", 0):g} km/h where {payload.get("limit", 0)} is allowed'
+        if action == "rp_cruise":                     # -- speed rules --
+            return "Cruise on" if payload.get("on") else "Cruise off"
         if action == "rp_fuel":
             return f'{label}: {float(payload.get("litres") or 0):.1f} L'
         if action == "rp_cells":
             return f'{label}: {len(payload.get("cells") or [])} cells'
         if action == "rp_cars":
             return f'{label}: {", ".join(payload.get("cars") or [])}'[:120]
+        if action == "rp_group":                       # -- group jobs --
+            return f'{label}: {payload.get("job_id", "")}'
         if action == "rp_bust":
             return f'{label}: {payload.get("target", "")}'
+        # -- condition --
+        if action == "rp_hit":
+            return f'{label}: {len(payload.get("hits") or [])}'
+        # -- condition --
         if action == "rp_tp":
             n = len(payload.get("tps") or [])
             return f'{label}: {n} teleport{"" if n == 1 else "s"}'
@@ -1098,6 +1291,15 @@ def describe(action, payload):
         if action == "rp_plate":
             return f'{label}: {payload.get("target", "")}'
         # -- police2 --
+        # -- police stops --
+        if action == "rp_stop":
+            who = f' {payload["target"]},' if payload.get("target") else ""
+            return f'{label}:{who} {_STOP_ACTS.get(payload.get("act"), "")}'
+        # -- police stops --
+        # -- social --
+        if action == "soc_help":
+            return f'{label}: {payload.get("target", "")}'
+        # -- social --
         return label
     if action in ("buy_car", "starter_car", "sell_car"):
         return f'{label}: {payload.get("car", "")}'
@@ -1155,12 +1357,24 @@ def describe(action, payload):
         names = [_SCENE_NAMES.get(x, x) for x in payload.get("scenes") or []]
         return "Card: " + (", ".join(names) or "nothing")
     # -- progression 2.0 --
+    # -- showcase --
+    if action == "page_set":
+        return f'{label}: {"on" if payload.get("on") else "off"}'
+    # -- showcase --
     # -- police2 --
     if action == "fake_plate":
         return f'{label}: {"fit to" if payload.get("on") else "remove from"} the {payload.get("car", "")}'
     if action == "impound_release":
         return f'{label}: {payload.get("car", "")}'
     # -- police2 --
+    # -- condition --
+    if action in ("car_repair", "car_insure"):
+        return f'{label}: {payload.get("car", "")}'
+    # -- condition --
+    # -- social --
+    if action == "soc_send":
+        return f'{label}: €{int(payload.get("amount") or 0):,} to {payload.get("to", "")}'
+    # -- social --
     return label
 
 
@@ -1194,7 +1408,12 @@ def apply_once(ec, sid, op, payload, names=None, server="", ref=None, now=None, 
     if cid:
         payload["cid"] = cid                          # a 6.1 engine copies it into the entry itself (6.0: see below)
     with ec.locked():
-        entries = ec.all_entries()
+        # -- engine500 -- a round of the relay: the last result again for the next website item (evo_batch.py)
+        batch = evo_batch if evo_batch and not export and evo_batch.serves(ec) else None
+        before = batch.marks(ec) if batch else None
+        entries = batch.entries(ec, names, now) if batch else None
+        result = batch.result(owner_of(sid), op) if entries is not None else None
+        entries = entries if result is not None else ec.all_entries()
         if ref:
             for e in entries:
                 if e.get("ref") == ref:
@@ -1206,7 +1425,10 @@ def apply_once(ec, sid, op, payload, names=None, server="", ref=None, now=None, 
                 if e.get("cid") == cid and e.get("type") == op and mine and key(e.get("sid")) == mine:
                     return str(e.get("msg") or "done")
         c = ec.config()
-        result = ec.compute(entries, c, names, now)
+        if result is None:
+            result = ec.compute(entries, c, names, now)
+            if batch:
+                batch.keep(ec, op, entries, result, names, now, before)
         if app:
             sid = sid_of_key(ec, result, owner_of(sid))
         me = result["people"].get(sid)
@@ -1217,7 +1439,7 @@ def apply_once(ec, sid, op, payload, names=None, server="", ref=None, now=None, 
             if sum(1 for e in entries if e.get("type") == "bet_offer" and e.get("sid") == sid
                    and str(e.get("ts") or "")[:10] == day) >= BET_OFFERS_PER_DAY:
                 raise ValueError(f"that is {BET_OFFERS_PER_DAY} bet offers today: try again tomorrow")
-        if op in ("bet_offer", "crew_invite", "back"):   # crews / backs 2026-12-17: found like a bet target
+        if op in ("bet_offer", "crew_invite", "back", "soc_send"):   # crews / backs 2026-12-17: found like a bet target
             payload["to"] = _find_name(result, payload.get("to"), hidden)
         # -- challenges 2.0 --
         if op == "ch_create":                         # C2 10.6: the duel target and each invite, like a bet target
@@ -1226,6 +1448,13 @@ def apply_once(ec, sid, op, payload, names=None, server="", ref=None, now=None, 
             if payload.get("invite"):
                 payload["invite"] = [_find_name(result, n, hidden) for n in payload["invite"]]
         # -- challenges 2.0 --
+        # -- speed rules -- when the box queued it, not when home got to it (validate() never lets the app send "at")
+        if op in ("rp_cruise", "rp_course"):
+            payload.pop("at", None)
+            q = (ref or "").split("|")
+            if len(q) == 3 and q[0] == "box" and q[2].isdigit():
+                payload["at"] = int(q[2])
+        # -- speed rules --
         entry, msg = ec.check_action(result, c, sid, op, payload, now)
         if ref:
             entry["ref"], entry["msg"] = ref, str(msg)[:300]
@@ -1241,6 +1470,8 @@ def apply_once(ec, sid, op, payload, names=None, server="", ref=None, now=None, 
         seen = getattr(ec, "_SEEN", None)
         if seen is not None:
             seen.add(entry["sig"])
+        if batch:
+            batch.added(ec, owner_of(sid), op, entry)
         if not export and _mark_dirty(ec):            # 6.2 (2.9): the batch's one recompute exports it
             return msg
         try:
@@ -1296,6 +1527,41 @@ def sid_of_key(ec, result, pk):
 
 
 _QUEUE_CLASS = {}
+
+
+def _day_times(data, owner, b, now):
+    """2026-12-21 (500 players, open issue 15): the submit times of one driver's last 24 h in one bucket, kept in the
+    queue file apart from the items: the items are trimmed, so counting them let a busy server forget a day limit."""
+    days = data.get("days")
+    rows = days.get(owner) if isinstance(days, dict) else None
+    rows = rows.get(b) if isinstance(rows, dict) else None
+    return [t for t in (rows if isinstance(rows, list) else [])
+            if isinstance(t, (int, float)) and not isinstance(t, bool) and now - t < 86400]
+
+
+def _day_count(data, mine, owner, b, now):
+    """The higher of the kept times and the items still there (items from before the times were kept)."""
+    return max(len(_day_times(data, owner, b, now)),
+               sum(1 for i in mine if now - float(i.get("at") or 0) < 86400))
+
+
+def _day_note(data, owner, b, now):
+    """Keep this submit. Every driver's times older than a day go at most every ten minutes (relay500: 500 drivers x 150
+    times were filtered at each submit)."""
+    old = data.get("days") if isinstance(data.get("days"), dict) else None
+    at = data.get("days_at")
+    if old is None or not isinstance(at, (int, float)) or not 0 <= now - at < 600:
+        days = {}
+        for o, rows in (old or {}).items():
+            kept = {k: _day_times(data, o, k, now) for k in rows} if isinstance(rows, dict) else {}
+            kept = {k: v for k, v in kept.items() if v}
+            if kept:
+                days[o] = kept
+        data["days"], data["days_at"] = days, int(now)
+    rows = data["days"].get(owner)
+    mine = {k: _day_times(data, owner, k, now) for k in rows} if isinstance(rows, dict) else {}
+    mine.setdefault(b, []).append(int(now))
+    data["days"][owner] = mine
 
 
 def _queue_class():
@@ -1407,6 +1673,17 @@ def _queue_class():
 
 def queue(path):
     """The box queue. 2026-12-19: validate_user, so no page or app can post one of the website's own kinds."""
+    # -- relay500 --
+    try:                                              # 2026-12-21: the same queue for 500 drivers (EVO_BULK=0: without)
+        import evo_bulk
+        import sdc_actions
+        if os.environ.get("EVO_BULK", "1").strip() != "0":
+            here = types.SimpleNamespace(**{k: v for k, v in globals().items() if not k.startswith("__")})
+            return evo_bulk.queue_class(_queue_class(), here, sdc_actions)(path, validate_fn=validate_user,
+                                                                          describe_fn=describe)
+    except Exception:                                 # noqa: BLE001 - evo_bulk.py not next to it (yet), or half copied
+        pass
+    # -- relay500 --
     return _queue_class()(path, validate_fn=validate_user, describe_fn=describe)
 
 
