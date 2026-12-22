@@ -161,9 +161,9 @@ DEFAULTS = {
         "time_bonus": {"under_pct": 70, "bonus_pct": 10},      # done within 70 % of the time limit: +10 %
         "chain": {"gap_min": 15, "pct_per_job": 5, "max_pct": 25},      # gap = last drop -> next pickup
         "night": {"from_h": 20, "to_h": 6},                    # Europe/Brussels
-        "speeding_tolerance_kmh": 10, "speeding_secs": 2.0,
-        "comfort": {"accel": 3.5, "brake": 5.5, "lateral": 4.5, "min_kmh": 15, "debounce_s": 2.0,
-                    "harsh_penalty": 5, "speeding_penalty": 10, "stars_at": [90, 75, 55, 35],
+        "speeding_tolerance_kmh": 20, "speeding_secs": 4.0,   # 22/12: normal quick driving is fine
+        "comfort": {"accel": 5.0, "brake": 8.0, "lateral": 7.5, "min_kmh": 15, "debounce_s": 4.0,
+                    "harsh_penalty": 4, "speeding_penalty": 5, "stars_at": [90, 75, 55, 35],
                     "sick_below": 30, "dirty_max_stars": 2},          # 20/12 taxi 2.0: sick passenger, dirty car
         "cargo_weights": {"food": 3, "pastries": 2, "medicine": 1, "flowers": 1, "groceries": 3, "parts": 2},
     },

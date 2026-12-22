@@ -139,11 +139,11 @@ def _wrap(a):
 # ---------------------------------------------------------------------------------------------------- the load
 # grip: m/s2 the load takes before it slides; hurt: % lost per m/s of a knock; size: how it is drawn
 LOADS = {
-    "fragile": {"grip": 3.2, "hurt": 13.0, "tip": "Fragile: brake and turn gently"},
-    "hot": {"grip": 3.6, "hurt": 8.0, "tip": "Hot food: quick, but smooth"},
-    "plants": {"grip": 3.4, "hurt": 9.0, "tip": "Plants fall over: easy in the bends"},
-    "heavy": {"grip": 4.4, "hurt": 6.0, "tip": "Heavy: brake early"},
-    "normal": {"grip": 3.8, "hurt": 6.0, "tip": "It can slide: drive smoothly"},
+    "fragile": {"grip": 5.2, "hurt": 9.0, "tip": "Fragile: brake and turn gently"},
+    "hot": {"grip": 6.0, "hurt": 5.5, "tip": "Hot food: quick, but smooth"},
+    "plants": {"grip": 5.6, "hurt": 6.0, "tip": "Plants fall over: easy in the bends"},
+    "heavy": {"grip": 7.0, "hurt": 4.0, "tip": "Heavy: brake early"},
+    "normal": {"grip": 6.5, "hurt": 4.0, "tip": "It can slide: drive smoothly"},
 }
 LOAD_OF = {"food": "hot", "pastries": "fragile", "medicine": "fragile", "flowers": "plants", "groceries": "normal",
            "parts": "heavy", "fair": "normal", "tyres": "heavy", "timber": "heavy", "stage": "fragile"}

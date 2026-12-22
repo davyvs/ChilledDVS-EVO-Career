@@ -200,7 +200,7 @@ class LoadTest(unittest.TestCase):
 
     def test_smooth_driving_moves_nothing(self):
         for kind in P.LOADS:
-            ld = self.run_load(kind, 2.5, -1.5, 30)
+            ld = self.run_load(kind, 4.0, -3.0, 30)          # quick but normal
             self.assertEqual((ld.x, ld.y, ld.state, ld.knocks), (0.0, 0.0, 100.0, 0), kind)
 
     def test_braking_throws_it_forward_and_a_right_bend_to_the_left(self):
@@ -213,7 +213,7 @@ class LoadTest(unittest.TestCase):
     def test_it_stops_and_stays_where_it_slid(self):
         ld = P.Load("normal")
         for _ in range(4):
-            ld.step(0.1, 0.0, -5.0)
+            ld.step(0.1, 0.0, -8.5)
         for _ in range(20):
             ld.step(0.1, 0.0, 0.0)
         self.assertEqual((ld.vx, ld.vy), (0.0, 0.0))

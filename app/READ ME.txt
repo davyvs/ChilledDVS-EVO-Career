@@ -1,4 +1,4 @@
-CHILLEDDVS EVO 7.2.0 (December 2026) - EVO Career, Roleplay, drag and drift - English + Español
+CHILLEDDVS EVO 7.2.1 (December 2026) - EVO Career, Roleplay, drag and drift - English + Español
 
 ESPAÑOL: la app sale en español si Windows está en español. Cambiarlo: F7 > Ajustes > Idioma.
 LANGUAGE: English or Español in F7 > Settings > Language (auto = the language of Windows).
@@ -16,6 +16,10 @@ JUST START IT. There is nothing to set up and no config file to edit.
    press Sign in with Steam in the app. It shows a code like AB12-CD34 and your browser opens
    chilleddvs.com: sign in with Steam and TYPE the code your app shows. The app signs in and restarts once.
    You only do this once on a PC. Sign out is in the same place.
+
+New in 7.2.1:
+- Jobs are less strict: passengers and cargo accept normal quick driving.
+- All news is in the app: tab News.
 
 New in 7.2:
 - New name: ChilledDVS EVO. Before it was called ChilledDVS Drift. You can delete the old ChilledDVS-Drift.exe.

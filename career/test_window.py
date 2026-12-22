@@ -94,6 +94,16 @@ class WindowTest(unittest.TestCase):
         w.attach(menu, None, None)
         self.assertIs(menu.link, w.link)
 
+    def test_the_news_starts_with_this_version_and_has_spanish(self):
+        self.assertEqual(WN.CHANGES[0][0], D.APP_VERSION)
+        self.w.show("news")
+        text = self.w.news.get("1.0", "end")
+        for v, _d, lines in WN.CHANGES:
+            self.assertIn(v, text)
+            for en, es in lines:
+                self.assertIn(en, text)
+                self.assertTrue(es and es != en)
+
     def test_closing_ends_the_wait_and_the_loop(self):
         self.w.close()
         self.assertTrue(D._CLOSING.is_set())

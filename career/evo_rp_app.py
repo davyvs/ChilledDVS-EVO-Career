@@ -154,7 +154,7 @@ except Exception:                      # pragma: no cover - no Spanish then, nev
     pass
 # -- property --
 
-RP_VERSION = "7.2.0"
+RP_VERSION = "7.2.1"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)

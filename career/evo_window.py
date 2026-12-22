@@ -33,6 +33,42 @@ evo_i18n.add({
     "Drag starts when you are in the game.": "El drag empieza cuando est\u00e1s en el juego.",
 })
 
+# the News tab, newest first: (version, day, lines). A release adds its own row on top, with the Spanish next to it.
+CHANGES = (
+    ("7.2.1", "22 Dec", (
+        ("Jobs are less strict: passengers and cargo accept normal quick driving", "Trabajos menos estrictos: pasajeros y carga aceptan conducir r\u00e1pido normal"),
+        ("New tab with all the news", "Nueva pesta\u00f1a con todas las novedades"))),
+    ("7.2", "22 Dec", (
+        ("New name: ChilledDVS EVO, with a real window", "Nuevo nombre: ChilledDVS EVO, con una ventana de verdad"),
+        ("Says so when jobs do not pay on a server", "Te avisa si en un servidor no se cobra"))),
+    ("7.1", "22 Dec", (
+        ("The map can fill the screen, with the game's own places", "El mapa a pantalla completa, con los lugares del juego"),
+        ("GPS: fast way, short way or small roads", "GPS: ruta r\u00e1pida, corta o carreteras peque\u00f1as"),
+        ("Tip: which place to teleport to in the game", "Consejo: a qu\u00e9 lugar teletransportarte en el juego"),
+        ("Parking help, and passengers get in and out", "Ayuda para aparcar, y los pasajeros suben y bajan"))),
+    ("7.0", "22 Dec", (
+        ("Your phone: F6 in the game", "Tu m\u00f3vil: F6 en el juego"),
+        ("GPS with a big map", "GPS con mapa grande"),
+        ("Passengers talk, and you can talk back", "Los pasajeros hablan, y puedes contestar"),
+        ("New drivers get a guided first day", "Los nuevos tienen un primer d\u00eda guiado"))),
+    ("6.3", "21 Dec", (
+        ("The app speaks Spanish", "La app habla espa\u00f1ol"),)),
+    ("6.2", "20 Dec", (
+        ("Own, rent or borrow a car", "Compra, alquila o pide prestado un coche"),
+        ("Bigger crews, challenges and police", "M\u00e1s crews, retos y polic\u00eda"),
+        ("Drive too wild and your passenger gets sick", "Si conduces a lo loco, el pasajero se marea"))),
+    ("6.0", "20 Dec", (
+        ("Roleplay: taxi and delivery jobs, fuel, licence and police", "Roleplay: taxi, repartos, gasolina, carnet y polic\u00eda"),
+        ("Sign in with Steam, no config file", "Inicia sesi\u00f3n con Steam, sin archivo de ajustes"))),
+    ("5", "17 Dec", (
+        ("The F7 menu and crews", "El men\u00fa F7 y las crews"),)),
+    ("4", "16 Dec", (
+        ("Your career in the game: money, XP and badges", "Tu carrera en el juego: dinero, XP e insignias"),)),
+    ("3", "15 Dec", (
+        ("Drag: times and 1v1 duels", "Drag: tiempos y duelos 1 contra 1"),)),
+)
+evo_i18n.add(dict([("News", "Novedades")] + [x for _v, _d, ls in CHANGES for x in ls]))
+
 
 def rows(f):
     """The four lines: [(label, "ok" | "wait" | "bad", text)]. Pure. f: started (the game was found), live, server (its
@@ -148,7 +184,7 @@ class Window:
         bar = tk.Frame(self.root, bg=PAL["bg"])
         bar.pack(fill="x", padx=px(22))
         self.tabs, self.pages = {}, {}
-        for key, text in (("home", "Home"), ("drag", "Drag")):
+        for key, text in (("home", "Home"), ("drag", "Drag"), ("news", "News")):
             t = self.label(bar, text, 14, "muted", head=True, cursor="hand2", padx=0)
             t.pack(side="left", padx=(0, px(20)), pady=(0, px(6)))
             t.bind("<Button-1>", lambda e, k=key: self.show(k))
@@ -158,6 +194,7 @@ class Window:
             self.pages[key] = tk.Frame(self.root, bg=PAL["bg"])
         self.drag_note = self.label(self.pages["drag"], "Drag starts when you are in the game.", 13, "muted")
         self.drag_note.pack(anchor="w", padx=px(22), pady=px(20))
+        self._build_news(self.pages["news"])
         home = self.pages["home"]
         card = tk.Frame(home, bg=PAL["panel"], highlightthickness=1, highlightbackground=PAL["line"])
         card.pack(fill="x", padx=px(22), pady=(px(16), px(10)))
@@ -187,6 +224,22 @@ class Window:
             self.button(grid, text, cb).grid(row=i // 2, column=i % 2, sticky="ew", padx=px(4), pady=px(4))
         grid.columnconfigure((0, 1), weight=1, uniform="b")
         self.label(home, "In the game: F7 menu, F6 phone", 11, "muted").pack(anchor="w", padx=px(24), pady=(px(10), 0))
+
+    def _build_news(self, page):
+        px = lambda n: int(n * self.S)
+        t = self.news = self.tk.Text(page, bg=PAL["bg"], fg=PAL["fg"], font=self.font(self.TEXT, 13), wrap="word", bd=0,
+                                     highlightthickness=0, cursor="arrow", padx=px(22), pady=px(12), takefocus=0)
+        t.pack(fill="both", expand=True)
+        t.tag_config("v", font=self.font(self.HEAD, 16), foreground=PAL["accent"], spacing1=px(10), spacing3=px(3))
+        t.tag_config("d", font=self.font(self.TEXT, 11), foreground=PAL["muted"])
+        t.tag_config("l", lmargin1=0, lmargin2=px(14), spacing3=px(4))
+        for v, day, lines in CHANGES:
+            t.insert("end", v, "v")
+            t.insert("end", "   " + evo_i18n.tr(day) + "\n", "d")
+            for en, _es in lines:
+                t.insert("end", "\u2022  " + evo_i18n.tr(en) + "\n", "l")
+        t.config(state="disabled")
+        t.bind("<MouseWheel>", lambda e: (t.yview_scroll(-1 if e.delta > 0 else 1, "units"), "break")[1])
 
     def show(self, key):
         for k, f in self.pages.items():

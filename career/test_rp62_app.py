@@ -97,7 +97,7 @@ LIVE = fx("challenges_live.json")["ch_live"]
 # ---------------------------------------------------------------------------------------------------- the answer keys
 class CleanTest(unittest.TestCase):
     def test_the_version(self):
-        self.assertEqual(A.RP_VERSION, "7.2.0")
+        self.assertEqual(A.RP_VERSION, "7.2.1")
 
     def test_every_car_state_of_the_fixture(self):
         for k, v in CARS["me_car"].items():

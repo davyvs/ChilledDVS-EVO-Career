@@ -289,7 +289,7 @@ class RunTest(unittest.TestCase):
         run.next, run.t_pick, run.state = 2, 0.0, "goto_drop"
         out = []
         for i in range(12):
-            out += run.feed(1 + i * .5, 5000.0 + i * 14, 0.0, 100.0, 0.0)
+            out += run.feed(1 + i * .5, 5000.0 + i * 15.3, 0.0, 110.0, 0.0)
         self.assertEqual([(e["ev"], e["limit"]) for e in out if e["ev"] == "speeding"], [("speeding", 80)])
 
     def test_too_fast_ends_as_failed_not_as_a_refused_claim(self):

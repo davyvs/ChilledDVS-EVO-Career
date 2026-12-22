@@ -1,13 +1,13 @@
 """EVO app 7.2 build (2026-12-20 (6.2)): the 6.1 build (release61/app/build_app61.py) for 6.2. Copies the reviewed
 stage62 sources into src\\ (evo_drift.py, evo_rp.py, evo_rp_app.py, evo_world.py and the new evo_menu2.py), builds
 ChilledDVS-EVO.exe with PyInstaller at IDLE priority (only while nobody is on EVO or the AC servers), smoke-tests the
-exe (the roleplay demo, a few seconds, nothing sent) and writes ChilledDVS-EVO-v7.2.0.zip (exe + eifel_world.json +
+exe (the roleplay demo, a few seconds, nothing sent) and writes ChilledDVS-EVO-v7.2.1.zip (exe + eifel_world.json +
 eifel_cells.json + READ ME.txt, NO config.json) into the home downloads folder.
 The built-in relay settings (src\\evo_app_builtin.py) are taken the way 6.1 took them: 6.1's file (itself 6.0's),
 copied byte for byte. This script never opens or prints it. Prints names, sizes and sha256 only.
 
-  python -I build_app720.py            the build (refuses while players are online)
-  python -I build_app720.py --check    no build, nothing written: sources, versions, the spec, READ ME, the world
+  python -I build_app721.py            the build (refuses while players are online)
+  python -I build_app721.py --check    no build, nothing written: sources, versions, the spec, READ ME, the world
                                       files and the zip's file list
   --stage DIR / --out ZIP             other folders (tests)
 """
@@ -29,9 +29,9 @@ STAGE = os.path.join(ROOT, "career")
 SRC, PYI = os.path.join(HERE, "src"), os.path.join(HERE, "pyi")
 SPEC = "ChilledDVS-EVO-7.2.spec"
 EXE = os.path.join(PYI, "dist", "ChilledDVS-EVO.exe")
-OUT = os.path.join(os.environ.get("EVO_APP_OUT", os.path.join(HERE, "out")), "ChilledDVS-EVO-v7.2.0.zip")
+OUT = os.path.join(os.environ.get("EVO_APP_OUT", os.path.join(HERE, "out")), "ChilledDVS-EVO-v7.2.1.zip")
 SOURCES = ['evo_abuse.py', 'evo_appstart.py', 'evo_cards.py', 'evo_condition.py', 'evo_customers.py', 'evo_drift.py', 'evo_groups.py', 'evo_groups_app.py', 'evo_i18n.py', 'evo_i18n_es.py', 'evo_mapedit.py', 'evo_menu2.py', 'evo_missions.py', 'evo_nav.py', 'evo_nav_data.py', 'evo_newjobs.py', 'evo_pad.py', 'evo_passengers.py', 'evo_phone.py', 'evo_property.py', 'evo_report.py', 'evo_ring.py', 'evo_ring_app.py', 'evo_routes.py', 'evo_rp.py', 'evo_rp_app.py', 'evo_social.py', 'evo_social_app.py', 'evo_speedrules.py', 'evo_stars.py', 'evo_stars_app.py', 'evo_stops.py', 'evo_stops_app.py', 'evo_story.py', 'evo_voice.py', 'evo_where.py', 'evo_window.py', 'evo_world.py']
-VERSIONS = {"evo_drift.py": 'APP_VERSION = "7.2.0"', "evo_rp_app.py": 'RP_VERSION = "7.2.0"', "evo_menu2.py": 'VERSION = "7.2.0"'}
+VERSIONS = {"evo_drift.py": 'APP_VERSION = "7.2.1"', "evo_rp_app.py": 'RP_VERSION = "7.2.1"', "evo_menu2.py": 'VERSION = "7.2.1"'}
 BUILTIN = "evo_app_builtin.py"
 BUILTIN_FROM = os.path.join(SRC, BUILTIN)
 HIDDEN = ('evo_abuse', 'evo_appstart', 'evo_cards', 'evo_condition', 'evo_customers', 'evo_groups', 'evo_groups_app', 'evo_i18n', 'evo_i18n_es', 'evo_mapedit', 'evo_menu2', 'evo_missions', 'evo_nav', 'evo_nav_data', 'evo_newjobs', 'evo_pad', 'evo_passengers', 'evo_phone', 'evo_property', 'evo_report', 'evo_ring', 'evo_ring_app', 'evo_routes', 'evo_rp', 'evo_rp_app', 'evo_social', 'evo_social_app', 'evo_speedrules', 'evo_stars', 'evo_stars_app', 'evo_stops', 'evo_stops_app', 'evo_story', 'evo_voice', 'evo_where', 'evo_window', 'evo_world', 'evo_app_builtin')
@@ -102,7 +102,7 @@ def check(stage, out, readme=None, spec=None, builtin_from=BUILTIN_FROM):
                 bad.append(f"pyi/{SPEC}: hiddenimports lack {h}")
     if not os.path.isfile(readme):
         bad.append("READ ME.txt missing")
-    elif "7.2.0" not in text(readme).splitlines()[0]:
+    elif "7.2.1" not in text(readme).splitlines()[0]:
         bad.append("READ ME.txt is not the 6.2 one")
     if not (os.path.isfile(os.path.join(SRC, BUILTIN)) or os.path.isfile(builtin_from)):
         bad.append(f"no {BUILTIN} (6.1's built-in relay settings) to build with")
@@ -113,8 +113,8 @@ def check(stage, out, readme=None, spec=None, builtin_from=BUILTIN_FROM):
         bad.append("career/eifel_cells.json missing")
     if not os.path.isdir(os.path.dirname(out)):
         bad.append("the downloads folder for the zip is missing")
-    if os.path.basename(out) != "ChilledDVS-EVO-v7.2.0.zip":
-        bad.append("the zip must be named ChilledDVS-EVO-v7.2.0.zip")
+    if os.path.basename(out) != "ChilledDVS-EVO-v7.2.1.zip":
+        bad.append("the zip must be named ChilledDVS-EVO-v7.2.1.zip")
     return bad
 
 
