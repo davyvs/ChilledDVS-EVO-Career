@@ -6,6 +6,7 @@ import os
 import re
 import tempfile
 import unittest
+from unittest import mock
 
 import evo_i18n as I
 import evo_i18n_es as ESBIG
@@ -537,6 +538,78 @@ class PageTest(unittest.TestCase):
         yield "a player"
         self.rp.page._search("zzz", self.ui)
         yield "nothing found"
+        self.page.show(self.ui, ("official", None))
+        yield "the game's places"
+        for h in (next(o for o in self.nav.official() if o["official"] == k) for k in ("start", "attack")):
+            self.page.choose(self.ui, h)
+            yield h["name"]
+        self.page.full(self.ui, True)
+        yield "full screen"
+        self.page.full(self.ui, False)
+
+    def test_full_screen_and_back(self):
+        self.ui.render()
+        small = (int(self.page.mc["width"]), int(self.page.mc["height"]))
+        self.page.full(self.ui, True)
+        S = self.ui.S
+        self.assertEqual((int(self.page.mc["width"]), int(self.page.mc["height"])), (int(N.BIG_W * S), int(N.BIG_H * S)))
+        v = self.page._view()
+        self.page.pick(self.ui, N.BIG_W * S / 2, N.BIG_H * S / 2)       # the middle of the map is the view's middle
+        self.assertLess(math.hypot(self.page.sel["x"] - v[0], self.page.sel["z"] - v[1]), 60)
+        self.assertTrue(self.nav.go(self.page.sel))
+        self.page.full(self.ui, False)
+        self.assertEqual((int(self.page.mc["width"]), int(self.page.mc["height"])), small)
+
+    def test_the_games_places(self):
+        rows = self.nav.official()
+        self.assertEqual(len(rows), len({r["name"] for r in rows}))
+        o = next(r for r in rows if r["name"] == "Barweiler")
+        self.assertFalse(o["exact"])
+        self.assertTrue(self.nav.go(o))
+        self.core.sample = dict(self.core.sample, kmh=40.0)
+        self.assertFalse(self.nav.set_spot("Barweiler"))                 # not while driving
+        self.core.sample = dict(self.core.sample, kmh=0.0, x=12.0, z=34.0)
+        self.assertTrue(self.nav.set_spot("Barweiler"))
+        o = next(r for r in self.nav.official() if r["name"] == "Barweiler")
+        self.assertEqual((o["x"], o["z"], o["exact"]), (12.0, 34.0, True))
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:                         # kept on this PC
+            self.nav.path = os.path.join(d, "rp_nav.json")
+            self.nav._save()
+            self.nav.spots = {}
+            self.nav._load()
+            self.assertEqual(self.nav.spots["Barweiler"], (12.0, 34.0))
+            self.nav.path = None
+
+    def test_the_games_teleport(self):
+        nav, core = self.nav, self.core
+        core.world.fuel[:] = []
+        s = dict(core.sample, x=0.0, z=0.0, kmh=0.0)
+        core.sample = s
+        far = {"type": "spot", "name": "X", "x": 9000.0, "z": 0.0}
+        core.prev_xz = (0.0, 0.0)
+        core.share = True
+        for x in (8600.0, 8610.0, 0.0):                                  # a jump there, a metre on, and back
+            s = dict(s, t=s["t"] + 0.1, x=x)
+            core.feed(s, True)
+        self.assertEqual(nav.lands, [(8600.0, 0.0), (0.0, 0.0)])
+        core.sample = dict(s, x=0.0)
+        self.assertEqual(round(nav.tele_tip(far)[1]), 400)
+        self.assertIsNone(nav.tele_tip(dict(far, x=900.0)))              # near enough to drive
+        self.page.choose(self.ui, dict(far, id="", kind="spot", village="", known=True, dist=9000.0))
+        self.assertTrue(any(t.startswith("Teleport in the game to") for t in self.texts()))
+        self.page.full(self.ui, True)
+        self.assertTrue(any(t.startswith("Teleport in the game to") for t in self.texts()))
+        core.run = mock.Mock(finished=False)
+        self.assertIsNone(nav.tele_tip(far))                             # a jump ends the job
+        core.run = None
+
+    def test_the_way_is_a_setting(self):
+        self.rp.set_setting("rp_route", "small")
+        self.assertEqual(self.rp.c["rp_route"], "small")
+        self.assertIsNone(self.core.route_key)
+        self.rp.set_setting("rp_route", "nonsense")
+        self.assertEqual(self.rp.c["rp_route"], "small")
 
     def test_every_list_draws_and_is_in_spanish(self):
         ex, tp = dict(ESBIG.TABLE["exact"]), dict(ESBIG.TABLE["templates"])

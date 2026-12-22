@@ -25,7 +25,14 @@ Open an issue to say what you're working on, then send a pull request. — Chill
 | App | `career/evo_drift.py`, `evo_menu2.py` (F7 menu), `evo_rp_app.py` (roleplay), `evo_world.py` | Windows overlay players run next to the game: HUD, drift and drag timing, jobs, police, the F7 career menu. Built with PyInstaller (see `app/`). |
 | Pages | `career/evo-me.html`, `evo-guide.html`, `evo-crew.html`, `evo-map.html`, ... | The player page, the guide and the other pages. The website server that serves them is not in this repo. |
 
-The paths in `app/build_app700.py` point at the ChilledDVS server PC: change them for your own machine.
+The paths in `app/build_app710.py` point at the ChilledDVS server PC: change them for your own machine.
+
+## New in 7.1
+
+App only: a full-screen map with the game's own places, a GPS that takes the fast way, the short way or small roads,
+a tip which place to teleport to on the game's map (`evo_nav.py`, `evo_nav_data.py`, `evo_world.py`), and parking help
+with a passenger who gets in and out (`evo_passengers.py`). Tested outside the game, not driven yet. The start places
+stand at their village: the exact spots are welcome.
 
 ## New in 7.0
 

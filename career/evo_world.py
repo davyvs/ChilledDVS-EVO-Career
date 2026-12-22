@@ -627,26 +627,27 @@ class World:
     # -- map editor --
 
     # -------------------------------------------------------------------- routing
-    def route(self, from_xz, to_xz, heading=None):
+    def route(self, from_xz, to_xz, heading=None, mode="fast"):
         """A* over the road graph (OSM node ids), cost = length / class speed (capped by the limit), oneway
         respected. Start/end snap to the nearest public drivable road (classes 1-8); tracks (9) and raceways (10)
         are only used when the start or the destination is on one (penalised so the route leaves/reaches them by
         the shortest bit). heading (rad, travel direction) helps the start snap pick the right carriageway and adds
         UTURN_PENALTY_S to starting backwards on a two-way road (a moving driver is not sent back on a near-tie).
+        mode: "fast" | "short" (the fewest metres) | "small" (keeps off the big roads, classes 1-3).
         -> Route or None."""
         g = self._ensure_graph()
         src = self._snap_endpoint(from_xz, heading)
         tgt = self._snap_endpoint(to_xz)
         if not src or not tgt:
             return None
-        res, off = self._astar_both(g, src, tgt, heading)
+        res, off = self._astar_both(g, src, tgt, heading, mode)
         if res is None:                             # an endpoint sits on a road piece that connects to nothing:
             rm = g["road_main"]                     # use the nearest road of the main network instead
             src2 = src if rm[src["road_index"]] else self._snap_main(from_xz, heading)
             tgt2 = tgt if rm[tgt["road_index"]] else self._snap_main(to_xz, None)
             if src2 and tgt2 and (src2 is not src or tgt2 is not tgt):
                 src, tgt = src2, tgt2
-                res, off = self._astar_both(g, src, tgt, heading)
+                res, off = self._astar_both(g, src, tgt, heading, mode)
         if res is None:
             return None
         edges, joints = res
@@ -654,13 +655,13 @@ class World:
                    src, tgt, off)
         return rt
 
-    def _astar_both(self, g, src, tgt, heading):
+    def _astar_both(self, g, src, tgt, heading, mode="fast"):
         """Public roads (+ tracks near an endpoint that is on one); else tracks anywhere. -> (res, offroad)"""
         centres = [(s["x"], s["z"]) for s in (src, tgt) if s["cls"] in OFFROAD_CLASSES]
-        res = self._astar(g, src, tgt, centres or None, heading)
+        res = self._astar(g, src, tgt, centres or None, heading, mode)
         if res is not None:
             return res, bool(centres)
-        res = self._astar(g, src, tgt, "all", heading)      # public roads don't connect (island at the map edge)
+        res = self._astar(g, src, tgt, "all", heading, mode)      # public roads don't connect (island at the map edge)
         return res, res is not None
 
     def _snap_main(self, xz, heading=None):
@@ -686,7 +687,7 @@ class World:
                 self._route_cache.popitem(last=False)
         return km
 
-    def _astar(self, g, src, tgt, allow_off, heading=None):
+    def _astar(self, g, src, tgt, allow_off, heading=None, mode="fast"):
         """allow_off: None (no tracks/raceways), 'all', or a list of (x, z) centres: 9/10 edges allowed within
         OFFROAD_REACH_M of one of them. Returns (edges [(road, pos_a, pos_b)], joint node ids) or None."""
         adj, xy, vmax = g["adj"], g["xy"], g["vmax"]
@@ -777,12 +778,16 @@ class World:
                     if gc + cost < T_best:
                         T_best, T_par = gc + cost, (u, edge)
             for v, cost, L, ri, a, b, c in adj.get(u, ()):
+                if mode == "short":                   # (a closed road's extra seconds stay on top)
+                    cost = L * hk + max(0.0, cost - _edge_cost(L, _edge_speed(roads[ri])))
+                elif mode == "small" and c <= 3:
+                    cost *= BIG_ROAD_COST
                 if c in off:
                     if not off_ok(u):
                         continue
                     cost *= OFFROAD_PENALTY
                 if game is not None and not self.piece_known(ri, a, b):
-                    cost *= GAME_UNKNOWN_COST
+                    cost *= GAME_UNKNOWN_COST if mode == "fast" else MODE_UNKNOWN_COST
                 ng = gc + cost
                 if ng < best_g.get(v, _INF):
                     best_g[v] = ng
@@ -902,6 +907,8 @@ class World:
         return out[:limit] if limit else out
 
 
+MODE_UNKNOWN_COST = 12.0     # ... and "short" / "small" keep off roads nobody has driven: they may not be in the game
+BIG_ROAD_COST = 2.5          # GPS "small roads": a metre on a big road (classes 1-3) counts this much more
 GAME_UNKNOWN_COST = 3.0      # tester 2: a road piece nobody has driven in EVO yet costs 3x in the GPS
 
 

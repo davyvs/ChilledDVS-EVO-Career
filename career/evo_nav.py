@@ -21,6 +21,8 @@ import evo_world as W
 
 SAVE_FILE = "rp_nav.json"
 MAX_POINTS, MAX_HIDDEN = 40, 300
+MAX_LANDED, LANDED_M = 60, 75.0     # places where the game's teleport put the car; this close = the same place
+TELE_FAR_M, TELE_GAIN = 1500.0, 0.6  # the teleport tip: only this far from the target, and when it saves this much
 HIDE_M = 40.0                       # a hidden place takes everything this close to it with it (the same spot)
 NEAR_TRIES = 25                     # nearest by road: at most this many routes (each a few ms, on a thread)
 QUICK_M, QUICK_RB_M = 120.0, 170.0  # the next turn this close after a turn / after entering a roundabout: said together
@@ -52,6 +54,14 @@ KIND_LETTER = {"fuel": "F", "garage": "G", "parking": "P", "food": "R", "hotel":
 ES = {"Can't get there": "No puedo llegar", "Go here": "Ir aqu\u00ed", "My points": "Mis puntos", "Hidden": "Ocultos",
       "Food": "Comida", "Save point": "Guardar punto", "Delete": "Borrar", "Show again": "Mostrar",
       "Stop route": "Quitar ruta", "Nearest by road": "El m\u00e1s cercano por carretera", "Me": "Yo",
+      "Full screen": "Pantalla completa", "Smaller": "M\u00e1s peque\u00f1o", "Game places": "Sitios del juego",
+      "start place": "punto de salida", "time attack": "contrarreloj", "I'm here now": "Estoy aqu\u00ed",
+      "Around here. Set the spot when you stand on it.": "Por aqu\u00ed. M\u00e1rcalo cuando est\u00e9s en el sitio.",
+      "Teleport in the game to {0}, then drive {1}": "Teletransp\u00f3rtate en el juego a {0} y conduce {1}",
+      "Teleport point": "Punto de teletransporte", "you landed here": "llegaste aqu\u00ed",
+      "Teleport: start it on the game's own map.": "Teletransporte: in\u00edcialo en el mapa del juego.",
+      "Stand still on the spot first.": "Primero para en el sitio.",
+      "Fast": "R\u00e1pida", "Short": "Corta", "Small roads": "Carreteras peque\u00f1as",
       "road": "carretera", "street": "calle", "my point": "mi punto",
       "player": "jugador", "spot": "punto", "Spot on the map": "Punto en el mapa",
       "Fuel and villages near you": "Gasolineras y pueblos cerca",
@@ -212,7 +222,8 @@ class Nav:
     def __init__(self, core):
         self.core = core
         self.path = os.path.join(os.path.dirname(core.state_path), SAVE_FILE) if core.state_path else None
-        self.points, self.hidden = [], []
+        self.points, self.hidden, self.spots, self.lands = [], [], {}, []
+        self.big = False                           # the map over the whole menu (NavPage)
         self._load()
         self.index, self._index_of = None, None
         self.ask = 0                               # the nearest-by-road search that counts (a newer pick cancels it)
@@ -247,6 +258,8 @@ class Nav:
                         out[-1].update(x2=float(r["x2"]), z2=float(r["z2"]))
             return out[:n]
         self.points, self.hidden = rows("points", MAX_POINTS), rows("hidden", MAX_HIDDEN)
+        self.spots = {r["name"]: (r["x"], r["z"]) for r in rows("spots", 40)}
+        self.lands = [(r["x"], r["z"]) for r in rows("lands", MAX_LANDED)]
 
     def _save(self):
         self.rev += 1
@@ -254,7 +267,9 @@ class Nav:
             try:
                 os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
                 with open(self.path + ".tmp", "w", encoding="utf-8") as f:
-                    json.dump({"v": 1, "points": self.points, "hidden": self.hidden}, f, ensure_ascii=False)
+                    json.dump({"v": 1, "points": self.points, "hidden": self.hidden,
+                               "spots": [{"name": n, "x": p[0], "z": p[1]} for n, p in self.spots.items()],
+                               "lands": [{"name": "", "x": p[0], "z": p[1]} for p in self.lands]}, f, ensure_ascii=False)
                 os.replace(self.path + ".tmp", self.path)
             except OSError:
                 self.core.toast("err", "Could not save your points on this PC.")
@@ -385,6 +400,62 @@ class Nav:
         near = self.here()
         hits = [self._hit(r["item"], near) for r in self.rows() if r["item"].get("own") and self.ok(r["item"])]
         return sorted(hits, key=lambda h: h.get("dist", 0.0))[:limit]
+
+    def official(self):
+        """The game's own places (evo_nav_data.OFFICIAL), nearest first; a spot the driver set himself is exact."""
+        near, out = self.here(), []
+        for name, kind, x, z, exact in evo_nav_data.OFFICIAL:
+            own = self.spots.get(name)
+            if own:
+                x, z, exact = own[0], own[1], True
+            h = {"type": "place", "id": "O" + name, "name": name, "kind": "start place" if kind == "start" else "time attack",
+                 "x": x, "z": z, "village": "", "official": kind, "exact": exact}
+            if near:
+                h["dist"] = math.hypot(x - near[0], z - near[1])
+            out.append(h)
+        return sorted(out, key=lambda h: h.get("dist", 0.0))
+
+    # -- the game's teleport: it goes to activities, fuel stations and more, once you have been there. The app cannot
+    #    press it, so it says which one is nearest to where you want to go.
+    def landed(self, x, z):
+        """The car jumped to here. Kept on this PC, once per place."""
+        if any(math.hypot(x - a, z - b) < LANDED_M for a, b in self.lands):
+            return
+        self.lands = (self.lands + [(round(x, 1), round(z, 1))])[-MAX_LANDED:]
+        self._save()
+
+    def teleports(self):
+        """[(name, x, z)]: the fuel stations, the time attacks and where the game put this car before."""
+        world = self.core.world
+        out = [(f["name"], f["x"], f["z"]) for f in (world.fuel if world is not None else ())]
+        out += [(n, x, z) for n, k, x, z, _e in evo_nav_data.OFFICIAL if k == "attack"]
+        for x, z in self.lands:
+            if all(math.hypot(x - a, z - b) > 2 * LANDED_M for _n, a, b in out):
+                pl = min(world.places, key=lambda p: (p["x"] - x) ** 2 + (p["z"] - z) ** 2, default=None) if world else None
+                out.append((pl["name"] if pl else "Teleport point", x, z))
+        return out
+
+    def tele_tip(self, it):
+        """(name, metres from there to the place) when the game's teleport brings you a lot closer, else None. Not
+        during a job: a jump ends it."""
+        near, run = self.here(), self.core.run
+        if near is None or it.get("x") is None or (run is not None and not run.finished):
+            return None
+        far = math.hypot(it["x"] - near[0], it["z"] - near[1])
+        best = min(((math.hypot(it["x"] - x, it["z"] - z), n) for n, x, z in self.teleports()), default=None)
+        if best is None or far < TELE_FAR_M or best[0] > far * TELE_GAIN:
+            return None
+        return best[1], best[0]
+
+    def set_spot(self, name):
+        """The car stands on this start place: remember where that is."""
+        s = self.core.sample
+        if not s or _num(s.get("kmh")) > 3:
+            self.core.toast("warn", "Stand still on the spot first.")
+            return False
+        self.spots[name] = (round(_num(s["x"]), 1), round(_num(s["z"]), 1))
+        self._save()
+        return True
 
     def category(self, cat):
         """Every offered place of a group, nearest (as the crow flies) first."""
@@ -704,6 +775,7 @@ ZOOMS = (300, 600, 1200, 2400, 4800, 9000, 15000)            # metres from the m
 ROADS_AT = ((1300, None), (2600, (1, 2, 3, 4, 5, 6, 7, 8, 10)), (6000, (1, 2, 3, 4, 5, 10)), (1e9, (1, 2, 3, 4, 10)))
 ROAD_W = {1: 5, 2: 4.5, 3: 4, 4: 3.5, 5: 3, 6: 2.5, 7: 2.5, 8: 1.5, 9: 1, 10: 4}
 MAP_W, MAP_H = 640, 572
+BIG_W, BIG_H = 1280, 660                                      # full screen: the whole menu but the strip below
 EDGE = 1.25                                                   # drawn beyond the edge, so a drag shows no gap at once
 
 
@@ -725,6 +797,19 @@ class NavPage:
     def nav(self):
         return self.page.rp.core.nav
 
+    @property
+    def mw(self):
+        return BIG_W if self.nav.big else MAP_W
+
+    @property
+    def mh(self):
+        return BIG_H if self.nav.big else MAP_H
+
+    def full(self, ui, on):
+        self.nav.big = on
+        self.drag = self._drawn = None
+        ui.render()
+
     # -- the view
     def _view(self):
         nav, core = self.nav, self.page.rp.core
@@ -737,7 +822,7 @@ class NavPage:
         return nav.view
 
     def _scale(self, S):
-        return MAP_W / 2 * S / ZOOMS[self._view()[2]]          # screen pixels per metre
+        return self.mw / 2 * S / ZOOMS[self._view()[2]]          # screen pixels per metre
 
     def zoom(self, ui, d, at=None):
         v = self._view()
@@ -768,7 +853,7 @@ class NavPage:
             b = core.world.playable or core.world.bounds
             pts = [(b[0], b[1]), (b[2], b[3])]
         xs, zs = [p[0] for p in pts], [p[1] for p in pts]
-        half = max((max(xs) - min(xs)) / 2, (max(zs) - min(zs)) / 2 * MAP_W / MAP_H) * 1.1
+        half = max((max(xs) - min(xs)) / 2, (max(zs) - min(zs)) / 2 * self.mw / self.mh) * 1.1
         z = next((i for i, m in enumerate(ZOOMS) if m >= half), len(ZOOMS) - 1)
         self.centre(ui, (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2, z)
 
@@ -784,15 +869,15 @@ class NavPage:
             self._drawn = self.drag = None
 
             def at(e):
-                return (e.x - MAP_W * ui.S / 2, e.y - MAP_H * ui.S / 2)
+                return (e.x - self.mw * ui.S / 2, e.y - self.mh * ui.S / 2)
             mc.bind("<Button-1>", lambda e: self._press(e))
             mc.bind("<B1-Motion>", lambda e: ui.click(lambda: self._move(e)))
             mc.bind("<ButtonRelease-1>", lambda e: ui.click(lambda: self._release(ui, e)))
             mc.bind("<MouseWheel>", lambda e: (ui.click(lambda: self.zoom(ui, -1 if e.delta > 0 else 1, at(e))),
                                                "break")[1])
-        w, h = int(MAP_W * S), int(MAP_H * S)
+        w, h = int(self.mw * S), int(self.mh * S)
         self.mc.configure(width=w, height=h, bg=ui.pal["sky"])
-        ui.cv.create_window(ui.CX * S, ui.CY * S, window=self.mc, anchor="nw", tags=("art",))
+        ui.cv.create_window(*((0, 0) if self.nav.big else (ui.CX * S, ui.CY * S)), window=self.mc, anchor="nw", tags=("art",))
         return self.mc
 
     def _press(self, e):
@@ -825,7 +910,7 @@ class NavPage:
     def pick(self, ui, px, py):
         """A click: the marker under it, else that spot (on the road next to it when there is one)."""
         v, k, S = self._view(), self._scale(ui.S), ui.S
-        x, z = v[0] + (px - MAP_W * S / 2) / k, v[1] + (py - MAP_H * S / 2) / k
+        x, z = v[0] + (px - self.mw * S / 2) / k, v[1] + (py - self.mh * S / 2) / k
         best = None
         for m in self.marks():
             d = math.hypot(m["x"] - x, m["z"] - z) * k
@@ -857,18 +942,20 @@ class NavPage:
         if self.page.found:
             out += self.page.found[1]
         out += [nav.point_item(i) for i in range(len(nav.points))]
+        out += nav.official()
         out += nav.own_places() + nav.owner_points(40)         # -- property --, -- map editor --
         return out + nav.players()
 
     def draw_map(self, ui):
         mc, core, P, S = self.mc, self.page.rp.core, ui.pal, ui.S
         v, k = self._view(), self._scale(S)
-        W_, H_ = MAP_W * S, MAP_H * S
+        nav_big = self.nav.big
+        W_, H_ = self.mw * S, self.mh * S
         cx, cz = v[0], v[1]
 
         def pt(x, z):
             return W_ / 2 + (x - cx) * k, H_ / 2 + (z - cz) * k
-        key = (id(core.world), tuple(v), S, len(core.world.game_cells))
+        key = (id(core.world), tuple(v), S, nav_big, len(core.world.game_cells))
         if key != self._drawn:
             import time
             t0 = time.perf_counter()
@@ -881,7 +968,10 @@ class NavPage:
         def inside(px, py, m=20):
             return -m <= px <= W_ + m and -m <= py <= H_ + m
         zoomed = ZOOMS[v[2]]
+        named = {o["name"] for o in self.nav.official() if not o["exact"]} if zoomed <= 5000 else ()
         for p in core.world.places:                # village names
+            if p["name"] in named:                 # the start place there says it
+                continue
             if zoomed > 5000 and p.get("kind") == "hamlet":
                 continue
             px, py = pt(p["x"], p["z"])
@@ -915,6 +1005,15 @@ class NavPage:
                 mc.create_text(px + 10 * S, py, text=_txt(m["name"], 18), fill=P["fg"], font=f11, anchor="w",
                                tags=("dyn",))
                 continue
+            if m.get("official"):                  # the game's own places: a square, open while the spot is a guess
+                col = P["accent"] if m["official"] == "start" else pal["eu2"]
+                mc.create_rectangle(px - r, py - r, px + r, py + r, fill=col if m["exact"] else P["bg"], outline=col, width=2,
+                                    tags=("dyn",))
+                mc.create_text(px, py, text="S" if m["official"] == "start" else "T", fill=P["bg"] if m["exact"] else col,
+                               font=f11, tags=("dyn",))
+                if zoomed <= 5000:
+                    mc.create_text(px + 12 * S, py + 10 * S, text=m["name"], fill=col, font=f11, anchor="w", tags=("dyn",))
+                continue
             c = cat_of(m)
             col = P["accent"] if m["type"] == "point" else pal.get(KIND_COL.get(c), P["silver"])
             if c:
@@ -945,6 +1044,9 @@ class NavPage:
                 n = 11 * S if b != math.pi else 4 * S
                 q += [px + math.cos(a + b) * n, py + math.sin(a + b) * n]
             mc.create_polygon(q, fill=P["w"], outline=P["bg"], width=2, tags=("dyn",))
+        if nav_big:
+            mc.create_text(W_ - 10 * S, H_ - 8 * S, text="\u00a9 OpenStreetMap contributors", fill=P["dim"], font=f9, anchor="se",
+                           tags=("dyn",))
 
     def _roads(self, mc, world, cx, cz, k, W_, H_, P, S):
         hw, hh = W_ / 2 / k * EDGE, H_ / 2 / k * EDGE
@@ -1002,16 +1104,18 @@ class NavPage:
             self._shift(ui, g)
         self._canvas(ui)
         self.draw_map(ui)
-        by = y + MAP_H + 8
+        if nav.big:
+            return self._strip(ui)
+        by = y + self.mh + 8
         for i, (lab, cb) in enumerate((("+", lambda: self.zoom(ui, -1)), ("-", lambda: self.zoom(ui, 1)),
                                        ("Me", (lambda: self.centre(ui, *nav.here())) if nav.here() else None),
                                        ("All", lambda: self.show_route(ui)))):
             p.button(x + (0, 48, 96, 168)[i], by, (42, 42, 66, 76)[i], 32, lab, cb, "ghost", 13)
-        p.text(x + 256, by + 8, "Drag to move, wheel to zoom", ui.TEXT, 12, P["muted"], maxw=196)
-        p.text(x + MAP_W, by + 9, "\u00a9 OpenStreetMap contributors", ui.TEXT, 10.5, P["dim"], anchor="ne", maxw=186)
+        p.button(x + 256, by, 150, 32, "Full screen", lambda: self.full(ui, True), "primary", 12)
+        p.text(x + self.mw, by + 9, "\u00a9 OpenStreetMap contributors", ui.TEXT, 10.5, P["dim"], anchor="ne", maxw=186)
         # the panel
-        x += MAP_W + 16
-        w = ui.CW - MAP_W - 16
+        x += self.mw + 16
+        w = ui.CW - self.mw - 16
         end = by + 32
         page._entry(ui, "gps", x, y, w - 96, 36, lambda t: page._search(t, ui))
         p.button(x + w - 90, y, 90, 36, "Search", lambda: page._search(page.entries["gps"][1].get(), ui), "primary", 12)
@@ -1019,6 +1123,7 @@ class NavPage:
         f = ui.font(ui.HEAD, 12)
         cx = x
         chips = [(c[1], ("cat", c[0]), "") for c in CATS] + [("Players", ("players", None), str(len(nav.players()))),
+                                                             ("Game places", ("official", None), ""),
                                                              ("My points", ("points", None), "")]
         if nav.hidden or self.lst[0] == "hidden":
             chips.append(("Hidden", ("hidden", None), ""))
@@ -1030,9 +1135,42 @@ class NavPage:
             cx += tw + 5
         y += 40
         y = self._route_card(ui, x, y, w) + 8
-        sel_h = 122 if self.sel else 26
+        sel_h = (144 if nav.tele_tip(self.sel) else 122) if self.sel else 26
         self._list(ui, x, y, w, end - sel_h - 8 - y)
         self._sel_card(ui, x, end - sel_h, w, sel_h)
+
+    def _strip(self, ui):
+        """Full screen: the buttons and the picked place under the map."""
+        p, P, nav, it = ui.paint, ui.pal, self.nav, self.sel
+        y = BIG_H + 14
+        p.rect(0, BIG_H, BIG_W, 720 - BIG_H, P["bg"])
+        for x, w, lab, cb, st in ((12, 42, "+", lambda: self.zoom(ui, -1), "ghost"), (60, 42, "-", lambda: self.zoom(ui, 1), "ghost"),
+                                  (108, 66, "Me", (lambda: self.centre(ui, *nav.here())) if nav.here() else None, "ghost"),
+                                  (180, 76, "All", lambda: self.show_route(ui), "ghost"),
+                                  (262, 110, "Smaller", lambda: self.full(ui, False), "primary")):
+            p.button(x, y, w, 32, lab, cb, st, 13)
+        if self.nav.core.gps:
+            p.button(1128, y, 140, 32, "Stop route", lambda: self._act(ui, self.nav.core.clear_gps), "ghost", 12)
+        if not it:
+            p.text(392, y + 8, "Click the map or pick a place.", ui.TEXT, 13, P["muted"], maxw=560)
+            return
+        dist = " \u00b7 " + _app().fmt_dist(it["dist"]) if it.get("dist") is not None else ""
+        p.text(392, y - 3, it["name"], ui.TEXT, 14, P["fg"], maxw=560, bold=True)
+        tip = nav.tele_tip(it)
+        if tip:
+            p.text(392, y + 17, f"Teleport in the game to {tip[0]}, then drive {_app().fmt_dist(tip[1])}", ui.TEXT, 11.5, P["accent"],
+                   maxw=560)
+        else:
+            p.text(392, y + 17, (it.get("village") or it.get("kind") or "") + dist, ui.TEXT, 11.5, P["muted"], maxw=560)
+        p.button(970, y, 150, 32, "Go here", lambda: self._act(ui, nav.go, it), "primary", 13)
+
+    def _ways(self, ui, x, y):
+        """Which way the GPS goes: fast, short or small roads."""
+        rp, S = self.page.rp, ui.S
+        f = ui.font(ui.HEAD, 12)
+        for key, lab in (("fast", "Fast"), ("short", "Short"), ("small", "Small roads")):
+            ui.paint.chip(x, y, lab, rp.c.get("rp_route", "fast") == key, lambda k_=key: rp.set_setting("rp_route", k_), "")
+            x += f.measure(_tr(lab).upper()) / S + 27
 
     def show(self, ui, what):
         self.lst = ("home", None) if self.lst == what and not self.page.found else what
@@ -1048,6 +1186,8 @@ class NavPage:
         P, p, core, nav = ui.pal, ui.paint, self.page.rp.core, self.nav
         A = _app()
         tg = core.target()
+        self._ways(ui, x, y)
+        y += 38
         if tg is None:
             return y - 8
         ui.card(x, y, w, 84, accent=True)
@@ -1076,6 +1216,8 @@ class NavPage:
         if kind == "cat":
             return next(c[1] for c in CATS if c[0] == arg), nav.category(arg), "Nothing found", \
                 "No place left that you can reach."
+        if kind == "official":
+            return "Game places", nav.official(), "", ""
         if kind == "players":
             return "Players on the map", nav.players(), "Nobody shows on the map now", \
                 "Players show here when they share their position."
@@ -1163,9 +1305,24 @@ class NavPage:
             p.text(x + 12, y + 31, "Nobody drove here yet. The road may not exist.", ui.TEXT, 11, P["warn"], maxw=w - 24)
         else:
             p.text(x + 12, y + 30, it.get("village") or it.get("kind") or "", ui.TEXT, 11.5, P["muted"], maxw=w - 24)
+        tip = nav.tele_tip(it)
+        if tip:
+            p.text(x + 12, y + 50, f"Teleport in the game to {tip[0]}, then drive {A.fmt_dist(tip[1])}", ui.TEXT, 11.5, P["accent"],
+                   maxw=w - 24)
         bw = (w - 32) / 2
         p.button(x + 12, y + h - 38, bw, 30, "Go here", lambda: self._act(ui, nav.go, it), "primary", 12)
-        if it["type"] == "point":
+        if it.get("official"):
+            if it["official"] == "attack":
+                p.text(x + 12, y + h - 68, "Teleport: start it on the game's own map.", ui.TEXT, 11.5, P["muted"], maxw=w - 24)
+            else:
+                if not it["exact"]:
+                    p.text(x + 12, y + h - 68, "Around here. Set the spot when you stand on it.", ui.TEXT, 11.5, P["warn"], maxw=w - 24)
+
+                def here_now():
+                    if nav.set_spot(it["name"]):
+                        self.sel = next((o for o in nav.official() if o["name"] == it["name"]), None)
+                p.button(x + 20 + bw, y + h - 38, bw, 30, "I'm here now", lambda: self._act(ui, here_now), "ghost", 11.5)
+        elif it["type"] == "point":
             i = int(it["id"][1:])
 
             def gone():

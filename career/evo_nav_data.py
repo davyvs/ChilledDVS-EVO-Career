@@ -76,3 +76,26 @@ PARKING = (
     (1052768258, -2115.0, -4156.0, "Winnerath"), (255645579, 777.9, 10541.2, "Zermüllen"),
     (1019089960, 800.0, 10473.4, "Zermüllen"), (1068864246, 778.0, 10710.5, "Zermüllen"),
 )
+
+# The game's own places on the free-roam map. "start": the start places the game server lists by name
+# (events_freeroam.json); it gives no position, so these stand at their village (Touristenfahrten: at the Doettinger
+# Hoehe) until the driver sets the spot. The list's "Bundesstrasse" is left out: which one it is, is not known.
+# "attack": time attacks, where the game itself put a car at their start (learned on the server, 22/12/2026).
+# (name, kind, x, z, exact)
+OFFICIAL = (
+    ("Touristenfahrten", "start", 5150.6, 4444.8, False),
+    ("Welcherath", "start", 3964.8, 7858.3, False),
+    ("Adenau", "start", 1459.0, 855.3, False),
+    ("Wirft", "start", -3820.1, 1958.3, False),
+    ("Wimbach", "start", 67.2, 2876.0, False),
+    ("Herschbroich", "start", 4179.7, 2709.6, False),
+    ("Kottenborn", "start", -633.6, 4055.7, False),
+    ("Barweiler", "start", -3236.1, 3569.8, False),
+    ("Quiddelbach", "start", 1971.7, 4316.7, False),
+    ("Müllenbach", "start", 250.4, 7763.2, False),
+    ("Drees", "start", 6136.5, 5520.1, False),
+    ("Honerath", "start", -718.6, 1373.4, False),
+    ("Time attack Barweiler", "attack", -2988.0, 3331.0, True), ("Time attack Breidscheid", "attack", 3103.0, 2258.0, True),
+    ("Time attack Meuspath", "attack", 4907.0, 4209.0, True), ("Time attack Müllenbach", "attack", 630.0, 7753.0, True),
+    ("Adenau Bergab", "attack", 8048.0, 451.0, True),
+)

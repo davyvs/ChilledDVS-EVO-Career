@@ -599,5 +599,38 @@ class TestRealWorld(unittest.TestCase):
         self.assertEqual(len(set(out)), 1)
 
 
+
+class RouteModeTest(unittest.TestCase):
+    """GPS: fast, short and small roads on the real map."""
+
+    def test_modes(self):
+        import json
+        import os
+        import evo_world
+        here = os.path.dirname(os.path.abspath(__file__))
+        w = evo_world.World(json.load(open(os.path.join(here, "eifel_world.json"), encoding="utf-8")))
+        pl = {p["name"]: (p["x"], p["z"]) for p in w.places}
+
+        def big(rt):
+            return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b, r in zip(rt.points, rt.points[1:], rt.seg_road)
+                       if w.roads[r]["c"] <= 3)
+        def unknown(rt):
+            return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b, r in zip(rt.points, rt.points[1:], rt.seg_road)
+                       if not w.piece_known(r))
+        less = 0
+        names = ("Adenau", "Barweiler", "Drees", "Welcherath", "Honerath", "Quiddelbach", "Wirft", "Meuspath")
+        for a in names:
+            for b in names:
+                if a == b:
+                    continue
+                f, s, q = (w.route(pl[a], pl[b], mode=m) for m in ("fast", "short", "small"))
+                for rt in (s, q):                                   # never onto roads that may not exist
+                    self.assertLessEqual(unknown(rt), unknown(f) * 1.2 + 150, (a, b))
+                if unknown(f) < 1 and unknown(s) < 1 and unknown(q) < 1:
+                    self.assertLessEqual(s.length_m, min(f.length_m, q.length_m) + 60, (a, b))
+                    self.assertLessEqual(big(q), big(f) + 60, (a, b))
+                less += big(q) < big(f) - 200
+        self.assertTrue(less, "small roads never made a difference")
+
 if __name__ == "__main__":
     unittest.main()

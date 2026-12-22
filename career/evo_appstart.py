@@ -31,7 +31,10 @@ PAL = {"bg": "#0a0c11", "line": "#232a35", "fg": "#eef0f3", "muted": "#8d96a3", 
        "ok": "#3ddc84"}
 
 # newest first; at most 3 short lines each. A release adds its own row on top.
-NEWS = (("7.0.0", ("New: your phone. Press F6 in the game.",
+NEWS = (("7.1.0", ("The map can fill the screen: F7 > Drive > GPS.",
+                   "Parking help shows where to stop for a job.",
+                   "Your passenger gets in and out, with a sound.")),
+        ("7.0.0", ("New: your phone. Press F6 in the game.",
                    "New GPS with a big map: F7 > Drive > GPS.",
                    "Passengers talk now, and you can talk back: F7 > Settings.")),
         ("6.3.0", ("The app speaks Spanish: F7 > Settings > Language.",
@@ -853,6 +856,9 @@ def report_only(host, c=None):
 # ---------------------------------------------------------------------------------------------------- Spanish
 ES = {
     "Help": "Ayuda", "Your first day": "Tu primer día",
+    "The map can fill the screen: F7 > Drive > GPS.": "El mapa a pantalla completa: F7 > Conducir > GPS.",
+    "Parking help shows where to stop for a job.": "La ayuda de aparcamiento te dice dónde parar.",
+    "Your passenger gets in and out, with a sound.": "Tu pasajero sube y baja del coche, con sonido.",
     "New: your phone. Press F6 in the game.": "Nuevo: tu móvil. Pulsa F6 en el juego.",
       "New GPS with a big map: F7 > Drive > GPS.": "Nuevo GPS con un mapa grande: F7 > Conducir > GPS.",
       "Passengers talk now, and you can talk back: F7 > Settings.":

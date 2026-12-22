@@ -1,4 +1,4 @@
-CHILLEDDVS EVO APP 7.0.0 (December 2026) - drift, drag, EVO Career and EVO Roleplay - English + Español
+CHILLEDDVS EVO APP 7.1.0 (December 2026) - drift, drag, EVO Career and EVO Roleplay - English + Español
 
 ESPAÑOL: la app sale en español si Windows está en español. Cambiarlo: F7 > Ajustes > Idioma.
 LANGUAGE: English or Español in F7 > Settings > Language (auto = the language of Windows).
@@ -16,6 +16,15 @@ JUST START IT. There is nothing to set up and no config file to edit.
    press F7 > Settings > Sign in with Steam. The app shows a code like AB12-CD34 and your browser opens
    chilleddvs.com: sign in with Steam and TYPE the code your app shows. The app signs in and restarts once.
    You only do this once on a PC. Sign out is in the same place.
+
+New in 7.1:
+- The big map can fill the screen: F7 > Drive > GPS > Full screen.
+- The game's own places are on our map: start places (S) and time attacks (T). An open square means: around here.
+  Stand on the spot, press "I'm here now" and it is exact on your PC.
+- Far to go? The GPS says which place to teleport to on the game's own map (you must have been there). Then it guides you on.
+- The GPS can take the fast way, the short way or small roads.
+- Parking help: near a stop you see the circle, the metres left and when to hold still.
+- Your passenger gets in and out, with the sound of a door.
 
 New in 7.0:
 - A phone in the game: press F6. Jobs, map, garage, bank, crew and more. It works with the mouse, the keyboard

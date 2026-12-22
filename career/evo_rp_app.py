@@ -153,7 +153,7 @@ except Exception:                      # pragma: no cover - no Spanish then, nev
     pass
 # -- property --
 
-RP_VERSION = "7.0.0"
+RP_VERSION = "7.1.0"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -305,6 +305,7 @@ if SA is not None:
 if evo_voice is not None:            # -- voice --
     RP_SET_KEYS.update(evo_voice.SET_KEYS)
 # -- passengers --
+RP_SET_KEYS["rp_route"] = ("fast", "short", "small")       # -- nav -- which way the GPS goes
 RP_SET_KEYS["rp_passengers"] = (True, False)      # 22/12 (evo_passengers): people who talk, the load card, the next job
 # -- passengers --
 RP_POS_KEYS = ("rp_overlay_pos", "rp_hud_pos")      # "" or "+X+Y" (rp_overlay_pos = 6.0's, no longer read)
@@ -627,6 +628,7 @@ def rp_defaults(c, host=None):
     c.setdefault("rp_stop_key", "F8")          # Ctrl + this key: on duty, pull over the driver ahead
     # -- police stops --
     # -- passengers --
+    c.setdefault("rp_route", "fast")
     c.setdefault("rp_passengers", True)        # passengers talk, the load slides, the next job of the shift is offered
     c.setdefault("rp_next_key", "F11")         # Ctrl + this key takes the job on offer
     # -- passengers --
@@ -2154,6 +2156,8 @@ class RPCore:
         x, z, kmh, h = s["x"], s["z"], s["kmh"], s["h"]
         jump = self.prev_xz is not None and math.hypot(x - self.prev_xz[0], z - self.prev_xz[1]) > 400
         self.prev_xz = (x, z)
+        if jump:
+            self.nav.landed(x, z)              # -- nav -- the game put the car here: a teleport point
         self.cond.feed(self, s, now)           # -- condition --
         self._sync_game_map(now)
         if self.on("fuel"):                    # the GAME's tank: a refill seen here is charged by the career (rp_fuel)
@@ -3031,11 +3035,12 @@ class RPCore:
             return
         self.route_busy = True
         world = self.world
+        how = {} if self.c.get("rp_route", "fast") == "fast" else {"mode": self.c["rp_route"]}
 
         def work():
             try:
                 with _ROUTE_LOCK:
-                    rt = world.route((x, z), (tgt["x"], tgt["z"]), heading=h)
+                    rt = world.route((x, z), (tgt["x"], tgt["z"]), heading=h, **how)
             except Exception:
                 rt = None
             self._inbox.put(("route", key, rt))
@@ -5551,9 +5556,11 @@ class RPMode:
             host._say(f"ring laps disabled: {e!r}")
         # -- ring --
         # -- passengers --
-        self.card, self._next_key = None, False
+        self.card, self.park, self._next_key = None, None, False
         if self.hud is not None and self.core.cabin is not None:
             self.card = _PAX.Card(self.hud, self.core.cabin, host, HUD_PAL)
+            self.park = _PAX.Park(self.hud, self.core.cabin, host, HUD_PAL, self.card)
+            self.core.cabin.sound = _PAX.Sounds(self.c).play
         if self.core.cabin is not None:
             self.core.cabin.can_take = self.card is not None
         # -- passengers --
@@ -5619,6 +5626,7 @@ class RPMode:
             # -- social --
             if self.card is not None:          # -- passengers --
                 self._safe("passenger card", self.card.frame, now)
+                self._safe("parking help", self.park.frame, now)
         if self.stops is not None:             # -- police stops --
             self._safe("police stops", self.stops.tick, now)
         # -- ring --
@@ -5797,7 +5805,8 @@ class RPMode:
     def hud_every(self):
         """6.1: seconds between HUD frames: ~13 a second while the car moves (or the HUD is being dragged), 4 parked."""
         s = self.core.sample
-        moving = bool(s and s["kmh"] > 1.5) or (self.hud is not None and not self.hud.locked)
+        moving = bool(s and s["kmh"] > 1.5) or (self.hud is not None and not self.hud.locked) \
+            or (self.park is not None and self.park.shown)             # the ring fills while you stand
         return HUD_S if moving else HUD_PARKED_S
 
     def hud_rect(self):
@@ -5806,7 +5815,7 @@ class RPMode:
         try:
             r = self.hud.rect() if self.hud is not None else None
             r = self.social.rect(r) if self.social is not None else r             # -- social --
-            return self.card.union(r) if self.card is not None else r          # -- passengers --
+            return self.park.union(self.card.union(r)) if self.card is not None else r          # -- passengers --
         except Exception:
             return None
 
@@ -5867,6 +5876,8 @@ class RPMode:
         self.c[key] = value
         if not self.demo and not save_rp_setting(key, value, self.settings_path, self.settings_old):
             self.core.toast("err", SETTING_SAVE_FAILED)        # 6.1 r3 (ZC-06): said, never silent
+        if key == "rp_route":
+            self.core.route_key = None         # the next sample works the route out again
         if key == "rp_voice":
             self.voice.set_enabled(value)
             if value:

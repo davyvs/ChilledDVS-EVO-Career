@@ -601,5 +601,108 @@ class CardTest(unittest.TestCase):
         rp.hud.destroy()
 
 
+
+class ParkTest(unittest.TestCase):
+    """The parking help: what it says on the way in, who gets in and out, the drawing and the sounds."""
+
+    def test_from_far_to_on_board(self):
+        core, _s, clock, job = ride()
+        heard = []
+        core.cabin.sound = heard.append
+        core.accept(job["id"], clock.t)
+        pose = lambda x, z=0.0, h=0.0: (x, z, h, 30.0)             # noqa: E731
+        cab = core.cabin
+        self.assertIsNone(cab.park(clock.t, pose(100)))            # 75 m before the circle
+        v = cab.park(clock.t, pose(135))
+        self.assertEqual((v["text"], v["ok"], round(v["left"])), ("Drive into the circle", False, 40))
+        self.assertEqual((round(v["fwd"]), round(v["right"])), (65, 0))
+        v = cab.park(clock.t, pose(180, -20))                      # z grows to the south = to the right going east
+        self.assertEqual((round(v["fwd"]), round(v["right"])), (20, 20))
+        v = cab.park(clock.t, pose(190, 0, math.pi))               # driven past it: behind me
+        self.assertEqual((v["text"], round(v["fwd"])), ("Stop here", -10))
+        self.assertIsNone(cab.park(clock.t, None))
+        self.assertIsNone(cab.park(clock.t, (190, 0, None, 0)))
+        d = Drive(core, clock)
+        d.speed(12, 3)
+        d.to(198)
+        d.wait(1.5)
+        v = cab.park(clock.t, pose(198))
+        self.assertEqual(v["text"], "Hold still")
+        self.assertTrue(0.2 < v["hold"] < 0.95, v["hold"])
+        self.assertEqual(heard, [])
+        while core.run.t_pick is None:
+            d.step()
+        name = cab.cust["name"]
+        self.assertEqual(cab.park(clock.t, pose(198))["text"], f"{name} gets in")
+        self.assertEqual(heard, ["door"])
+        self.assertLess(cab.boarding(clock.t), 0.2)
+        d.wait(5)
+        self.assertEqual(cab.boarding(clock.t), 1.0)
+        self.assertIsNone(cab.park(clock.t, pose(198)))            # the next stop is far away
+        d.speed(16, 2)
+        d.to(4199)
+        d.wait(4)
+        self.assertEqual(cab.park(clock.t, pose(4199))["text"], f"{name} gets out")
+        self.assertEqual(heard, ["door", "door"])
+        self.assertIsNone(core.job)
+
+    def test_load_silence_and_the_switch(self):
+        core, _s, clock, job = ride("delivery")
+        core.cabin.sound = mock.Mock(side_effect=OSError)
+        d = start(core, clock, job)
+        while core.run.t_pick is None:
+            d.step() if d.v or d.x > 150 else (d.speed(12, 3), d.to(198))
+        self.assertEqual(core.cabin.park(clock.t, (198, 0, 0, 0))["text"], "Loaded")
+        core.c["rp_passengers"] = False
+        self.assertIsNone(core.cabin.park(clock.t, (198, 0, 0, 0)))
+        played = []
+        self.assertFalse(P.Sounds({"rp_voice": False}, played.append).play("door"))
+        self.assertFalse(P.Sounds({"rp_voice": True, "rp_vol_app": 0}, played.append).play("door"))
+        s = P.Sounds({"rp_voice": True}, played.append)
+        for n in ("door", "load"):
+            s._run(n, 100)
+        self.assertTrue(all(b[:4] == b"RIFF" and 40000 < len(b) < 60000 for b in played) and len(played) == 2)
+
+    def test_everything_fits(self):
+        try:
+            root = TA.tk_root()
+        except Exception as e:
+            self.skipTest(f"no Tk: {e}")
+        I.load(IES.TABLE)
+        if callable(getattr(I, "add", None)):
+            I.add(P.ES)
+        self.addCleanup(setattr, I, "LANG", "en")
+        top = {"fwd": 40.0, "right": 30.0, "r": 25.0, "hold": 0.0, "ok": False, "left": 25.0, "text": "Drive into the circle"}
+        views = [top, dict(top, fwd=-5, right=3, left=None, ok=True, text="Stop here"), dict(top, left=None, ok=True, hold=.6, text="Hold still")]
+        views += [dict(top, fwd=None, right=None, left=None, ok=True, text=f"{c['name']} gets {w}") for c in C.CUSTOMERS.values()
+                  for w in ("in", "out")]
+        for screen in ((1280, 720), (1920, 1080)):
+            for corner in ("top-left", "bottom-right"):
+                core, _s, clock, job = ride()
+                hud = A.RPHud(root, core, TA.cfg(rp_hud_corner=corner), ed, None, screen=screen)
+                card = P.Card(hud, core.cabin, mock.Mock(), A.HUD_PAL)
+                card.geo, card.shown = card.spot(P.CARD_H + P.OFFER_H), True
+                park = P.Park(hud, core.cabin, mock.Mock(), A.HUD_PAL, card)
+                for lang in ("en", "es"):
+                    I.LANG = lang
+                    I._CACHE.clear()
+                    for v in views:
+                        park.draw(v, clock.t)
+                        x, y, w, h = park.geo
+                        self.assertTrue(0 <= x and x + w <= screen[0] and 0 <= y and y + h <= screen[1], park.geo)
+                        for o in (hud.geo, card.geo):              # over nothing of ours
+                            self.assertFalse(y < o[1] + o[3] and o[1] < y + h, (park.geo, o))
+                        shown = ""
+                        for i in park.cv.find_withtag("s"):
+                            if park.cv.type(i) == "text":
+                                b = park.cv.bbox(i)
+                                self.assertTrue(b[0] >= 0 and b[1] >= 0 and b[2] <= w + 1 and b[3] <= h + 1, (lang, screen, v, b))
+                                shown += " " + park.cv.itemcget(i, "text")
+                        self.assertIn(I.tr(v["text"]), shown, (lang, screen))
+                        if lang == "es":
+                            self.assertNotEqual(I.tr(v["text"]), v["text"])
+                park.win.destroy()
+                hud.destroy()
+
 if __name__ == "__main__":
     unittest.main()

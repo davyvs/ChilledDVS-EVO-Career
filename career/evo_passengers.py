@@ -5,6 +5,9 @@ Cabin   what goes on in the car during a job: who the passenger is (evo_customer
 Load    the cargo: a box on a floor, pushed by the car's real braking and cornering (from the telemetry's speed and
         direction, 10 a second). Pure maths, no Tk.
 Card    the small card on the roleplay HUD, under (or over) the minimap overlay.
+Park    the parking help next to it, from PARK_M before a stop: the stop seen from above, the metres left, a ring that
+        fills while you stand still, and who gets in or out. It only shows JobRun's own rule (stop_radius_m, stop_kmh,
+        stop_secs); it never decides anything. A door or a thump sounds with it (Sounds).
 
 Money: nothing here pays or costs anything. The stars are JobRun's (evo_rp) and the career works the pay out itself,
 also the shift bonus: that is the career's own "chain" rule (jobs.chain: + pct_per_job % for each job picked up within
@@ -30,6 +33,9 @@ OFFER_MAX_M = 9000.0                       # "nearby": the next pickup within th
 VOICE_GAP_S = 4.0                          # the voice cuts off what it is saying: wait this long after the last line
 HARSH_EVERY_S = 15.0                       # as the 6.x taxi: one comment on rough driving per 15 s
 NEXT_KEY = "F11"                           # Ctrl + this key takes the job on offer (F9 and F10 answer a drag duel)
+PARK_M = 60.0                              # the parking help shows from this far before the edge of the stop
+FLASH_S = 4.0                              # "Marta gets in" stays this long
+BOARD_S = 1.2                              # the passenger's face slides into the card
 KNOWN_1_IN = 3                             # one fare in three is somebody you drove before
 
 ES = dict(C.ES)
@@ -68,6 +74,10 @@ ES.update({
     "NEXT JOB": "SIGUIENTE", "Ctrl+{0}: take it": "Ctrl+{0}: cógelo",
     "+{0} % shift bonus": "+{0} % por seguir de turno",
     "about {0} away": "a unos {0}",
+    # the parking help
+    "Drive into the circle": "Entra en el c\u00edrculo", "Stop here": "Para aqu\u00ed", "Hold still": "No te muevas",
+    "{0} gets in": "{0} sube al coche", "{0} gets out": "{0} baja del coche", "Loaded": "Cargado",
+    "Delivered": "Entregado", "Done": "Hecho",
     "Next job, about {0} away. Press Control {1} to take it.": "Siguiente trabajo, a unos {0}. Pulsa Control {1} para cogerlo.",
     "Shift: {0} jobs in a row, about {1}": "Turno: {0} trabajos seguidos, unos {1}",
     "That job is gone: pick one in F7 > Drive > Jobs": "Ese trabajo ya no está: elige uno en F7 > Conducir > Trabajos",
@@ -283,6 +293,8 @@ class Cabin:
         self.turn = {}                     # which line comes next, per kind
         self._pend = None                  # a line waiting for the voice
         self.note = ""
+        self.flash = None                  # (time, text): who got in or out, for the parking help
+        self.sound = None                  # Sounds.play, set by RPMode; None = silent
         self.can_take = True               # RPMode: False without a card, so nobody hears of an offer and a dead key
         self._reset(None)
 
@@ -384,6 +396,8 @@ class Cabin:
     def _event(self, ev, now):
         self._sync()
         k, job, run = ev.get("ev"), self.core.job, self.core.run
+        if k in ("picked_up", "dropped"):
+            self._stopped(k == "picked_up", job, run, now)
         if k == "picked_up":
             self.t_pick, self.last_rough = now, now
             if self.cust:
@@ -411,6 +425,52 @@ class Cabin:
         elif k == "failed":
             self._failed(job, run, ev, now)
         return False
+
+    # -- the stop itself
+    def _stopped(self, first, job, run, now):
+        """The stop is made: who gets in or out, with its sound."""
+        kind = (job or {}).get("kind")
+        if self.cust:
+            if not first and run.target() is not None:
+                return                     # a stop on the way: nobody gets out yet
+            text, snd = f"{self.cust['name']} gets {'in' if first else 'out'}", "door"
+        elif kind in ("delivery", "convoy"):
+            text, snd = "Loaded" if first else "Delivered", "load"
+        else:
+            text, snd = "Done", None
+        self.flash = (now, text)
+        if snd and self.sound is not None:
+            try:
+                self.sound(snd)
+            except Exception as e:
+                self.note = repr(e)
+
+    def park(self, now, pose):
+        """The parking help: None, or {"text", "ok", "left" (m to the circle, None inside), "hold" (0..1), "fwd", "right"
+        (m from the car to the stop, seen from the driver), "r"}. pose = (x, z, heading or None, km/h)."""
+        if not self.on or self.core.away:
+            return None
+        if self.flash and 0 <= now - self.flash[0] < FLASH_S:
+            return {"text": self.flash[1], "ok": True, "left": None, "hold": 1.0, "fwd": None, "right": None, "r": None}
+        run = self.core.run
+        to = run.target() if run is not None and self.core.job is not None else None
+        if to is None or pose is None or pose[2] is None:
+            return None
+        dx, dz, h = _num(to.get("x")) - pose[0], _num(to.get("z")) - pose[1], pose[2]
+        r = max(5.0, _num(run.j.get("stop_radius_m"), 25))
+        left = math.hypot(dx, dz) - r
+        if left > PARK_M:
+            return None
+        hold = 0.0
+        if left <= 0 and run.wait_since is not None:
+            hold = max(0.0, min(1.0, (now - run.wait_since) / max(0.5, _num(run.j.get("stop_secs"), 3))))
+        text = "Drive into the circle" if left > 0 else "Stop here" if run.wait_since is None else "Hold still"
+        return {"text": text, "ok": left <= 0, "left": left if left > 0 else None, "hold": hold, "r": r,
+                "fwd": dx * math.cos(h) + dz * math.sin(h), "right": dz * math.cos(h) - dx * math.sin(h)}
+
+    def boarding(self, now):
+        """0..1: how far the passenger is in the seat."""
+        return 1.0 if self.t_pick is None else max(0.0, min(1.0, (now - self.t_pick) / BOARD_S))
 
     def heat(self, now):
         """Hot food: 100 % at the pickup, 0 % when the time limit is up. None = not hot food."""
@@ -913,9 +973,11 @@ class Card:
         dx, dy = max(-9.0, min(9.0, -gx * 1.6)), max(-7.0, min(7.0, -gy * 1.1))     # braking: the head nods down
         cx, cy, r = 41, 40, 21
         cv.create_arc((cx - 28) * k, 62 * k, (cx + 28) * k, 112 * k, start=0, extent=180, fill=P["faint"], outline="", tags=("d",))
+        if v["mode"] == "ride":            # getting in: from the door into the seat
+            dx -= 75.0 * (1.0 - self.cabin.boarding(now)) ** 2
         x, y = cx + dx, cy + dy
         cv.create_oval((x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k, fill=col, outline="", tags=("d",))
-        ex, ey = dx * 0.25, dy * 0.25
+        ex, ey = max(-9.0, dx) * 0.25, dy * 0.25
         for s in (-1, 1):
             px, py = x + s * 7 + ex, y - 5 + ey
             cv.create_oval((px - 2.6) * k, (py - 3) * k, (px + 2.6) * k, (py + 3) * k, fill="#111111", outline="", tags=("d",))
@@ -952,3 +1014,148 @@ class Card:
             cv.create_rectangle(bx * k, by * k, (bx + size) * k, (by + size) * k, fill=side, outline="", tags=("d",))
             cv.create_rectangle((bx + lx + 1) * k, (by + ly + 1) * k, (bx + lx + size - 1) * k, (by + ly + size - 1) * k, fill=top,
                                 outline="#111111", tags=("d",))
+
+
+# ---------------------------------------------------------------------------------------------------- the parking help
+PARK_H = 104                               # design px, as wide as the overlay
+VIEW = 92                                  # the view from above, square
+
+
+class Park(Card):
+    """The stop from above, the front of the car up: under the passenger card, or over the stack when there is no room."""
+
+    def __init__(self, hud, cabin, host, pal, card):
+        super().__init__(hud, cabin, host, pal)
+        self.card = card
+
+    def spot(self, h):
+        x, y, w, hh = self.hud.geo
+        ch, gap = int(round(h * self.hud.k)), max(2, int(round(4 * self.hud.k)))
+        top, bottom = y, y + hh
+        if self.card is not None and self.card.shown and self.card.geo:
+            top, bottom = min(top, self.card.geo[1]), max(bottom, self.card.geo[1] + self.card.geo[3])
+        return (x, bottom + gap if bottom + gap + ch <= self.hud.sh else max(0, top - gap - ch), w, ch)
+
+    def frame(self, now):
+        s = self.cabin.core.sample
+        v = self.cabin.park(now, self.hud._pose(now, s) if s else None) if self.hud.shown else None
+        if v is None:
+            return self.hide()
+        self.draw(v, now)
+        self.show()
+
+    def draw(self, v, now):
+        if self.win is None:
+            self._build()
+        hud, P = self.hud, self.P
+        geo = self.spot(PARK_H)
+        if geo != self.geo or hud.k != self.k:
+            self.geo, self.k = geo, hud.k
+            self.win.geometry("%dx%d+%d+%d" % (geo[2], geo[3], geo[0], geo[1]))
+            self.cv.configure(width=geo[2], height=geo[3])
+            self.cv.place(x=0, y=0, width=geo[2], height=geo[3])
+        cv, k = self.cv, self.k
+        cv.delete("s")
+        W = geo[2] / k
+        col = P["money"] if v["ok"] else P["accent"]
+        if v["fwd"] is not None:
+            self._top(v, col)
+        else:                              # done: a tick
+            cx, cy = 6 + VIEW / 2.0, 6 + VIEW / 2.0
+            cv.create_oval((cx - 30) * k, (cy - 30) * k, (cx + 30) * k, (cy + 30) * k, fill=col, outline="", tags=("s",))
+            cv.create_line((cx - 14) * k, cy * k, (cx - 4) * k, (cy + 11) * k, (cx + 15) * k, (cy - 11) * k, fill="#111111",
+                           width=max(2, 6 * k), capstyle="round", joinstyle="round", tags=("s",))
+        x = VIEW + 20
+        w = W - x - 12
+        if v["left"] is not None:
+            m = v["left"]
+            self._text(x, 14, "%d m" % (m if m < 10 else round(m / 5.0) * 5), hud.HEAD, 32, P["fg"], w, tr=False)
+            self._words(x, 60, v["text"], w, P["muted"], 2, quote=False)
+        else:
+            f = hud.font(hud.HEAD, 22)
+            if f.measure(_tr(v["text"])) <= w * k:
+                self._text(x, 32, v["text"], hud.HEAD, 22, col)
+            else:
+                self._words(x, 26, v["text"], w, col, 2, quote=False)
+            if v["fwd"] is not None:
+                y = 74
+                cv.create_rectangle(x * k, y * k, (x + w) * k, (y + 9) * k, fill=P["panel"], outline=P["line"], tags=("s",))
+                if v["hold"] > 0:
+                    cv.create_rectangle(x * k, y * k, (x + w * v["hold"]) * k, (y + 9) * k, fill=col, outline="", tags=("s",))
+        cv.create_rectangle(0, 0, geo[2] - 1, geo[3] - 1, outline=P["line"], tags=("s",))
+
+    def _top(self, v, col):
+        cv, P, k = self.cv, self.P, self.k
+        d, r = math.hypot(v["fwd"], v["right"]), v["r"]
+        half = max(r + 10.0, d + 8.0)      # metres from the car to the edge of the view: the stop is always in it
+        q = VIEW / 2.0 / half
+        cx = cy = 6 + VIEW / 2.0
+        cv.create_rectangle(6 * k, 6 * k, (6 + VIEW) * k, (6 + VIEW) * k, fill=P["map"], outline="", tags=("s",))
+        tx, ty, rr = cx + v["right"] * q, cy - v["fwd"] * q, r * q
+        cv.create_oval((tx - rr) * k, (ty - rr) * k, (tx + rr) * k, (ty + rr) * k, outline=col, width=max(2, 3 * k),
+                       fill=P["faint"] if not v["ok"] else "#143524", tags=("s",))
+        cv.create_oval((tx - 2.5) * k, (ty - 2.5) * k, (tx + 2.5) * k, (ty + 2.5) * k, fill=col, outline="", tags=("s",))
+        cv.create_polygon(cx * k, (cy - 10) * k, (cx + 6) * k, (cy + 7) * k, cx * k, (cy + 3) * k, (cx - 6) * k, (cy + 7) * k,
+                          fill="#ffffff", outline="#111111", tags=("s",))
+        # what sticks out of the view is covered: the text side and the edges
+        e, W, H = 6 + VIEW, self.geo[2] / k, PARK_H
+        for box in ((0, 0, W, 6), (0, e, W, H), (0, 0, 6, H), (e, 0, W, H)):
+            cv.create_rectangle(*(c * k for c in box), fill=P["bg"], outline="", tags=("s",))
+
+
+class Sounds:
+    """Two short sounds made here (no files): a car door and a load put down. On with the app's voice, at its volume."""
+    RATE = 22050
+
+    def __init__(self, c, player=None):
+        self.c, self.player, self.made = c, player, {}
+
+    def volume(self):
+        if self.c.get("rp_voice") is not True:
+            return 0
+        return max(0, min(100, int(_num(self.c.get("rp_vol_app"), 100))))
+
+    @classmethod
+    def wave(cls, name, vol):
+        """The WAV as bytes: low thumps with a click, always the same."""
+        import array
+        import io
+        import random
+        import wave
+        hits = ((0.0, 0.5, 95), (0.62, 1.0, 70)) if name == "door" else ((0.0, 1.0, 62), (0.17, 0.4, 80))
+        rnd, n = random.Random(7), int(cls.RATE * 1.0)
+        out = [0.0] * n
+        for at, loud, hz in hits:
+            low, i0 = 0.0, int(at * cls.RATE)
+            for i in range(i0, min(n, i0 + int(0.32 * cls.RATE))):
+                t = (i - i0) / cls.RATE
+                low += (rnd.uniform(-1, 1) - low) * 0.12
+                out[i] += loud * (0.75 * math.sin(2 * math.pi * hz * t) * math.exp(-t * 17) + 1.1 * low * math.exp(-t * 32)
+                                  + 0.25 * rnd.uniform(-1, 1) * math.exp(-t * 260))
+        top = max(abs(a) for a in out) or 1.0
+        data = array.array("h", (int(a / top * 0.6 * 32767 * vol / 100.0) for a in out))
+        b = io.BytesIO()
+        with wave.open(b, "wb") as f:
+            f.setnchannels(1)
+            f.setsampwidth(2)
+            f.setframerate(cls.RATE)
+            f.writeframes(data.tobytes())
+        return b.getvalue()
+
+    def play(self, name):
+        vol = self.volume()
+        if not vol:
+            return False
+        import threading
+        threading.Thread(target=self._run, args=(name, vol), daemon=True).start()
+        return True
+
+    def _run(self, name, vol):
+        try:
+            b = self.made.get((name, vol)) or self.made.setdefault((name, vol), self.wave(name, vol))
+            if self.player is not None:
+                return self.player(b)
+            import winsound
+            winsound.PlaySound(b, winsound.SND_MEMORY | winsound.SND_NODEFAULT)
+        except Exception:
+            pass                           # no sound card: silent
