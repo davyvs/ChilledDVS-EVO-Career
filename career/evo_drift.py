@@ -54,7 +54,7 @@ HERE   = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) \
          else os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 STATE  = os.path.join(HERE, "state.json")
-APP_VERSION = "7.1.0"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
+APP_VERSION = "7.2.0"     # 6.2 (2026-12-20): own, rent or borrow (the car link), the realism bonus, Challenges, crews 2.0, police 2.0,
                         # one toast queue and the 3-pill HUD bar, F7 > Settings > Share my drive (INTEGRATION_62)
                         # 6.1 (2026-12-20): the HUD bar (design B, top or bottom centre), the drag timer arms on a deliberate launch only (revs)
                         # 6.0 (2026-12-20): EVO Roleplay for everyone + zero config (no config.json); 3.0 (2026-12-14): drag timing + 1v1 drag duels; 4.0 (2026-12-16): EVO Career strip + drag token
@@ -1175,12 +1175,16 @@ class DragUI:
 
     def _make_window(self):
         tk = self.tk
-        w = tk.Toplevel(self.root)
-        w.title("ChilledDVS Drag")
-        w.configure(bg="#141414")
-        w.geometry("+60+420")
-        w.protocol("WM_DELETE_WINDOW", w.iconify)       # closing it only minimises it
         fg, bg = "#eeeeee", "#141414"
+        if WINDOW is not None:                # 7.2: the Drag tab of the app's window
+            w = WINDOW.drag_frame()
+            bg = w["bg"]
+        else:
+            w = tk.Toplevel(self.root)
+            w.title("ChilledDVS Drag")
+            w.configure(bg="#141414")
+            w.geometry("+60+420")
+            w.protocol("WM_DELETE_WINDOW", w.iconify)       # closing it only minimises it
         self.me_lbl = tk.Label(w, text="connecting...", fg="#00e0ff", bg=bg, font=("Segoe UI", 10, "bold"),
                                wraplength=300, justify="left")
         self.me_lbl.pack(anchor="w", padx=10, pady=(8, 2))
@@ -1190,7 +1194,7 @@ class DragUI:
         self.lst.pack(padx=10, pady=4, fill="x")
         row = tk.Frame(w, bg=bg)
         row.pack(anchor="w", padx=10)
-        self.dist = tk.IntVar(value=201 if int(self.c.get("drag_distance") or 402) == 201 else 402)
+        self.dist = tk.IntVar(w, value=201 if int(self.c.get("drag_distance") or 402) == 201 else 402)
         for val, txt in ((201, "1/8 mile"), (402, "1/4 mile")):
             tk.Radiobutton(row, text=txt, variable=self.dist, value=val, fg=fg, bg=bg, selectcolor="#333333",
                            activebackground=bg, activeforeground=fg).pack(side="left", padx=(0, 8))
@@ -1201,6 +1205,9 @@ class DragUI:
         self.b_no = tk.Button(btns, text="Decline", width=8, command=lambda: self.mode.respond(False))
         self.b_x = tk.Button(btns, text="Cancel duel", width=10, command=self.mode.cancel)
         for b in (self.b_ch, self.b_ok, self.b_no, self.b_x):
+            if WINDOW is not None:
+                b.config(bg="#1a202a", fg="#eef0f3", activebackground="#273040", activeforeground="#eef0f3", relief="flat", bd=0,
+                         disabledforeground="#5c6573", font=(WINDOW.TEXT, 10), padx=6, pady=6)
             b.pack(side="left", padx=(0, 6))
         self.status = tk.Label(w, text="", fg="#bbbbbb", bg=bg, font=("Segoe UI", 9), wraplength=300, justify="left")
         self.status.pack(anchor="w", padx=10, pady=(0, 8))
@@ -5136,7 +5143,7 @@ def _session_window(box, ready):
         wc = WNDCLASSW(lpfnWndProc=cb, hInstance=hinst, lpszClassName=SESSION_CLASS)
         if not u.RegisterClassW(ctypes.byref(wc)):
             return                             # (also: registered before in this process; watch_session_end runs once)
-        hwnd = u.CreateWindowExW(0, SESSION_CLASS, "ChilledDVS Drift", 0, 0, 0, 0, 0, None, None, hinst, None)
+        hwnd = u.CreateWindowExW(0, SESSION_CLASS, "ChilledDVS EVO session", 0, 0, 0, 0, 0, None, None, hinst, None)
         if not hwnd:
             return
         box["hwnd"] = hwnd
@@ -8538,7 +8545,7 @@ class MenuUI:
             p.chip(cx, ry + 4, name, c.get("drag_timer", "auto") == name, lambda n=name: self.mode.set_setting("drag_timer", n))
             cx -= 6
         ry += 66
-        row("App version", f"ChilledDVS Drift & Drag {APP_VERSION}" + (" · demo" if self.mode.demo else ""))
+        row("App version", f"ChilledDVS EVO {APP_VERSION}" + (" · demo" if self.mode.demo else ""))
         p.button(rx + cw - 160, ry + 6, 140, 32, "How it works", lambda: self.mode.go("manual"), "ghost", 11.5)
         ry += 66
         if ry + 34 <= y + 612:                         # 6.3: the Language row took its place when it does not fit
@@ -9124,15 +9131,22 @@ def wait_for_game(c, opener=None, gfx=None, sleep=time.sleep, said=None, tries=N
     return m, name
 
 
+WINDOW = None                              # 7.2: evo_window.Window (live only): the app's own window
+
+
 def start_live(run=None):
     """Live mode (the app without arguments). 2026-12-20 (6.1): one copy at a time (ZC-04; the copy restart_app starts
     waits for the old one to end), the roleplay outbox on disk (F3), closing the window saves first (ZC-10).
     -> 1 when another copy runs (nothing else happened)."""
-    global RP_OUTBOX_FILE
+    global RP_OUTBOX_FILE, WINDOW
     restarted = os.environ.pop(RESTART_ENV, "") == "1"
     if not single_instance(APP_MUTEX, APP_MUTEX_WAIT_S if restarted else 0.0):
-        _say("ChilledDVS Drift is already running (look for its other window). This one closes in 10 s, or press Enter.")
-        hold_window(10.0)
+        _say("ChilledDVS EVO is already running (look for its other window). This one closes in 10 s, or press Enter.")
+        if run is None and sys.stdout is None:       # 7.2: no console: the open window comes to the front
+            import evo_window
+            evo_window.show_other()
+        else:
+            hold_window(10.0)
         return 1
     RP_OUTBOX_FILE = os.path.join(APP_HOME, RP_OUTBOX_NAME)
     watch_console_close()
@@ -9143,12 +9157,16 @@ def start_live(run=None):
         _say(f"ChilledDVS EVO app {APP_VERSION}")
     # -- first day --
     watch_session_end()                        # 2026-12-20 (6.1 r3): logging off / shutting down saves first too
-    (run or run_live)(cfg())
+    c = cfg()
+    if run is None:                            # 7.2
+        import evo_window
+        WINDOW = evo_window.make(c, sys.modules[__name__])
+    (run or run_live)(c)
     return 0
 
 
 def run_live(c):
-    m, name = wait_for_game(c)
+    m, name = wait_for_game(c, sleep=WINDOW.sleep) if WINDOW is not None else wait_for_game(c)
     print(f"connected to shared memory '{name}'. Drifting scores live.  Ctrl-C to stop.")
     # Per-lap mode needs the graphics page (lap position). If it's there and not
     # disabled in config, the score banks + resets at every start/finish line;
@@ -9169,7 +9187,7 @@ def run_live(c):
         print((f"DRAG ON: stop, hold the brake and rev to {DRAG_REV_MIN} rpm or more for half a second to arm the timer "
                f"(in gear without the brake: a full second), then launch (needs 100 km/h). " if drag_auto(c) != "off" else
                "DRAG ON, solo timer off (F7 > Settings > Drag timer). ")
-              + f"Duels: 'ChilledDVS Drag' window; {c.get('drag_accept_key', 'F9')} accepts a challenge in the game.")
+              + f"Duels: the Drag tab of the app; {c.get('drag_accept_key', 'F9')} accepts a challenge in the game.")
     career, career_root = make_career(c, overlay, drag_root)
     if career is not None:
         print("CAREER ON: your EVO Career (rank, wallet, payouts) from chilleddvs.com, updated about once a minute "
@@ -9183,6 +9201,12 @@ def run_live(c):
                                      "type the code the app shows there).")))
     rp = make_rp(c, m, gm, menu, (overlay["root"] if overlay else None, drag_root, career_root, menu_root))   # 6.0
     wire_hud(overlay, drag, career, menu, rp)                                                                # 6.1
+    if rp is not None and drag is not None:             # -- where -- the drag relay knows which server this driver is on
+        try:
+            import evo_where
+            rp.where = evo_where.Where(drag.net, c["drag_url"].split("/webhook/")[0] + "/api/evo-status")
+        except Exception as e:
+            print(f"server check disabled: {e!r}")
     # -- first day --
     try:
         import evo_appstart
@@ -9192,6 +9216,8 @@ def run_live(c):
         print(f"first day and help disabled: {e!r}")
     # -- first day --
     phone = make_phone(c, menu, rp)                                                                          # phoneui
+    if WINDOW is not None:
+        WINDOW.attach(menu, rp, drag)
     # 6.1 (ZC-10): what a restart, Ctrl-C, an error or closing the window must save first (the last hook runs first)
     if menu is not None:
         on_exit(getattr(menu.net, "flush", None))
@@ -9285,6 +9311,8 @@ def _live_loop(c, m, gm, lap_mode, overlay, drag, drag_root, career, career_root
         if phone is not None:
             phone.safe_tick(now, speed)        # never raises
         # -- phoneui --
+        if WINDOW is not None:
+            WINDOW.tick(now)                   # 7.2: never raises
         if run.active:
             print(f"\r  drifting: {int(run.score):>7,} pts  angle {angle:4.0f}  "
                   f"{speed:3.0f}km/h  x{run.mult:.1f}   ", end="")
@@ -10084,6 +10112,9 @@ def _named(c):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args:                                   # 7.2: the exe has no console of its own
+        import evo_window
+        evo_window.borrow_console()
     if "--drag-demo" in args:
         run_drag_demo(_named(cfg()))
     elif "--career-demo" in args:

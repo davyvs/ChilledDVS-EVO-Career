@@ -262,7 +262,7 @@ class ScriptTest(unittest.TestCase):
                                    "nothing": ["crews"]})
         s = PAGE[PAGE.index("function show(f){"):]      # the parts script scrolls to the fold too, not under its title
         self.assertIn("if(t&&t.parentNode&&t.parentNode.nodeName==='DETAILS')t=t.parentNode;", s[:900])
-        self.assertRegex(o["dl"], r"^https://downloads\.chilleddvs\.com/downloads/evo/ChilledDVS-Drift-v[\d.]+\.zip")
+        self.assertRegex(o["dl"], r"^https://downloads\.chilleddvs\.com/downloads/evo/ChilledDVS-EVO-v[\d.]+\.zip")
 
     def test_live_numbers(self):
         written = self.run_page()["n"]

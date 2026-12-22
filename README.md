@@ -22,10 +22,16 @@ Open an issue to say what you're working on, then send a pull request. — Chill
 | Career engine | `career/evo_career.py` with `evo_challenges.py`, `evo_crews.py`, `evo_progress.py`, `evo_rp.py`, `evo_police2.py`, `evo_cars.py`, `evo_world.py` | Turns the journal (from the log) + the ledger (what players did) + the config into money, XP, badges, crews and challenges. Same input, same output. Writes `career_board.json` (public) and `evo_private.json` (per player). |
 | Rules | `career/career_config.json` | All amounts, prices and rules. The salts are `CHANGE-ME` here: set your own. |
 | Relay | `career/evo-relay.py` | Runs every minute: moves player actions from the website queue into the ledger and pushes the exports to the website. |
-| App | `career/evo_drift.py`, `evo_menu2.py` (F7 menu), `evo_rp_app.py` (roleplay), `evo_world.py` | Windows overlay players run next to the game: HUD, drift and drag timing, jobs, police, the F7 career menu. Built with PyInstaller (see `app/`). |
+| App | `career/evo_drift.py`, `evo_menu2.py` (F7 menu), `evo_window.py` (the window), `evo_rp_app.py` (roleplay), `evo_world.py` | Windows overlay players run next to the game: HUD, drift and drag timing, jobs, police, the F7 career menu. Built with PyInstaller (see `app/`). |
 | Pages | `career/evo-me.html`, `evo-guide.html`, `evo-crew.html`, `evo-map.html`, ... | The player page, the guide and the other pages. The website server that serves them is not in this repo. |
 
-The paths in `app/build_app710.py` point at the ChilledDVS server PC: change them for your own machine.
+The paths in `app/build_app720.py` point at the ChilledDVS server PC: change them for your own machine.
+
+## New in 7.2
+
+App only. The app is now called **ChilledDVS EVO** and has a real window instead of the black one (`evo_window.py`):
+green is good, red says what to do, and drag has its own tab. On a server that is not ours it says that jobs do not pay
+there (`evo_where.py`). Tested outside the game, not driven yet.
 
 ## New in 7.1
 

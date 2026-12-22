@@ -23,13 +23,13 @@ telemetry on your PC plus the chilleddvs.com website:
   "Drag timer", a sign-in where you **type the app's code** on the website, a roleplay **outbox** (no job, fuel or
   fine is lost when chilleddvs.com does not answer), one copy of the app at a time (see "6.1" below).
 
-Player download: `ChilledDVS-Drift-v<N>.zip` = `ChilledDVS-Drift.exe` (the relay settings built in) +
+Player download: `ChilledDVS-EVO-v<N>.zip` = `ChilledDVS-EVO.exe` (the relay settings built in) +
 `eifel_world.json` + `eifel_cells.json` (the roleplay map) + `READ ME.txt`. **No config.json since 6.0.**
 Developers can run `python evo_drift.py` with the same arguments (Python 3, stdlib only; a source run needs a
 `config.json` with `relay_url` / `relay_secret`, because only the built exe has them built in).
 
 ## Setup (6.0 / 6.1)
-1. Unzip anywhere and start `ChilledDVS-Drift.exe`. There is nothing to set up.
+1. Unzip anywhere and start `ChilledDVS-EVO.exe`. There is nothing to set up.
 2. Run AC EVO in BORDERLESS or WINDOWED mode (the on-screen windows can't show over exclusive fullscreen) and join
    a ChilledDVS EVO server. The app waits for the game and takes your driver name from AC EVO.
 3. To get paid (drag duels, jobs, the F7 menu that buys, bets and runs your crew): **F7 > Settings > Sign in with
@@ -39,20 +39,20 @@ Developers can run `python evo_drift.py` with the same arguments (Python 3, stdl
 4. An old `config.json` next to the exe still works (it can override any key below), but nobody needs it.
 
 ## Modes
-    ChilledDVS-Drift.exe                 # IN-GAME: drift + drag + HUD bar + F7 menu + roleplay
-    ChilledDVS-Drift.exe --probe         # IN-GAME: confirm telemetry connects + values
-    ChilledDVS-Drift.exe --simulate      # fake drift run (no game)
-    ChilledDVS-Drift.exe --overlay       # the drift HUD for 20 s (no game)
-    ChilledDVS-Drift.exe --drag-demo     # the drag windows with made-up data (no game, no network)
-    ChilledDVS-Drift.exe --career-demo   # the career on the HUD bar with made-up data, ~40 s (no game, no network)
-    ChilledDVS-Drift.exe --career-check  # one GET of your public career card, printed (no game, no window)
-    ChilledDVS-Drift.exe --menu-demo     # the F7 menu with made-up data (no game, no network, nothing saved);
+    ChilledDVS-EVO.exe                 # IN-GAME: drift + drag + HUD bar + F7 menu + roleplay
+    ChilledDVS-EVO.exe --probe         # IN-GAME: confirm telemetry connects + values
+    ChilledDVS-EVO.exe --simulate      # fake drift run (no game)
+    ChilledDVS-EVO.exe --overlay       # the drift HUD for 20 s (no game)
+    ChilledDVS-EVO.exe --drag-demo     # the drag windows with made-up data (no game, no network)
+    ChilledDVS-EVO.exe --career-demo   # the career on the HUD bar with made-up data, ~40 s (no game, no network)
+    ChilledDVS-EVO.exe --career-check  # one GET of your public career card, printed (no game, no window)
+    ChilledDVS-EVO.exe --menu-demo     # the F7 menu with made-up data (no game, no network, nothing saved);
                                          # F7 opens/closes, F8 pretends to drive; --signed-out, --seconds N,
                                          # --no-crew (the demo driver is not in a crew: Join / Apply buttons)
-    ChilledDVS-Drift.exe --rp-demo       # 6.0: EVO Roleplay on a made-up delivery drive: the roleplay HUD and
+    ChilledDVS-EVO.exe --rp-demo       # 6.0: EVO Roleplay on a made-up delivery drive: the roleplay HUD and
                                          # its F7 pages (no game, no network, nothing saved); F8 stops / starts
                                          # the car, --seconds N closes it
-    ChilledDVS-Drift.exe --hud-demo      # 6.1: the HUD bar in every state, F7 > Sponsors / Settings and the small
+    ChilledDVS-EVO.exe --hud-demo      # 6.1: the HUD bar in every state, F7 > Sponsors / Settings and the small
                                          # card beside a stand-in roleplay overlay, ~15 s, closes by itself (no
                                          # config.json read, nothing sent or saved); --part hud|menu|all,
                                          # --scale S, --shots DIR (each state as a PNG, needs Pillow)
@@ -531,7 +531,7 @@ assistant and we'll find the right one.
      - 5.1: works from the keyboard too: Tab or the arrow keys move, Enter picks, Esc
        goes back. A bet offer for you shows on the strip; answer it in F7 (30 minutes).
        A bet race counts only if you open the race lobby AFTER the bet was accepted.
-     - Try it without the game: ChilledDVS-Drift.exe --menu-demo
+     - Try it without the game: ChilledDVS-EVO.exe --menu-demo
 
     EVO CAREER (new in 4.0)
      - The small strip under the drag lights shows your EVO Career from chilleddvs.com:
@@ -543,4 +543,4 @@ assistant and we'll find the right one.
      - It only reads public career data: no password, secret or drag token is sent.
      - Not on screen? Your driver_name must match your EVO name exactly.
        Turn it off with "career": false in config.json.
-     - Try it without the game: ChilledDVS-Drift.exe --career-demo
+     - Try it without the game: ChilledDVS-EVO.exe --career-demo

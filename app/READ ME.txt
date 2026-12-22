@@ -1,11 +1,11 @@
-CHILLEDDVS EVO APP 7.1.0 (December 2026) - drift, drag, EVO Career and EVO Roleplay - English + Español
+CHILLEDDVS EVO 7.2.0 (December 2026) - EVO Career, Roleplay, drag and drift - English + Español
 
 ESPAÑOL: la app sale en español si Windows está en español. Cambiarlo: F7 > Ajustes > Idioma.
 LANGUAGE: English or Español in F7 > Settings > Language (auto = the language of Windows).
 
 JUST START IT. There is nothing to set up and no config file to edit.
 
-1. Unzip anywhere and double-click ChilledDVS-Drift.exe (Windows may ask once: "More info" > "Run anyway").
+1. Unzip anywhere and double-click ChilledDVS-EVO.exe (Windows may ask once: "More info" > "Run anyway").
    Updating from 6.0 or 6.1? Close the old app, unzip this one into the same folder (replace the files) and
    start it: your sign-in, settings and roleplay state stay. In a new folder only your Steam sign-in stays and
    the settings start from the defaults. Your money, XP, badges and map driven are kept on chilleddvs.com
@@ -13,9 +13,14 @@ JUST START IT. There is nothing to set up and no config file to edit.
 2. Start AC EVO in borderless or windowed mode and join a ChilledDVS EVO server.
    The app waits for the game and takes your driver name from AC EVO by itself.
 3. To get paid (drag duels, jobs, the F7 menu that buys, bets and runs your crew):
-   press F7 > Settings > Sign in with Steam. The app shows a code like AB12-CD34 and your browser opens
+   press Sign in with Steam in the app. It shows a code like AB12-CD34 and your browser opens
    chilleddvs.com: sign in with Steam and TYPE the code your app shows. The app signs in and restarts once.
    You only do this once on a PC. Sign out is in the same place.
+
+New in 7.2:
+- New name: ChilledDVS EVO. Before it was called ChilledDVS Drift. You can delete the old ChilledDVS-Drift.exe.
+- A real window instead of the black one. Green = good, red = it says what to do. Drag has its own tab.
+- Not on a ChilledDVS server? The app says that jobs do not pay there.
 
 New in 7.1:
 - The big map can fill the screen: F7 > Drive > GPS > Full screen.
@@ -45,7 +50,7 @@ In the game:
 - Live map: chilleddvs.com/evo/map  -  phone page: chilleddvs.com/evo/phone  -  how it all works:
   chilleddvs.com/evo/guide
 
-Run only one copy of the app at a time (a second copy says so and closes).
+Run only one copy of the app at a time (a second start brings the open window to the front).
 Coming from an older version with a config.json? It still works, but signing in with Steam replaces it.
 
 Never type your code on a link somebody else sent you: it would give them your career.

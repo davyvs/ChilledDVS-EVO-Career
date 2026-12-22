@@ -89,7 +89,7 @@ ES = {"Can't get there": "No puedo llegar", "Go here": "Ir aqu\u00ed", "My point
           "Escribe un pueblo, calle, B 257, gasolina, hotel o parking.",
       "Parking in {0}": "Parking en {0}", "Nearest {0}: {1}": "{0} m\u00e1s cercano: {1}",
       "No road to {0}": "No hay carretera a {0}", "No road to {0}.": "No hay carretera a {0}.",
-      "{0} is hidden: you won't get it again": "{0} oculto: no te lo ofrecemos m\u00e1s",
+      "{0} is hidden. Undo: GPS > Hidden > Show again": "{0} oculto. Deshacer: GPS > Ocultos > Mostrar",
       "{0} no longer shows: driving to the last spot": "{0} ya no sale: vamos al \u00faltimo punto",
       "You reached {0}": "Has llegado a {0}", "You reached {0}.": "Has llegado a {0}.",
       "Point saved: {0}": "Punto guardado: {0}", "Point {0}": "Punto {0}", "BRAKE {0}": "FRENA {0}",
@@ -555,7 +555,7 @@ class Nav:
         del self.hidden[:-MAX_HIDDEN]
         core.gps = None
         core.board = self.jobs(core.board)
-        core.toast("ok", f"{g['name']} is hidden: you won't get it again")
+        core.toast("ok", f"{g['name']} is hidden. Undo: GPS > Hidden > Show again")
         self._save()
         if g.get("cat"):
             self.nearest(g["cat"])

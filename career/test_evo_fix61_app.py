@@ -652,7 +652,7 @@ class OneCopyTest(unittest.TestCase):
                 mock.patch.object(ed, "hold_window", holds.append), contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(ed.start_live(run=runs.append), 1)
         self.assertEqual((holds, runs), ([10.0], []))
-        self.assertIn("ChilledDVS Drift is already running", out.getvalue())
+        self.assertIn("ChilledDVS EVO is already running", out.getvalue())
 
     def test_start_live_waits_only_after_a_restart_and_keeps_the_outbox_in_app_home(self):
         for env, wait in (({ed.RESTART_ENV: "1"}, ed.APP_MUTEX_WAIT_S), ({}, 0.0)):

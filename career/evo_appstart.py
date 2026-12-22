@@ -31,7 +31,9 @@ PAL = {"bg": "#0a0c11", "line": "#232a35", "fg": "#eef0f3", "muted": "#8d96a3", 
        "ok": "#3ddc84"}
 
 # newest first; at most 3 short lines each. A release adds its own row on top.
-NEWS = (("7.1.0", ("The map can fill the screen: F7 > Drive > GPS.",
+NEWS = (("7.2.0", ("New name, new window: ChilledDVS EVO.",
+                   "Not on a ChilledDVS server? The app says jobs do not pay there.",)),
+        ("7.1.0", ("The map can fill the screen: F7 > Drive > GPS.",
                    "Parking help shows where to stop for a job.",
                    "Your passenger gets in and out, with a sound.")),
         ("7.0.0", ("New: your phone. Press F6 in the game.",
@@ -856,6 +858,9 @@ def report_only(host, c=None):
 # ---------------------------------------------------------------------------------------------------- Spanish
 ES = {
     "Help": "Ayuda", "Your first day": "Tu primer día",
+    "New name, new window: ChilledDVS EVO.": "Nombre nuevo, ventana nueva: ChilledDVS EVO.",
+    "Not on a ChilledDVS server? The app says jobs do not pay there.":
+        "\u00bfNo est\u00e1s en un servidor ChilledDVS? La app avisa de que all\u00ed no se cobra.",
     "The map can fill the screen: F7 > Drive > GPS.": "El mapa a pantalla completa: F7 > Conducir > GPS.",
     "Parking help shows where to stop for a job.": "La ayuda de aparcamiento te dice dónde parar.",
     "Your passenger gets in and out, with a sound.": "Tu pasajero sube y baja del coche, con sonido.",

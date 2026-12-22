@@ -224,7 +224,7 @@ class NormalizeTest(unittest.TestCase):
 
 class WiringTest(unittest.TestCase):
     def test_module_api(self):
-        self.assertEqual(M.VERSION, "7.1.0")
+        self.assertEqual(M.VERSION, "7.2.0")
         for name in ("sections", "labels", "owns", "draw", "normalize", "confirm_for", "next_items", "toasts"):
             self.assertTrue(callable(getattr(M, name)), name)
         self.assertEqual(M.SCREENS["you"], ("you", "You"))
@@ -546,7 +546,7 @@ class PagesTest(unittest.TestCase):
         self.assertIn("NOTICE", self.page(mode, "crew"))
 
     def test_crew_activity_from_the_app(self):
-        """21/12 (Davy: start from the app): Crew > Activities has Start one; the form fits the page and sends
+        """21/12 (the owner: start from the app): Crew > Activities has Start one; the form fits the page and sends
         ch_create with the car's own spot; without a position it says so and offers no Start here."""
         import types
         import evo_menu2 as M

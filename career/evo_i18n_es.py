@@ -524,8 +524,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
            'Check in': 'Hacer check-in',
            'Check plate': 'Ver matrícula',
            'Checkpoint ahead.': 'Punto de control delante.',
-           'ChilledDVS Drift is already running (look for its other window). This one closes in 10 s, or press Enter.': 'ChilledDVS '
-                                                                                                                        'Drift '
+           'ChilledDVS EVO is already running (look for its other window). This one closes in 10 s, or press Enter.': 'ChilledDVS '
+                                                                                                                        'EVO '
                                                                                                                         'ya '
                                                                                                                         'está '
                                                                                                                         'abierto '
@@ -4319,8 +4319,8 @@ TABLE = {'exact': {'   SESSION PB': '   PB DE SESIÓN',
                'Duel off: {0}': 'Duelo cancelado: {0}',
                'Duel on {0}': 'Duelo en {0}',
                'Duel {0} on {1}': 'Duelo con {0} en {1}',
-               "Duels: 'ChilledDVS Drag' window; {0} accepts a challenge in the game.": "Duelos: ventana 'ChilledDVS "
-                                                                                        "Drag'; {0} acepta un reto "
+               "Duels: the Drag tab of the app; {0} accepts a challenge in the game.": "Duelos: pestaña Drag de la app"
+                                                                                        "; {0} acepta un reto "
                                                                                         'en el juego.',
                'Earn {0} route medals this week': 'Gana {0} medallas de ruta esta semana',
                'End the deal with {0}': 'Romper el contrato con {0}',

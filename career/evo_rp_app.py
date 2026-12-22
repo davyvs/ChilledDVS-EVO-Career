@@ -67,6 +67,7 @@ import urllib.parse
 import urllib.request
 import zlib
 
+import evo_where
 import evo_nav                       # -- nav --
 import evo_rp as R
 import evo_stars_app      # -- stars --
@@ -153,7 +154,7 @@ except Exception:                      # pragma: no cover - no Spanish then, nev
     pass
 # -- property --
 
-RP_VERSION = "7.1.0"
+RP_VERSION = "7.2.0"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -1468,6 +1469,7 @@ class RPCore:
         kc = st.get("kc")
         self._kc = kc if isinstance(kc, int) and not isinstance(kc, bool) and kc >= 0 else None   # the career's count
         self._kept_ix = None                   # 6.1 review: (counted set, its sorted ids, kept_of): _career_cells
+        self.elsewhere = self.where_said = False     # -- where -- somebody else's Eifel server (evo_where)
         self.away = False                      # 6.1 (ZC-01): the game is not on the Eifel free roam (set_away)
         self.tank = R.FuelWatch(self.rules, None)       # the GAME's own tank (the owner 2026-12-20): refills are charged
         self.refuels = [r for r in (st.get("refuels") or []) if isinstance(r, dict) and now - _num(r.get("t")) < 2 * 86400][-50:]
@@ -2103,6 +2105,25 @@ class RPCore:
         self.version += 1
 
     # -- telemetry
+    # -- where --
+    def set_elsewhere(self, on):
+        """On somebody else's Eifel server the GPS and the map work, a job never pays: said once per visit."""
+        on = bool(on)
+        if on and not self.elsewhere and not self.where_said:
+            self.where_said = True
+            self.toast("warn", evo_where.TEXT)
+        if on != self.elsewhere:
+            self.elsewhere = on
+            self.version += 1
+
+    def pays_nowhere(self):
+        """Stop a job here? Only when the name in the game is the career's name: a name the server list may write in
+        another way is told, never stopped."""
+        name = evo_where.norm(self.c.get("driver_name"))
+        return self.elsewhere and bool(name) and self.server_me.get("known") is True \
+            and name == evo_where.norm(self.server_me.get("name"))
+    # -- where --
+
     def set_away(self, away, now=None):
         """2026-12-20 (6.1, review ZC-01): the game left (True) or came back to (False) the Eifel free roam (EifelGate).
         Away, feed() runs nothing: no tank, fines, map squares, job, course or nudge and no position posts. On every
@@ -2435,6 +2456,8 @@ class RPCore:
             return self._no("the map is still loading")
         if self.away:                          # 6.1 (ZC-01)
             return self._no("roleplay is paused: jobs run on the ChilledDVS Eifel free roam")
+        if self.pays_nowhere():                # -- where --
+            return self._no(evo_where.NO_JOB)
         if self.run is not None and not self.run.finished:
             return self._no("finish or cancel your job first")
         if self.course_run is not None or self.course_armed:
@@ -2728,6 +2751,8 @@ class RPCore:
             return self._no("there is no course on this map")
         if self.away:                          # 6.1 (ZC-01)
             return self._no("roleplay is paused: the course is on the ChilledDVS Eifel free roam")
+        if self.pays_nowhere():                # -- where --
+            return self._no(evo_where.NO_COURSE)
         if self.run is not None and not self.run.finished:
             return self._no("finish your job first")
         if self.course_run is not None or self.course_armed:
@@ -3193,6 +3218,8 @@ class RPCore:
             return "err", "Roleplay map could not load: put eifel_world.json next to the app"
         if self.away:                          # 6.1 (ZC-01)
             return "warn", AWAY_TEXT
+        if self.elsewhere:                     # -- where --
+            return "warn", evo_where.TEXT
         if not self.share:                     # 2026-12-20 (6.2)
             return "info", "Share my drive is off (F7 > Settings)"
         if self.world is None:
@@ -5573,6 +5600,7 @@ class RPMode:
         self.me_ver = None
         self.duty_posted = False             # the duty flag the website last heard (a bust needs it there)
         self.err = {}
+        self.where = None                      # -- where -- evo_where.Where, set by the app's loop
         # -- social --
         self.social = SA.Glue(self) if SA is not None else None
         # -- social --
@@ -5611,6 +5639,8 @@ class RPMode:
             self.settle_at = now
             self._safe("actions", self._settle)
             self._safe("board", self.core.refresh_board)
+            if self.where is not None:         # -- where --
+                self._safe("server", self._where, now)
         if self.vc is not None:                # -- voice --
             self._safe("voice", self.vc.tick, now)
         self._safe("toasts", self._toasts, now)
@@ -5646,6 +5676,13 @@ class RPMode:
             if now - self.err.get(what, 0) > 10:
                 self.err[what] = now
                 self.host._say(f"\n  [roleplay] {what} error: {e!r}")
+
+    def _where(self, now):                     # -- where --
+        ours = self.where.tick(now, self.core.live and not self.core.away and self.gate is not None
+                               and self.gate.read(now) == "eifel")
+        if ours:
+            self.core.where_said = False       # the next visit elsewhere is told again
+        self.core.set_elsewhere(ours is False)
 
     def _read(self, now):
         if now - self.read_at < SAMPLE_S:
