@@ -31,7 +31,9 @@ PAL = {"bg": "#0a0c11", "line": "#232a35", "fg": "#eef0f3", "muted": "#8d96a3", 
        "ok": "#3ddc84"}
 
 # newest first; at most 3 short lines each. A release adds its own row on top.
-NEWS = (("7.2.1", ("Jobs are less strict: normal quick driving is fine now.",
+NEWS = (("7.3", ("New: an Update button in the app window.",
+                 "The app gets the new version itself.",)),
+        ("7.2.1", ("Jobs are less strict: normal quick driving is fine now.",
                    "All news is in the app window: tab News.",)),
         ("7.2.0", ("New name, new window: ChilledDVS EVO.",
                    "Not on a ChilledDVS server? The app says jobs do not pay there.",)),
@@ -860,6 +862,8 @@ def report_only(host, c=None):
 # ---------------------------------------------------------------------------------------------------- Spanish
 ES = {
     "Help": "Ayuda", "Your first day": "Tu primer día",
+    "New: an Update button in the app window.": "Nuevo: bot\u00f3n Actualizar en la ventana de la app.",
+    "The app gets the new version itself.": "La app descarga sola la nueva versi\u00f3n.",
     "Jobs are less strict: normal quick driving is fine now.":
         "Trabajos menos estrictos: ya puedes conducir r\u00e1pido normal.",
     "All news is in the app window: tab News.": "Todo en la ventana de la app: Novedades.",

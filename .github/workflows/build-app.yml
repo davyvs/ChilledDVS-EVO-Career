@@ -1,0 +1,84 @@
+# Builds the Windows app from this repo. On a tag like v7.4 SignPath signs it and a draft release is made.
+name: Build app
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      artifact-id: ${{ steps.up.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r app/requirements-build.txt
+      - name: Tests
+        working-directory: career
+        env:
+          EVO_WINDOW_HIDDEN: "1"
+          EVO_APP_HOME: ${{ runner.temp }}\evo-home
+          PYTHONUTF8: "1"
+        run: |
+          foreach ($m in "test_update","test_where","test_window","test_passengers","test_evo_rp","test_menu2","test_rp62_app") {
+            python -m unittest $m
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Build the exe
+        env:
+          EVO_RELAY_URL: ${{ secrets.EVO_RELAY_URL }}
+          EVO_RELAY_KEY: ${{ secrets.EVO_RELAY_KEY }}
+        run: python app/build_ci.py exe
+      - id: up
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: unsigned-exe
+          path: app/pyi/dist/ChilledDVS-EVO.exe
+          if-no-files-found: error
+
+  sign:
+    # off until SignPath said yes: then set the repository variable SIGNPATH_ON to 1
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_ON == '1'
+    runs-on: windows-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627 # v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: 10000
+          output-artifact-directory: signed
+      - name: Check the signature and make the zip
+        run: |
+          $s = Get-AuthenticodeSignature signed/ChilledDVS-EVO.exe
+          if ($s.Status -ne "Valid") { throw "not signed: $($s.Status)" }
+          python app/build_ci.py zip signed/ChilledDVS-EVO.exe
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create $env:TAG (Get-Item app/out/*.zip).FullName --draft --verify-tag --title "ChilledDVS EVO $env:TAG" --notes "See the News tab in the app." --repo $env:GITHUB_REPOSITORY

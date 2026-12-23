@@ -25,7 +25,12 @@ Open an issue to say what you're working on, then send a pull request. — Chill
 | App | `career/evo_drift.py`, `evo_menu2.py` (F7 menu), `evo_window.py` (the window), `evo_rp_app.py` (roleplay), `evo_world.py` | Windows overlay players run next to the game: HUD, drift and drag timing, jobs, police, the F7 career menu. Built with PyInstaller (see `app/`). |
 | Pages | `career/evo-me.html`, `evo-guide.html`, `evo-crew.html`, `evo-map.html`, ... | The player page, the guide and the other pages. The website server that serves them is not in this repo. |
 
-The paths in `app/build_app721.py` point at the ChilledDVS server PC: change them for your own machine.
+The paths in `app/build_app73.py` point at the ChilledDVS server PC: change them for your own machine.
+
+## New in 7.3
+
+An Update button: the app gets a new version itself, after a click (`evo_update.py`). It checks the size and SHA-256 and
+puts the old files back when something goes wrong.
 
 ## New in 7.2.1
 
@@ -59,6 +64,11 @@ messages and roadside help (`evo_social.py`), a map editor (`evo_mapedit.py`). M
 them in the game and reporting what feels wrong is the best help you can give.
 
 Tests that need the website server are not in this repo, because the server is not either.
+
+## Code signing policy
+
+We are applying for free code signing by SignPath Foundation: [CODE_SIGNING.md](CODE_SIGNING.md).
+What the app reads and sends: [PRIVACY.md](PRIVACY.md).
 
 ## Languages
 

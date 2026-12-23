@@ -104,6 +104,24 @@ class WindowTest(unittest.TestCase):
                 self.assertIn(en, text)
                 self.assertTrue(es and es != en)
 
+    def test_the_update_bar_waits_for_the_job(self):
+        w = self.w
+        w.look_update()
+        self.assertEqual(w.b_up.winfo_manager(), "")
+        w.up.info, w.up.state = {"version": "9.0", "news": [("Hi", "Hola")]}, "found"
+        w.look_update()
+        self.assertEqual((w.b_up["text"], w.b_up.winfo_manager()), ("Update to 9.0", "pack"))
+        self.assertIn("Hi", w.up_news["text"])
+        w.up.state, w.rp = "ready", types.SimpleNamespace(core=types.SimpleNamespace(job={"id": 1}))
+        with mock.patch.object(w.up, "apply", return_value=True) as ap, mock.patch.object(D, "restart_app") as again:
+            w._update_tick(0)
+            self.assertIn("Finish your job", w.b_up["text"])
+            ap.assert_not_called()
+            w.rp.core.job = None
+            w._update_tick(0)
+            ap.assert_called_once()
+            again.assert_called_once()
+
     def test_closing_ends_the_wait_and_the_loop(self):
         self.w.close()
         self.assertTrue(D._CLOSING.is_set())

@@ -21,3 +21,6 @@ app/build/
 app/dist/
 *.zip
 *.exe
+app/pyi/
+app/src/
+app/out/

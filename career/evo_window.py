@@ -7,6 +7,7 @@ import sys
 import time
 
 import evo_i18n
+import evo_update
 
 NAME = "ChilledDVS EVO"
 GUIDE = "https://chilleddvs.com/evo/guide"
@@ -31,10 +32,17 @@ evo_i18n.add({
     "The file is ready. Send it to us on Discord.": "El archivo est\u00e1 listo. Env\u00edanoslo por Discord.",
     "ChilledDVS EVO is already open.": "ChilledDVS EVO ya est\u00e1 abierto.",
     "Drag starts when you are in the game.": "El drag empieza cuando est\u00e1s en el juego.",
+    "Update to {0}": "Actualizar a {0}", "What is new in {0}": "Novedades de {0}", "Downloading {0} %": "Descargando {0} %",
+    "Updating: the app starts again": "Actualizando: la app se reinicia",
+    "Finish your job first, then the app updates.": "Termina tu trabajo: despu\u00e9s se actualiza la app.",
+    "The update did not work. Click to try again.": "No se pudo actualizar. Haz clic para reintentar.",
 })
 
 # the News tab, newest first: (version, day, lines). A release adds its own row on top, with the Spanish next to it.
 CHANGES = (
+    ("7.3", "23 Dec", (
+        ("Update button: the app gets the new version itself", "Bot\u00f3n Actualizar: la app descarga sola la nueva versi\u00f3n"),
+        ("See what is new before you update", "Mira qu\u00e9 hay de nuevo antes de actualizar"))),
     ("7.2.1", "22 Dec", (
         ("Jobs are less strict: passengers and cargo accept normal quick driving", "Trabajos menos estrictos: pasajeros y carga aceptan conducir r\u00e1pido normal"),
         ("New tab with all the news", "Nueva pesta\u00f1a con todas las novedades"))),
@@ -125,8 +133,9 @@ class Window:
         r.resizable(False, False)
         r.protocol("WM_DELETE_WINDOW", self.close)
         self._icon()
+        self.up = evo_update.Updater(getattr(host, "APP_VERSION", "0"), getattr(host, "APP_HOME", "."), getattr(host, "UA", NAME))
         self._build()
-        self.show("home")
+        self.show("news" if self.up.just_updated() else "home")
         self.look()
         if not os.environ.get("EVO_WINDOW_HIDDEN"):
             r.deiconify()
@@ -216,6 +225,8 @@ class Window:
             self.lines.append((dot, oval, name, text))
         self.msg = self.label(home, "", 13, "warn", wraplength=px(W - 48), height=3)
         self.msg.pack(fill="x", padx=px(24), pady=(px(8), px(4)))
+        self.b_up = self.button(self.root, "", self.update_click, True)
+        self.up_news = self.label(self.root, "", 12, "muted", wraplength=px(W - 48))
         self.b_sign = self.button(home, "Sign in with Steam", self.sign_in, True)
         grid = self.grid = tk.Frame(home, bg=PAL["bg"])
         grid.pack(fill="x", padx=px(18))
@@ -290,6 +301,56 @@ class Window:
         self.closing = True
         self.host._CLOSING.set()               # the loop saves, then the app ends
 
+    # -- the update
+    def in_job(self):
+        return getattr(getattr(self.rp, "core", None), "job", None) is not None
+
+    def update_click(self):
+        self.up.start()
+        self.look_update()
+
+    def look_update(self):
+        """The bar at the bottom of every tab: only there when a new version is."""
+        u = self.up
+        if u.state == "idle":
+            v = None
+        else:
+            n = u.info["version"]
+            v = {"found": f"Update to {n}", "loading": f"Downloading {u.pct} %", "failed": "The update did not work. Click to try again.",
+                 "ready": "Finish your job first, then the app updates." if self.in_job() else "Updating: the app starts again"
+                 }.get(u.state, "Updating: the app starts again")
+        if v == getattr(self, "up_seen", None):
+            return
+        self.up_seen = v
+        if v is None:
+            return
+        self.b_up.config(text=v)
+        es = evo_i18n.LANG == "es"
+        self.up_news.config(text="\n".join([evo_i18n.tr(f"What is new in {n}")] + ["\u2022  " + x[1 if es else 0] for x in u.info["news"]])
+                            if u.info["news"] else "")
+        if not self.b_up.winfo_manager():
+            s = self.S
+            for f in self.pages.values():
+                f.pack_forget()
+            self.b_up.pack(side="bottom", fill="x", padx=int(22 * s), pady=(int(6 * s), int(14 * s)))
+            if u.info["news"]:
+                self.up_news.pack(side="bottom", fill="x", padx=int(24 * s))
+                self.root.update_idletasks()
+                self.root.geometry(f"{self.root.winfo_width()}x{int(H * s) + self.b_up.winfo_reqheight() + self.up_news.winfo_reqheight() + int(20 * s)}")
+            self.show(self.page)
+
+    def _update_tick(self, now):
+        self.up.tick(now)
+        self.look_update()
+        if self.up.state == "ready" and not self.in_job():
+            self.root.update()
+            if self.up.apply():
+                self.host._say(f"\n  updated to {self.up.info['version']}: starting again")
+                self.host.restart_app()
+        if self.up.state == "failed" and self.up.error:
+            self.host._say(f"\n  update failed: {self.up.error}")
+            self.up.error = ""
+
     # -- the loop
     def attach(self, menu, rp, drag):
         """The game is there and the parts of the app exist."""
@@ -362,6 +423,9 @@ class Window:
             if now - self.look_at >= 0.5 and self.root.state() == "normal":
                 self.look_at = now
                 self.look()
+            if now - getattr(self, "up_at", 0.0) >= 0.3:
+                self.up_at = now
+                self._update_tick(now)
             if self.menu is None and self.link is not None and self.link.state == "done":
                 self.link.state = "used"
                 self.host.restart_app()
