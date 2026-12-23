@@ -15,6 +15,7 @@ It does not change game files.
 | While it runs in the game | your driver name in the game and your drag status (for the online list and duels); it asks for your public career card |
 | You finish a drift run | your driver name, the score, the highest angle and speed |
 | Signed in with Steam, **Share my drive** on | position, direction, speed, car, fuel, your job and which map squares you drove |
+| You pass a speed trap (signed in, **Share my drive** on) | which trap and your speed. Your best speed per trap is public on the website with your name, car and day. A top 3 speed also goes to our Discord |
 | Signed in, you do something | that action: a job, buying, a bet, a message, your crew |
 | Every half hour | it asks if there is a new version |
 

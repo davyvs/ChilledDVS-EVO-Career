@@ -16,6 +16,7 @@ import os
 import re
 
 import evo_nav_data
+import evo_traps
 import evo_rp as R
 import evo_world as W
 
@@ -412,6 +413,12 @@ class Nav:
                  "x": x, "z": z, "village": "", "official": kind, "exact": exact}
             if near:
                 h["dist"] = math.hypot(x - near[0], z - near[1])
+            out.append(h)
+        for t in evo_traps.TRAPS:              # -- speed traps --
+            h = {"type": "place", "id": "T" + t[0], "name": "Speed trap " + t[1], "kind": "speed trap", "x": t[2], "z": t[3],
+                 "village": "", "official": "trap", "exact": True}
+            if near:
+                h["dist"] = math.hypot(t[2] - near[0], t[3] - near[1])
             out.append(h)
         return sorted(out, key=lambda h: h.get("dist", 0.0))
 
@@ -1006,10 +1013,10 @@ class NavPage:
                                tags=("dyn",))
                 continue
             if m.get("official"):                  # the game's own places: a square, open while the spot is a guess
-                col = P["accent"] if m["official"] == "start" else pal["eu2"]
+                col = P["accent"] if m["official"] in ("start", "trap") else pal["eu2"]
                 mc.create_rectangle(px - r, py - r, px + r, py + r, fill=col if m["exact"] else P["bg"], outline=col, width=2,
                                     tags=("dyn",))
-                mc.create_text(px, py, text="S" if m["official"] == "start" else "T", fill=P["bg"] if m["exact"] else col,
+                mc.create_text(px, py, text={"start": "S", "trap": "!"}.get(m["official"], "T"), fill=P["bg"] if m["exact"] else col,
                                font=f11, tags=("dyn",))
                 if zoomed <= 5000:
                     mc.create_text(px + 12 * S, py + 10 * S, text=m["name"], fill=col, font=f11, anchor="w", tags=("dyn",))
@@ -1314,6 +1321,8 @@ class NavPage:
         if it.get("official"):
             if it["official"] == "attack":
                 p.text(x + 12, y + h - 68, "Teleport: start it on the game's own map.", ui.TEXT, 11.5, P["muted"], maxw=w - 24)
+            elif it["official"] == "trap":     # -- speed traps --
+                p.text(x + 12, y + h - 68, "Drive past as fast as you can. No fine from this one.", ui.TEXT, 11.5, P["muted"], maxw=w - 24)
             else:
                 if not it["exact"]:
                     p.text(x + 12, y + h - 68, "Around here. Set the spot when you stand on it.", ui.TEXT, 11.5, P["warn"], maxw=w - 24)

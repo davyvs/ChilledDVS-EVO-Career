@@ -25,7 +25,7 @@ Open an issue to say what you're working on, then send a pull request. — Chill
 | App | `career/evo_drift.py`, `evo_menu2.py` (F7 menu), `evo_window.py` (the window), `evo_rp_app.py` (roleplay), `evo_world.py` | Windows overlay players run next to the game: HUD, drift and drag timing, jobs, police, the F7 career menu. Built with PyInstaller (see `app/`). |
 | Pages | `career/evo-me.html`, `evo-guide.html`, `evo-crew.html`, `evo-map.html`, ... | The player page, the guide and the other pages. The website server that serves them is not in this repo. |
 
-The paths in `app/build_app73.py` point at the ChilledDVS server PC: change them for your own machine.
+The paths in `app/build_app74.py` point at the ChilledDVS server PC: change them for your own machine.
 
 ## New in 7.3
 
@@ -60,14 +60,14 @@ In the code but **off** until switched on in `career_config.json` (or on the web
 police stops (`evo_stops.py`), paying off stars (`evo_stars.py`), cruise control (`evo_speedrules.py`), new trades
 (`evo_newjobs.py`), group jobs (`evo_groups.py`), Ring laps and tickets (`evo_ring.py`), houses and businesses
 (`evo_property.py`), a story (`evo_story.py`), missions (`evo_missions.py`), public driver pages (`evo_showcase.py`),
-messages and roadside help (`evo_social.py`), a map editor (`evo_mapedit.py`). Most were tested by code only: driving
+messages and roadside help (`evo_social.py`), a map editor (`evo_mapedit.py`), speed traps (`evo_traps.py`). Most were tested by code only: driving
 them in the game and reporting what feels wrong is the best help you can give.
 
 Tests that need the website server are not in this repo, because the server is not either.
 
 ## Code signing policy
 
-We are applying for free code signing by SignPath Foundation: [CODE_SIGNING.md](CODE_SIGNING.md).
+The app is not signed yet, so Windows can show a warning. The plan: [CODE_SIGNING.md](CODE_SIGNING.md).
 What the app reads and sends: [PRIVACY.md](PRIVACY.md).
 
 ## Languages

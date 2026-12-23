@@ -71,6 +71,7 @@ import evo_where
 import evo_nav                       # -- nav --
 import evo_rp as R
 import evo_stars_app      # -- stars --
+import evo_traps          # -- speed traps --
 import evo_speedrules as SR              # -- speed rules -- 2026-12-21: cruise and the road signs
 import evo_groups_app as EG          # -- group jobs --
 try:
@@ -154,7 +155,7 @@ except Exception:                      # pragma: no cover - no Spanish then, nev
     pass
 # -- property --
 
-RP_VERSION = "7.3"
+RP_VERSION = "7.4"
 ATTRIBUTION = "Map data \u00a9 OpenStreetMap contributors (ODbL)"
 
 # ---- shared memory (DESIGN.md section 1, verified 19/12 on EVO 0.10.2, Eifel free roam)
@@ -1229,6 +1230,22 @@ class RPNet:
         return True
     # -- stars --
 
+    # -- speed traps --
+    def trap(self, w):
+        if not self.signed:
+            return False
+        self.jobs.put(("trap", w))
+        return True
+
+    def do_trap(self, w):
+        try:
+            status, j, _after = self._post(re.sub(r"/pos$", "/trap", self.pos_url), w["body"])
+        except Exception:
+            status, j = None, None
+        with self.lock:
+            self._out.append(("trap", status, j, w))
+    # -- speed traps --
+
     def results(self):
         out = []
         with self.lock:
@@ -1314,6 +1331,8 @@ class RPNet:
                     self.do_bust(job[1], "payoff")
                 elif job[0] == "team":                        # -- group jobs --
                     self.do_team(job[1])
+                elif job[0] == "trap":                        # -- speed traps --
+                    self.do_trap(job[1])
             except Exception:                 # never let the thread die
                 self.inflight = False
                 self.next_at = self.clock() + POS_RETRY_S[-1]
@@ -1531,6 +1550,7 @@ class RPCore:
         self._live_since, self._nudged = None, False
         self._duty_t = 0.0
         self.star_box = evo_stars_app.StarBox(self)                # -- stars -- fading and paying off
+        self.gun = evo_traps.Gun()             # -- speed traps --
         self._harsh_t = -1e9
         self.team = EG.Team(self)              # -- group jobs --
         self._wash_since = None
@@ -2154,6 +2174,22 @@ class RPCore:
         self.version += 1
         return True
 
+    # -- speed traps --
+    def _trap(self, now, x, z, kmh):
+        """2026-12-23 (7.4, evo_traps): the speed at a trap; a pass on our own server goes to the website a bit later."""
+        hit = self.gun.feed(now, x, z, kmh)
+        if hit is None:
+            return
+        self.toast("info", self.gun.text(*hit))
+        if self.act is not None and not self.practice and not self.elsewhere:
+            self.gun.queue(now, *hit)
+
+    def on_trap(self, status, j, w):
+        t = self.gun.answer(self.clock(), w, status, j)
+        if t is not None:
+            self.toast(*t)
+    # -- speed traps --
+
     def feed(self, s, live=True):
         """One telemetry sample (or None) at ~10 Hz."""
         self._drain()
@@ -2180,6 +2216,7 @@ class RPCore:
         if jump:
             self.nav.landed(x, z)              # -- nav -- the game put the car here: a teleport point
         self.cond.feed(self, s, now)           # -- condition --
+        self._trap(now, x, z, kmh)             # -- speed traps --
         self._sync_game_map(now)
         if self.on("fuel"):                    # the GAME's tank: a refill seen here is charged by the career (rp_fuel)
             for ev in self.tank.feed(now, s.get("fuel_l"), kmh, s.get("car") or "", x, z, s.get("fuel_frac")):
@@ -4211,6 +4248,12 @@ class RPHud:
         self._marks62(now, proj, flat, M, org, top, sz)                     # 2026-12-20 (6.2, K26)
         EG.draw_mates(self, proj, flat, M, org, top, sz, me)                # -- group jobs --
         self._marks_edits(proj, reach)                                      # map editor
+        for t in evo_traps.TRAPS:                                           # -- speed traps -- a small amber square
+            p = proj(t[2], t[3]) if abs(t[2] - px) < reach and abs(t[3] - pz) < reach else None
+            if p is not None:
+                x, y, f = p
+                r = 5 * k * sz(f)
+                mv.create_rectangle(x - r, y - r, x + r, y + r, fill=P["accent"], outline=P["bg"], tags=("dyn",))
         rings = core.crew_rings and core.crew_names
         for o in core.others + [w for w in core.wanted_list if not any(w.get("name") == o.get("name") for o in core.others)]:
             if o.get("x") is None or o.get("z") is None:
@@ -5751,6 +5794,10 @@ class RPMode:
                 self.core.star_box.on_answer(status, j)
             elif kind == "team":                       # -- group jobs --
                 self.core.team.on_op(status, j)
+            elif kind == "trap":                       # -- speed traps --
+                self.core.on_trap(status, j, extra)
+        for w in self.core.gun.due(self.core.clock()):         # -- speed traps --
+            self.net.trap(w)
         self.core.net = {"status": self.net.status, "error": self.net.error}
         s = self.core.sample
         moving = bool(s and s["kmh"] > MOVING_KMH) or self.core.team.active()      # -- group jobs --

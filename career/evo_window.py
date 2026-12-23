@@ -40,6 +40,10 @@ evo_i18n.add({
 
 # the News tab, newest first: (version, day, lines). A release adds its own row on top, with the Spanish next to it.
 CHANGES = (
+    ("7.4", "23 Dec", (
+        ("9 speed traps: 5 on the Nordschleife, 1 on the GP track, 3 on the road", "9 radares: 5 en el Nordschleife, 1 en el circuito GP, 3 en carretera"),
+        ("Amber squares on the map. They never fine you", "Cuadrados \u00e1mbar en el mapa. Nunca te multan"),
+        ("Top 3 speeds go to our Discord with your name", "Los 3 m\u00e1s r\u00e1pidos salen en nuestro Discord con su nombre"))),
     ("7.3", "23 Dec", (
         ("Update button: the app gets the new version itself", "Bot\u00f3n Actualizar: la app descarga sola la nueva versi\u00f3n"),
         ("See what is new before you update", "Mira qu\u00e9 hay de nuevo antes de actualizar"))),

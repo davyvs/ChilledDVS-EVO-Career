@@ -14,7 +14,7 @@ import subprocess
 import sys
 import zipfile
 
-import build_app73 as B
+import build_app74 as B
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAREER = os.path.join(os.path.dirname(HERE), "career")

@@ -31,7 +31,7 @@ jobs:
           EVO_APP_HOME: ${{ runner.temp }}\evo-home
           PYTHONUTF8: "1"
         run: |
-          foreach ($m in "test_update","test_where","test_window","test_passengers","test_evo_rp","test_menu2","test_rp62_app") {
+          foreach ($m in "test_update","test_where","test_window","test_passengers","test_evo_rp","test_menu2","test_rp62_app","test_traps","test_traps_app") {
             python -m unittest $m
             if ($LASTEXITCODE) { exit 1 }
           }

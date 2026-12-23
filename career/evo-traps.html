@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="referrer" content="same-origin">
+<title>Speed traps - ChilledDVS EVO</title>
+<meta name="description" content="The fastest passes at the speed traps of the ChilledDVS AC EVO Eifel free roam.">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/images/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 2026-12-23: the speed trap page /evo/traps. Everything comes from /api/evo-traps; every text is a text node. -->
+<style>
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(/images/fonts/rajdhani-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(/images/fonts/rajdhani-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/images/fonts/space-mono-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/images/fonts/space-mono-700-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--fg:#e9e6df;--muted:#9a978f;--line:#2c2c31;--amber:#ffb000;--lcd:#2dff8a;
+  --mono:'Space Mono',ui-monospace,monospace;--head:'Rajdhani','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:500 17px/1.5 var(--head);overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,rgba(0,0,0,0) 1px 120px),linear-gradient(180deg,#19191b,#0a0a0b 900px)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1000px;margin:auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:30;background:#111113;box-shadow:inset 0 1px 0 #2c2c31,0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;max-width:none}
+.top a{text-decoration:none}
+.brand{font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amber)}
+.top nav{display:flex;gap:20px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top nav a:hover{color:var(--amber)}
+.rail{height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 16px,#111 16px 32px)}
+main.wrap{padding-top:28px;padding-bottom:54px}
+h1{font-size:42px;line-height:1.05}
+h1 b{color:var(--amber)}
+.lede{margin:8px 0 0;max-width:680px;color:#dcd9d1}
+.note{font:400 12px/1.7 var(--mono);color:var(--muted);margin:8px 0}
+.note a{color:var(--amber)}
+.msg{margin:16px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--lcd);border-radius:6px;background:#141416}
+.msg.bad{border-left-color:#ff5c74}
+.blk{border-top:1px dashed #45454b;margin-top:26px;padding-top:20px}
+.blk h2{font-size:24px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.blk h2 small{font:400 12px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{background:#141416;border:1px solid #45454b;border-radius:6px;padding:7px 14px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:#141416;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card h3{font-size:19px}
+.card h3 .got{color:var(--lcd);font-size:14px;margin-left:8px}
+.card .btn{margin-top:auto}
+.price{font:700 20px var(--mono);color:var(--amber)}
+ul{list-style:none;margin:0 0 8px;padding:0}
+.les li{padding:3px 0 3px 26px;position:relative}
+.les li:before{content:"";position:absolute;left:0;top:9px;width:13px;height:13px;border:2px solid #5a5a62;border-radius:3px}
+.les li.done{color:var(--muted)}
+.les li.done:before{background:var(--lcd);border-color:var(--lcd)}
+.tbl{overflow-x:auto;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th:nth-child(1){width:52px}th:nth-child(2){width:72px}th:nth-child(3){width:36%}th:nth-child(5){width:76px}
+th{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td.n{font:700 15px var(--mono);white-space:nowrap}
+td.t{color:var(--lcd)}
+td.c{color:var(--muted)}
+tr.ever td{color:var(--amber)}
+.g{margin:0 0 4px;font-size:18px;color:var(--amber)}
+.btn{display:inline-block;background:var(--amber);color:#0b0b0d;text-decoration:none;border:0;border-radius:6px;padding:9px 16px;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+footer{padding:14px 0 60px;border-top:1px dashed #45454b;font:400 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
+footer a{color:var(--amber)}
+@media(max-width:620px){.wrap{padding:0 14px}.top nav{gap:10px;letter-spacing:.04em}.brand{font-size:16px;letter-spacing:.04em}h1{font-size:32px}.hide{display:none}th:nth-child(3){width:auto}th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/evo/traps">Chilled<b>DVS</b> <span class="hide">&middot; Speed traps</span></a>
+  <nav aria-label="Page"><a class="hide" href="/leaderboards#evo">Career board</a><a href="/evo/map">Live map</a><a href="/evo/me">My career</a></nav>
+</div></header>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap">
+  <h1><b>Speed traps</b></h1>
+  <p class="lede">Drive past a trap as fast as you can. You need our app 7.4, signed in, with Share my drive on. Top 3 speeds also go to our Discord. These traps never fine you.</p>
+  <p class="msg" id="msg" role="status" hidden></p>
+  <div id="traps"></div>
+</main>
+<footer><div class="wrap"><a href="/evo/guide">Guide and app</a></div></footer>
+<script>
+(function(){
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function say(t){var m=document.getElementById('msg');m.textContent=t;m.className='msg bad';m.hidden=false;}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function day(s){var d=new Date(s*1000);return d.getDate()+' '+MON[d.getMonth()];}
+function draw(d){var box=document.getElementById('traps');box.textContent='';
+  d.traps.forEach(function(t){
+    var s=el('section','blk'),h=el('h2');h.append(el('span','',t.name),el('small','',t.limit?'Limit '+t.limit+' km/h':'Race track'));s.append(h);
+    if(!t.rows.length){s.append(el('p','note','Nobody yet. Be the first.'));box.append(s);return;}
+    var w=el('div','tbl'),tb=el('table'),r=el('tr');['Pos','km/h','Driver','Car','Day'].forEach(function(x){r.append(el('th','',x));});
+    var th=el('thead'),bd=el('tbody');th.append(r);
+    t.rows.forEach(function(x,i){var q=el('tr',i?'':'ever'),n=el('td','',x.driver),c=el('td','c',x.car);n.setAttribute('data-no-es','');c.setAttribute('data-no-es','');
+      q.append(el('td','n',String(i+1)),el('td','n t',String(Math.round(x.kmh))),n,c,el('td','c',day(x.at)));bd.append(q);});
+    tb.append(th,bd);w.append(tb);s.append(w);box.append(s);});
+}
+fetch('/api/evo-traps').then(function(r){if(!r.ok)throw 0;return r.json();}).then(draw).catch(function(){say('The list could not load. Try again in a minute.');});
+})();
+</script>
+<!-- i18n-es:start -->
+<script>
+(function(){
+var ES={"Career board": "Clasificación de carrera", "Live map": "Mapa en vivo", "My career": "Mi carrera", "Speed traps": "Radares", "Guide and app": "Guía y app", "Drive past a trap as fast as you can.": "Pasa por un radar lo más rápido que puedas.", "You need our app 7.4, signed in, with Share my drive on.": "Necesitas nuestra app 7.4, con la sesión iniciada y Compartir mi conducción activado.", "Top 3 speeds also go to our Discord.": "Los 3 más rápidos salen también en nuestro Discord.", "These traps never fine you.": "Estos radares nunca multan.", "Limit {0} km/h": "Límite {0} km/h", "Race track": "Circuito", "Nobody yet. Be the first.": "Todavía nadie. Sé el primero.", "Pos": "Pos.", "Driver": "Piloto", "Car": "Coche", "Day": "Día", "GP start straight": "Recta de meta GP", "The list could not load. Try again in a minute.": "No se pudo cargar la lista. Inténtalo en un minuto.", "Speed traps - ChilledDVS EVO": "Radares - ChilledDVS EVO"};
+var KEY='dvs_lang',SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1},ATTRS=['title','alt','placeholder','aria-label'];
+var orig=new WeakMap(),attrs=new WeakMap(),lang='en',obs=null,cache=new Map(),byWord=null,open=[],title0=null;
+function pick(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q;
+var s=localStorage.getItem(KEY);if(s==='es'||s==='en')return s;}catch(e){}
+return ((navigator.language||'')+'').slice(0,2).toLowerCase()==='es'?'es':'en';}
+function norm(s){return s.replace(/\s+/g,' ').trim();}
+function has(k){return Object.prototype.hasOwnProperty.call(ES,k);}
+/* numbers and dates: the same rules as num() in evo_i18n.py */
+var MON={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sep',Sept:'sep',Oct:'oct',Nov:'nov',Dec:'dic',
+ January:'enero',February:'febrero',March:'marzo',April:'abril',June:'junio',July:'julio',August:'agosto',September:'septiembre',
+ October:'octubre',November:'noviembre',December:'diciembre'};
+var DAY={Mon:'lun',Tue:'mar',Wed:'mi\u00e9',Thu:'jue',Fri:'vie',Sat:'s\u00e1b',Sun:'dom',Monday:'lunes',Tuesday:'martes',Wednesday:'mi\u00e9rcoles',
+ Thursday:'jueves',Friday:'viernes',Saturday:'s\u00e1bado',Sunday:'domingo',today:'hoy',tomorrow:'ma\u00f1ana',yesterday:'ayer',Today:'Hoy',Tomorrow:'Ma\u00f1ana',Yesterday:'Ayer'};
+function alt(o){return Object.keys(o).sort(function(a,b){return b.length-a.length;}).join('|');}
+var DM=new RegExp('\\b(\\d{1,2}) ('+alt(MON)+')\\b','g'),DW=new RegExp('\\b('+alt(DAY)+')\\b','g'),
+ DATE=new RegExp('^(?:(?:'+alt(DAY)+'|'+alt(MON)+')\\b[ ,.]*|\\d{1,4}(?::\\d\\d)?[ ,.]*)+$');
+function num(s){if(!/\d/.test(s))return s;
+ s=s.replace(/\u20ac([\d,]+)\u2013([\d,]*\d)/g,function(m,a,b){return (a+'\u2013'+b).replace(/,/g,'.')+' \u20ac';});
+ s=s.replace(/(^|[^\w.,\u20ac])([+\-\u2212]?)\u20ac(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([kM]?)(?![\w,.]*\d)/g,function(m,b,g,n,d,k){
+  return b+g+n.replace(/,/g,'.')+(d||'').replace('.',',')+k+' \u20ac';});
+ s=s.replace(/(^|[^\w.,:])(\d{1,3}(?:,\d{3})+)(\.\d+)?(?![\w,]| ?\u20ac)/g,function(m,b,n,d){return b+n.replace(/,/g,'.')+(d||'').replace('.',',');});
+ s=s.replace(/(^|[^\w.,:])(\d+)\.(\d{1,2})(?= ?(?:km|km\/h|m|L|%|kg|pts)(?!\w))/g,'$1$2,$3');
+ s=s.replace(/\b(\d{4})-(0\d|1[0-2])-([0-2]\d|3[01])\b/g,'$3/$2/$1').replace(/(^|[^\d-])(0\d|1[0-2])-([0-2]\d|3[01])(?= \d\d:\d\d)/g,'$1$3/$2').replace(/^(0\d|1[0-2])-([0-2]\d|3[01])$/,'$2/$1');
+ return s.replace(DM,function(m,d,w){return d+' '+(w.length>4?'de ':'')+MON[w];});}
+/* texts with a name or a number in them: "Follow {0}". A {n} the Spanish leaves out is an English plural */
+function word(s){var m=/^[^A-Za-z]*([A-Za-z']+)/.exec(s);return m?m[1].toLowerCase():'';}
+function build(){byWord={};Object.keys(ES).forEach(function(k){if(!/\{\d+\}/.test(k))return;
+ var parts=k.split(/\{(\d+)\}/),idx=[],rx='',size=0,abc=0,i;
+ for(i=0;i<parts.length;i++){if(i%2===0){size+=parts[i].length;abc+=parts[i].replace(/[^A-Za-z]/g,'').length;rx+=parts[i].replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');}
+  else{idx.push(+parts[i]);rx+=ES[k].indexOf('{'+parts[i]+'}')<0&&/[A-Za-z]$/.test(parts[i-1])&&!/^[A-Za-z]/.test(parts[i+1])?(/[sxzho]$/i.test(parts[i-1])?'((?:e?s|y|ies)?)':'((?:s|y|ies)?)')+'(?![A-Za-z\u00c0-\u024f])':parts[i-1].slice(-1)==='/'||parts[i+1].charAt(0)==='/'?'([^ ,]+?)':'([^]+?)';}}
+ var t={rx:new RegExp('^'+rx+'$'),es:ES[k],idx:idx,size:size,thin:abc<5&&!/[A-Za-z]/.test(parts[0])};
+ if(/[A-Za-z]/.test(parts[0]))(byWord[word(parts[0])]=byWord[word(parts[0])]||[]).push(t);else open.push(t);});
+ function by(a,b){return b.size-a.size||a.idx.length-b.idx.length;}
+ for(var w in byWord)byWord[w].sort(by);open.sort(by);}
+/* a line end after every sentence; "St. Vith" and "Dr. No" are not the end of one */
+function lines(s){return s.replace(/([.?!]["\u201d)]?) (?=\S)/g,function(m,p,i){return p==='.'&&/(^|[ (])[A-Z][a-z]{0,2}$/.test(s.slice(Math.max(0,i-4),i))?m:p+'\n';});}
+function templ(s,lax){if(!byWord)build();var w=word(s),c=(Object.prototype.hasOwnProperty.call(byWord,w)?byWord[w]:[]).concat(open);
+ for(var i=0;i<c.length;i++){var t=c[i],m;if(t.thin&&s.length>160||!(m=t.rx.exec(s)))continue;var v={},bad=false;
+  for(var j=0;j<t.idx.length;j++){var a=m[j+1],b;if(!lax&&!has(a)&&(t.thin&&/, /.test(a)||/: /.test(a)||lines(a)!==a||/(^| )[\u00b7\u2192]( |$)/.test(a))){bad=true;break;}b=tr(a);v[t.idx[j]]=b;if(a===b&&(t.thin&&/^[a-z]{3}/.test(a)&&!/\d/.test(a)||(t.thin||!lax)&&/[a-z] [a-z']+ [a-z]/.test(a)))bad=true;}
+  if(!bad)return num(t.es.replace(/\{(\d+)\}/g,function(x,n){return v[n]===undefined?'':v[n];}));}
+ return null;}
+function split(s,re,glue,all){var p=s.split(re);if(p.length<2)return null;var o=p.map(tr);
+ if(all&&o.some(function(x,i){return x===p[i]&&!/^[A-Z0-9]\S*$/.test(x);}))return null;return o.join('\n')===p.join('\n')?null:o.join(glue);}
+function tr(s){if(!s)return s;var r=cache.get(s);if(r===undefined){r=find(s);if(cache.size>4000)cache.clear();cache.set(s,r);}return r;}
+function find(s){if(has(s))return ES[s];
+ var e=/^(.*?)( ?\u2192|\u2026|[.!?:;,])$/.exec(s);if(e&&has(e[1]))return ES[e[1]]+e[2];
+ var l=/^([+\-\u00b7(,;] ?)(.+)$/.exec(s);if(l&&has(l[2]))return l[1]+ES[l[2]];
+ if(DATE.test(s)&&/[A-Za-z]/.test(s))return num(s).replace(DW,function(m){return DAY[m];});
+ if(!/[A-Za-z]/.test(s))return num(s);
+ var t=templ(s);if(t!==null)return t;
+ if(e&&!/[!?]/.test(e[2])){t=templ(e[1]);if(t!==null)return t+e[2];}
+ t=split(s,' \u00b7 ',' \u00b7 ');if(t!==null)return t;
+ t=split(s,' \u2192 ',' \u2192 ');if(t!==null)return t;
+ var q=lines(s);       /* sentence by sentence */
+ if(q!==s){t=split(q,'\n',' ');if(t!==null)return t;}
+ t=split(s,': ',': ');if(t!==null)return t;t=split(s,', ',', ',true);if(t!==null)return t;
+ t=templ(s,true);return t===null?num(s):t;}
+function full(s){return String(s).split('\n').map(function(x){return tr(norm(x));}).join('\n');}
+function doText(n,to){var p=n.parentNode,r=orig.get(n),v=n.nodeValue;if(!p||SKIP[p.nodeName]||(p.closest&&p.closest('[data-no-es]')))return;
+ if(to==='es'){if(r&&r.es===v)return;var k=norm(v);if(!k)return;var x=tr(k);if(x===k){orig.delete(n);return;}
+  x=v.match(/^\s*/)[0]+x+v.match(/\s*$/)[0];orig.set(n,{en:v,es:x});n.nodeValue=x;}
+ else if(r){if(v===r.es)n.nodeValue=r.en;orig.delete(n);}}
+function doEl(el,to){if(el.closest&&el.closest('[data-no-es]'))return;var r=attrs.get(el);
+ for(var i=0;i<ATTRS.length;i++){var a=ATTRS[i],v=el.getAttribute(a),o=r&&r[a];
+ if(to==='es'){if(!v||(o&&o.es===v))continue;var k=norm(v),x=tr(k);if(x!==k){if(!r)attrs.set(el,r={});r[a]={en:v,es:x};el.setAttribute(a,x);}}
+ else if(o&&v===o.es)el.setAttribute(a,o.en);}
+ if(to!=='es')attrs.delete(el);}
+function walk(root,to){if(root.nodeType===3){doText(root,to);return;}if(root.nodeType!==1||SKIP[root.nodeName])return;
+ doEl(root,to);var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,null),n;
+ while((n=w.nextNode())){if(n.nodeType===3)doText(n,to);else doEl(n,to);}}
+function apply(to){lang=to;document.documentElement.lang=to;if(obs){obs.disconnect();obs=null;}
+ if(to==='es'){var t=tr(norm(document.title||''));if(t!==document.title){title0=[document.title,t];document.title=t;}}
+ else if(title0){if(document.title===title0[1])document.title=title0[0];title0=null;}
+ walk(document.body,to);if(to==='es'&&window.MutationObserver){obs=new MutationObserver(function(ms){
+  for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doText(m.target,'es');else if(m.type==='attributes')doEl(m.target,'es');
+   else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j],'es');}});
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});}
+ btn.textContent=to==='es'?'EN':'ES';btn.title=to==='es'?'English':'Espa\u00f1ol';}
+var ask=window.confirm;if(ask)window.confirm=function(t){return ask.call(window,lang==='es'?full(t):t);};
+var btn=document.createElement('button');btn.type='button';btn.setAttribute('data-no-es','');
+btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;font:700 12px/1 system-ui,Segoe UI,sans-serif;'+
+ 'letter-spacing:.06em;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,17,.85);'+
+ 'color:#fff;cursor:pointer;backdrop-filter:blur(4px)';
+btn.onclick=function(){var to=lang==='es'?'en':'es';try{localStorage.setItem(KEY,to);}catch(e){}apply(to);};
+function start(){document.body.appendChild(btn);apply(pick());}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<!-- i18n-es:end -->
+</body>
+</html>

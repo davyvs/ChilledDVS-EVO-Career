@@ -1,6 +1,6 @@
 # Code signing policy
 
-> Status: we are applying. Until it is approved, the app is not signed.
+> Status: the app is not signed yet. SignPath Foundation asks for a better known project first. We will apply again later.
 
 When approved: free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
 [SignPath Foundation](https://signpath.org).
